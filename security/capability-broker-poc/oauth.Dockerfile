@@ -2,8 +2,10 @@ ARG RUNTIME_IMAGE
 FROM rust:1.90-bookworm@sha256:3914072ca0c3b8aad871db9169a651ccfce30cf58303e5d6f2db16d1d8a7e58f AS build
 RUN rustup component add clippy rustfmt
 WORKDIR /build
-COPY authn-rust/Cargo.toml authn-rust/Cargo.lock ./
-COPY authn-rust/src ./src
+# hadolint ignore=DL3022
+COPY --from=broker-authn Cargo.toml Cargo.lock ./
+# hadolint ignore=DL3022
+COPY --from=broker-authn src ./src
 RUN rustc -V && cargo -V && cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings \
     && cargo test --locked && cargo build --release --locked
 

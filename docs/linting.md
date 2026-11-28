@@ -125,9 +125,9 @@ merge only where the repository's plan allows required status checks.
 
 `.semgrepignore` lists what is not scanned: tests, evals, the proof-of-concept's Python, prose
 docs, build output and third-party trees. Tests exercise the dangerous cases on purpose; ruff
-still checks them. Lockfiles are not ignored: the dependency scan reads them. The
-proof-of-concept's Rust crate (`authn-rust`) is scanned and linted, because the control plane
-compiles it in.
+still checks them. Lockfiles are not ignored: the dependency scan reads them. The Rust
+crate that began in the proof of concept is `broker-authn/` now, outside the ignored folder:
+the control plane compiles it in, so it is scanned and linted.
 
 ### Known limits
 

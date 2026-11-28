@@ -134,10 +134,10 @@ SECTIONS: list[tuple[str, str, str, tuple[str, ...]]] = [
         ("llama-cpp/launch/src/*.rs",),
     ),
     (
-        "capability-broker POC",
+        "broker-authn",
         "Unit (Rust)",
         "`cargo test` in the control plane's image build (`control-plane/Dockerfile`).",
-        ("security/capability-broker-poc/**/*.rs",),
+        ("broker-authn/**/*.rs",),
     ),
     ("joern", "By hand", "see security/joern/README.", ("security/joern/tests/*",)),
     (

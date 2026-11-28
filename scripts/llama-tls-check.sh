@@ -18,7 +18,7 @@
 # another name are refused; the API key is still asked for inside TLS; the image's own
 # healthcheck passes; Prometheus, with the repository's scrape configuration, scrapes it;
 # and a server without its certificate does not start. The gateway's client is not here:
-# its refusals are the `backend_tls` tests of authn-rust/src/inference.rs.
+# its refusals are the `backend_tls` tests of broker-authn/src/inference.rs.
 set -euo pipefail
 
 model=${1:?usage: bash scripts/llama-tls-check.sh MODEL.gguf}

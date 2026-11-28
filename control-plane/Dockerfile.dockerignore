@@ -8,13 +8,11 @@
 !control-plane/tests/**
 !control-plane/policies/
 !control-plane/policies/**
-!security/
-!security/capability-broker-poc/
-!security/capability-broker-poc/authn-rust/
-!security/capability-broker-poc/authn-rust/Cargo.toml
-!security/capability-broker-poc/authn-rust/Cargo.lock
-!security/capability-broker-poc/authn-rust/src/
-!security/capability-broker-poc/authn-rust/src/**
+!broker-authn/
+!broker-authn/Cargo.toml
+!broker-authn/Cargo.lock
+!broker-authn/src/
+!broker-authn/src/**
 
 !sandbox-broker/
 !sandbox-broker/Cargo.toml
