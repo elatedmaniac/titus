@@ -69,6 +69,9 @@ docs/tickets/
 *.rst
 *.adoc
 !/README.md
+# The test index: scripts/tests-index.py rewrites it below its hand-written head, so a
+# clone needs the file to exist.
+!/TESTS.md
 !/docs/*.md
 !/docs/legacy-data-broker/*.md
 !/*/README.md
