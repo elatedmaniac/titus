@@ -283,7 +283,7 @@ services:
       INGEST_TICKET_ROUTES_RETIRED: "true"
       # Semantic ticket index: tails the control plane's ticket feed into the work-items collection.
       INGEST_TICKET_INDEX_ENABLED: "true"
-      INGEST_TICKET_FEED_URL: http://data-broker:8113
+      INGEST_TICKET_FEED_URL: https://data-broker:8113
       INGEST_DOCUMENT_TIMEOUT: ${INGEST_DOCUMENT_TIMEOUT:-14400}
       INGEST_JOB_MAX_ATTEMPTS: ${INGEST_JOB_MAX_ATTEMPTS:-3}
       # Select CUDA only with a compatible image and visible device.

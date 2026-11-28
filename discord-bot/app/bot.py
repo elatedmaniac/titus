@@ -19,6 +19,7 @@ from urllib.parse import urljoin
 
 import discord
 import httpx
+from beepboop_security import project_tls
 from discord import app_commands
 
 from . import (
@@ -2460,7 +2461,9 @@ async def session_member_cmd(
             operations=["session.manage"],
             session=str(interaction.channel_id),
         )
-        async with httpx.AsyncClient(timeout=30) as client:
+        async with httpx.AsyncClient(
+            timeout=30, verify=project_tls.verify(settings.ds_kernel_url)
+        ) as client:
             r = await client.request(
                 "DELETE" if remove else "PUT",
                 f"{settings.ds_kernel_url}/sessions/{interaction.channel_id}/members",

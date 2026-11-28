@@ -5,6 +5,7 @@ import json
 import uuid
 from typing import Any
 import httpx
+from beepboop_security import project_tls
 from .config import settings
 
 MAX_ROWS = 100
@@ -137,6 +138,7 @@ async def _managed(graph_id: str | None, operation: str, body: dict, *, request_
                 trust_env=False,
                 follow_redirects=False,
                 event_hooks={"request": [grant]},
+                verify=project_tls.verify(settings.graph_broker_url),
             ) as client,
             client.stream(
                 "POST",

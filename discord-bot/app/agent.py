@@ -16,6 +16,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 import httpx
+from beepboop_security import project_tls
 
 from strands import Agent
 from strands.hooks import BeforeModelCallEvent, HookProvider, HookRegistry
@@ -242,7 +243,7 @@ def _model(thinking: bool = False, max_tokens: int | None = None) -> OpenAIModel
     runaway generation fails in about a minute rather than several."""
     from . import inference_auth
 
-    return OpenAIModel(
+    model = OpenAIModel(
         client_args={
             "api_key": inference_auth.model_credential
             if settings.inference_oauth
@@ -257,6 +258,24 @@ def _model(thinking: bool = False, max_tokens: int | None = None) -> OpenAIModel
             "extra_body": {"chat_template_kwargs": {"enable_thinking": bool(thinking)}},
         },
     )
+    _verify_endpoint(model)
+    return model
+
+
+def _verify_endpoint(model: OpenAIModel) -> None:
+    """Make every OpenAI client the SDK builds verify the endpoint against the project CA
+    (docs/encryption.md). The SDK builds one client per request from `_resolve_client_args`
+    and closes it afterwards, HTTP client included, so each request gets its own HTTP client
+    here; one shared through `client_args` would be closed after the first request."""
+    import openai
+
+    resolve = model._resolve_client_args
+
+    def resolved() -> dict[str, Any]:
+        verify = project_tls.verify(settings.model_base_url)
+        return {**resolve(), "http_client": openai.DefaultAsyncHttpxClient(verify=verify)}
+
+    model._resolve_client_args = resolved
 
 
 # ── System prompt ────────────────────────────────────────────────────────────

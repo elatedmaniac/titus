@@ -167,6 +167,21 @@ class ProjectTLS(unittest.TestCase):
         with self.assertRaises(OSError):
             project_tls.context(Path(self.directory.name) / "absent.crt")
 
+    def test_verify_gives_an_https_url_the_project_context(self):
+        made = project_tls.verify("https://data-broker:8113", self.ca)
+        self.assertEqual(dial(made, self.serve()), ("TLSv1.3", b"served\n"))
+        with self.assertRaises(ssl.SSLCertVerificationError):
+            dial(made, self.serve(self.other_certificate, self.other_key))
+
+    def test_verify_without_the_ca_file_trusts_nothing(self):
+        made = project_tls.verify("https://data-broker:8113", Path(self.directory.name) / "absent")
+        self.assertEqual(made.cert_store_stats()["x509_ca"], 0)
+        with self.assertRaises(ssl.SSLCertVerificationError):
+            dial(made, self.serve())
+
+    def test_verify_leaves_a_url_without_tls_alone(self):
+        self.assertIs(project_tls.verify("http://unit.test", self.ca), True)
+
 
 if __name__ == "__main__":
     unittest.main()

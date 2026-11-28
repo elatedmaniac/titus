@@ -102,8 +102,8 @@ LAUNCHER = "llama-cpp/launch/src/main.rs"
 # A listener is converted together with every client it has, so the ports are listed by
 # what they speak today. The plaintext ones are the rest of stage 4 (docs/encryption.md).
 CONTROL_PLANE = "data-broker"
-CONTROL_PLANE_TLS = {"8120"}
-CONTROL_PLANE_PLAINTEXT = {"8110", "8113", "8100"}
+CONTROL_PLANE_TLS = {"8120", "8113", "8100"}
+CONTROL_PLANE_PLAINTEXT = {"8110"}
 # Services whose own process dials its listeners on loopback, so the certificate names
 # localhost and 127.0.0.1: the control plane's broker asks the provisioner beside it.
 LOOPBACK_CLIENTS = {CONTROL_PLANE}
@@ -117,6 +117,27 @@ PROVISIONER_CLIENTS = {
     "nginx": ("nginx", "nginx/dashboards.conf"),
     "prometheus": ("prometheus", ["qdrant", "control-plane"]),
     CONTROL_PLANE: ("self", "GRAPH_RESOLVER_URL", "https://127.0.0.1:8120/internal/graphs"),
+}
+# The broker (:8113) and the data-science API (:8100) are dialled as data-broker, by the bot
+# and by docling. The bot's addresses are in discord-bot/config.yaml; each module listed
+# builds a client for one of them and must give it `project_tls.verify(<that address>)`.
+BROKER_SETTINGS = {
+    "model_base_url": "https://data-broker:8113/v1",
+    "graph_provisioner_url": "https://data-broker:8113",
+    "graph_broker_url": "https://data-broker:8113",
+    "ds_kernel_url": "https://data-broker:8100",
+}
+BROKER_CLIENT_MODULES = {
+    "discord-bot/app/inference_auth.py": ["model_base_url"],
+    "discord-bot/app/agent.py": ["model_base_url"],
+    "discord-bot/app/__main__.py": ["model_base_url"],
+    "discord-bot/app/graph.py": ["graph_broker_url"],
+    "discord-bot/app/graph_provisioning.py": ["graph_provisioner_url"],
+    "discord-bot/app/resources.py": ["graph_provisioner_url"],
+    "discord-bot/app/ticket_client.py": ["graph_provisioner_url"],
+    "discord-bot/app/tools.py": ["ds_kernel_url"],
+    "discord-bot/app/metrics.py": ["ds_kernel_url"],
+    "discord-bot/app/bot.py": ["ds_kernel_url"],
 }
 
 
@@ -851,6 +872,82 @@ class ProvisionerClients(unittest.TestCase):
             check=False,
         ).stdout.split()
         self.assertEqual(tracked, [])
+
+
+class BrokerClients(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.services = compose()["services"]
+        cls.config = policy.parse(ROOT / "discord-bot/config.yaml", "yaml")
+
+    def test_the_bot_is_configured_with_https_addresses_on_the_certificate(self):
+        names = leaves()[CONTROL_PLANE][1]
+        for setting, url in BROKER_SETTINGS.items():
+            with self.subTest(setting=setting):
+                self.assertEqual(self.config[setting], url)
+                self.assertIn(url.split("//")[1].split(":")[0], names)
+
+    def test_every_module_that_reads_an_address_verifies_what_it_dials(self):
+        # Every bot module that names one of the settings is listed, so a new client cannot
+        # appear without a decision about how it verifies.
+        reading = {}
+        for path in sorted((ROOT / "discord-bot/app").glob("*.py")):
+            source = path.read_text()
+            used = [
+                setting
+                for setting in BROKER_SETTINGS
+                if re.search(rf"httpx\.[A-Za-z]*Client\([^)]*settings\.{setting}", source, re.S)
+                or f"project_tls.verify(settings.{setting})" in source
+            ]
+            if used:
+                reading[str(path.relative_to(ROOT))] = used
+        self.assertEqual(reading, BROKER_CLIENT_MODULES)
+        for name, settings_ in BROKER_CLIENT_MODULES.items():
+            for setting in settings_:
+                with self.subTest(module=name, setting=setting):
+                    self.assertIn(
+                        f"project_tls.verify(settings.{setting})", (ROOT / name).read_text()
+                    )
+
+    def test_the_bot_offers_its_inference_credential_to_the_https_broker_only(self):
+        source = (ROOT / "discord-bot/app/inference_auth.py").read_text()
+        self.assertIn(f'!= "{BROKER_SETTINGS["model_base_url"]}"', source)
+        self.assertIn('or request.url.scheme != "https"', source)
+
+    def test_docling_reads_the_ticket_feed_over_verified_tls(self):
+        env = environment(self.services["docling-ingest"])
+        self.assertEqual(env["INGEST_TICKET_FEED_URL"], "https://data-broker:8113")
+        self.assertIn(
+            "verify=project_tls.verify(self.base_url)",
+            (ROOT / "docling/app/ticket_index.py").read_text(),
+        )
+
+    def test_the_bot_and_docling_have_the_published_ca(self):
+        for name in ("discord-bot", "docling-ingest"):
+            with self.subTest(client=name):
+                self.assertTrue(
+                    any(
+                        m["target"] == "/certs" and m["source"] == "ca-pub" and m["read_only"]
+                        for m in mounts(self.services[name])
+                    )
+                )
+
+    def test_the_healthcheck_verifies_both_listeners_on_loopback(self):
+        main = (ROOT / "control-plane/src/main.rs").read_text()
+        for url in ("https://127.0.0.1:8113/graphs-readyz", "https://127.0.0.1:8100/healthz"):
+            self.assertIn(f'.get("{url}")', main)
+        self.assertNotRegex(main, r"http://127\.0\.0\.1:(8113|8100)")
+
+    def test_no_tracked_source_dials_these_listeners_in_plaintext(self):
+        found = subprocess.run(
+            ["git", "grep", "-l", "-E", "http://data-broker:(8113|8100)"]
+            + ["--", ":!*.md", ":!*/tests/*", ":!security/capability-broker-poc/*"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        ).stdout.split()
+        self.assertEqual(found, [])
 
 
 if __name__ == "__main__":

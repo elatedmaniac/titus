@@ -38,11 +38,11 @@ inference_oauth: true
 metered_operator_keys: false
 
 # Wiring between containers (compose service names)
-model_base_url: http://data-broker:8113/v1
-ds_kernel_url: http://data-broker:8100
+model_base_url: https://data-broker:8113/v1
+ds_kernel_url: https://data-broker:8100
 browser_mcp_url: http://playwright-mcp:8931/mcp
-graph_provisioner_url: http://data-broker:8113
-graph_broker_url: http://data-broker:8113
+graph_provisioner_url: https://data-broker:8113
+graph_broker_url: https://data-broker:8113
 offshore_graph_url: bolt+s://offshore-graph:7687
 congress_db_host: congress-db
 congress_graph_url: bolt+s://congress-graph:7687

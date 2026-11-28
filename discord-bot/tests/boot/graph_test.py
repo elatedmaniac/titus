@@ -101,7 +101,8 @@ async def grants() -> None:
             patch.object(task_grants.LinkClient, "aclose", AsyncMock()),
         ):
             request = httpx.Request(
-                "POST", "http://data-broker:8113/graphs/11111111-1111-4111-8111-111111111111/mutate"
+                "POST",
+                "https://data-broker:8113/graphs/11111111-1111-4111-8111-111111111111/mutate",
             )
             await task_grants.attach(request, graph.AUDIENCE, ctx())
             kwargs = requested.call_args.kwargs
@@ -121,7 +122,7 @@ async def grants() -> None:
                 request.headers["X-Service-Token"],
                 "s" * 64,
             )
-            stray = httpx.Request("POST", "http://data-broker:8113/graph/admin/mcp")
+            stray = httpx.Request("POST", "https://data-broker:8113/graph/admin/mcp")
             try:
                 await task_grants.attach(stray, graph.AUDIENCE, ctx())
                 check("an unknown graph path has no scope", False)
