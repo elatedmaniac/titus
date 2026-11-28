@@ -1,5 +1,13 @@
 use axum::{Json, Router, routing::get};
 use tokio::sync::watch;
+/// The TLS side of a listener: the certificate the issuer wrote for this service
+/// (docs/encryption.md). Without it there is no listener; nothing falls back to plaintext.
+fn tls() -> Result<std::sync::Arc<rustls::ServerConfig>, Box<dyn std::error::Error>> {
+    use titus_control_plane::tls::{CERTIFICATE, KEY, server};
+    server(std::path::Path::new(CERTIFICATE), std::path::Path::new(KEY))
+        .map_err(|error| format!("TLS certificate {CERTIFICATE} with {KEY}: {error}").into())
+}
+
 async fn stopping(mut rx: watch::Receiver<bool>) {
     while !*rx.borrow() {
         if rx.changed().await.is_err() {
@@ -161,7 +169,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 "/healthz",
                 get(|| async { Json(serde_json::json!({"status":"ok"})) }),
             ));
-        let listener = tokio::net::TcpListener::bind("0.0.0.0:8120").await?;
+        let listener = titus_control_plane::tls::Listener::bind("0.0.0.0:8120", tls()?).await?;
         let rx = rx.clone();
         servers.spawn(async move {
             axum::serve(listener, provisioner)

@@ -65,7 +65,7 @@ async fn forward(gateway: Arc<Gateway>, request: Request, path: String, create: 
         };
     let mut upstream = gateway
         .client
-        .request(method, format!("http://rag-provisioner:8120{path}"))
+        .request(method, format!("https://rag-provisioner:8120{path}"))
         .headers(headers);
     if create {
         let Ok(body) = serde_json::from_slice::<Create>(&bytes) else {
@@ -140,11 +140,10 @@ async fn recover(
     }
     forward(g, request, format!("/graphs/{id}/recover"), false).await
 }
-pub fn router() -> Result<Router, reqwest::Error> {
+pub fn router() -> Result<Router, Box<dyn std::error::Error>> {
     let state = Arc::new(Gateway {
-        client: reqwest::Client::builder()
-            .no_proxy()
-            .redirect(reqwest::redirect::Policy::none())
+        // The provisioner answers over TLS only (docs/encryption.md).
+        client: broker_authn::tls::client(std::path::Path::new(broker_authn::tls::CA))?
             .connect_timeout(Duration::from_secs(3))
             .timeout(Duration::from_secs(50))
             .build()?,

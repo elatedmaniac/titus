@@ -44,18 +44,18 @@ pub fn router() -> Result<Router, Box<dyn std::error::Error>> {
     let Ok(resolver) = std::env::var("GRAPH_RESOLVER_URL") else {
         return Ok(Router::new());
     };
+    // The provisioner answers over TLS only (docs/encryption.md). On loopback it is a listener
+    // of this process, and its certificate names that address too.
     if ![
-        "http://rag-provisioner:8120/internal/graphs",
-        "http://127.0.0.1:8120/internal/graphs",
+        "https://rag-provisioner:8120/internal/graphs",
+        "https://127.0.0.1:8120/internal/graphs",
     ]
     .contains(&resolver.as_str())
     {
         return Err("invalid managed graph resolver".into());
     }
     let gateway = Gateway {
-        client: reqwest::Client::builder()
-            .no_proxy()
-            .redirect(reqwest::redirect::Policy::none())
+        client: crate::tls::client(std::path::Path::new(crate::tls::CA))?
             .timeout(Duration::from_secs(5))
             .build()?,
         resolver,

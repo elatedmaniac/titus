@@ -21,7 +21,7 @@ refused) is exercised against servers started the same way: PostgreSQL by
 scripts/ticket-contract.sh, Neo4j by `bash scripts/test.sh congress`
 (congress/sync/tests/test_graph_tls.py). For llama-cpp, the healthcheck and the gateway
 are each exercised against real TLS servers by unit tests their image builds run (the
-launcher's, and `backend_tls` in broker-authn/src/inference.rs), and the server itself and
+launcher's, and the tests of broker-authn/src/tls.rs), and the server itself and
 Prometheus by scripts/llama-tls-check.sh.
 
 Explicit invocation; the compose file is parsed by the Conftest image, as the container
@@ -94,7 +94,30 @@ INFERENCE_CLIENTS = {
     "prometheus": ("prometheus", "llama-cpp"),
 }
 GATEWAY = "broker-authn/src/inference.rs"
+# The one way the Rust services build a client for a server under the project CA.
+RUST_CLIENT = "broker-authn/src/tls.rs"
 LAUNCHER = "llama-cpp/launch/src/main.rs"
+
+# The control plane: one process, one certificate, several listeners (control-plane/src/main.rs).
+# A listener is converted together with every client it has, so the ports are listed by
+# what they speak today. The plaintext ones are the rest of stage 4 (docs/encryption.md).
+CONTROL_PLANE = "data-broker"
+CONTROL_PLANE_TLS = {"8120"}
+CONTROL_PLANE_PLAINTEXT = {"8110", "8113", "8100"}
+# Services whose own process dials its listeners on loopback, so the certificate names
+# localhost and 127.0.0.1: the control plane's broker asks the provisioner beside it.
+LOOPBACK_CLIENTS = {CONTROL_PLANE}
+# The provisioner (:8120) is dialled as rag-provisioner. Everything that dials it, and how:
+# "env": the URL is in the service's environment and the request is made in the named file
+# through beepboop_security.project_tls; "nginx": the proxy block in the named file;
+# "prometheus": the scrape jobs named; "self": the broker in the same process, on loopback.
+PROVISIONER = "rag-provisioner:8120"
+PROVISIONER_CLIENTS = {
+    "docling-ingest": ("env", "INGEST_PROVISIONER_URL", "docling/app/tenancy.py"),
+    "nginx": ("nginx", "nginx/dashboards.conf"),
+    "prometheus": ("prometheus", ["qdrant", "control-plane"]),
+    CONTROL_PLANE: ("self", "GRAPH_RESOLVER_URL", "https://127.0.0.1:8120/internal/graphs"),
+}
 
 
 def compose():
@@ -192,8 +215,10 @@ class Issuer(unittest.TestCase):
     def test_a_certificate_carries_only_names_its_service_answers_to(self):
         for name, (_, sans) in self.leaves.items():
             known, addresses = names_of(name, self.services[name])
-            # A port published on the host's loopback is dialled as localhost.
-            if any(str(p).startswith("127.0.0.1:") for p in self.services[name].get("ports") or []):
+            # A port published on the host's loopback is dialled as localhost, and so is a
+            # listener by its own process (LOOPBACK_CLIENTS).
+            published = self.services[name].get("ports") or []
+            if name in LOOPBACK_CLIENTS or any(str(p).startswith("127.0.0.1:") for p in published):
                 known |= {"localhost"}
                 addresses |= {"127.0.0.1"}
             for san in sans:
@@ -654,26 +679,27 @@ class InferenceClients(unittest.TestCase):
 
     def test_the_gateway_reaches_the_server_only_through_its_verifying_client(self):
         source = (ROOT / GATEWAY).read_text().split("#[cfg(test)]")[0]
+        self.assertIn(f'const BACKEND: &str = "https://{INFERENCE}:8000";', source)
+        client = (ROOT / RUST_CLIENT).read_text().split("#[cfg(test)]")[0]
         for part in (
-            f'const BACKEND: &str = "https://{INFERENCE}:8000";',
-            f'const BACKEND_CA: &str = "{CA}";',
+            f'pub const CA: &str = "{CA}";',
             ".https_only(true)",
             ".min_tls_version(reqwest::tls::Version::TLS_1_3)",
             ".tls_built_in_root_certs(false)",
             "builder = builder.add_root_certificate(authority);",
         ):
             with self.subTest(part=part):
-                self.assertIn(part, source)
-        self.assertNotIn("danger_accept_invalid", source)
-        # The server is named once, in BACKEND, and both uses of BACKEND go out through the
-        # client `backend` builds: the completion and the readiness probe.
+                self.assertIn(part, client)
+        self.assertNotIn("danger_accept_invalid", source + client)
+        # The server is named once, in BACKEND, and both uses of BACKEND go out through a
+        # client `tls::client` builds: the completion and the readiness probe.
         self.assertEqual(source.count(INFERENCE), 1)
         self.assertEqual(source.count("{BACKEND}"), 2)
         self.assertRegex(
             source, r'\.backend\s*\.post\(format!\("\{BACKEND\}/v1/chat/completions"\)\)'
         )
         self.assertIn('(&backend, format!("{BACKEND}/health")),', source)
-        self.assertEqual(source.count("backend(Path::new(BACKEND_CA))"), 2)
+        self.assertEqual(source.count("tls::client(Path::new(tls::CA))"), 2)
         # The control plane's image build runs the tests that try each refusal.
         dockerfile = (ROOT / "control-plane/Dockerfile").read_text()
         self.assertIn(
@@ -708,6 +734,123 @@ class InferenceClients(unittest.TestCase):
             for number, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
                 with self.subTest(file=name, line=number):
                     self.assertIsNone(weaker.search(line), line.strip()[:120])
+
+
+class ControlPlaneListeners(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.services = compose()["services"]
+        cls.main = (ROOT / "control-plane/src/main.rs").read_text()
+        cls.listener = (ROOT / "control-plane/src/tls.rs").read_text().split("#[cfg(test)]")[0]
+
+    def test_every_listener_is_accounted_for(self):
+        bound = re.findall(r'bind\("0\.0\.0\.0:(\d+)"', self.main)
+        self.assertEqual(sorted(bound), sorted(CONTROL_PLANE_TLS | CONTROL_PLANE_PLAINTEXT))
+
+    def test_a_converted_listener_has_no_plaintext_side(self):
+        for port in CONTROL_PLANE_TLS:
+            with self.subTest(port=port):
+                self.assertIn(f'tls::Listener::bind("0.0.0.0:{port}", tls()?)', self.main)
+                self.assertNotIn(f'TcpListener::bind("0.0.0.0:{port}")', self.main)
+        for port in CONTROL_PLANE_PLAINTEXT:
+            with self.subTest(port=port):
+                self.assertIn(f'TcpListener::bind("0.0.0.0:{port}")', self.main)
+
+    def test_the_listener_speaks_tls_1_3_with_the_issued_certificate(self):
+        for part in (
+            'pub const CERTIFICATE: &str = "/tls/cert.pem";',
+            'pub const KEY: &str = "/tls/key.pem";',
+            ".with_protocol_versions(&[&rustls::version::TLS13])?",
+            ".with_no_client_auth()",
+        ):
+            with self.subTest(part=part):
+                self.assertIn(part, self.listener)
+        targets = {m["target"]: m for m in mounts(self.services[CONTROL_PLANE])}
+        self.assertEqual(targets["/tls"]["source"], f"tls-{CONTROL_PLANE}")
+        self.assertTrue(targets["/tls"]["read_only"])
+        # The image build runs the tests that try each refusal against the listener.
+        self.assertIn(
+            "cargo test --all-features --offline --locked",
+            (ROOT / "control-plane/Dockerfile").read_text(),
+        )
+
+
+class ProvisionerClients(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.services = compose()["services"]
+        cls.host = PROVISIONER.split(":")[0]
+
+    def test_the_name_dialled_is_on_the_certificate(self):
+        self.assertIn(self.host, leaves()[CONTROL_PLANE][1])
+        self.assertIn(self.host, names_of(CONTROL_PLANE, self.services[CONTROL_PLANE])[0])
+
+    def test_every_environment_that_names_the_provisioner_is_a_known_client(self):
+        naming = {
+            name
+            for name, spec_ in self.services.items()
+            if any(
+                ":8120" in v and "provisioner" in k.lower() for k, v in environment(spec_).items()
+            )
+            or environment(spec_).get("GRAPH_RESOLVER_URL")
+        }
+        expected = {n for n, how in PROVISIONER_CLIENTS.items() if how[0] in ("env", "self")}
+        self.assertEqual(naming, expected)
+
+    def test_every_client_verifies_the_provisioner_against_the_project_ca(self):
+        for name, how in PROVISIONER_CLIENTS.items():
+            with self.subTest(client=name):
+                env = environment(self.services[name])
+                if how[0] == "env":
+                    self.assertEqual(env[how[1]], f"https://{PROVISIONER}")
+                    source = (ROOT / how[2]).read_text()
+                    self.assertIn("verify=project_tls.context()", source)
+                    self.assertTrue(
+                        any(
+                            m["target"] == "/certs" and m["source"] == "ca-pub" and m["read_only"]
+                            for m in mounts(self.services[name])
+                        )
+                    )
+                elif how[0] == "self":
+                    self.assertEqual(env[how[1]], how[2])
+                    broker = (ROOT / "broker-authn/src/managed_graph.rs").read_text()
+                    self.assertIn(f'"{how[2]}"', broker)
+                    self.assertIn(
+                        "crate::tls::client(std::path::Path::new(crate::tls::CA))?", broker
+                    )
+                elif how[0] == "nginx":
+                    block = (ROOT / how[1]).read_text().split(f"https://{PROVISIONER};")[1]
+                    block = block.split("}")[0]
+                    for line in (
+                        "proxy_ssl_verify on;",
+                        "proxy_ssl_trusted_certificate /etc/nginx/ca/ca.crt;",
+                        f"proxy_ssl_name {self.host};",
+                        "proxy_ssl_protocols TLSv1.3;",
+                    ):
+                        self.assertIn(line, block)
+
+    def test_prometheus_scrapes_the_provisioner_over_verified_tls(self):
+        config = policy.parse(ROOT / "monitoring/prometheus/prometheus.yml", "yaml")
+        jobs = [
+            job
+            for job in config["scrape_configs"]
+            for group in job.get("static_configs") or []
+            if PROVISIONER in (group.get("targets") or [])
+        ]
+        self.assertEqual([job["job_name"] for job in jobs], PROVISIONER_CLIENTS["prometheus"][1])
+        for job in jobs:
+            self.assertEqual(job.get("scheme"), "https")
+            self.assertEqual(job.get("tls_config"), {"ca_file": CA, "min_version": "TLS13"})
+
+    def test_no_tracked_source_dials_the_provisioner_in_plaintext(self):
+        tracked = subprocess.run(
+            ["git", "grep", "-l", "-e", f"http://{self.host}", "--", ":!*.md", ":!*/tests/*"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        ).stdout.split()
+        self.assertEqual(tracked, [])
 
 
 if __name__ == "__main__":

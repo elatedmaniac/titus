@@ -206,9 +206,14 @@ with tempfile.TemporaryDirectory() as root:
 
 
 HTTP = r"""
-import json,sys,httpx
+import json,ssl,sys,httpx
 p=json.load(sys.stdin)
-with httpx.Client(base_url=p["base"],trust_env=False,timeout=p.get("timeout",30),follow_redirects=False) as c:
+v=True
+if p["base"].startswith("https://"):
+    # A listener under the project CA (docs/encryption.md): that CA alone, TLS 1.3.
+    v=ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT); v.minimum_version=ssl.TLSVersion.TLSv1_3
+    v.load_verify_locations("/certs/ca.crt")
+with httpx.Client(base_url=p["base"],trust_env=False,timeout=p.get("timeout",30),follow_redirects=False,verify=v) as c:
     r=c.request(p["method"],p["path"],headers=p.get("headers") or {},json=p.get("json"),data=p.get("data"),content=(p["content"].encode() if p.get("content") is not None else None))
     body=r.text
     try: body=r.json()
@@ -219,10 +224,13 @@ with httpx.Client(base_url=p["base"],trust_env=False,timeout=p.get("timeout",30)
 
 def http(container, method, path, *, base="http://127.0.0.1:8110", **request):
     """One HTTP request from inside the container's network namespace."""
+    # An https base is verified against the CA the container itself mounts.
+    volumes = [(mounts(container)["/certs"], "/certs", True)] if base.startswith("https://") else []
     return helper_json(
         HTTP,
         {"base": base, "method": method, "path": path, **request},
         network="container:" + container,
+        volumes=volumes,
     )
 
 

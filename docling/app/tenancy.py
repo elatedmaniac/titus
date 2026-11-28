@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass
 
 import httpx
+from beepboop_security import project_tls
 from fastapi import HTTPException
 
 from . import principals, workload_identity
@@ -31,7 +32,9 @@ class Credential:
                 raise HTTPException(403, "principal no longer authorized")
         with self.lock:
             if self.value is None or self.value["expires"] < time.time() + 30:
-                with httpx.Client(timeout=60, trust_env=False) as client:
+                with httpx.Client(
+                    timeout=60, trust_env=False, verify=project_tls.context()
+                ) as client:
                     response = client.post(
                         settings.provisioner_url + "/lease",
                         headers={

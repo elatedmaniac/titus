@@ -249,7 +249,8 @@ def main() -> int:
         check(
             "production broker has no fixture dependency",
             set(svcs["data-broker"].get("depends_on", {})),
-            {"qdrant"},
+            # tls-issuer writes the certificate its listeners serve (docs/encryption.md).
+            {"qdrant", "tls-issuer"},
         )
         check(
             "production broker is managed-only",

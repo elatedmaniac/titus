@@ -17,7 +17,7 @@ Facts only: what the code and compose file mount. Rationale lives in the other d
 | congress-db | postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f | discord | congress-net | congress-db-data:/var/lib/postgresql, tls-congress-db:/tls:ro | - | tls-issuer |
 | congress-graph | neo4j:5.26.33-community@sha256:51d0314ef86074f519003da8dd4daaa9fff72b8479672b742d7cab7f3064e3ed | discord | congress-net | ca-pub:/certs:ro, congress-graph-data:/data, tls-congress-graph:/tls:ro | - | tls-issuer |
 | congress-sync | strands-agents-congress-sync | discord | congress-net, strands-network | ca-pub:/certs:ro | - | congress-db |
-| data-broker | strands-data-broker | default | llm-net, managed-graph-net, rag-net, strands-network, tickets-net | agent-workspace:/workspace, ca-pub:/certs:ro, link-data:/data/link, rag-tenants:/data/docling, roster:/roster, session-state:/state | - | qdrant |
+| data-broker | strands-data-broker | default | llm-net, managed-graph-net, rag-net, strands-network, tickets-net | agent-workspace:/workspace, ca-pub:/certs:ro, link-data:/data/link, rag-tenants:/data/docling, roster:/roster, session-state:/state, tls-data-broker:/tls:ro | - | qdrant, tls-issuer |
 | discord-bot | (build) | discord | browser-net, congress-net, ds-net, guard-net, offshore-net, rag-net, rea-net, sanctions-api-net, strands-network, vault-net | agent-workspace:/artifacts, ca-pub:/certs:ro, feed-data:/data/feeds, inference-identity:/data/inference-identity, roster:/roster:ro | - | data-broker, docling-ingest |
 | docker-exporter | (build) | default | monitor-api, strands-network | exporter-audit-state:/state/cloudflare-audit, roster:/roster:ro | - | - |
 | docker-read-api | strands-docker-read-api | default | monitor-api | - | - | - |
@@ -39,7 +39,7 @@ Facts only: what the code and compose file mount. Rationale lives in the other d
 | sanctions-yente | ghcr.io/opensanctions/yente:5.5.1@sha256:2ff812c94ba848b11fe44cfb43d5f60f641c1e5aff3e4660f820cc4b53a92116 | discord | sanctions-api-net, sanctions-net, strands-network | - | - | sanctions-index |
 | tickets-backup | postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f | discord | tickets-net | ca-pub:/certs:ro, tickets-db-backup:/var/lib/postgresql | - | tickets-db |
 | tickets-db | postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f | discord | tickets-net | tickets-db-data:/var/lib/postgresql, tls-tickets-db:/tls:ro | - | tls-issuer |
-| tls-issuer | (build) | default |  | ca-pub:/pub, qdrant-tls:/ca, tls-congress-db:/leaf/congress-db, tls-congress-graph:/leaf/congress-graph, tls-llama-cpp:/leaf/llama-cpp, tls-offshore-graph:/leaf/offshore-graph, tls-qdrant:/leaf/qdrant, tls-tickets-db:/leaf/tickets-db | - | - |
+| tls-issuer | (build) | default |  | ca-pub:/pub, qdrant-tls:/ca, tls-congress-db:/leaf/congress-db, tls-congress-graph:/leaf/congress-graph, tls-data-broker:/leaf/data-broker, tls-llama-cpp:/leaf/llama-cpp, tls-offshore-graph:/leaf/offshore-graph, tls-qdrant:/leaf/qdrant, tls-tickets-db:/leaf/tickets-db | - | - |
 
 | network | internal |
 |---|---|
@@ -145,6 +145,7 @@ check may still come from the image's Dockerfile).
 | compose volume | tickets-db-data | - |
 | compose volume | tls-congress-db | - |
 | compose volume | tls-congress-graph | - |
+| compose volume | tls-data-broker | - |
 | compose volume | tls-llama-cpp | - |
 | compose volume | tls-offshore-graph | - |
 | compose volume | tls-qdrant | - |

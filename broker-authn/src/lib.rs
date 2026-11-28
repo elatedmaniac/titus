@@ -15,6 +15,7 @@ mod production;
 pub mod refresh;
 pub mod runtime;
 pub mod strict;
+pub mod tls;
 pub mod workload;
 
 #[derive(Deserialize)]
