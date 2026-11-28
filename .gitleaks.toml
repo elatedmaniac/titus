@@ -140,3 +140,147 @@ condition = "AND"
 paths = ['''^discord-bot/evals/claims/[a-z-]+-\d{8}\.json$''']
 regexTarget = "secret"
 regexes = ['''^(?:CVE-\d{4}-\d{4,}|TA\d{4}|[TGSM]\d{4}(?:\.\d{3})?|(?:lei|uei|icij|award):[A-Za-z0-9._-]+)$''']
+
+# ── Tokens recognised by their shape ─────────────────────────────────────────
+# The default rules find most credentials only beside a telling name (`token =`, `api_key:`).
+# These find the ones this project handles wherever they appear: in a command line, a URL, a
+# log excerpt or a header. tests/cross/secret_patterns_test.py generates one of each and
+# holds every rule here to finding it.
+
+[[rules]]
+id = "google-oauth-client-secret"
+description = "Google OAuth client secret"
+regex = '''GOCSPX-[A-Za-z0-9_-]{28}'''
+keywords = ["GOCSPX-"]
+
+[[rules]]
+id = "google-oauth-access-token"
+description = "Google OAuth access token"
+regex = '''ya29\.[A-Za-z0-9_-]{60,}'''
+keywords = ["ya29."]
+
+[[rules]]
+id = "google-oauth-refresh-token"
+description = "Google OAuth refresh token"
+regex = '''1//0[A-Za-z0-9_-]{40,}'''
+keywords = ["1//0"]
+
+[[rules]]
+id = "cloudflare-tunnel-token"
+description = "Cloudflare tunnel token (the base64 JSON that `cloudflared tunnel run --token` takes)"
+regex = '''eyJhIjoi[A-Za-z0-9+/]{100,}={0,2}'''
+keywords = ["eyJhIjoi"]
+
+[[rules]]
+id = "docker-access-token"
+description = "Docker Hub personal access token"
+regex = '''dckr_pat_[A-Za-z0-9_-]{27}'''
+keywords = ["dckr_pat_"]
+
+[[rules]]
+id = "tavily-api-key"
+description = "Tavily API key"
+regex = '''tvly-(?:dev-|prod-)?[A-Za-z0-9]{20,}'''
+keywords = ["tvly-"]
+
+[[rules]]
+id = "huggingface-token"
+description = "Hugging Face access token"
+regex = '''\bhf_[A-Za-z0-9]{30,}\b'''
+keywords = ["hf_"]
+
+[[rules]]
+id = "discord-webhook-url"
+description = "Discord webhook URL: whoever holds it can post to the channel"
+regex = '''https://(?:discord|discordapp)\.com/api/webhooks/[0-9]{17,20}/[A-Za-z0-9_-]{60,}'''
+keywords = ["/api/webhooks/"]
+
+[[rules]]
+id = "discord-bot-token"
+description = "Discord bot token"
+regex = '''\b[MNO][A-Za-z0-9_-]{23,25}\.[A-Za-z0-9_-]{6}\.[A-Za-z0-9_-]{27,40}\b'''
+entropy = 4.0
+
+[[rules]]
+id = "http-bearer-token"
+description = "A bearer token written out in an Authorization header or a curl command"
+regex = '''(?i)\bbearer\s+([A-Za-z0-9_~+/.-]{32,}={0,2})'''
+secretGroup = 1
+# Low enough for a 32-character hex key, which is what several of this stack's bearer
+# credentials are; the allowlist below, not the threshold, passes over prose and placeholders.
+entropy = 3.0
+keywords = ["bearer"]
+
+[[rules.allowlists]]
+description = "The synthetic token the rag-mcp guard suite presents to its own guard"
+condition = "AND"
+paths = ['''^rag-mcp/tests/boot/guard_test\.py$''']
+regexTarget = "secret"
+regexes = ['''^s3cret-token-of-sufficient-length$''']
+
+[[rules.allowlists]]
+description = "An identifier, not a value: a dotted name or member access (titusAgent.rules.collection, data.access_token) or snake_case (load_token_from_store). Letters and underscores only"
+regexTarget = "secret"
+regexes = ['''^[A-Za-z_]+(?:\.[A-Za-z_]+)+$''', '''^[a-z]+(?:_[a-z]+)+$''']
+
+[[rules.allowlists]]
+description = "Hyphenated words with no digit, in test code only: a placeholder there, and a possible passphrase anywhere else"
+condition = "AND"
+paths = ['''(?:^|/)tests?/''', '''^security/capability-broker-poc/''']
+regexTarget = "secret"
+regexes = ['''^[A-Za-z]+(?:[-._][A-Za-z]+)+$''']
+
+# A value beside one of the names this stack gives its credentials (.env.example and
+# config/pass-entries.txt: FRED_API_KEY, DOCLING_AGENT_TOKEN, TICKETS_DB_PASSWORD, ...). The
+# default generic rule asks for more randomness than a 32-character hex key reliably has and
+# let about a third of generated samples through; a name of this form is evidence enough.
+[[rules]]
+id = "credential-by-name"
+description = "A literal value assigned to a variable named like one of this stack's credentials"
+# The value must stand alone (end at a quote, a separator or the line's end), which leaves out
+# an expression such as `secrets.token_urlsafe(32)`, and must start with a letter or digit,
+# an underscore or a hyphen, which leaves out a path and a `${NAME}` reference.
+# The value is on the name's line, or on the next line when that line is indented (a YAML
+# or pretty-printed JSON value). An empty `NAME=` followed by another name at the margin is
+# not a value.
+regex = '''\b[A-Z][A-Z0-9_]*_(?:TOKEN|API_KEY|PASSWORD|SECRET|SIGNING_KEYS?|KEY)["']?[ \t]*[:=][ \t]*(?:\r?\n[ \t]+)?["']?([A-Za-z0-9_-][A-Za-z0-9_+/=.~-]{15,})(?:["'\s,;]|$)'''
+secretGroup = 1
+entropy = 3.0
+
+[[rules.allowlists]]
+description = "A value assigned to a *_PUBLIC_KEY name: published on purpose. Only the name exempts it"
+regexTarget = "match"
+regexes = ['''^[A-Z][A-Z0-9_]*PUBLIC_KEY["']?\s*[:=]''']
+
+[[rules.allowlists]]
+description = "An identifier, not a value: a dotted name or member access (titusAgent.rules.collection, data.access_token) or snake_case (load_token_from_store). Letters and underscores only"
+regexTarget = "secret"
+regexes = ['''^[A-Za-z_]+(?:\.[A-Za-z_]+)+$''', '''^[a-z]+(?:_[a-z]+)+$''']
+
+[[rules.allowlists]]
+description = "Hyphenated words with no digit, in test code only: a placeholder there, and a possible passphrase anywhere else"
+condition = "AND"
+paths = ['''(?:^|/)tests?/''', '''^security/capability-broker-poc/''']
+regexTarget = "secret"
+regexes = ['''^[A-Za-z]+(?:[-._][A-Za-z]+)+$''']
+
+# The fields an OAuth exchange names its secrets by, in a config file or a pasted response.
+[[rules]]
+id = "oauth-field-value"
+description = "A literal value in an OAuth client_secret, refresh_token, access_token or id_token field"
+regex = '''(?i)\b(?:client_secret|refresh_token|access_token|id_token)["']?[ \t]*[:=][ \t]*(?:\r?\n[ \t]+)?["']?([A-Za-z0-9_-][A-Za-z0-9_+/=.~-]{15,})(?:["'\s,;}]|$)'''
+secretGroup = 1
+entropy = 3.0
+keywords = ["client_secret", "refresh_token", "access_token", "id_token"]
+
+[[rules.allowlists]]
+description = "An identifier, not a value: a dotted name or member access (titusAgent.rules.collection, data.access_token) or snake_case (load_token_from_store). Letters and underscores only"
+regexTarget = "secret"
+regexes = ['''^[A-Za-z_]+(?:\.[A-Za-z_]+)+$''', '''^[a-z]+(?:_[a-z]+)+$''']
+
+[[rules.allowlists]]
+description = "Hyphenated words with no digit, in test code only: a placeholder there, and a possible passphrase anywhere else"
+condition = "AND"
+paths = ['''(?:^|/)tests?/''', '''^security/capability-broker-poc/''']
+regexTarget = "secret"
+regexes = ['''^[A-Za-z]+(?:[-._][A-Za-z]+)+$''']

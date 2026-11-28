@@ -198,6 +198,29 @@ without the admission check; do not start it while this finding is open.
 Remove the admission refusal when a fixed wheel is pinned: `polars` reads Brotli with its
 own decoder, and people do have such files.
 
+## Secrets
+
+`scripts/check-secrets.sh` runs Gitleaks from an image pinned by digest, with no network, by
+the rules in `.gitleaks.toml`: its defaults plus this repo's. The commit hook scans what is
+staged. `.github/workflows/secrets.yml` scans the whole checkout and every commit on each pull
+request, which covers a skipped hook and a credential added and removed inside one pull
+request (a squash merge keeps it off `main`, but the pull request's commits stay public).
+
+The repo's own rules are of two kinds. Some recognise a credential by its shape wherever it
+appears, in a command line, a URL or a pasted log: OAuth tokens and client secrets, the
+Cloudflare tunnel token, Discord webhook URLs and bot tokens, bearer tokens in a header. The
+others recognise a literal value beside a name: a variable named like this stack's credentials
+(`*_TOKEN`, `*_API_KEY`, `*_PASSWORD`, `*_SIGNING_KEY`) or an OAuth field (`client_secret`,
+`refresh_token`). The second kind exists because the default generic rule requires more
+randomness than a 32-character hex key reliably has.
+
+`tests/cross/secret_patterns_test.py` generates one credential of each shape at run time and
+holds each rule to finding it, and holds the scan to passing over the placeholders the tree is
+full of (`${NAME:-}`, `Bearer <token>`, a file path beside `_KEY`). A new rule gets a sample
+there. GitHub's own secret scanning and push protection are on for the repository as well;
+its custom patterns and generic-password detection are not available to a personal account,
+which is why these rules live here.
+
 ## Updating the community rules
 
 1. Set `commit` in `security/semgrep/community.toml` to the new commit.
