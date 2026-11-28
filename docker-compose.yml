@@ -65,7 +65,7 @@ services:
 
   # Route disposable browser traffic through the validating proxy.
   playwright-mcp:
-    image: mcr.microsoft.com/playwright/mcp@sha256:cc70a6922ff856f3aba0fe97d0d94220dc9a7f367f6d332facc6d81d9a91e60e
+    image: mcr.microsoft.com/playwright/mcp@sha256:2dfc17e08e8db54678ec965ce9ffb4100be0aa68135774d761bac9035ceb6668
     container_name: playwright-mcp
     command:
       - --isolated
@@ -559,7 +559,7 @@ services:
   # forbids commercial use. The bot's sanctions_screen tool reads it; see docs/sanctions-cache.md.
   sanctions-index:
     profiles: [discord]
-    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.6@sha256:79b4f1de4c15e6eca824723086a51e5934406d614d410cc11be77748cafac537
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.7@sha256:8aa3b18f6a26880f4c2fa1ffb37a48213e201b0b6a1a47412c66b1f5d533de91
     container_name: sanctions-index
     hostname: sanctions-index
     user: "1000:1000"
@@ -637,7 +637,7 @@ services:
   offshore-graph:
     # ICIJ Offshore Leaks (public, ODbL) for the bot's read-only offshore_* tools.
     # Loaded by offshore-leaks/load.sh with neo4j-admin bulk import, then served read-only.
-    image: neo4j:5.26.33-community@sha256:577eb43120e8688e62e753e962c47d30044ecaa95147ee5386c29f226b878008
+    image: neo4j:5.26.34-community@sha256:2c48628bc28c68d7e2787f76262dfc9d7c21a8f7f290e30da901c489aa7fe50d
     container_name: offshore-graph
     hostname: offshore-graph
     user: "7474:7474"
@@ -679,7 +679,7 @@ services:
     # (CONTROL_TICKET_STORE) and nothing serves from it yet; an empty password stops the first
     # start (the image and initdb both refuse it).
     profiles: [discord]
-    image: postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f
+    image: postgres:19-bookworm@sha256:f8b826440669ad283328d2ac8326682539eddd91867904ad5abf4ec19269d241
     container_name: tickets-db
     hostname: tickets-db
     networks:
@@ -716,7 +716,7 @@ services:
   tickets-backup:
     # Nightly pg_dump of tickets-db, newest seven kept, turn bodies left out (tickets/backup.sh).
     profiles: [discord]
-    image: postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f
+    image: postgres:19-bookworm@sha256:f8b826440669ad283328d2ac8326682539eddd91867904ad5abf4ec19269d241
     container_name: tickets-backup
     entrypoint: ["/bin/bash", "/backup.sh"]
     networks:
@@ -742,7 +742,7 @@ services:
     # committees, caucuses and votes. Written only by congress-sync; the bot reads it as
     # congress_reader (read-only, 5 s statements). Same pin as the managed Postgres images.
     profiles: [discord]
-    image: postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f
+    image: postgres:19-bookworm@sha256:f8b826440669ad283328d2ac8326682539eddd91867904ad5abf4ec19269d241
     container_name: congress-db
     hostname: congress-db
     networks:
@@ -779,7 +779,7 @@ services:
     # congress-db by congress-sync as whole generations: readers see one complete generation.
     # Neo4j Community has one user; the bot opens READ sessions and runs fixed templates only.
     profiles: [discord]
-    image: neo4j:5.26.33-community@sha256:577eb43120e8688e62e753e962c47d30044ecaa95147ee5386c29f226b878008
+    image: neo4j:5.26.34-community@sha256:2c48628bc28c68d7e2787f76262dfc9d7c21a8f7f290e30da901c489aa7fe50d
     container_name: congress-graph
     hostname: congress-graph
     user: "7474:7474"
@@ -814,7 +814,7 @@ services:
   congress-backup:
     # Nightly pg_dump of congress-db, newest seven kept (congress/backup.sh).
     profiles: [discord]
-    image: postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f
+    image: postgres:19-bookworm@sha256:f8b826440669ad283328d2ac8326682539eddd91867904ad5abf4ec19269d241
     container_name: congress-backup
     entrypoint: ["/bin/bash", "/backup.sh"]
     networks:
@@ -1245,7 +1245,7 @@ services:
       start_period: 20s
 
   alertmanager:
-    image: prom/alertmanager:v0.35.0@sha256:e638797febd034838eca8b98cdbd46f951e9bf7f178777aa8669167406a9946c
+    image: prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
     container_name: alertmanager
     # Refuse to start without a delivery target: silent alerting is what this service prevents.
     entrypoint:
@@ -1293,7 +1293,7 @@ services:
 
   grafana:
     # Pin Grafana to a compatible release.
-    image: grafana/grafana:13.3.1@sha256:0615ec4fbd4072004b7d86b46ded63013a74b7d6eb1119273dd89e8fa25c13cf
+    image: grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101
     container_name: grafana
     environment:
       # Accept proxy identity only from nginx.
@@ -1472,7 +1472,7 @@ services:
       start_period: 10s
 
   cloudflared:
-    image: cloudflare/cloudflared:2026.11.0@sha256:b94b96edf2c9c4360f8879c8580cfaa99077f19c849ec595ca2f711b27d4f344
+    image: cloudflare/cloudflared:2026.11.2@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6
     container_name: cloudflared
     command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
     # Remove all Linux capabilities.
