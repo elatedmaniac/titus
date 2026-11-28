@@ -265,6 +265,11 @@ def scan(paths: list[str], verbose: bool) -> int:
             *configs(),
             "--metrics=off",
             "--disable-version-check",
+            # Seconds one rule may spend on one file (Semgrep's default is 5). A rule that
+            # times out leaves the file unchecked, which fails the scan; the largest module
+            # (discord-bot/app/tools.py) passes that default on a hosted CI runner.
+            "--timeout",
+            "30",
             "--quiet",
             "--json",
             "--output",
