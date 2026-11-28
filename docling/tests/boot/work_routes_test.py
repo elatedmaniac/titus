@@ -3,12 +3,13 @@ home, reads of the archived vault are still served, and nothing is written."""
 
 import shutil
 import tempfile
+import time
 from pathlib import Path
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from _check import check, summary
+from _check import check, check_true, summary
 
 from app import authz, main, principals, tickets
 from app.config import settings
@@ -63,5 +64,24 @@ try:
         check("nothing was written", call("GET", f"/work/{ref}").json(), before)
 finally:
     shutil.rmtree(root, ignore_errors=True)
+
+# Headings: what a title is, and that a line built to make the pattern retry does not.
+body = "## Plan  \nfirst\n\n###   Checkpoint one\t \n_2026-01-01_\nsecond\n##\n## \n####  not one\n"
+check(
+    "headings and where their content starts",
+    [
+        (m.group(1), m.group(2), body[m.end() : m.end() + 5])
+        for m in tickets._HEADING.finditer(body)
+    ],
+    [("##", "Plan", "\nfirs"), ("###", "Checkpoint one", "\n_202")],
+)
+hostile = "## a" + " " * 100_000 + "b" + " " * 100_000 + "\ntext\n"
+started = time.monotonic()
+found = [m.group(2)[:1] + m.group(2)[-1:] for m in tickets._HEADING.finditer(hostile)]
+elapsed = time.monotonic() - started
+check("a heading of 200,000 spaces is one heading", found, ["ab"])
+# The pattern this replaced took about 0.12 s on 16,000 characters and four times that for
+# each doubling: minutes here. Two seconds is far above what a linear scan needs.
+check_true(f"and is read in linear time ({elapsed:.3f}s)", elapsed < 2.0)
 
 raise SystemExit(summary())

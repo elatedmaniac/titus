@@ -47,7 +47,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | file-vault | 2 | 0 + 2 suites | 0 |
 | docling-ingest, qdrant | 2 | 0 + 2 suites | 0 |
 | ds-kernel | 9 | 28 + 3 suites | 0 |
-| rag-mcp | 3 | 0 + 3 suites | 0 |
+| rag-mcp | 4 | 0 + 4 suites | 0 |
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 8 | 48 | 0 |
 | data-broker (control plane) | 46 | 243 | 12 |
 | data-broker (control plane), live | 17 | 0 + 17 suites | 0 |
@@ -61,7 +61,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | joern | 7 | 99 | 5 |
 | Semgrep project rules | 1 | 1 | 0 |
 | host (cross-service) | 7 | 24 + 4 suites | 1 |
-| research-graph (host) | 1 | 12 | 0 |
+| research-graph (host) | 1 | 13 | 0 |
 | host scripts | 2 | 7 | 0 |
 | docker-exporter | 1 | 10 | 0 |
 | VS Code extension (host Node) | 10 | 86 | 0 |
@@ -311,6 +311,7 @@ Run: `scripts/test.sh boot rag-mcp`; also at container start.
 |---|---|---|---|
 | `rag-mcp/tests/boot/guard_test.py` | Unit / boot | suite | rag-mcp's approval gate, audit line and endpoint authentication. |
 | `rag-mcp/tests/boot/scan_states_test.py` | Unit / boot | suite | rag-mcp's job polling understands docling's malware hash-check states. |
+| `rag-mcp/tests/boot/sources_test.py` | Unit / boot | suite | A URL is treated as arXiv's by its host, never by containing the text "arxiv.org". |
 | `rag-mcp/tests/boot/workload_identity_test.py` | Unit / boot | suite | rag-mcp's docling identity: workload proof, acting grant, cache, service token and fallback. |
 
 ### shared library (discord-bot, docling, rag-mcp, ds-kernel)
@@ -511,7 +512,7 @@ Run: `scripts/test.sh cross`.
 
 | File | Type | Tests | Covers |
 |---|---|---|---|
-| `research-graph/tests/test_extract.py` | Unit | 12 | Unit tests for research-graph/extract.py against a synthetic registry. |
+| `research-graph/tests/test_extract.py` | Unit | 13 | Unit tests for research-graph/extract.py against a synthetic registry. |
 
 ### host scripts
 

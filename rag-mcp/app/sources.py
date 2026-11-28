@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from defusedxml import ElementTree as ET  # network XML: no entities, DTDs or external refs
 from typing import Any
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -14,6 +15,18 @@ _ATOM = {"a": "http://www.w3.org/2005/Atom"}
 
 # 2403.04651, 2403.04651v2, arXiv:2403.04651, or a full abs/pdf URL.
 _ARXIV_ID = re.compile(r"(\d{4}\.\d{4,5})(v\d+)?")
+
+
+def arxiv_id_of_url(url: str) -> str | None:
+    """The arXiv id a URL names, when the URL is on arxiv.org or a subdomain of it. The host
+    decides, not the text: a URL elsewhere that merely contains "arxiv.org" is not arXiv's."""
+    try:
+        host = (urlsplit(url).hostname or "").lower()
+    except ValueError:
+        return None
+    if host != "arxiv.org" and not host.endswith(".arxiv.org"):
+        return None
+    return normalise_arxiv_id(url)
 
 
 def normalise_arxiv_id(raw: str) -> str | None:

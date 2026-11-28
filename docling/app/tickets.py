@@ -43,7 +43,10 @@ NOTE_LIMIT = 2000
 # Filenames are `WI-0041-a-short-slug.md`.
 _ID = re.compile(r"^WI-(\d{4})-")
 _SLUG_STRIP = re.compile(r"[^a-z0-9]+")
-_HEADING = re.compile(r"(?m)^(#{2,3}) +(.+?)\s*$")
+# The title runs from its first to its last non-blank character, so it cannot trade spaces
+# with the whitespace on either side of it. The earlier form, `+(.+?)\s*$`, could: on a
+# heading line holding long runs of spaces it retried every split, quadratic in the line.
+_HEADING = re.compile(r"(?m)^(#{2,3}) +(\S(?:[^\n]*\S)?)\s*$")
 _STAMP = re.compile(r"^_[^\n]+_\n?")
 # Before `### Auto trace` existed, the automatic fallback wrote ordinary checkpoints.
 # Its Completed field began "(auto)" in later builds and "Successful tools this turn:"
