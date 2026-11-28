@@ -33,7 +33,7 @@ flowchart LR
 | `congress-graph` | Neo4j Community. The bot opens read sessions and runs only the templates in `discord-bot/app/congress_graph.py`. |
 | `congress-backup` | A nightly custom-format `pg_dump` at 03:30 UTC, keeping the newest seven. |
 
-All four sit on `congress-net`, an internal network shared only with the bot. congress-sync also joins `strands-network` to reach the sources. `congress-db` answers TCP only over TLS, and congress-sync, the backup and the bot each verify it against the project CA ([docs/encryption.md](../docs/encryption.md)); the graph's bolt port is not yet encrypted.
+All four sit on `congress-net`, an internal network shared only with the bot. congress-sync also joins `strands-network` to reach the sources. `congress-db` answers TCP only over TLS, and congress-sync, the backup and the bot each verify it against the project CA ([docs/encryption.md](../docs/encryption.md)). `congress-graph` answers bolt only over TLS, and congress-sync and the bot verify it the same way.
 
 ## Jobs
 
@@ -105,6 +105,13 @@ docker exec congress-db psql -U congress_sync -d congress -c "delete from congre
 docker exec congress-backup ls -1t /var/lib/postgresql/backups
 docker exec -e PGPASSWORD="$CONGRESS_DB_PASSWORD" congress-backup pg_restore -h congress-db -U congress_sync \
   -d congress --clean --if-exists /var/lib/postgresql/backups/<file>
+```
+
+Query the graph by hand, over TLS verified against the project CA:
+
+```sh
+echo "MATCH (m:Meta {name: 'congress'}) RETURN m.gen, toString(m.built);" \
+  | docker exec -i congress-graph bash /neo4jconf/cypher.sh
 ```
 
 Run the sync tests in the image, with a scratch Postgres for the loader tests:

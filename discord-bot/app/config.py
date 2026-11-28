@@ -125,6 +125,9 @@ class Settings(BaseSettings):
     serp_api_key: str = ""
     offshore_graph_url: str = ""
     offshore_graph_password: str = ""
+    # The project CA the certificates of offshore-graph and congress-graph chain to
+    # (app/bolt.py): the only CA their drivers trust.
+    bolt_ca: str = "/certs/ca.crt"
     # The congress store (congress/README.md): members since 1987, terms, parties, committees,
     # caucuses and votes, loaded by congress-sync. Empty url, or congress_store false: the
     # politics tools use congress.gov as before.

@@ -58,7 +58,7 @@ OVERLAY = {
     "DISCORD_QUIVERQUANT_API_KEY": "unused",
     "DISCORD_FRED_API_KEY": "unused",
     "DISCORD_SERP_API_KEY": "unused",
-    "DISCORD_OFFSHORE_GRAPH_URL": "bolt://offshore-graph:7687",
+    "DISCORD_OFFSHORE_GRAPH_URL": "bolt+s://offshore-graph:7687",
     "DISCORD_OFFSHORE_GRAPH_PASSWORD": "unused",
     "DISCORD_BROWSER_MCP_URL": "http://playwright-mcp:8931/mcp",
     "DISCORD_FEED_DB_PATH": "/tmp/selftest-discord/{suite}/feeds.db",

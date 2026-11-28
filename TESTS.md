@@ -38,7 +38,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 
 | Container | Files | Tests | Ignored / env-gated |
 |---|---|---|---|
-| discord-bot | 119 | 352 + 82 suites | 0 |
+| discord-bot | 120 | 352 + 83 suites | 0 |
 | discord-bot (+ docling-test) | 1 | 0 + 1 suites | 0 |
 | discord-bot (reasoner build stage) | 3 | 20 | 0 |
 | docling-ingest | 28 | 14 + 25 suites | 0 |
@@ -51,7 +51,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 8 | 48 | 0 |
 | data-broker (control plane) | 46 | 247 | 16 |
 | data-broker (control plane), live | 17 | 0 + 17 suites | 0 |
-| congress-sync | 7 | 31 | 3 |
+| congress-sync | 8 | 39 | 5 |
 | sandbox-broker | 1 | 3 | 0 |
 | nginx | 2 | 6 | 1 |
 | nginx ws-guard | 1 | 12 | 0 |
@@ -60,7 +60,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | capability-broker POC | 3 | 5 | 0 |
 | joern | 7 | 99 | 5 |
 | Semgrep project rules | 1 | 1 | 0 |
-| host (cross-service) | 9 | 37 + 4 suites | 1 |
+| host (cross-service) | 9 | 46 + 4 suites | 1 |
 | research-graph (host) | 1 | 13 | 0 |
 | host scripts | 2 | 7 | 0 |
 | docker-exporter | 1 | 10 | 0 |
@@ -119,6 +119,7 @@ Run: `scripts/test.sh boot discord-bot`; also at container start.
 | `discord-bot/tests/boot/goal_worker_test.py` | Unit / boot | 20 | Unattended milestone runs: when one may start, that it drives one real turn as the adopter, and that it stops on blocked, settled, idle and capped plans. |
 | `discord-bot/tests/boot/graph_load_test.py` | Unit / boot | 8 | graph_write loads rows from a sandbox file as $rows under one approval, and refuses inline statements too large to review. |
 | `discord-bot/tests/boot/graph_test.py` | Unit / boot | suite | Owned graph routes, tiers, approval, per-user grants, and bounded output. |
+| `discord-bot/tests/boot/graph_tls_test.py` | Unit / boot | suite | The bot's Neo4j drivers verify the server they connect to (docs/encryption.md): the congress graph and the Offshore Leaks graph are dialled over TLS with the project CA as the only trust, and a URL that asks for less is refused before a connection is tried. |
 | `discord-bot/tests/boot/grounding_test.py` | Unit / boot | suite | Grounding for the travel, video and economy tools: the kinds that read their values, the predicates and rules over them, the evidence contracts (what each tool records is in contracts_test), and the table that says every tool declares what it grounds. |
 | `discord-bot/tests/boot/guardrails_test.py` | Unit / boot | suite | The guardrails client, against a fake sidecar: each surface asks for its own checks and sends the hidden-character screen's clean text; shadow never changes or delays anything; enforce refuses a flagged message, wraps a flagged tool result, withholds a flagged reply; an outage or timeout lets the te… |
 | `discord-bot/tests/boot/history_test.py` | Unit / boot | suite | Discord replay regressions: parent starter, recent window, and missing starter. |
@@ -417,6 +418,7 @@ Run: unit tests in `docker build congress/sync`; the loader tests need Postgres:
 | `congress/sync/tests/test_committees.py` | Unit + DB integration | 5 | Past committee membership: the Nelson fixed-width parser, the code crosswalk, the academic build, and the git-history snapshots. |
 | `congress/sync/tests/test_connection.py` | Unit + DB integration | 2 | The service's database URL must make the client verify the server (docs/encryption.md). |
 | `congress/sync/tests/test_graph.py` | Unit + DB integration | 5 | The graph projection's pure parts: voting agreement and the ontology check. |
+| `congress/sync/tests/test_graph_tls.py` | Unit + DB integration | 8 (2 env-gated) | The service's graph connection verifies the server (docs/encryption.md): the URL must ask for verified TLS, and against a real congress-graph (CONGRESS_TEST_GRAPH_URL, started the way the stack starts it) the driver connects with the project CA and is refused in plaintext, under another CA, and by a… |
 | `congress/sync/tests/test_legislators.py` | Unit + DB integration | 7 | congress-legislators JSON into store rows. |
 | `congress/sync/tests/test_store.py` | Unit + DB integration | 5 (1 env-gated) | Loads against a real Postgres (CONGRESS_TEST_DB_URL): the swap, the gates, the checksum short cut, and the scheduler's due rule. Skipped without a database. |
 | `congress/sync/tests/test_votes.py` | Unit + DB integration | 4 (1 env-gated) | Voteview rows into store rows, and per-chamber loads that never touch the other chamber. |
@@ -508,7 +510,7 @@ Run: `scripts/test.sh cross` (contracts, alerting, container policy, env loading
 | `tests/cross/offshore_download_test.py` | Cross-service | 5 | offshore-leaks/crossmatch.py downloads a file whose URL comes out of GLEIF's API response: only https on GLEIF's domain is fetched, a redirect elsewhere is refused before the body is kept, and a body over the limit is dropped. No network: `urlopen` is replaced. |
 | `tests/cross/rust_boundaries_test.py` | Cross-service | suite | Check broker and egress contracts using disposable containers and synthetic Docker inputs. |
 | `tests/cross/secret_patterns_test.py` | Cross-service | 2 | The secret scan finds each credential shape this project handles, wherever it appears. |
-| `tests/cross/tls_test.py` | Cross-service | 11 | TLS between containers (docs/encryption.md), held as properties of the source. |
+| `tests/cross/tls_test.py` | Cross-service | 20 | TLS between containers (docs/encryption.md), held as properties of the source. |
 
 ### research-graph (host)
 

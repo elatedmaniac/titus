@@ -157,6 +157,14 @@ deny contains sprintf("CP024 %s: only tls-issuer may write the published CA cert
     service.id != "docker-compose.yml:tls-issuer"
 }
 
+# A Neo4j server of the compose file answers bolt only over TLS. What the certificate is and
+# how each client verifies it is held by tests/cross/tls_test.py.
+deny contains sprintf("CP025 %s: a Neo4j server must set NEO4J_server_bolt_tls__level to REQUIRED", [service.id]) if {
+    some service in input.services
+    startswith(object.get(service, "image", ""), "neo4j:")
+    object.get(service, "bolt_tls", null) != "REQUIRED"
+}
+
 # Supply chain: anything pulled from a registry is pinned to an immutable digest.
 pinned(image) if {
     regex.match(`@sha256:[0-9a-f]{64}$`, image)

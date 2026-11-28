@@ -13,7 +13,7 @@ import asyncio
 import logging
 from typing import Any
 
-from . import congress_store
+from . import bolt, congress_store
 from .config import settings
 
 log = logging.getLogger("discord-bot.congress_graph")
@@ -98,11 +98,9 @@ def enabled() -> bool:
 def _get_driver():
     global _driver
     if _driver is None:
-        import neo4j
-
-        _driver = neo4j.AsyncGraphDatabase.driver(
+        _driver = bolt.driver(
             settings.congress_graph_url,
-            auth=("neo4j", settings.congress_graph_password),
+            settings.congress_graph_password,
             connection_timeout=3,
             max_connection_pool_size=4,
         )

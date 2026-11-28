@@ -13,6 +13,7 @@ document says which of the hops between them are encrypted and why the rest are 
 | A service to an outside API | HTTPS against the public CA bundle of the calling image | the client's own log |
 | Any client to `qdrant` | HTTPS; the server's certificate comes from the project CA and each client is given `ca-pub` to verify it | `curl --cacert certs/ca.crt https://localhost:6333/` after `bash scripts/ca-export.sh` |
 | Any client to `tickets-db` or `congress-db` | TLS 1.3; the server answers TCP only over TLS and every client verifies the certificate and the name ([below](#postgresql)) | `pg_stat_ssl` ([below](#reading-the-live-state)) |
+| Any client to `congress-graph` or `offshore-graph` | TLS 1.3 on bolt; the server answers bolt only over TLS, HTTP and HTTPS are off, and every client verifies the certificate and the name ([below](#neo4j)) | the container's health, and `openssl s_client` ([below](#reading-the-live-state)) |
 | Every other hop between containers | none: plaintext on a bridge network of this one host ([not covered](#not-covered)) | - |
 
 The plaintext hops never leave the host. Each bridge network is a kernel bridge local to it,
@@ -40,9 +41,13 @@ flowchart LR
     I --> LQ[(tls-qdrant)]
     I --> LT[(tls-tickets-db)]
     I --> LC[(tls-congress-db)]
+    I --> LG[(tls-congress-graph)]
+    I --> LO[(tls-offshore-graph)]
     LQ -->|read-only| Q[qdrant]
     LT -->|read-only| T[tickets-db]
     LC -->|read-only| C[congress-db]
+    LG -->|read-only| G[congress-graph]
+    LO -->|read-only| O[offshore-graph]
     PUB -->|read-only| V[every verifying client]
 ```
 
@@ -88,6 +93,8 @@ key are the issuer and members of that group that mount the volume, which is the
 PostgreSQL refuses a key file its own user does not own. `postgres/tls-start.sh` copies the
 key at start into a tmpfs only the server's user can enter, as a file that user owns, and
 points the server at the copy. The copy is in memory and gone when the container stops.
+Neo4j makes no such demand: it runs with group 7474, the key's group, and reads the key in
+place.
 
 ### Renewal
 
@@ -96,7 +103,8 @@ does (`docker compose --profile discord up -d`). It does **not** run when Docker
 container by its restart policy, for example after a reboot: the servers then start with the
 certificates already in their volumes. A leaf is renewed by the first issuer run inside the
 renewal window, and a server uses the new one from its next start (PostgreSQL reads its
-certificate at start; Qdrant re-reads it on the interval its `tls.cert_ttl` setting gives).
+certificate at start, as does Neo4j; Qdrant re-reads it on the interval its `tls.cert_ttl`
+setting gives).
 A host left without a deploy for longer than a leaf's life would let the leaves expire;
 running the issuer and restarting the servers is the remedy, and the issuer's log names each
 leaf's expiry on every run.
@@ -157,6 +165,62 @@ whose scratch server is started the way the stack starts its own
 (`scripts/scratch-postgres.sh`): the suite connects over verified TLS and is refused without
 TLS, under another CA, and by a name the certificate lacks.
 
+## Neo4j
+
+**Server.** `congress-graph` and `offshore-graph` take their settings from the service's
+environment in `docker-compose.yml`, which the image turns into configuration at each start:
+`server.bolt.tls_level=REQUIRED`, and an SSL policy for bolt that names the issuer's
+certificate and key in `/tls`, asks no certificate of the client, and allows TLS 1.3 only.
+With `REQUIRED` there is no plaintext bolt: a client that opens the port without TLS is
+disconnected before it can send a password. Nothing in the data directory is edited, so a
+store written before TLS existed is served exactly as a new one, and starting the server
+without these settings restores what it was. No start script is needed: Neo4j reads a key
+its group may read, and it refuses to start when the policy is enabled and the key or the
+certificate is missing.
+
+**The HTTP port (7474) stays off, and HTTPS is not turned on.** Both servers already ran
+with `server.http.enabled=false`; this stage adds `server.https.enabled=false` so that the
+state is written down rather than a default. Nothing uses the HTTP API or the browser on
+these two servers: the bot and congress-sync speak bolt, and an operator has `cypher-shell`.
+A listener nobody dials is one more thing to give a certificate, a healthcheck and a review,
+so it is left closed rather than served over TLS.
+
+**Clients.** As with PostgreSQL, the server cannot make a client check who it is talking to.
+With the Neo4j drivers the URL scheme decides: `bolt://` is plaintext, `bolt+ssc://`
+encrypts and accepts any certificate, `bolt+s://` encrypts and verifies the certificate and
+the name. Every configured URL is `bolt+s://`, and each client refuses any other scheme
+before it connects. The Python driver accepts a custom CA only beside a plain scheme, so the
+two helpers below rewrite a verified `bolt+s://host` into what means the same to the driver:
+`bolt://host` with `encrypted=True` and `TrustCustomCAs` holding the project CA alone. The
+image's public CA bundle is not trusted for these servers.
+
+| client | how it verifies | what refuses a weaker setting |
+|---|---|---|
+| `congress-sync` (the graph rebuild) | `CONGRESS_GRAPH_URL=bolt+s://congress-graph:7687` and `CONGRESS_GRAPH_CA` in the service's environment | `congress_sync.graph.connect` at start: the only place the image makes a driver |
+| the bot's `congress_graph` tool | `congress_graph_url: bolt+s://...` in `discord-bot/config.yaml`, the CA in `settings.bolt_ca` | `discord-bot/app/bolt.py`: the only place the image makes a driver; the tool reports the graph as unavailable |
+| the bot's `offshore_*` tools | `offshore_graph_url: bolt+s://...`, the same CA | `discord-bot/app/bolt.py`; the tool reports the graph as misconfigured |
+| `offshore-leaks/load.sh`, an operator's `cypher-shell` | `neo4j/cypher.sh` inside the graph's container: `bolt+s://` to the container's own name, with a keystore that holds the project CA and nothing else | the script has no other address; `localhost` is not in the certificate |
+| the container healthcheck | `neo4j/healthcheck.sh`: a TLS 1.3 handshake that must verify under the project CA for the container's name; it sends no password | a server with no TLS, or an expired or foreign certificate, is unhealthy |
+
+Neither graph is scraped by Prometheus, and neither has a backup job: `congress-graph` is
+rebuilt from `congress-db` and `offshore-graph` is reloaded from the ICIJ release. The bulk
+import in `load.sh` (`neo4j-admin database import`) writes the stopped server's volume and
+opens no connection.
+
+**What holds this.** `tests/cross/tls_test.py`: every Neo4j server in the compose file has
+exactly these settings and no other that speaks for bolt, TLS or the HTTP ports; it publishes
+no port; every other service on a network with such a server is listed with how it verifies,
+and does; each image makes a driver in one place, which passes encryption and the CA and
+nothing weaker; no tracked source names either server in a `bolt://` or `+ssc` URL. The
+container policy refuses a Neo4j server whose bolt TLS level is not `REQUIRED` (CP025), a
+second reader of its key (CP023), and an unreviewed service on `congress-net` or
+`offshore-net` (CP022). The behaviour is exercised by `bash scripts/test.sh congress`, whose
+scratch server is started with the settings the compose file gives `congress-graph`
+(`scripts/scratch-neo4j.sh`): congress-sync's own connection succeeds over verified TLS and
+is refused without TLS, under another CA, and by a name the certificate lacks
+(`congress/sync/tests/test_graph_tls.py`). The bot's two drivers are held by the boot suite
+`discord-bot/tests/boot/graph_tls_test.py`.
+
 ## At rest
 
 | what | mechanism | read the live state |
@@ -185,6 +249,14 @@ docker exec tickets-db psql -U tickets_owner -d tickets -c \
   "select usename, application_name, client_addr, ssl, version, cipher from pg_stat_activity join pg_stat_ssl using (pid) where client_addr is not null"
 docker exec congress-db psql -U congress_sync -d congress -c "show ssl" -c "show hba_file"
 
+# A graph's certificate as a client sees it, and that plaintext bolt is refused
+docker exec congress-graph sh -c 'openssl s_client -connect congress-graph:7687 -tls1_3 \
+  -CAfile /certs/ca.crt -verify_hostname congress-graph -verify_return_error </dev/null 2>/dev/null | openssl x509 -noout -subject -enddate -ext subjectAltName'
+docker inspect -f '{{.State.Health.Status}}' congress-graph offshore-graph
+echo "SHOW SETTINGS YIELD name, value WHERE name IN ['server.bolt.tls_level', 'server.http.enabled', 'server.https.enabled'] RETURN name, value;" \
+  | docker exec -i congress-graph bash /neo4jconf/cypher.sh
+docker exec congress-graph cypher-shell -a bolt://localhost:7687 -u neo4j -p x "RETURN 1"   # must fail: no plaintext
+
 # The public CA certificate, for a client on the host
 bash scripts/ca-export.sh
 ```
@@ -195,14 +267,24 @@ bash scripts/ca-export.sh
   service tokens and passwords across bridge networks of this host only.
 - **Databases and graphs the control plane launches on demand**
   ([postgres-resources.md](postgres-resources.md)): the control plane connects to them
-  without TLS (`control-plane/src/postgres_provisioner.rs`), on their own internal network.
-  They are not in the compose file, so the issuer's list does not reach them yet.
+  without TLS (`control-plane/src/postgres_provisioner.rs`, `control-plane/src/graph_runtime.rs`),
+  on their own internal network. They are not in the compose file, so the issuer's list does
+  not reach them yet, and no stage below covers them.
+- **Scripts that name a graph by an environment variable** (`scripts/export-authz.py`,
+  `scripts/ablation/ops.py`) were written for Neo4j servers the compose file no longer has.
+  They pass whatever URL they are given to the driver; pointed at `congress-graph` or
+  `offshore-graph` with `bolt://` they are refused by the server, and nothing makes them
+  verify.
 - **Server authentication only.** Clients still prove themselves with a password or token
   inside the TLS session; no client presents a certificate.
 - **The CA key is an unencrypted file** (mode 0600, in a volume one container mounts). There
   is no revocation list: a leaked leaf key is good until the leaf expires, and the remedy for
   a leaked CA key is a new CA.
 - **Expiry is not alerted on.** Renewal depends on the issuer running, as described above.
+  The two Neo4j servers do turn unhealthy when their certificate no longer verifies, which
+  `docker ps` shows; nothing pages on it.
+- **Neo4j Community has one user.** TLS protects that user's password in transit; it does
+  not separate the bot's read-only use of a graph from congress-sync's writes.
 - **The Unix socket inside a PostgreSQL container** is trusted without a password, as the
   image ships it. Whoever can `docker exec` into the container is the database's superuser,
   which was already true of whoever controls Docker.
@@ -214,14 +296,17 @@ bash scripts/ca-export.sh
 
 ## Planned stages
 
-Stage 1 is what this document describes as done: the issuer, Qdrant taking its leaf from it,
-and both PostgreSQL servers. The rest are planned, not built. Each adds lines to
-`leaves.conf` and converts the clients of one server:
+Stages 1 and 2 are what this document describes as done. The rest are planned, not built.
+Each adds lines to `leaves.conf` and converts the clients of one server:
 
-1. **The control plane's listeners**: the identity service (`discord-link:8110`), the broker
+1. **Done: the issuer, Qdrant and PostgreSQL.** The issuer, Qdrant taking its leaf from it,
+   and both PostgreSQL servers.
+2. **Done: Neo4j bolt.** `congress-graph` and `offshore-graph`, and their clients.
+3. **llama-cpp** (`:8000`): the control plane's inference gateway and Prometheus.
+4. **The control plane's listeners**: the identity service (`discord-link:8110`), the broker
    (`:8113`), the provisioner (`:8120`) and the data-science API (`:8100`). The largest
    stage, because of the clients: the bot, docling, rag-mcp, nginx's auth subrequests,
    ws-guard and Prometheus.
-2. **llama-cpp** (`:8000`): the control plane's inference gateway and Prometheus.
-3. **Neo4j bolt**: `congress-graph` and `offshore-graph`, then the graphs and databases the
-   control plane launches on demand.
+
+The graphs and databases the control plane launches on demand are in none of these stages;
+they stay listed under [Not covered](#not-covered).

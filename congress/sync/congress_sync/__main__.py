@@ -176,10 +176,11 @@ def main() -> int:
     rebuild_only = "--rebuild-graph" in sys.argv
     driver = None
     if os.environ.get("CONGRESS_GRAPH_URL"):
-        import neo4j
-
-        driver = neo4j.GraphDatabase.driver(
-            os.environ["CONGRESS_GRAPH_URL"], auth=("neo4j", os.environ["CONGRESS_GRAPH_PASSWORD"])
+        # Refuses at start a URL that would not verify the server (docs/encryption.md).
+        driver = graph.connect(
+            os.environ["CONGRESS_GRAPH_URL"],
+            os.environ["CONGRESS_GRAPH_PASSWORD"],
+            os.environ.get("CONGRESS_GRAPH_CA", "/certs/ca.crt"),
         )
     while True:
         try:

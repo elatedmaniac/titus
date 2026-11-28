@@ -42,7 +42,7 @@ async def main():
         check_true("unconfigured", "not configured" in await tools.offshore_search("x"))
 
     with (
-        patch.object(settings, "offshore_graph_url", "bolt://offshore-graph:7687"),
+        patch.object(settings, "offshore_graph_url", "bolt+s://offshore-graph:7687"),
         patch.object(settings, "offshore_graph_password", "pw"),
         patch.object(tools, "_offshore_read", fake_read),
     ):
