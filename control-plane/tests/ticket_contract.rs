@@ -613,12 +613,14 @@ fn env(name: &str) -> String {
         .unwrap_or_else(|_| panic!("{name} is not set; see scripts/ticket-contract.sh"))
 }
 
-fn config(user: &str, password: &str, schema: &str) -> PgConfig {
+/// `variable` names the environment variable that holds `user`'s password for the scratch
+/// server (a throwaway one, made by scripts/ticket-contract.sh).
+fn config(user: &str, variable: &str, schema: &str) -> PgConfig {
     PgConfig {
         host: env("TICKETS_TEST_HOST"),
         port: env("TICKETS_TEST_PORT").parse().unwrap(),
         user: user.into(),
-        password: env(password),
+        password: env(variable),
         schema: schema.into(),
         ca: env("TICKETS_TEST_CA").into(),
     }
@@ -654,8 +656,8 @@ impl Schema {
         WorkStore::over(self.open()).with_clock(clock())
     }
     /// A plain connection as `user`, with this schema on the search path.
-    fn sql(&self, user: &str, password: &str) -> postgres::Client {
-        connect(&config(user, password, &self.name)).unwrap()
+    fn sql(&self, user: &str, variable: &str) -> postgres::Client {
+        connect(&config(user, variable, &self.name)).unwrap()
     }
     fn owner(&self) -> postgres::Client {
         self.sql("tickets_owner", "TICKETS_TEST_OWNER_PASSWORD")
