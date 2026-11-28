@@ -224,7 +224,7 @@ class Settings(BaseSettings):
     upstream_cache_max_mb: int = 512
 
     # ── Model ────────────────────────────────────────────────────────────────
-    model_base_url: str = "http://llama-cpp:8000/v1"
+    model_base_url: str = "https://llama-cpp:8000/v1"
     model_api_key: str = Field("unused", min_length=1)
     inference_oauth: bool = False
     inference_key_dir: Path = Path("/data/inference-identity")

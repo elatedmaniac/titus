@@ -27,7 +27,7 @@ Facts only: what the code and compose file mount. Rationale lives in the other d
 | file-vault | (build) | discord | vault-net | file-vault:/vault | - | - |
 | grafana | grafana/grafana:13.3.1@sha256:0615ec4fbd4072004b7d86b46ded63013a74b7d6eb1119273dd89e8fa25c13cf | default | alert-net, rag-net, strands-network | grafana-data:/var/lib/grafana | - | - |
 | guardrails | (build) | discord | guard-net | - | - | - |
-| llama-cpp | (build) | default | llm-net | - | - | - |
+| llama-cpp | (build) | default | llm-net | ca-pub:/certs:ro, tls-llama-cpp:/tls:ro | - | tls-issuer |
 | loki | strands-agents-loki | default | strands-network | loki-data:/loki | - | - |
 | nginx | (build) | default | dev-access, rag-net, strands-network, vault-net | agent-workspace:/artifacts:ro, ca-pub:/etc/nginx/ca:ro | - | qdrant |
 | offshore-graph | neo4j:5.26.33-community@sha256:51d0314ef86074f519003da8dd4daaa9fff72b8479672b742d7cab7f3064e3ed | default | offshore-net | ca-pub:/certs:ro, offshore-graph-data:/data, tls-offshore-graph:/tls:ro | - | tls-issuer |
@@ -39,7 +39,7 @@ Facts only: what the code and compose file mount. Rationale lives in the other d
 | sanctions-yente | ghcr.io/opensanctions/yente:5.5.1@sha256:2ff812c94ba848b11fe44cfb43d5f60f641c1e5aff3e4660f820cc4b53a92116 | discord | sanctions-api-net, sanctions-net, strands-network | - | - | sanctions-index |
 | tickets-backup | postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f | discord | tickets-net | ca-pub:/certs:ro, tickets-db-backup:/var/lib/postgresql | - | tickets-db |
 | tickets-db | postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f | discord | tickets-net | tickets-db-data:/var/lib/postgresql, tls-tickets-db:/tls:ro | - | tls-issuer |
-| tls-issuer | (build) | default |  | ca-pub:/pub, qdrant-tls:/ca, tls-congress-db:/leaf/congress-db, tls-congress-graph:/leaf/congress-graph, tls-offshore-graph:/leaf/offshore-graph, tls-qdrant:/leaf/qdrant, tls-tickets-db:/leaf/tickets-db | - | - |
+| tls-issuer | (build) | default |  | ca-pub:/pub, qdrant-tls:/ca, tls-congress-db:/leaf/congress-db, tls-congress-graph:/leaf/congress-graph, tls-llama-cpp:/leaf/llama-cpp, tls-offshore-graph:/leaf/offshore-graph, tls-qdrant:/leaf/qdrant, tls-tickets-db:/leaf/tickets-db | - | - |
 
 | network | internal |
 |---|---|
@@ -145,6 +145,7 @@ check may still come from the image's Dockerfile).
 | compose volume | tickets-db-data | - |
 | compose volume | tls-congress-db | - |
 | compose volume | tls-congress-graph | - |
+| compose volume | tls-llama-cpp | - |
 | compose volume | tls-offshore-graph | - |
 | compose volume | tls-qdrant | - |
 | compose volume | tls-tickets-db | - |

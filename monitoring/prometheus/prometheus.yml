@@ -53,9 +53,14 @@ scrape_configs:
         labels:
           instance: "data-broker"
 
-  # Scrape authenticated inference metrics.
+  # Scrape authenticated inference metrics. llama-cpp answers over TLS only; the certificate
+  # and the name (the target's host) are verified against the project CA (docs/encryption.md).
   - job_name: llama-cpp
     metrics_path: /metrics
+    scheme: https
+    tls_config:
+      ca_file: /certs/ca.crt
+      min_version: TLS13
     authorization:
       type: Bearer
       credentials_file: /run/prom/llamacpp.key

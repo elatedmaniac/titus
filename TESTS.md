@@ -57,10 +57,11 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | nginx ws-guard | 1 | 12 | 0 |
 | docker-read-api | 1 | 3 | 0 |
 | browser-egress | 1 | 8 | 0 |
-| capability-broker POC | 3 | 5 | 0 |
+| llama-cpp launcher | 1 | 6 | 0 |
+| capability-broker POC | 3 | 12 | 0 |
 | joern | 7 | 99 | 5 |
 | Semgrep project rules | 1 | 1 | 0 |
-| host (cross-service) | 9 | 46 + 4 suites | 1 |
+| host (cross-service) | 9 | 55 + 4 suites | 1 |
 | research-graph (host) | 1 | 13 | 0 |
 | host scripts | 2 | 7 | 0 |
 | docker-exporter | 1 | 10 | 0 |
@@ -464,14 +465,22 @@ Run: `cargo test` in its image build.
 |---|---|---|---|
 | `security/browser-egress/src/main.rs` | Unit (Rust) | 8 | Bounded HTTP/CONNECT egress with one DNS resolution and numeric-IP dialing. |
 
+### llama-cpp launcher
+
+Run: `cargo test` in its image build.
+
+| File | Type | Tests | Covers |
+|---|---|---|---|
+| `llama-cpp/launch/src/main.rs` | Unit (Rust) | 6 | The inference container's only program besides llama-server. `run`: refuse to start without an API key, build llama-server's arguments from the LLAMA_* environment (the same contract the old shell entrypoint had) and exec it. `health`: GET /health on the local server over TLS and exit 0 on HTTP 200.… |
+
 ### capability-broker POC
 
-Run: `cargo test` by hand (proof of concept).
+Run: `cargo test` in the control plane's image build (`control-plane/Dockerfile`).
 
 | File | Type | Tests | Covers |
 |---|---|---|---|
 | `security/capability-broker-poc/authn-rust/src/adapters.rs` | Unit (Rust) | 1 |  |
-| `security/capability-broker-poc/authn-rust/src/inference.rs` | Unit (Rust) | 1 | Fixed-destination streaming inference with online identity authorization. |
+| `security/capability-broker-poc/authn-rust/src/inference.rs` | Unit (Rust) | 8 | Fixed-destination streaming inference with online identity authorization. |
 | `security/capability-broker-poc/authn-rust/src/workload.rs` | Unit (Rust) | 3 | Short-lived workload credentials (docs/workload-credentials.md). A workload token is an audience-bound EdDSA JWT minted by the control plane's identity issuer for one enrolled client. It replaces the static shared secrets services used to present in `X-Service-Token` or `Authorization: Bearer`. Duri… |
 
 ### joern
@@ -510,7 +519,7 @@ Run: `scripts/test.sh cross` (contracts, alerting, container policy, env loading
 | `tests/cross/offshore_download_test.py` | Cross-service | 5 | offshore-leaks/crossmatch.py downloads a file whose URL comes out of GLEIF's API response: only https on GLEIF's domain is fetched, a redirect elsewhere is refused before the body is kept, and a body over the limit is dropped. No network: `urlopen` is replaced. |
 | `tests/cross/rust_boundaries_test.py` | Cross-service | suite | Check broker and egress contracts using disposable containers and synthetic Docker inputs. |
 | `tests/cross/secret_patterns_test.py` | Cross-service | 2 | The secret scan finds each credential shape this project handles, wherever it appears. |
-| `tests/cross/tls_test.py` | Cross-service | 20 | TLS between containers (docs/encryption.md), held as properties of the source. |
+| `tests/cross/tls_test.py` | Cross-service | 29 | TLS between containers (docs/encryption.md), held as properties of the source. |
 
 ### research-graph (host)
 

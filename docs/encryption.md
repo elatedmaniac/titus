@@ -14,6 +14,7 @@ document says which of the hops between them are encrypted and why the rest are 
 | Any client to `qdrant` | HTTPS; the server's certificate comes from the project CA and each client is given `ca-pub` to verify it | `curl --cacert certs/ca.crt https://localhost:6333/` after `bash scripts/ca-export.sh` |
 | Any client to `tickets-db` or `congress-db` | TLS 1.3; the server answers TCP only over TLS and every client verifies the certificate and the name ([below](#postgresql)) | `pg_stat_ssl` ([below](#reading-the-live-state)) |
 | Any client to `congress-graph` or `offshore-graph` | TLS 1.3 on bolt; the server answers bolt only over TLS, HTTP and HTTPS are off, and every client verifies the certificate and the name ([below](#neo4j)) | the container's health, and `openssl s_client` ([below](#reading-the-live-state)) |
+| The control plane's inference gateway, or Prometheus, to `llama-cpp` | HTTPS, TLS 1.3; the server has no plaintext start and both clients verify the certificate and the name ([below](#llama-cpp)) | the container's health, and Prometheus `up{job="llama-cpp"}` ([below](#reading-the-live-state)) |
 | Every other hop between containers | none: plaintext on a bridge network of this one host ([not covered](#not-covered)) | - |
 
 The plaintext hops never leave the host. Each bridge network is a kernel bridge local to it,
@@ -43,11 +44,13 @@ flowchart LR
     I --> LC[(tls-congress-db)]
     I --> LG[(tls-congress-graph)]
     I --> LO[(tls-offshore-graph)]
+    I --> LL[(tls-llama-cpp)]
     LQ -->|read-only| Q[qdrant]
     LT -->|read-only| T[tickets-db]
     LC -->|read-only| C[congress-db]
     LG -->|read-only| G[congress-graph]
     LO -->|read-only| O[offshore-graph]
+    LL -->|read-only| M[llama-cpp]
     PUB -->|read-only| V[every verifying client]
 ```
 
@@ -94,7 +97,9 @@ PostgreSQL refuses a key file its own user does not own. `postgres/tls-start.sh`
 key at start into a tmpfs only the server's user can enter, as a file that user owns, and
 points the server at the copy. The copy is in memory and gone when the container stops.
 Neo4j makes no such demand: it runs with group 7474, the key's group, and reads the key in
-place.
+place. So does llama-server. Its group is 1000, which is also Qdrant's and the issuer's own:
+a group names who *may* read a key, and the volume decides who *can*, so each of the two
+still reads only the key in the one volume it mounts.
 
 ### Renewal
 
@@ -103,7 +108,7 @@ does (`docker compose --profile discord up -d`). It does **not** run when Docker
 container by its restart policy, for example after a reboot: the servers then start with the
 certificates already in their volumes. A leaf is renewed by the first issuer run inside the
 renewal window, and a server uses the new one from its next start (PostgreSQL reads its
-certificate at start, as does Neo4j; Qdrant re-reads it on the interval its `tls.cert_ttl`
+certificate at start, as do Neo4j and llama-server; Qdrant re-reads it on the interval its `tls.cert_ttl`
 setting gives).
 A host left without a deploy for longer than a leaf's life would let the leaves expire;
 running the issuer and restarting the servers is the remedy, and the issuer's log names each
@@ -221,6 +226,50 @@ is refused without TLS, under another CA, and by a name the certificate lacks
 (`congress/sync/tests/test_graph_tls.py`). The bot's two drivers are held by the boot suite
 `discord-bot/tests/boot/graph_tls_test.py`.
 
+## llama-cpp
+
+**Server.** The image is `scratch` plus llama-server and one static program, `/launch`
+(`llama-cpp/launch/src/main.rs`), which builds the server's arguments and execs it. The
+launcher always passes the issuer's certificate and key (`/tls/cert.pem`, `/tls/key.pem`)
+and refuses to start the server when either is missing. It has no setting that leaves them
+out, so there is no plaintext start to fall back to or to configure by mistake; the server
+then answers a plaintext request with nothing. llama-server has no option for the protocol
+version and the HTTP library inside it allows TLS 1.2, so the floor is set one level down:
+the image ships `llama-cpp/openssl.cnf`, which leaves TLS 1.3 as the only protocol OpenSSL
+negotiates, the launcher names it in `OPENSSL_CONF` for the server and refuses to start
+without that file too. The API key is unchanged: it is asked for inside the TLS session.
+
+**Clients.** Two services share `llm-net` with the server, and the server's own healthcheck
+is a third client:
+
+| client | how it verifies | what refuses a weaker setting |
+|---|---|---|
+| the control plane's inference gateway (`security/capability-broker-poc/authn-rust/src/inference.rs`), which sends the API key with each completion | a client used for this server alone: HTTPS only, TLS 1.3, trusting the project CA (`/certs/ca.crt`) and not the public authorities the binary ships with; the address is a constant | the client refuses an `http://` URL before it connects, and the broker does not start without the CA file |
+| Prometheus (`monitoring/prometheus/prometheus.yml`, job `llama-cpp`), which sends the API key with each scrape | `scheme: https`, `tls_config` with the project CA and `min_version: TLS13`; the name verified is the target's | there is no plaintext listener to scrape |
+| the container healthcheck (`/launch health`) | a TLS 1.3 request for `/health` on loopback that must verify under the project CA for the name `llama-cpp`; it sends no key | a server with an expired or foreign certificate is unhealthy |
+
+The bot is not a client: it is not on `llm-net`, and reaches the model through the gateway
+(a hop of stage 4). The benchmark scripts in `discord-bot/evals` that can dial the server
+directly take the CA file from `DISCORD_MODEL_CA`.
+
+**What holds this.** `tests/cross/tls_test.py`: the service starts through the image's
+launcher with its certificate and the CA mounted and no port published; the launcher passes
+the certificate and key unconditionally and names the OpenSSL settings; those settings leave
+TLS 1.3 only; every other service on `llm-net` is listed with how it verifies, and does; the
+gateway names the server once and reaches it only through its verifying client; no tracked
+source names the server in an `http://` URL. The container policy refuses a second reader of
+the key (CP023) and an unreviewed service on `llm-net` (CP022). The behaviour is exercised
+in three places. The launcher's tests (run by the image build) and the gateway's
+(`backend_tls`, run by the control plane's image build) each start real TLS servers and
+check that a certificate from the CA for the name is accepted and that another CA, another
+name, a TLS 1.2-only server and a plaintext server are refused. The server itself is tried
+by `bash scripts/llama-tls-check.sh MODEL.gguf`, which starts the built image the way the
+compose file does (no GPU, a model of your choosing) on a throwaway network: verified
+TLS 1.3 is answered, TLS 1.2, plaintext, another CA and another name are refused, the
+healthcheck passes, Prometheus scrapes it with the repository's configuration, and a server
+without its certificate exits. That script is run by hand, before a deploy that changes the
+image; it needs a model file and is not part of `scripts/test.sh`.
+
 ## At rest
 
 | what | mechanism | read the live state |
@@ -257,6 +306,12 @@ echo "SHOW SETTINGS YIELD name, value WHERE name IN ['server.bolt.tls_level', 's
   | docker exec -i congress-graph bash /neo4jconf/cypher.sh
 docker exec congress-graph cypher-shell -a bolt://localhost:7687 -u neo4j -p x "RETURN 1"   # must fail: no plaintext
 
+# The inference server: its health is a verified TLS request, and so is each scrape
+docker inspect -f '{{.State.Health.Status}}' llama-cpp
+docker exec llama-cpp /launch health; echo "exit $?"
+docker exec prometheus wget -qO- 'http://127.0.0.1:9090/api/v1/query?query=up{job="llama-cpp"}'
+docker logs llama-cpp 2>&1 | grep 'listening on'   # must say https://
+
 # The public CA certificate, for a client on the host
 bash scripts/ca-export.sh
 ```
@@ -264,7 +319,9 @@ bash scripts/ca-export.sh
 ## Not covered
 
 - **The other hops between containers** are plaintext today; see the stages below. They carry
-  service tokens and passwords across bridge networks of this host only.
+  service tokens and passwords across bridge networks of this host only. That includes the
+  bot's requests to the inference gateway (`data-broker:8113`): the prompt and the answer are
+  encrypted from the gateway to `llama-cpp`, not yet from the bot to the gateway.
 - **Databases and graphs the control plane launches on demand**
   ([postgres-resources.md](postgres-resources.md)): the control plane connects to them
   without TLS (`control-plane/src/postgres_provisioner.rs`, `control-plane/src/graph_runtime.rs`),
@@ -282,7 +339,10 @@ bash scripts/ca-export.sh
   a leaked CA key is a new CA.
 - **Expiry is not alerted on.** Renewal depends on the issuer running, as described above.
   The two Neo4j servers do turn unhealthy when their certificate no longer verifies, which
-  `docker ps` shows; nothing pages on it.
+  `docker ps` shows; nothing pages on it. `llama-cpp` turns unhealthy the same way, and its
+  scrape fails with it, so the existing alert for a running server that does not answer
+  (`up{job="llama-cpp"} == 0` in `monitoring/prometheus/rules/alerts.yml`) fires; the alert
+  does not say that the certificate is the reason.
 - **Neo4j Community has one user.** TLS protects that user's password in transit; it does
   not separate the bot's read-only use of a graph from congress-sync's writes.
 - **The Unix socket inside a PostgreSQL container** is trusted without a password, as the
@@ -296,13 +356,14 @@ bash scripts/ca-export.sh
 
 ## Planned stages
 
-Stages 1 and 2 are what this document describes as done. The rest are planned, not built.
+Stages 1 to 3 are what this document describes as done. The rest is planned, not built.
 Each adds lines to `leaves.conf` and converts the clients of one server:
 
 1. **Done: the issuer, Qdrant and PostgreSQL.** The issuer, Qdrant taking its leaf from it,
    and both PostgreSQL servers.
 2. **Done: Neo4j bolt.** `congress-graph` and `offshore-graph`, and their clients.
-3. **llama-cpp** (`:8000`): the control plane's inference gateway and Prometheus.
+3. **Done: llama-cpp** (`:8000`), and its clients: the control plane's inference gateway and
+   Prometheus.
 4. **The control plane's listeners**: the identity service (`discord-link:8110`), the broker
    (`:8113`), the provisioner (`:8120`) and the data-science API (`:8100`). The largest
    stage, because of the clients: the bot, docling, rag-mcp, nginx's auth subrequests,

@@ -1,0 +1,14 @@
+# OpenSSL defaults for llama-server, named by OPENSSL_CONF (set by /launch, which refuses to
+# start the server without this file). llama-server has no option for the TLS version and
+# its HTTP library sets a floor of TLS 1.2; this leaves TLS 1.3 as the only protocol the
+# server negotiates. docs/encryption.md.
+openssl_conf = init
+
+[init]
+ssl_conf = ssl
+
+[ssl]
+system_default = server
+
+[server]
+Protocol = -ALL,TLSv1.3
