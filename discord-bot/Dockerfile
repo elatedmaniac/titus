@@ -1,13 +1,13 @@
 # The claims checker's Datalog engine: Google's Mangle, embedded in a small Go program
 # (reasoner/). Static binary; the runtime image has no Go.
-FROM golang:1.27-alpine@sha256:eb61c3873c97416fff0116553fff65d67a3549f72e11d9758849a689cdd8b523 AS reasoner
+FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS reasoner
 WORKDIR /src
 COPY reasoner/go.mod reasoner/go.sum ./
 RUN go mod download
 COPY reasoner/ ./
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/reasoner . && go test ./...
 
-FROM python:3.14.10-slim-bookworm@sha256:3fe1a0b6c2d6b2ebb572906cdabeca75aeb558c0c17db5ffefbcf8094871c32b
+FROM python:3.14.10-slim-bookworm@sha256:e60ad028afdcdd14772a3d46decf0eaf616720f9102aeb4397a2045ff6718c3d
 # Where this interpreter keeps site-packages. It is spelled out because COPY needs a
 # literal path; the check fails the build when a base-image bump changes the Python
 # minor version, instead of copying the shared modules somewhere nothing imports from.

@@ -1,4 +1,4 @@
-FROM rust:1.100-bookworm@sha256:ade39a710ef85f3506cffcfec3e8a24ba090badef1dff2fb798f71d878833fea AS runtime-build
+FROM rust:1.100-bookworm@sha256:75d26c23c24cc6ea1cdabf0714a6bff8fd7bf3248716043fd7ae86dac7f41b94 AS runtime-build
 RUN rustup component add clippy rustfmt
 WORKDIR /build
 COPY runtime/Cargo.toml runtime/Cargo.lock runtime/clippy.toml ./
@@ -7,7 +7,7 @@ RUN cargo fmt --check && cargo clippy --all-targets --all-features --locked -- -
     && cargo test --locked && cargo build --release --locked
 
 # WebSocket guard for Grafana Live (nginx.conf routes Upgrade requests through it).
-FROM rust:1.100-bookworm@sha256:ade39a710ef85f3506cffcfec3e8a24ba090badef1dff2fb798f71d878833fea AS ws-guard-build
+FROM rust:1.100-bookworm@sha256:75d26c23c24cc6ea1cdabf0714a6bff8fd7bf3248716043fd7ae86dac7f41b94 AS ws-guard-build
 RUN rustup component add clippy rustfmt
 WORKDIR /build
 COPY ws-guard/Cargo.toml ws-guard/Cargo.lock ws-guard/clippy.toml ./
@@ -20,7 +20,7 @@ RUN cargo fmt --check && cargo clippy --all-targets --all-features --locked -- -
 # values in .env). nginx has no variables in server_name, and the runtime image has no shell,
 # so the substitution is a build step. A missing or malformed value, or a token left
 # unfilled, fails the build.
-FROM rust:1.100-bookworm@sha256:ade39a710ef85f3506cffcfec3e8a24ba090badef1dff2fb798f71d878833fea AS config
+FROM rust:1.100-bookworm@sha256:75d26c23c24cc6ea1cdabf0714a6bff8fd7bf3248716043fd7ae86dac7f41b94 AS config
 ARG AGENT_HOST
 ARG DASHBOARD_HOST
 ARG LINK_HOST

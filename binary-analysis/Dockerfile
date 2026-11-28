@@ -7,7 +7,7 @@
 # network with no route out.
 # The downloads are verified and unpacked in their own stage, so the archives never reach
 # the image that runs.
-FROM node:26.13.1-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS fetch
+FROM node:26.13.1-trixie-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5 AS fetch
 RUN apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
 # Ghidra 12.1.4 with JDK 21: the pair REA documents as verified. Pinned by digest.
 ADD --checksum=sha256:ddac49f903da9d5bac833e5cc79395098b9c33cfd3279be5f31bd00387d2d4db \
@@ -23,7 +23,7 @@ RUN npm install -g --omit=optional --ignore-scripts /tmp/rea-agents-6.8.0.tgz \
     && npm cache clean --force && rm /tmp/rea-agents-6.8.0.tgz
 
 
-FROM node:26.13.1-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc
+FROM node:26.13.1-trixie-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \

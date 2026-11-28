@@ -2,7 +2,7 @@
 # Local toxicity and prompt-injection classifiers behind a small HTTP API for the discord bot.
 # Models are fetched at BUILD time; at run time the container sits on an internal-only
 # network with the Hugging Face hub offline, so nothing can be downloaded or sent out.
-FROM python:3.14.10-slim-bookworm@sha256:3fe1a0b6c2d6b2ebb572906cdabeca75aeb558c0c17db5ffefbcf8094871c32b
+FROM python:3.14.10-slim-bookworm@sha256:e60ad028afdcdd14772a3d46decf0eaf616720f9102aeb4397a2045ff6718c3d
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \

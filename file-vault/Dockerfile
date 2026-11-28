@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # The file vault: resumable uploads into a content-addressed store (docs/file-vault.md).
 # It stores bytes and never reads them, so it needs Python and nothing else.
-FROM python:3.14.10-slim-bookworm@sha256:3fe1a0b6c2d6b2ebb572906cdabeca75aeb558c0c17db5ffefbcf8094871c32b
+FROM python:3.14.10-slim-bookworm@sha256:e60ad028afdcdd14772a3d46decf0eaf616720f9102aeb4397a2045ff6718c3d
 # Where this interpreter keeps site-packages. It is spelled out because COPY needs a
 # literal path; the check fails the build when a base-image bump changes the Python
 # minor version, instead of copying the shared modules somewhere nothing imports from.

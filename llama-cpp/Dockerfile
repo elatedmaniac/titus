@@ -43,7 +43,7 @@ RUN set -eu; R=/rootfs; \
       ldd "$b" | grep -v 'libcuda.so.1' | grep -q 'not found' && { ldd "$b"; exit 1; } || true; done
 
 # ── stage 2: the static launcher and health probe ────────────────────────────
-FROM rust:1.100-bookworm@sha256:ade39a710ef85f3506cffcfec3e8a24ba090badef1dff2fb798f71d878833fea AS launch
+FROM rust:1.100-bookworm@sha256:75d26c23c24cc6ea1cdabf0714a6bff8fd7bf3248716043fd7ae86dac7f41b94 AS launch
 RUN rustup target add x86_64-unknown-linux-musl && rustup component add clippy rustfmt
 WORKDIR /build
 COPY launch/Cargo.toml launch/Cargo.lock launch/clippy.toml ./
