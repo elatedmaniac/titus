@@ -152,6 +152,63 @@ def networks(spec):
     return sorted(value if isinstance(value, list) else value.keys())
 
 
+IMAGE_REFERENCE = re.compile(r"^(?P<name>.+?)(?::[^:/@]+)?@(?P<digest>sha256:[0-9a-f]{64})$")
+# How the inventory writes an image that sets no user: such a container starts as root.
+ROOT_USER = "root"
+
+
+def image_default_user(reference):
+    """The user a local copy of the image starts as (its `Config.User`), or None when the
+    image is not on this host. Looked up by digest: the tag in a reference is a label."""
+    match = IMAGE_REFERENCE.match(reference)
+    if not match:
+        raise ValueError(f"{reference}: an inventory image must be pinned by digest")
+    result = subprocess.run(
+        [
+            "docker",
+            "image",
+            "inspect",
+            "--format",
+            "{{json .Config.User}}",
+            f"{match['name']}@{match['digest']}",
+        ],
+        text=True,
+        capture_output=True,
+        timeout=60,
+        check=False,
+    )
+    if result.returncode:
+        if "no such image" in result.stderr.lower():
+            return None
+        raise RuntimeError(result.stderr[-2000:])
+    return json.loads(result.stdout) or ROOT_USER
+
+
+def verify_image_users(image_users, pull=False):
+    """Hold every `image_users` entry to the image itself. The entry is what a service gets
+    when the compose file sets no `user`, so a wrong one would pass a root container. Returns
+    the references that could not be checked because the image is not on this host."""
+    wrong, absent = [], []
+    for reference, recorded in sorted(image_users.items()):
+        actual = image_default_user(reference)
+        if actual is None and pull:
+            match = IMAGE_REFERENCE.match(reference)
+            subprocess.run(
+                ["docker", "pull", "--quiet", f"{match['name']}@{match['digest']}"],
+                capture_output=True,
+                timeout=1800,
+                check=True,
+            )
+            actual = image_default_user(reference)
+        if actual is None:
+            absent.append(reference)
+        elif actual != recorded:
+            wrong.append(f"{reference}: inventory says {recorded!r}, the image says {actual!r}")
+    if wrong:
+        raise ValueError("image_users does not match the images: " + "; ".join(wrong))
+    return absent
+
+
 def image_name(value):
     # Source-default comparison only: never load .env or expand credentials.
     return re.sub(r"\$\{[^}:]+:-([^}]*)\}", r"\1", value)
@@ -238,7 +295,16 @@ def inputs():
         for service, spec in doc["services"].items():
             build = spec.get("build")
             image = image_name(spec.get("image", ROOT.name + "-" + service))
-            inferred = builds.get(image, config["image_users"].get(image, ""))
+            # An image this repository does not build takes its default user from the
+            # inventory, and must be there: an unlisted image is refused by name here, not
+            # passed to the policy as an unknown user.
+            inferred = builds.get(image)
+            if inferred is None and not build:
+                if image not in config["image_users"]:
+                    raise ValueError(
+                        f"{name}:{service}: {image} is not in the inventory's image_users"
+                    )
+                inferred = config["image_users"][image]
             dockerfile = built_from.get(image, "")
             if build:
                 build = {"context": build} if isinstance(build, str) else build
@@ -413,8 +479,24 @@ def main():
     parser.add_argument(
         "--runtime", action="store_true", help="Read-only audit of running project containers"
     )
+    parser.add_argument(
+        "--pull",
+        action="store_true",
+        help="Pull inventory images that are not on this host before checking their users",
+    )
     args = parser.parse_args()
     try:
+        if not args.verify and not args.runtime:
+            config = json.loads((POLICY / "inventory.json").read_text())
+            absent = verify_image_users(config["image_users"], pull=args.pull)
+            if absent:
+                # Not a failure: the check must run on a host that has not pulled every
+                # image. It is said aloud so that an unchecked entry is never a silent one.
+                print(
+                    f"container-policy: {len(absent)} inventory image(s) not on this host, "
+                    "default user not checked (--pull fetches them): " + ", ".join(absent),
+                    file=sys.stderr,
+                )
         if args.verify:
             print(
                 conftest(["verify", "--policy", "/policy", "--show-builtin-errors"], policy=True),

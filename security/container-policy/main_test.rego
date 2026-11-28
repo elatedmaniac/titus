@@ -20,6 +20,10 @@ test_nonroot_readonly_host_config if {
 test_root_user if { blocked(object.union(safe_service,{"user":"0:1000"})) }
 test_root_group if { blocked(object.union(safe_service,{"user":"1000:0"})) }
 test_missing_user if { blocked(object.union(safe_service,{"user":""})) }
+# What the inventory records for an image that sets no user, and a user given by name: a
+# name says nothing about the id behind it.
+test_root_named_user if { blocked(object.union(safe_service,{"user":"root"})) }
+test_named_user if { blocked(object.union(safe_service,{"user":"node"})) }
 test_unresolved_user if { blocked(object.union(safe_service,{"user":"${UID}"})) }
 test_privileged if { blocked(object.union(safe_service,{"privileged":true})) }
 test_added_capability if { blocked(object.union(safe_service,{"cap_add":["SYS_ADMIN"]})) }
