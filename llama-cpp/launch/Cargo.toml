@@ -4,6 +4,9 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+# For `health` only: the server answers over TLS, so the probe is a verifying TLS client.
+# No default features: TLS 1.3 only (no `tls12`), ring as the one crypto provider.
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std"] }
 
 [lints.rust]
 unsafe_code = "forbid"

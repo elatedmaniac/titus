@@ -11,6 +11,11 @@ services:
         LLAMA_SHA256: ${LLAMA_SHA256:-8c2a45ff85e7674ca185ec8eb6cdeab0e617ed9d8018caed0b64380eb2a67a5e}
     container_name: llama-cpp
     user: "10010:1000"
+    # The server answers over TLS only (docs/encryption.md): its certificate and key come from
+    # the issuer, and /launch has no plaintext start.
+    depends_on:
+      tls-issuer:
+        condition: service_completed_successfully
     # Use the model baked into the image.
     environment:
       # Set the context size and GPU offload budget.
@@ -49,13 +54,18 @@ services:
     read_only: true
     tmpfs:
       - /tmp:size=64m,mode=1777
+    volumes:
+      - tls-llama-cpp:/tls:ro
+      # The healthcheck verifies the server's certificate as a client does.
+      - ca-pub:/certs:ro
     restart: unless-stopped
     # Restrict inference access to llm-net members with an API key.
     networks:
       llm-net:
         ipv4_address: 172.23.0.11
     healthcheck:
-      # The static launcher probes /health itself: there is no curl in the image.
+      # The static launcher probes /health itself, over TLS and verifying the certificate
+      # and the name against /certs/ca.crt: there is no curl in the image.
       test: ["CMD", "/launch", "health"]
       interval: 30s
       timeout: 10s
@@ -144,6 +154,7 @@ services:
       - tls-congress-db:/leaf/congress-db
       - tls-congress-graph:/leaf/congress-graph
       - tls-offshore-graph:/leaf/offshore-graph
+      - tls-llama-cpp:/leaf/llama-cpp
     mem_limit: 128m
     cpus: 1
     pids_limit: 64
@@ -1324,7 +1335,7 @@ services:
       - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       # Mount alert rules separately.
       - ./monitoring/prometheus/rules:/etc/prometheus/rules:ro
-      # Mount the CA certificate for verified Qdrant scrapes.
+      # Mount the CA certificate for verified Qdrant and llama-cpp scrapes.
       - ca-pub:/certs:ro
       - prometheus-data:/prometheus
     tmpfs:
@@ -1628,6 +1639,7 @@ volumes:
   tls-congress-db:
   tls-congress-graph:
   tls-offshore-graph:
+  tls-llama-cpp:
   qdrant-data:
     driver: local
   qdrant-snapshots:

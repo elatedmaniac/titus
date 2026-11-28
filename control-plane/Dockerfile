@@ -14,9 +14,13 @@ COPY control-plane/tests ./control-plane/tests
 WORKDIR /build/control-plane
 RUN cargo fmt --check && cargo clippy --all-targets --all-features --locked -- -D warnings \
     && cargo test --all-features --no-run --locked && cargo build --release --locked \
-    && cargo test --manifest-path ../sandbox-broker/Cargo.toml --no-run --locked
+    && cargo test --manifest-path ../sandbox-broker/Cargo.toml --no-run --locked \
+    && cargo test --manifest-path ../security/capability-broker-poc/authn-rust/Cargo.toml --no-run --locked
+# authn-rust is the broker this binary serves; its tests include the inference gateway's
+# TLS client against `openssl s_server` (in this stage's base image), on loopback.
 RUN --network=none cargo test --all-features --offline --locked \
-    && cargo test --manifest-path ../sandbox-broker/Cargo.toml --offline --locked
+    && cargo test --manifest-path ../sandbox-broker/Cargo.toml --offline --locked \
+    && cargo test --manifest-path ../security/capability-broker-poc/authn-rust/Cargo.toml --offline --locked
 USER 10001:968
 
 # Runtime: no interpreter, only the system SQLite the binary links against.

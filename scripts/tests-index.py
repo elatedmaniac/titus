@@ -136,7 +136,7 @@ SECTIONS: list[tuple[str, str, str, tuple[str, ...]]] = [
     (
         "capability-broker POC",
         "Unit (Rust)",
-        "`cargo test` by hand (proof of concept).",
+        "`cargo test` in the control plane's image build (`control-plane/Dockerfile`).",
         ("security/capability-broker-poc/**/*.rs",),
     ),
     ("joern", "By hand", "see security/joern/README.", ("security/joern/tests/*",)),

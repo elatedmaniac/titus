@@ -36,7 +36,7 @@ OVERLAY = {
     # Likewise the channel registry: suites gate on the env seed above, not the live render.
     "DISCORD_CHANNELS_FILE": "/tmp/selftest/no-channels",
     "DISCORD_MODEL_API_KEY": "unused",
-    "DISCORD_MODEL_BASE_URL": "http://llama-cpp:8000/v1",
+    "DISCORD_MODEL_BASE_URL": "https://llama-cpp:8000/v1",
     "DISCORD_DOCLING_URL": "http://docling-ingest:8090",
     "DISCORD_DS_KERNEL_URL": "http://ds-kernel:8100",
     "DISCORD_BINARY_ANALYSIS_URL": "http://binary-analysis:8130",

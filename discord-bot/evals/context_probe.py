@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import ssl
 import time
 import uuid
 from pathlib import Path
@@ -30,12 +31,15 @@ def main():
         "test": "single-fact recall amid repetitive filler",
     }
     with httpx.Client(
-        base_url=os.environ.get("DISCORD_MODEL_BASE_URL", "http://llama-cpp:8000/v1").removesuffix(
+        base_url=os.environ.get("DISCORD_MODEL_BASE_URL", "https://llama-cpp:8000/v1").removesuffix(
             "/v1"
         ),
         headers={"Authorization": "Bearer " + api_key},
         timeout=240,
         trust_env=False,
+        # llama-cpp's certificate comes from the project CA (docs/encryption.md): name the
+        # CA file in DISCORD_MODEL_CA when dialling it directly. Unset: the public CAs.
+        verify=ssl.create_default_context(cafile=os.environ.get("DISCORD_MODEL_CA") or None),
     ) as client:
         props = client.get("/props")
         props.raise_for_status()

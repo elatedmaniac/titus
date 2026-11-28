@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import ssl
 import statistics
 import sys
 import time
@@ -22,7 +23,10 @@ PROMPTS = [
 def measure(base: str, api_key: str, runs: int, max_tokens: int) -> dict:
     out: dict = {"model": None, "rows": []}
     headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
-    with httpx.Client(base_url=base, timeout=180, headers=headers) as c:
+    # llama-cpp's certificate comes from the project CA (docs/encryption.md): name the CA
+    # file in DISCORD_MODEL_CA when dialling it directly. Unset: the public CAs.
+    verify = ssl.create_default_context(cafile=os.environ.get("DISCORD_MODEL_CA") or None)
+    with httpx.Client(base_url=base, timeout=180, headers=headers, verify=verify) as c:
         r = c.get("/v1/models")
         if r.status_code == 401:
             raise SystemExit(
@@ -101,7 +105,7 @@ def main() -> int:
     ap.add_argument("--max-tokens", type=int, default=128)
     ap.add_argument(
         "--base-url",
-        default=os.environ.get("DISCORD_MODEL_BASE_URL", "http://llama-cpp:8000/v1").removesuffix(
+        default=os.environ.get("DISCORD_MODEL_BASE_URL", "https://llama-cpp:8000/v1").removesuffix(
             "/v1"
         ),
         help="the server root (no /v1); defaults to the bot's own endpoint",

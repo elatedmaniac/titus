@@ -11,12 +11,18 @@ What must stay true when someone adds a service, a client or a certificate:
   the server, and does. A new service on one of those networks fails until it is listed;
 * every Neo4j server in the compose file answers bolt only over TLS, with HTTP and HTTPS
   off, and its clients are held the same way: listed, verifying against the project CA, and
-  no tracked source dials one of these servers in plaintext or accepting any certificate.
+  no tracked source dials one of these servers in plaintext or accepting any certificate;
+* the inference server (llama-cpp) is started by a launcher that has no plaintext start,
+  with OpenSSL defaults that leave TLS 1.3 only, and everything on its network is listed
+  with how it verifies the server, and does. No tracked source names it in an http:// URL.
 
 The behaviour itself (a plaintext connection refused, another CA refused, a wrong name
 refused) is exercised against servers started the same way: PostgreSQL by
 scripts/ticket-contract.sh, Neo4j by `bash scripts/test.sh congress`
-(congress/sync/tests/test_graph_tls.py).
+(congress/sync/tests/test_graph_tls.py). For llama-cpp, the healthcheck and the gateway
+are each exercised against real TLS servers by unit tests their image builds run (the
+launcher's, and `backend_tls` in authn-rust/src/inference.rs), and the server itself and
+Prometheus by scripts/llama-tls-check.sh.
 
 Explicit invocation; the compose file is parsed by the Conftest image, as the container
 policy does.
@@ -78,6 +84,17 @@ BOLT_SERVER = {
     "NEO4J_server_https_enabled": "false",
 }
 HEALTHCHECK = ["CMD", "bash", "/neo4jconf/healthcheck.sh"]
+
+# The inference server and everything that shares its network. "gateway": the broker's
+# inference gateway (authn-rust/src/inference.rs), the only place the server's API key is
+# sent with a completion. "prometheus": the scrape job named by the second element.
+INFERENCE = "llama-cpp"
+INFERENCE_CLIENTS = {
+    "data-broker": ("gateway",),
+    "prometheus": ("prometheus", "llama-cpp"),
+}
+GATEWAY = "security/capability-broker-poc/authn-rust/src/inference.rs"
+LAUNCHER = "llama-cpp/launch/src/main.rs"
 
 
 def compose():
@@ -498,6 +515,193 @@ class Neo4jClients(unittest.TestCase):
         }
         for name in tracked("*.py", "*.sh", "*.rs", "*.yml", "*.yaml", "*.toml", "*.md"):
             if name in allowed or name.startswith("security/semgrep/community/"):
+                continue
+            path = ROOT / name
+            if not path.is_file():
+                continue
+            for number, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
+                with self.subTest(file=name, line=number):
+                    self.assertIsNone(weaker.search(line), line.strip()[:120])
+
+
+class InferenceServer(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.spec = compose()["services"][INFERENCE]
+        cls.launcher = (ROOT / LAUNCHER).read_text().split("#[cfg(test)]")[0]
+
+    def test_the_service_starts_through_the_launcher_with_its_certificate_and_the_ca(self):
+        spec_ = self.spec
+        found = {(m["source"], m["target"], m["read_only"]) for m in mounts(spec_)}
+        self.assertIn((f"tls-{INFERENCE}", "/tls", True), found)
+        self.assertIn(("ca-pub", "/certs", True), found)
+        self.assertIn(INFERENCE, leaves())
+        self.assertIn(INFERENCE, leaves()[INFERENCE][1])
+        self.assertFalse(spec_.get("ports"), "inference is reached on its network only")
+        # The image's own entrypoint (/launch run) and healthcheck (/launch health).
+        self.assertFalse(spec_.get("entrypoint"))
+        self.assertFalse(spec_.get("command"))
+        self.assertEqual((spec_.get("healthcheck") or {}).get("test"), ["CMD", "/launch", "health"])
+        dockerfile = (ROOT / "llama-cpp/Dockerfile").read_text()
+        self.assertIn('ENTRYPOINT ["/launch", "run"]', dockerfile)
+        # Nothing in the environment speaks for TLS: llama-server reads LLAMA_ARG_* itself.
+        others = [k for k in environment(spec_) if re.match(r"LLAMA_ARG_SSL|OPENSSL|SSL_", k)]
+        self.assertEqual(others, [])
+
+    def test_the_launcher_has_no_plaintext_start(self):
+        source = self.launcher
+        for part in (
+            'const CERTIFICATE: &str = "/tls/cert.pem";',
+            'const KEY: &str = "/tls/key.pem";',
+            'const OPENSSL_CONF: &str = "/etc/llama/openssl.cnf";',
+            "for path in [CERTIFICATE, KEY, OPENSSL_CONF] {",
+            '"--ssl-cert-file".into(),\n        CERTIFICATE.into(),',
+            '"--ssl-key-file".into(),\n        KEY.into(),',
+            '.env("OPENSSL_CONF", OPENSSL_CONF)',
+        ):
+            with self.subTest(part=part):
+                self.assertIn(part, source)
+        # The arguments are one list, built unconditionally: no branch leaves the pair out.
+        arguments = source.split("let mut args: Vec<String> = vec![")[1].split("];")[0]
+        self.assertNotRegex(arguments, r"\bif\b")
+        self.assertEqual(source.count('Command::new("/app/llama-server")'), 1)
+
+    def test_openssl_is_left_with_tls_1_3_only(self):
+        settings = (ROOT / "llama-cpp/openssl.cnf").read_text()
+        active = [
+            line.strip()
+            for line in settings.splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        ]
+        self.assertEqual(
+            active,
+            [
+                "openssl_conf = init",
+                "[init]",
+                "ssl_conf = ssl",
+                "[ssl]",
+                "system_default = server",
+                "[server]",
+                "Protocol = -ALL,TLSv1.3",
+            ],
+        )
+        dockerfile = (ROOT / "llama-cpp/Dockerfile").read_text()
+        self.assertIn("COPY openssl.cnf /etc/llama/openssl.cnf", dockerfile)
+
+    def test_the_healthcheck_verifies_the_certificate_and_the_name(self):
+        source = self.launcher
+        self.assertIn(f'const CA: &str = "{CA}";', source)
+        self.assertIn(f'const NAME: &str = "{INFERENCE}";', source)
+        self.assertIn("probe(addr, NAME, Path::new(CA))", source)
+        self.assertIn(".with_protocol_versions(&[&rustls::version::TLS13])", source)
+        self.assertIn(".with_root_certificates(roots)", source)
+        self.assertNotIn("dangerous()", source)
+        # The TLS library is built without TLS 1.2 and without the platform's authorities.
+        manifest = (ROOT / "llama-cpp/launch/Cargo.toml").read_text()
+        self.assertIn(
+            'rustls = { version = "=0.23.46", default-features = false, '
+            'features = ["ring", "std"] }',
+            manifest,
+        )
+        # The image build runs the tests that try each refusal.
+        dockerfile = (ROOT / "llama-cpp/Dockerfile").read_text()
+        self.assertIn("&& cargo test --release --locked", dockerfile)
+
+
+class InferenceClients(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.services = compose()["services"]
+
+    def test_everything_beside_the_server_is_accounted_for(self):
+        nets = policy.networks(self.services[INFERENCE])
+        self.assertEqual(set(nets), {"llm-net"})
+        reviewed = policy.inputs()["network_members"]
+        for net in nets:
+            self.assertIn(f"docker-compose.yml:{net}", reviewed, "CP022 must guard this network")
+            for name, spec_ in self.services.items():
+                if name != INFERENCE and net in policy.networks(spec_):
+                    with self.subTest(network=net, service=name):
+                        self.assertIn(
+                            name, INFERENCE_CLIENTS, "say in INFERENCE_CLIENTS how it verifies"
+                        )
+
+    def test_every_client_has_the_published_ca(self):
+        for name in INFERENCE_CLIENTS:
+            with self.subTest(client=name):
+                self.assertTrue(
+                    any(
+                        m["source"] == "ca-pub" and m["target"] == "/certs" and m["read_only"]
+                        for m in mounts(self.services[name])
+                    ),
+                    "the client needs the published CA, read-only, at /certs",
+                )
+
+    def test_the_gateway_asks_the_identity_service_over_loopback(self):
+        # Plaintext is left on one address only: the identity listener of the gateway's own
+        # process. That holds while the binary that serves the gateway is the one that binds
+        # the listener, on every address, loopback included.
+        source = (ROOT / GATEWAY).read_text().split("#[cfg(test)]")[0]
+        self.assertIn('const IDENTITY: &str = "http://127.0.0.1:8110";', source)
+        self.assertEqual(re.findall(r'http://[^"\s]*', source), ["http://127.0.0.1:8110"])
+        main = (ROOT / "control-plane/src/main.rs").read_text()
+        self.assertIn('TcpListener::bind("0.0.0.0:8110")', main)
+        self.assertIn("broker_authn::managed_graph::application()", main)
+        self.assertIn(
+            ".merge(crate::inference::router()?)",
+            (ROOT / GATEWAY).with_name("managed_graph.rs").read_text(),
+        )
+
+    def test_the_gateway_reaches_the_server_only_through_its_verifying_client(self):
+        source = (ROOT / GATEWAY).read_text().split("#[cfg(test)]")[0]
+        for part in (
+            f'const BACKEND: &str = "https://{INFERENCE}:8000";',
+            f'const BACKEND_CA: &str = "{CA}";',
+            ".https_only(true)",
+            ".min_tls_version(reqwest::tls::Version::TLS_1_3)",
+            ".tls_built_in_root_certs(false)",
+            "builder = builder.add_root_certificate(authority);",
+        ):
+            with self.subTest(part=part):
+                self.assertIn(part, source)
+        self.assertNotIn("danger_accept_invalid", source)
+        # The server is named once, in BACKEND, and both uses of BACKEND go out through the
+        # client `backend` builds: the completion and the readiness probe.
+        self.assertEqual(source.count(INFERENCE), 1)
+        self.assertEqual(source.count("{BACKEND}"), 2)
+        self.assertRegex(
+            source, r'\.backend\s*\.post\(format!\("\{BACKEND\}/v1/chat/completions"\)\)'
+        )
+        self.assertIn('(&backend, format!("{BACKEND}/health")),', source)
+        self.assertEqual(source.count("backend(Path::new(BACKEND_CA))"), 2)
+        # The control plane's image build runs the tests that try each refusal.
+        dockerfile = (ROOT / "control-plane/Dockerfile").read_text()
+        self.assertIn(
+            "cargo test --manifest-path ../security/capability-broker-poc/authn-rust/Cargo.toml"
+            " --offline --locked",
+            dockerfile,
+        )
+
+    def test_prometheus_scrapes_over_verified_tls(self):
+        config = policy.parse(ROOT / "monitoring/prometheus/prometheus.yml", "yaml")
+        hosts = set(leaves()[INFERENCE][1])
+        jobs = [
+            job
+            for job in config["scrape_configs"]
+            for group in job.get("static_configs") or []
+            for target in group.get("targets") or []
+            if target.rsplit(":", 1)[0] in hosts
+        ]
+        self.assertEqual([job["job_name"] for job in jobs], [INFERENCE_CLIENTS["prometheus"][1]])
+        for job in jobs:
+            self.assertEqual(job.get("scheme"), "https")
+            # No server_name: the name verified is the one dialled.
+            self.assertEqual(job.get("tls_config"), {"ca_file": CA, "min_version": "TLS13"})
+
+    def test_no_tracked_source_dials_the_server_in_plaintext(self):
+        weaker = re.compile(rf"http://{re.escape(INFERENCE)}\b")
+        for name in tracked("*.py", "*.sh", "*.rs", "*.yml", "*.yaml", "*.toml", "*.md", "*.json"):
+            if name == "tests/cross/tls_test.py" or name.startswith("security/semgrep/community/"):
                 continue
             path = ROOT / name
             if not path.is_file():

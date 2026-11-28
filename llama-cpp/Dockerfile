@@ -44,12 +44,18 @@ RUN set -eu; R=/rootfs; \
 
 # ── stage 2: the static launcher and health probe ────────────────────────────
 FROM rust:1.100-bookworm@sha256:ade39a710ef85f3506cffcfec3e8a24ba090badef1dff2fb798f71d878833fea AS launch
-RUN rustup target add x86_64-unknown-linux-musl && rustup component add clippy rustfmt
+# musl-tools: the health probe's TLS library (ring) compiles C for the static target.
+RUN apt-get update && apt-get install -y --no-install-recommends musl-tools \
+    && rm -rf /var/lib/apt/lists/* \
+    && rustup target add x86_64-unknown-linux-musl && rustup component add clippy rustfmt
 WORKDIR /build
 COPY launch/Cargo.toml launch/Cargo.lock launch/clippy.toml ./
 COPY launch/src ./src
+# The tests start `openssl s_server` (in this stage's base image) and hold what the health
+# probe accepts and refuses.
 RUN cargo fmt --check \
-    && cargo clippy --release --locked --target x86_64-unknown-linux-musl -- -D warnings \
+    && cargo clippy --release --locked --all-targets --target x86_64-unknown-linux-musl -- -D warnings \
+    && cargo test --release --locked --target x86_64-unknown-linux-musl \
     && cargo build --release --locked --target x86_64-unknown-linux-musl \
     && cp target/x86_64-unknown-linux-musl/release/llama-launch /llama-launch
 
@@ -58,6 +64,8 @@ FROM scratch
 COPY --from=upstream /rootfs/ /
 COPY --from=upstream /model.gguf /model.gguf
 COPY --from=launch /llama-launch /launch
+# OpenSSL's defaults for the server: TLS 1.3 only. /launch names it and refuses to start without it.
+COPY openssl.cnf /etc/llama/openssl.cnf
 
 EXPOSE 8000
 ENV LLAMA_MODEL_NAME=Qwen/Qwen3.8-27B \
@@ -82,6 +90,7 @@ ENV LLAMA_TEMP=0.6 \
 
 # Runtime requires no root privileges.
 USER 10010:1000
-# The launcher refuses to start without LLAMA_API_KEY, then execs llama-server.
+# The launcher refuses to start without LLAMA_API_KEY or without the certificate and key in
+# /tls, then execs llama-server, which answers over TLS only.
 ENTRYPOINT ["/launch", "run"]
 HEALTHCHECK --interval=30s --timeout=10s --start-period=300s --retries=3 CMD ["/launch", "health"]
