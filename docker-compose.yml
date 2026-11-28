@@ -1564,8 +1564,18 @@ networks:
         - subnet: 10.77.6.0/24
   managed-graph-net:
     internal: true
+    # A fixed subnet, like every other network here. Docker hands an unpinned network the
+    # first free /16, and on a start from nothing that can be one a pinned network below
+    # still needs: the pinned one then fails with "Pool overlaps" and the stack does not
+    # come up.
+    ipam:
+      config:
+        - subnet: 172.25.0.0/16
   offshore-net:
     internal: true
+    ipam:
+      config:
+        - subnet: 172.27.0.0/16
   sanctions-net:
     name: sanctions-net
     driver: bridge
@@ -1582,8 +1592,14 @@ networks:
         - subnet: 10.77.11.0/24
   congress-net:
     internal: true
+    ipam:
+      config:
+        - subnet: 172.18.0.0/16
   tickets-net:
     internal: true
+    ipam:
+      config:
+        - subnet: 172.19.0.0/16
   guard-net:
     name: guard-net
     driver: bridge
