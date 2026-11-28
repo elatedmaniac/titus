@@ -107,6 +107,18 @@
     "docker-compose.yml:sanctions-api-net": [
       "docker-compose.yml:sanctions-yente",
       "docker-compose.yml:discord-bot"
+    ],
+    "docker-compose.yml:tickets-net": [
+      "docker-compose.yml:data-broker",
+      "docker-compose.yml:tickets-backup",
+      "docker-compose.yml:tickets-db"
+    ],
+    "docker-compose.yml:congress-net": [
+      "docker-compose.yml:congress-backup",
+      "docker-compose.yml:congress-db",
+      "docker-compose.yml:congress-graph",
+      "docker-compose.yml:congress-sync",
+      "docker-compose.yml:discord-bot"
     ]
   }
 }

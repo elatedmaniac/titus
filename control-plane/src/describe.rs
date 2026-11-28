@@ -516,6 +516,7 @@ pub const ENVIRONMENT: &[&str] = &[
     "MINT_SVC",
     "RAG_MCP_ACTING_USER",
     "TICKETS_APP_PASSWORD",
+    "TICKETS_DB_CA",
     "TICKETS_DB_HOST",
     "TICKETS_DB_PASSWORD",
     "TICKETS_DB_PORT",

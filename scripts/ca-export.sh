@@ -3,7 +3,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; cd "$HERE"
 
-# Read the public CA from its volume, including when Qdrant is stopped.
+# Read the public CA from its volume (tls-issuer publishes it; docs/encryption.md).
 if [ -z "${CA_VOLUME:-}" ]; then
   project=$(docker compose config --format json 2>/dev/null \
             | python3 -c 'import json,sys; print(json.load(sys.stdin).get("name",""))' 2>/dev/null || true)
@@ -14,8 +14,8 @@ BUSYBOX=busybox@sha256:f85340bf132ae937d2c2a763b8335c9bab35d6e8293f70f606b9c6178
 CERTIFI=~/.local/share/uv/tools/mcp-server-qdrant/lib/python3.12/site-packages/certifi/cacert.pem
 
 if ! docker volume inspect "$VOLUME" >/dev/null 2>&1; then
-  echo "error: no volume '$VOLUME'. qdrant creates and populates it on its first start:" >&2
-  echo "    docker compose up -d qdrant" >&2
+  echo "error: no volume '$VOLUME'. tls-issuer creates and populates it on its first run:" >&2
+  echo "    docker compose up tls-issuer" >&2
   echo "  (override the name with CA_VOLUME=... if this project is not 'strands-agents')" >&2
   exit 1
 fi
@@ -24,8 +24,8 @@ mkdir -p certs
 if ! docker run --rm -v "$VOLUME":/c:ro "$BUSYBOX" cat /c/ca.crt > certs/ca.crt.new 2>/dev/null \
    || ! grep -q 'BEGIN CERTIFICATE' certs/ca.crt.new; then
   rm -f certs/ca.crt.new
-  echo "error: '$VOLUME' holds no ca.crt yet. Start qdrant once so it mints one:" >&2
-  echo "    docker compose up -d qdrant && docker compose logs qdrant | grep qdrant-tls" >&2
+  echo "error: '$VOLUME' holds no ca.crt yet. Run the issuer once so it mints one:" >&2
+  echo "    docker compose up tls-issuer" >&2
   exit 1
 fi
 

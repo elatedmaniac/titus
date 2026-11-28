@@ -6,6 +6,13 @@ set -uo pipefail
 DIR=/var/lib/postgresql/backups
 mkdir -p "$DIR"
 export PGPASSWORD="$CONGRESS_DB_PASSWORD"
+# The server is verified against the project CA or not dumped at all: docker-compose.yml sets
+# both, and a container started without them stops here instead of falling back to libpq's
+# default, which encrypts without checking who answered.
+[ "${PGSSLMODE:-}" = verify-full ] && [ -r "${PGSSLROOTCERT:-}" ] || {
+  echo "backup: PGSSLMODE must be verify-full and PGSSLROOTCERT a readable CA certificate" >&2
+  exit 1
+}
 while true; do
   now=$(date -u +%Y%m%dT%H%M%SZ)
   if pg_dump -h congress-db -U congress_sync -d congress -Fc -f "$DIR/congress-$now.dump.partial"; then

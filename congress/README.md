@@ -33,7 +33,7 @@ flowchart LR
 | `congress-graph` | Neo4j Community. The bot opens read sessions and runs only the templates in `discord-bot/app/congress_graph.py`. |
 | `congress-backup` | A nightly custom-format `pg_dump` at 03:30 UTC, keeping the newest seven. |
 
-All four sit on `congress-net`, an internal network shared only with the bot. congress-sync also joins `strands-network` to reach the sources.
+All four sit on `congress-net`, an internal network shared only with the bot. congress-sync also joins `strands-network` to reach the sources. `congress-db` answers TCP only over TLS, and congress-sync, the backup and the bot each verify it against the project CA ([docs/encryption.md](../docs/encryption.md)); the graph's bolt port is not yet encrypted.
 
 ## Jobs
 
@@ -100,7 +100,8 @@ docker exec congress-db psql -U congress_sync -d congress -c \
 # Re-run a run-once backfill: delete its successful load rows, then restart congress-sync
 docker exec congress-db psql -U congress_sync -d congress -c "delete from congress.loads where job like 'committee_history%'"
 
-# Restore a backup (stop congress-sync first)
+# Restore a backup (stop congress-sync first). congress-backup's environment makes libpq verify
+# congress-db against the project CA (docs/encryption.md), for this command as for the dump.
 docker exec congress-backup ls -1t /var/lib/postgresql/backups
 docker exec -e PGPASSWORD="$CONGRESS_DB_PASSWORD" congress-backup pg_restore -h congress-db -U congress_sync \
   -d congress --clean --if-exists /var/lib/postgresql/backups/<file>

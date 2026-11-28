@@ -5,7 +5,7 @@
 #   direnv exec . bash scripts/tickets-pg.sh import    # copy what tickets-db does not have yet
 #
 # Each runs the control plane's own image once, on tickets-net, with the control plane's data
-# volume mounted read-only. migrate connects as tickets_owner, import as tickets_app; the
+# volume and the project CA (ca-pub, to verify tickets-db) mounted read-only. migrate connects as tickets_owner, import as tickets_app; the
 # passwords come from the environment direnv loads from pass. Both can be run again: the
 # migration is the same statements each time, and the import starts after tickets-db's head.
 set -euo pipefail
@@ -30,5 +30,5 @@ image=$(docker inspect -f '{{.Config.Image}}' "${project}-data-broker-1")
 # is the row each command adds to ticket_operations.
 exec docker run --rm --name "tickets-pg-$1" --label strands.role=tickets-admin --network "${project}_tickets-net" -e "$secret" \
   --read-only --cap-drop ALL --security-opt no-new-privileges:true \
-  -v "${project}_rag-tenants:/data/docling:ro" \
+  -v "${project}_rag-tenants:/data/docling:ro" -v "${project}_ca-pub:/certs:ro" \
   "$image" "$command"

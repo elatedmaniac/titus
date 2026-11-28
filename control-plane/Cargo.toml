@@ -29,6 +29,10 @@ fs2 = "=0.4.3"
 tokio-postgres = { version = "=0.7.18", features = ["with-serde_json-1"] }
 # The blocking client over tokio-postgres: the ticket store is sync code run on blocking threads.
 postgres = "=0.19.14"
+# TLS for the ticket store's connection (docs/encryption.md): the rustls connector for
+# tokio-postgres, and rustls itself (the version reqwest already brings) to build its config.
+tokio-postgres-rustls = "=0.14.0"
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std"] }
 tar = "=0.4.46"
 csv = "=1.4.0"
 regex = "=1.13.1"

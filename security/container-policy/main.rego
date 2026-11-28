@@ -130,11 +130,31 @@ deny contains sprintf("CP018 %s: chmod modes must be statically reviewable", [co
     regex.match(`\bchmod\s+(?:-[A-Za-z]+\s+)*["']?\$`, command.command)
 }
 
-deny contains sprintf("CP019 %s: private TLS material belongs only to Qdrant", [service.id]) if {
+# TLS material (docs/encryption.md). The CA key has one holder; a server's key has one reader.
+deny contains sprintf("CP019 %s: the CA key volume belongs only to tls-issuer", [service.id]) if {
     some service in input.services
     some mount in service.mounts
     mount.source == "qdrant-tls"
-    service.id != "docker-compose.yml:qdrant"
+    service.id != "docker-compose.yml:tls-issuer"
+}
+leaf_reader(service, mount) if {
+    service.id == sprintf("docker-compose.yml:%s", [trim_prefix(mount.source, "tls-")])
+    mount.read_only == true
+}
+deny contains sprintf("CP023 %s: %s is for tls-issuer to write and its own service to read, read-only", [service.id, mount.source]) if {
+    some service in input.services
+    some mount in service.mounts
+    mount.type == "volume"
+    startswith(mount.source, "tls-")
+    service.id != "docker-compose.yml:tls-issuer"
+    not leaf_reader(service, mount)
+}
+deny contains sprintf("CP024 %s: only tls-issuer may write the published CA certificate", [service.id]) if {
+    some service in input.services
+    some mount in service.mounts
+    mount.source == "ca-pub"
+    mount.read_only != true
+    service.id != "docker-compose.yml:tls-issuer"
 }
 
 # Supply chain: anything pulled from a registry is pinned to an immutable digest.

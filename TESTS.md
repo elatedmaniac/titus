@@ -38,7 +38,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 
 | Container | Files | Tests | Ignored / env-gated |
 |---|---|---|---|
-| discord-bot | 118 | 352 + 81 suites | 0 |
+| discord-bot | 119 | 352 + 82 suites | 0 |
 | discord-bot (+ docling-test) | 1 | 0 + 1 suites | 0 |
 | discord-bot (reasoner build stage) | 3 | 20 | 0 |
 | docling-ingest | 28 | 14 + 25 suites | 0 |
@@ -49,9 +49,9 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | ds-kernel | 9 | 28 + 3 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 8 | 48 | 0 |
-| data-broker (control plane) | 46 | 243 | 12 |
+| data-broker (control plane) | 46 | 247 | 16 |
 | data-broker (control plane), live | 17 | 0 + 17 suites | 0 |
-| congress-sync | 6 | 29 | 3 |
+| congress-sync | 7 | 31 | 3 |
 | sandbox-broker | 1 | 3 | 0 |
 | nginx | 2 | 6 | 1 |
 | nginx ws-guard | 1 | 12 | 0 |
@@ -60,7 +60,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | capability-broker POC | 3 | 5 | 0 |
 | joern | 7 | 99 | 5 |
 | Semgrep project rules | 1 | 1 | 0 |
-| host (cross-service) | 8 | 26 + 4 suites | 1 |
+| host (cross-service) | 9 | 37 + 4 suites | 1 |
 | research-graph (host) | 1 | 13 | 0 |
 | host scripts | 2 | 7 | 0 |
 | docker-exporter | 1 | 10 | 0 |
@@ -96,6 +96,7 @@ Run: `scripts/test.sh boot discord-bot`; also at container start.
 | `discord-bot/tests/boot/concurrency_test.py` | Unit / boot | suite | Does the agent loop run a BATCH of tool calls concurrently, and only when safe? |
 | `discord-bot/tests/boot/config_file_test.py` | Unit / boot | 2 | Non-secret settings come from config.yaml; the environment overrides it; and every key in the file is a real setting, so a typo fails here instead of silently using a default. |
 | `discord-bot/tests/boot/congress_graph_test.py` | Unit / boot | suite | congress_graph: every template uses only the ontology's labels, relations and properties and reads only the live generation; the tool resolves members and committees without guessing, records committee_member/caucus_member/referred_to/vote facts, says when the store is unavailable, and is registered… |
+| `discord-bot/tests/boot/congress_store_tls_test.py` | Unit / boot | suite | The congress store reader verifies the server it connects to (docs/encryption.md): every connection asks libpq for verify-full against the project CA. |
 | `discord-bot/tests/boot/contracts_test.py` | Unit / boot | 30 | Evidence contracts, table-driven: each adapter, given one request, projects exactly the facts its record states and leaves a receipt; a mismatched, malformed or incomplete record admits nothing and is never read as absence. The generic contract core (schema, identity, mutation, cancellation) first, … |
 | `discord-bot/tests/boot/corpus_scope_test.py` | Unit / boot | suite | Corpus scope: every search and ingest tool can target the shared or the private corpus. |
 | `discord-bot/tests/boot/corpus_upload_test.py` | Unit / boot | suite | Discord attachments into the corpus, and scan-aware status for every poller. |
@@ -374,7 +375,7 @@ Run: `cargo test` in the image build, network off.
 | `control-plane/tests/postgres.rs` | Unit / integration (Rust) | 2 (1 ignored) | Live provisioning check for owned PostgreSQL databases. Run from inside the control-plane's Docker network (the database host name `managed-db-<id>` only resolves there), with `CONTROL_DOCKER_SOCKET`, `INGEST_DB_NETWORK` (an internal network), `INGEST_DB_EXCHANGE_VOLUME` (the volume that holds `INGE… |
 | `control-plane/tests/proof.rs` | Unit / integration (Rust) | 5 | The agent proof the bot signs for a broker call (`discord-bot/app/data_broker.py` `_proof`) against the verifier compiled into this binary (`broker_authn::agent_proof::verify`): a valid proof passes once; a changed body, a rewritten `body_sha256`, another signing key, a replay and an expired proof d… |
 | `control-plane/tests/readiness.rs` | Unit / integration (Rust) | 2 | Readiness and grant-time tier bounds through the HTTP surface. |
-| `control-plane/tests/ticket_contract.rs` | Unit / integration (Rust) | 9 (7 ignored) | The ticket store's contract, as one script of operations whose every answer is written down. The SQLite backend runs it in the image build. The PostgreSQL backend must give the same answer at every step, end on the same chain head, and hold the same tickets; those tests need a server and are ignored… |
+| `control-plane/tests/ticket_contract.rs` | Unit / integration (Rust) | 13 (11 ignored) | The ticket store's contract, as one script of operations whose every answer is written down. The SQLite backend runs it in the image build. The PostgreSQL backend must give the same answer at every step, end on the same chain head, and hold the same tickets; those tests need a server and are ignored… |
 | `control-plane/tests/ticket_metrics.rs` | Unit / integration (Rust) | 1 | The ticket gauges and close-time histogram in the Prometheus output. Kept in its own test binary because the metrics are process-wide. |
 | `control-plane/tests/ticket_search_quality.rs` | Unit / integration (Rust) | 1 | Ticket search quality on a fixed corpus (`tests/fixtures/search/golden.json`). This is the baseline the storage roadmap is measured against: every search backend is run over the same tickets and queries, and its recall and mean reciprocal rank must not fall below the floors here. The floors are what… |
 | `control-plane/tests/tickets.rs` | Unit / integration (Rust) | 11 | Work items: the golden operation transcript, the hash-chained store, replay of imported events, and routes. |
@@ -414,6 +415,7 @@ Run: unit tests in `docker build congress/sync`; the loader tests need Postgres:
 |---|---|---|---|
 | `congress/sync/tests/test_bills.py` | Unit + DB integration | 3 (1 env-gated) | BILLSTATUS XML into bill rows. |
 | `congress/sync/tests/test_committees.py` | Unit + DB integration | 5 | Past committee membership: the Nelson fixed-width parser, the code crosswalk, the academic build, and the git-history snapshots. |
+| `congress/sync/tests/test_connection.py` | Unit + DB integration | 2 | The service's database URL must make the client verify the server (docs/encryption.md). |
 | `congress/sync/tests/test_graph.py` | Unit + DB integration | 5 | The graph projection's pure parts: voting agreement and the ontology check. |
 | `congress/sync/tests/test_legislators.py` | Unit + DB integration | 7 | congress-legislators JSON into store rows. |
 | `congress/sync/tests/test_store.py` | Unit + DB integration | 5 (1 env-gated) | Loads against a real Postgres (CONGRESS_TEST_DB_URL): the swap, the gates, the checksum short cut, and the scheduler's due rule. Skipped without a database. |
@@ -506,6 +508,7 @@ Run: `scripts/test.sh cross` (contracts, alerting, container policy, env loading
 | `tests/cross/offshore_download_test.py` | Cross-service | 5 | offshore-leaks/crossmatch.py downloads a file whose URL comes out of GLEIF's API response: only https on GLEIF's domain is fetched, a redirect elsewhere is refused before the body is kept, and a body over the limit is dropped. No network: `urlopen` is replaced. |
 | `tests/cross/rust_boundaries_test.py` | Cross-service | suite | Check broker and egress contracts using disposable containers and synthetic Docker inputs. |
 | `tests/cross/secret_patterns_test.py` | Cross-service | 2 | The secret scan finds each credential shape this project handles, wherever it appears. |
+| `tests/cross/tls_test.py` | Cross-service | 11 | TLS between containers (docs/encryption.md), held as properties of the source. |
 
 ### research-graph (host)
 

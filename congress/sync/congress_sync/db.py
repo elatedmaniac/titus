@@ -54,6 +54,16 @@ def connect(url: str) -> psycopg.Connection:
     return psycopg.connect(url, autocommit=False)
 
 
+def verified(url: str) -> str:
+    """`url`, if it makes the client check the server's certificate and name against a CA
+    (docs/encryption.md). libpq's default encrypts when it can and verifies nothing, so the
+    service refuses a URL that does not say `sslmode=verify-full` with an `sslrootcert`."""
+    asked = psycopg.conninfo.conninfo_to_dict(url)
+    if asked.get("sslmode") != "verify-full" or not asked.get("sslrootcert"):
+        raise ValueError("the database URL must set sslmode=verify-full and sslrootcert")
+    return url
+
+
 def ensure_schema(conn: psycopg.Connection) -> None:
     with conn.transaction():
         conn.execute(SCHEMA.read_text())

@@ -9,6 +9,10 @@
 //!
 //! The client is the blocking one. It must be used from a thread that is not running
 //! async tasks (`spawn_blocking`, a test, a command's own thread).
+//!
+//! Every connection is TLS 1.3 with the server's certificate checked against the project CA
+//! and against the host name dialled (`tls`); there is no plaintext path. The server side is
+//! postgres/tls-start.sh, and docs/encryption.md describes both.
 use super::backend::{
     Backend, ChainCheck, Change, Paging, StoredEvent, Tx, events_page, feed_page,
 };
@@ -18,11 +22,14 @@ use super::store::{
     encode_item, event_hash, known_ref, search_hit, search_request, searchable, text_of,
     unix_from_iso,
 };
-use postgres::{Client, GenericClient, NoTls, Row, Transaction};
+use postgres::{Client, GenericClient, Row, Transaction, config::SslMode};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::cell::RefCell;
 use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use tokio_postgres_rustls::MakeRustlsConnect;
 
 /// Bump when a projection table changes shape or meaning; `open` rebuilds every
 /// projection from the log when the stored version differs.
@@ -140,6 +147,8 @@ pub struct PgConfig {
     pub user: String,
     pub password: String,
     pub schema: String,
+    /// The CA certificate (PEM) the server's certificate must chain to.
+    pub ca: PathBuf,
 }
 
 impl PgConfig {
@@ -158,6 +167,9 @@ impl PgConfig {
             user: user.into(),
             password,
             schema: std::env::var("TICKETS_DB_SCHEMA").unwrap_or_else(|_| "tickets".into()),
+            ca: std::env::var("TICKETS_DB_CA")
+                .unwrap_or_else(|_| "/certs/ca.crt".into())
+                .into(),
         })
     }
 
@@ -179,7 +191,37 @@ fn schema_ok(name: &str) -> bool {
         && chars.all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
 }
 
-fn connect(config: &PgConfig) -> WorkResult<Client> {
+/// The TLS half of a connection: TLS 1.3 only, trusting exactly the certificates in `ca`.
+/// rustls checks the chain and that the certificate names the host dialled, which is what
+/// libpq calls `verify-full`. A CA file that cannot be used is logged and is a store that
+/// cannot be reached, never a reason to connect without it.
+fn tls(ca: &Path) -> WorkResult<MakeRustlsConnect> {
+    use rustls::pki_types::{CertificateDer, pem::PemObject};
+    let unusable = |why: String| {
+        eprintln!("tickets-db: the CA certificate {}: {why}", ca.display());
+        WorkError::Unavailable
+    };
+    let mut roots = rustls::RootCertStore::empty();
+    for cert in CertificateDer::pem_file_iter(ca).map_err(|e| unusable(e.to_string()))? {
+        roots
+            .add(cert.map_err(|e| unusable(e.to_string()))?)
+            .map_err(|e| unusable(e.to_string()))?;
+    }
+    if roots.is_empty() {
+        return Err(unusable("holds no certificate".into()));
+    }
+    let config = rustls::ClientConfig::builder_with_provider(Arc::new(
+        rustls::crypto::ring::default_provider(),
+    ))
+    .with_protocol_versions(&[&rustls::version::TLS13])
+    .map_err(|e| unusable(e.to_string()))?
+    .with_root_certificates(roots)
+    .with_no_client_auth();
+    Ok(MakeRustlsConnect::new(config))
+}
+
+/// A connection as `config` describes, with its schema on the search path.
+pub fn connect(config: &PgConfig) -> WorkResult<Client> {
     if !schema_ok(&config.schema) {
         return Err(WorkError::Invalid(
             "schema: lowercase letters, digits and _".into(),
@@ -189,6 +231,7 @@ fn connect(config: &PgConfig) -> WorkResult<Client> {
         "connect {}@{}:{} schema={}",
         config.user, config.host, config.port, config.schema
     ));
+    let tls = tls(&config.ca)?;
     let mut db = postgres::Config::new()
         .host(&config.host)
         .port(config.port)
@@ -197,7 +240,9 @@ fn connect(config: &PgConfig) -> WorkResult<Client> {
         .password(&config.password)
         .application_name("control-plane-tickets")
         .connect_timeout(std::time::Duration::from_secs(10))
-        .connect(NoTls)?;
+        // Require: the driver's default would fall back to plaintext when a server declines TLS.
+        .ssl_mode(SslMode::Require)
+        .connect(tls)?;
     db.query_one(
         "SELECT set_config('search_path', $1, false)",
         &[&config.schema],
@@ -1023,7 +1068,7 @@ mod tests {
             .port(1)
             .user("nobody")
             .connect_timeout(std::time::Duration::from_secs(5))
-            .connect(NoTls)
+            .connect(postgres::NoTls)
             .err()
             .unwrap();
         let line = failure_line(&error, "connect nobody@127.0.0.1:1 schema=tickets");

@@ -122,6 +122,35 @@ services:
     pids_limit: 128
     restart: unless-stopped
 
+  tls-issuer:
+    # The project's certificate authority (docs/encryption.md): runs once before every service
+    # that serves TLS and exits. It alone mounts the CA key (the qdrant-tls volume, named for
+    # where the CA began), publishes the public certificate to ca-pub, and writes one server
+    # certificate per line of tls-issuer/leaves.conf into that service's tls-<name> volume.
+    # No network. group_add holds each served group, so the service can read its key.
+    build:
+      context: ./tls-issuer
+    user: "10013:1000"
+    group_add: ["999"]
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - qdrant-tls:/ca
+      - ca-pub:/pub
+      - tls-qdrant:/leaf/qdrant
+      - tls-tickets-db:/leaf/tickets-db
+      - tls-congress-db:/leaf/congress-db
+    mem_limit: 128m
+    cpus: 1
+    pids_limit: 64
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"
+
   qdrant:
     build:
       context: ./qdrant
@@ -141,16 +170,14 @@ services:
       - qdrant-data:/qdrant/storage
       # Provide writable snapshot storage.
       - qdrant-snapshots:/qdrant/snapshots
-      # Keep generated TLS private keys in a dedicated volume.
-      - qdrant-tls:/qdrant/tls
-      # Publish only the CA certificate to verifiers.
-      - ca-pub:/certs
+      # This server's certificate and key, written by tls-issuer.
+      - tls-qdrant:/tls:ro
     environment:
       QDRANT__TELEMETRY_DISABLED: "true"
       QDRANT__STORAGE__PERFORMANCE__MAX_SEARCH_THREADS: 4
       QDRANT__SERVICE__ENABLE_TLS: "true"
-      QDRANT__TLS__CERT: /qdrant/tls/cert.pem
-      QDRANT__TLS__KEY: /qdrant/tls/key.pem
+      QDRANT__TLS__CERT: /tls/cert.pem
+      QDRANT__TLS__KEY: /tls/key.pem
       # Require an API key for database requests.
       QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?set QDRANT_API_KEY in your .env}
       QDRANT__SERVICE__JWT_RBAC: "true"
@@ -169,6 +196,9 @@ services:
       timeout: 10s
       retries: 3
       start_period: 40s
+    depends_on:
+      tls-issuer:
+        condition: service_completed_successfully
 
   docling-ingest:
     build:
@@ -687,14 +717,22 @@ services:
     volumes:
       - tickets-db-data:/var/lib/postgresql
       - ./tickets/initdb:/docker-entrypoint-initdb.d:ro
+      # The TLS start script and the client authentication file.
+      - ./postgres:/pgconf:ro
+      # This server's certificate and key, written by tls-issuer.
+      - tls-tickets-db:/tls:ro
     tmpfs:
       - /var/run/postgresql:uid=999,gid=999
+      # The key as a file this user owns (postgres/tls-start.sh).
+      - /run/pgtls:uid=999,gid=999,mode=0700
     environment:
       POSTGRES_DB: tickets
       POSTGRES_USER: tickets_owner
       POSTGRES_PASSWORD: ${TICKETS_DB_PASSWORD:-}
       TICKETS_APP_PASSWORD: ${TICKETS_APP_PASSWORD:-}
       TICKETS_BACKUP_PASSWORD: ${TICKETS_BACKUP_PASSWORD:-}
+    # Serves TLS only: postgres/tls-start.sh adds the settings to this command.
+    entrypoint: ["/bin/bash", "/pgconf/tls-start.sh"]
     command: ["postgres", "-c", "shared_buffers=256MB"]
     # Runs as postgres from the start, so the entrypoint never needs root and the container
     # keeps no capabilities.
@@ -712,6 +750,9 @@ services:
       timeout: 5s
       retries: 3
       start_period: 30s
+    depends_on:
+      tls-issuer:
+        condition: service_completed_successfully
 
   tickets-backup:
     # Nightly pg_dump of tickets-db, newest seven kept, turn bodies left out (tickets/backup.sh).
@@ -724,8 +765,12 @@ services:
     volumes:
       - ./tickets/backup.sh:/backup.sh:ro
       - tickets-db-backup:/var/lib/postgresql
+      - ca-pub:/certs:ro
     environment:
       TICKETS_BACKUP_PASSWORD: ${TICKETS_BACKUP_PASSWORD:-}
+      # libpq reads these for pg_dump, and for a pg_restore run by hand in this container.
+      PGSSLMODE: verify-full
+      PGSSLROOTCERT: /certs/ca.crt
     user: "999:999"
     mem_limit: 512m
     cap_drop:
@@ -750,13 +795,22 @@ services:
     volumes:
       - congress-db-data:/var/lib/postgresql
       - ./congress/initdb:/docker-entrypoint-initdb.d:ro
+      # The TLS start script and the client authentication file.
+      - ./postgres:/pgconf:ro
+      # This server's certificate and key, written by tls-issuer.
+      - tls-congress-db:/tls:ro
     tmpfs:
       - /var/run/postgresql:uid=999,gid=999
+      # The key as a file this user owns (postgres/tls-start.sh).
+      - /run/pgtls:uid=999,gid=999,mode=0700
     environment:
       POSTGRES_DB: congress
       POSTGRES_USER: congress_sync
       POSTGRES_PASSWORD: ${CONGRESS_DB_PASSWORD:?set CONGRESS_DB_PASSWORD in pass}
       CONGRESS_READER_PASSWORD: ${CONGRESS_READER_PASSWORD:?set CONGRESS_READER_PASSWORD in pass}
+    # Serves TLS only: postgres/tls-start.sh adds the settings to this command.
+    entrypoint: ["/bin/bash", "/pgconf/tls-start.sh"]
+    command: ["postgres"]
     # Runs as postgres from the start (the data directory is already its own), so the
     # entrypoint never needs root's chown/setuid and the container keeps no capabilities.
     user: "999:999"
@@ -773,6 +827,9 @@ services:
       timeout: 5s
       retries: 3
       start_period: 30s
+    depends_on:
+      tls-issuer:
+        condition: service_completed_successfully
 
   congress-graph:
     # The congress store's relationship graph (congress/ontology.yaml), rebuilt from
@@ -822,8 +879,12 @@ services:
     volumes:
       - ./congress/backup.sh:/backup.sh:ro
       - congress-db-backup:/var/lib/postgresql
+      - ca-pub:/certs:ro
     environment:
       CONGRESS_DB_PASSWORD: ${CONGRESS_DB_PASSWORD:?}
+      # libpq reads these for pg_dump, and for a pg_restore run by hand in this container.
+      PGSSLMODE: verify-full
+      PGSSLROOTCERT: /certs/ca.crt
     user: "999:999"
     mem_limit: 512m
     cap_drop:
@@ -847,12 +908,14 @@ services:
       strands-network:
       congress-net:
     environment:
-      CONGRESS_DB_URL: postgresql://congress_sync:${CONGRESS_DB_PASSWORD:?}@congress-db/congress
+      CONGRESS_DB_URL: postgresql://congress_sync:${CONGRESS_DB_PASSWORD:?}@congress-db/congress?sslmode=verify-full&sslrootcert=/certs/ca.crt
       CONGRESS_GRAPH_URL: bolt://congress-graph:7687
       CONGRESS_GRAPH_PASSWORD: ${CONGRESS_GRAPH_PASSWORD:?}
     volumes:
       # Sources fetched by hand (hosts that refuse automated downloads); git-ignored.
       - ./congress/data:/data:ro
+      # The project CA, to verify congress-db.
+      - ca-pub:/certs:ro
     read_only: true
     tmpfs:
       - /tmp
@@ -1046,6 +1109,8 @@ services:
     volumes:
       # Mount the live roster read-only.
       - roster:/roster:ro
+      # The project CA, to verify congress-db.
+      - ca-pub:/certs:ro
       # Persist feed polling state.
       - feed-data:/data/feeds
       # report_publish writes bundles here; nginx serves the volume at /artifacts.
@@ -1508,9 +1573,13 @@ volumes:
   session-state:
   # The rendered roster: written by the control-plane identity module.
   roster:
-  # Separate private TLS material from the public CA certificate.
+  # The CA key (tls-issuer only; the name predates the issuer) and the public certificate.
   qdrant-tls:
   ca-pub:
+  # One server certificate and key each, written by tls-issuer and read by the named service.
+  tls-qdrant:
+  tls-tickets-db:
+  tls-congress-db:
   qdrant-data:
     driver: local
   qdrant-snapshots:

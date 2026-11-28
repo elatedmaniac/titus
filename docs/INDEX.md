@@ -34,6 +34,7 @@ Set a doc's kind with `<!-- kind: runbook -->` near its top.
 | [Claim-checker evaluation](claims-eval.md) `docs/claims-eval.md` | Data in `discord-bot/evals/claims/` for `discord-bot/evals/eval_claims.py`, which measures `app/reasoning.py` on cases it was not fitted to. |
 | [Data sources: declarative specs and adapter classes](data-sources.md) `docs/data-sources.md` | Structured public databases come before web search for any number or series. |
 | [Approved dataset imports](dataset-imports.md) `docs/dataset-imports.md` | Imports move staged session artifacts into an owned database, graph or collection through an immutable plan, a digest-bound approval and a checkpointed durable operation. |
+| [Encryption: in transit and at rest](encryption.md) `docs/encryption.md` | What is encrypted, by what mechanism, where to read the live state, and what is not covered. |
 | [File vault: uploads up to 15 GB for analysis](file-vault.md) `docs/file-vault.md` | Added 2026-11-11 as step 4 of `docs/ticket-workspace.md`. |
 | [Goals: long-running work planned in Discord](goals.md) `docs/goals.md` | A goal is a ticket with a milestone plan the agent works through across many messages. |
 | [Linting and static analysis](linting.md) `docs/linting.md` | One gate, `bash scripts/lint.sh`, runs every static check in this repo. |

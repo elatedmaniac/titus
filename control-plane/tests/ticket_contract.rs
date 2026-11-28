@@ -27,7 +27,7 @@ use titus_control_plane::ticket::{
     anchor::{Anchor, Anchors, anchor_now},
     backend::Backend,
     goal::Command,
-    pg::{Pg, PgConfig, Refused, migrate},
+    pg::{Pg, PgConfig, Refused, connect, migrate},
     pg_import,
     shadow::{self, Follower},
     sqlite::Sqlite,
@@ -613,13 +613,16 @@ fn env(name: &str) -> String {
         .unwrap_or_else(|_| panic!("{name} is not set; see scripts/ticket-contract.sh"))
 }
 
-fn config(user: &str, password: &str, schema: &str) -> PgConfig {
+/// `variable` names the environment variable that holds `user`'s password for the scratch
+/// server (a throwaway one, made by scripts/ticket-contract.sh).
+fn config(user: &str, variable: &str, schema: &str) -> PgConfig {
     PgConfig {
         host: env("TICKETS_TEST_HOST"),
         port: env("TICKETS_TEST_PORT").parse().unwrap(),
         user: user.into(),
-        password: env(password),
+        password: env(variable),
         schema: schema.into(),
+        ca: env("TICKETS_TEST_CA").into(),
     }
 }
 
@@ -653,18 +656,8 @@ impl Schema {
         WorkStore::over(self.open()).with_clock(clock())
     }
     /// A plain connection as `user`, with this schema on the search path.
-    fn sql(&self, user: &str, password: &str) -> postgres::Client {
-        let mut db = postgres::Config::new()
-            .host(&env("TICKETS_TEST_HOST"))
-            .port(env("TICKETS_TEST_PORT").parse().unwrap())
-            .dbname("tickets")
-            .user(user)
-            .password(env(password))
-            .connect(postgres::NoTls)
-            .unwrap();
-        db.batch_execute(&format!("SET search_path = {}", self.name))
-            .unwrap();
-        db
+    fn sql(&self, user: &str, variable: &str) -> postgres::Client {
+        connect(&config(user, variable, &self.name)).unwrap()
     }
     fn owner(&self) -> postgres::Client {
         self.sql("tickets_owner", "TICKETS_TEST_OWNER_PASSWORD")
@@ -680,6 +673,71 @@ impl Drop for Schema {
             .owner()
             .batch_execute(&format!("DROP SCHEMA {} CASCADE", self.name));
     }
+}
+
+// The connection itself (docs/encryption.md). The scratch server is started as tickets-db is
+// (scripts/scratch-postgres.sh), so these hold for the server the stack runs.
+
+#[test]
+#[ignore = "needs a PostgreSQL server: bash scripts/ticket-contract.sh"]
+fn the_connection_is_tls_13_and_the_server_is_verified() {
+    let schema = Schema::new();
+    let row = schema
+        .app()
+        .query_one(
+            "SELECT ssl, version FROM pg_stat_ssl WHERE pid = pg_backend_pid()",
+            &[],
+        )
+        .unwrap();
+    assert!(row.get::<_, bool>(0));
+    assert_eq!(row.get::<_, String>(1), "TLSv1.3");
+}
+
+#[test]
+#[ignore = "needs a PostgreSQL server: bash scripts/ticket-contract.sh"]
+fn the_server_refuses_a_connection_without_tls() {
+    let error = postgres::Config::new()
+        .host(&env("TICKETS_TEST_HOST"))
+        .port(env("TICKETS_TEST_PORT").parse().unwrap())
+        .dbname("tickets")
+        .user("tickets_app")
+        .password(env("TICKETS_TEST_APP_PASSWORD"))
+        .ssl_mode(postgres::config::SslMode::Disable)
+        .connect(postgres::NoTls)
+        .err()
+        .unwrap();
+    let refusal = error.as_db_error().expect("the server's own refusal");
+    assert_eq!(refusal.code().code(), "28000", "{refusal}");
+    assert!(refusal.message().contains("no encryption"), "{refusal}");
+}
+
+#[test]
+#[ignore = "needs a PostgreSQL server: bash scripts/ticket-contract.sh"]
+fn a_server_another_ca_signed_is_refused() {
+    let mut other = config("tickets_app", "TICKETS_TEST_APP_PASSWORD", "tickets");
+    other.ca = env("TICKETS_TEST_OTHER_CA").into();
+    assert!(matches!(connect(&other), Err(WorkError::Unavailable)));
+    // A CA file that is missing or empty is never a reason to connect without one.
+    let dir = Dir::new();
+    other.ca = dir.0.join("absent.crt");
+    assert!(matches!(connect(&other), Err(WorkError::Unavailable)));
+    std::fs::write(dir.0.join("empty.crt"), "").unwrap();
+    other.ca = dir.0.join("empty.crt");
+    assert!(matches!(connect(&other), Err(WorkError::Unavailable)));
+    // The control: the same settings with the right CA connect.
+    other.ca = env("TICKETS_TEST_CA").into();
+    assert!(connect(&other).is_ok());
+}
+
+#[test]
+#[ignore = "needs a PostgreSQL server: bash scripts/ticket-contract.sh"]
+fn a_server_dialled_by_a_name_its_certificate_lacks_is_refused() {
+    // TICKETS_TEST_UNNAMED_HOST reaches the same server by a name its certificate does not
+    // carry; TICKETS_TEST_HOST is one it does.
+    let mut unnamed = config("tickets_app", "TICKETS_TEST_APP_PASSWORD", "tickets");
+    assert!(connect(&unnamed).is_ok());
+    unnamed.host = env("TICKETS_TEST_UNNAMED_HOST");
+    assert!(matches!(connect(&unnamed), Err(WorkError::Unavailable)));
 }
 
 fn count(db: &mut postgres::Client, sql: &str) -> i64 {
