@@ -21,7 +21,7 @@ refused) is exercised against servers started the same way: PostgreSQL by
 scripts/ticket-contract.sh, Neo4j by `bash scripts/test.sh congress`
 (congress/sync/tests/test_graph_tls.py). For llama-cpp, the healthcheck and the gateway
 are each exercised against real TLS servers by unit tests their image builds run (the
-launcher's, and `backend_tls` in authn-rust/src/inference.rs), and the server itself and
+launcher's, and `backend_tls` in broker-authn/src/inference.rs), and the server itself and
 Prometheus by scripts/llama-tls-check.sh.
 
 Explicit invocation; the compose file is parsed by the Conftest image, as the container
@@ -86,14 +86,14 @@ BOLT_SERVER = {
 HEALTHCHECK = ["CMD", "bash", "/neo4jconf/healthcheck.sh"]
 
 # The inference server and everything that shares its network. "gateway": the broker's
-# inference gateway (authn-rust/src/inference.rs), the only place the server's API key is
+# inference gateway (broker-authn/src/inference.rs), the only place the server's API key is
 # sent with a completion. "prometheus": the scrape job named by the second element.
 INFERENCE = "llama-cpp"
 INFERENCE_CLIENTS = {
     "data-broker": ("gateway",),
     "prometheus": ("prometheus", "llama-cpp"),
 }
-GATEWAY = "security/capability-broker-poc/authn-rust/src/inference.rs"
+GATEWAY = "broker-authn/src/inference.rs"
 LAUNCHER = "llama-cpp/launch/src/main.rs"
 
 
@@ -677,8 +677,7 @@ class InferenceClients(unittest.TestCase):
         # The control plane's image build runs the tests that try each refusal.
         dockerfile = (ROOT / "control-plane/Dockerfile").read_text()
         self.assertIn(
-            "cargo test --manifest-path ../security/capability-broker-poc/authn-rust/Cargo.toml"
-            " --offline --locked",
+            "cargo test --manifest-path ../broker-authn/Cargo.toml --offline --locked",
             dockerfile,
         )
 

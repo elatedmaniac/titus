@@ -58,7 +58,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | docker-read-api | 1 | 3 | 0 |
 | browser-egress | 1 | 8 | 0 |
 | llama-cpp launcher | 1 | 6 | 0 |
-| capability-broker POC | 3 | 12 | 0 |
+| broker-authn | 3 | 12 | 0 |
 | joern | 7 | 99 | 5 |
 | Semgrep project rules | 1 | 1 | 0 |
 | host (cross-service) | 9 | 56 + 4 suites | 1 |
@@ -473,15 +473,15 @@ Run: `cargo test` in its image build.
 |---|---|---|---|
 | `llama-cpp/launch/src/main.rs` | Unit (Rust) | 6 | The inference container's only program besides llama-server. `run`: refuse to start without an API key, build llama-server's arguments from the LLAMA_* environment (the same contract the old shell entrypoint had) and exec it. `health`: GET /health on the local server over TLS and exit 0 on HTTP 200.… |
 
-### capability-broker POC
+### broker-authn
 
 Run: `cargo test` in the control plane's image build (`control-plane/Dockerfile`).
 
 | File | Type | Tests | Covers |
 |---|---|---|---|
-| `security/capability-broker-poc/authn-rust/src/adapters.rs` | Unit (Rust) | 1 |  |
-| `security/capability-broker-poc/authn-rust/src/inference.rs` | Unit (Rust) | 8 | Fixed-destination streaming inference with online identity authorization. |
-| `security/capability-broker-poc/authn-rust/src/workload.rs` | Unit (Rust) | 3 | Short-lived workload credentials (docs/workload-credentials.md). A workload token is an audience-bound EdDSA JWT minted by the control plane's identity issuer for one enrolled client. It replaces the static shared secrets services used to present in `X-Service-Token` or `Authorization: Bearer`. Duri… |
+| `broker-authn/src/adapters.rs` | Unit (Rust) | 1 |  |
+| `broker-authn/src/inference.rs` | Unit (Rust) | 8 | Fixed-destination streaming inference with online identity authorization. |
+| `broker-authn/src/workload.rs` | Unit (Rust) | 3 | Short-lived workload credentials (docs/workload-credentials.md). A workload token is an audience-bound EdDSA JWT minted by the control plane's identity issuer for one enrolled client. It replaces the static shared secrets services used to present in `X-Service-Token` or `Authorization: Bearer`. Duri… |
 
 ### joern
 

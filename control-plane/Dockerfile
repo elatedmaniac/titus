@@ -3,8 +3,8 @@ RUN rustup component add clippy rustfmt
 WORKDIR /build
 COPY sandbox-broker/Cargo.toml sandbox-broker/Cargo.lock ./sandbox-broker/
 COPY sandbox-broker/src ./sandbox-broker/src
-COPY security/capability-broker-poc/authn-rust/Cargo.toml security/capability-broker-poc/authn-rust/Cargo.lock ./security/capability-broker-poc/authn-rust/
-COPY security/capability-broker-poc/authn-rust/src ./security/capability-broker-poc/authn-rust/src
+COPY broker-authn/Cargo.toml broker-authn/Cargo.lock ./broker-authn/
+COPY broker-authn/src ./broker-authn/src
 COPY control-plane/Cargo.toml control-plane/Cargo.lock control-plane/clippy.toml ./control-plane/
 COPY control-plane/policies ./control-plane/policies
 COPY control-plane/tools ./control-plane/tools
@@ -15,12 +15,12 @@ WORKDIR /build/control-plane
 RUN cargo fmt --check && cargo clippy --all-targets --all-features --locked -- -D warnings \
     && cargo test --all-features --no-run --locked && cargo build --release --locked \
     && cargo test --manifest-path ../sandbox-broker/Cargo.toml --no-run --locked \
-    && cargo test --manifest-path ../security/capability-broker-poc/authn-rust/Cargo.toml --no-run --locked
-# authn-rust is the broker this binary serves; its tests include the inference gateway's
+    && cargo test --manifest-path ../broker-authn/Cargo.toml --no-run --locked
+# broker-authn is the broker this binary serves; its tests include the inference gateway's
 # TLS client against `openssl s_server` (in this stage's base image), on loopback.
 RUN --network=none cargo test --all-features --offline --locked \
     && cargo test --manifest-path ../sandbox-broker/Cargo.toml --offline --locked \
-    && cargo test --manifest-path ../security/capability-broker-poc/authn-rust/Cargo.toml --offline --locked
+    && cargo test --manifest-path ../broker-authn/Cargo.toml --offline --locked
 USER 10001:968
 
 # Runtime: no interpreter, only the system SQLite the binary links against.

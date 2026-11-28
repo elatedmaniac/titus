@@ -53,7 +53,7 @@ updates:
       - /nginx/ws-guard
       - /sandbox-broker
       - /security/browser-egress
-      - /security/capability-broker-poc/authn-rust
+      - /broker-authn
       - /security/docker-read-api
     schedule:
       interval: weekly

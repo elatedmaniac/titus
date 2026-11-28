@@ -244,7 +244,7 @@ is a third client:
 
 | client | how it verifies | what refuses a weaker setting |
 |---|---|---|
-| the control plane's inference gateway (`security/capability-broker-poc/authn-rust/src/inference.rs`), which sends the API key with each completion | a client used for this server alone: HTTPS only, TLS 1.3, trusting the project CA (`/certs/ca.crt`) and not the public authorities the binary ships with; the address is a constant | the client refuses an `http://` URL before it connects, and the broker does not start without the CA file |
+| the control plane's inference gateway (`broker-authn/src/inference.rs`), which sends the API key with each completion | a client used for this server alone: HTTPS only, TLS 1.3, trusting the project CA (`/certs/ca.crt`) and not the public authorities the binary ships with; the address is a constant | the client refuses an `http://` URL before it connects, and the broker does not start without the CA file |
 | Prometheus (`monitoring/prometheus/prometheus.yml`, job `llama-cpp`), which sends the API key with each scrape | `scheme: https`, `tls_config` with the project CA and `min_version: TLS13`; the name verified is the target's | there is no plaintext listener to scrape |
 | the container healthcheck (`/launch health`) | a TLS 1.3 request for `/health` on loopback that must verify under the project CA for the name `llama-cpp`; it sends no key | a server with an expired or foreign certificate is unhealthy |
 

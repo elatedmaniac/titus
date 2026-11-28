@@ -34,7 +34,7 @@ def audit(root=ROOT, store=None):
         "data-broker",
         "control-plane/src",
         "sandbox-broker/src",
-        "security/capability-broker-poc/authn-rust/src",
+        "broker-authn/src",
     ]:
         for path in (root / area).rglob("*"):
             if (

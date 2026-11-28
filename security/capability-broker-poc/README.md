@@ -6,6 +6,10 @@ This experiment consolidates graph access and owned-artifact reads behind one
 request pipeline. It is a local experiment, not a production endpoint or a
 replacement for the sandbox controller, identity service, or browser egress proxy.
 
+The Rust crate it produced is no longer here. The control plane compiles it in and serves
+it, so it lives at [`broker-authn/`](../../broker-authn) as production code; what remains in
+this folder is the experiment's harness.
+
 Run from the repository root:
 
 ```bash
