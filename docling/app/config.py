@@ -58,7 +58,7 @@ class Settings(BaseSettings):
     # Semantic ticket index: tails the control plane's ticket event feed with this
     # service's own workload token and embeds text-bearing events into work_collection.
     ticket_index_enabled: bool = False
-    ticket_feed_url: str = "http://data-broker:8113"
+    ticket_feed_url: str = "https://data-broker:8113"
     # Events fetched per page; one page is embedded and upserted as one batch.
     ticket_index_batch: int = Field(default=32, ge=1, le=500)
     # Idle poll interval; errors back off from here up to ticket_index_max_backoff.

@@ -6,7 +6,7 @@ import logging
 import secrets
 
 import httpx
-from beepboop_security import workload
+from beepboop_security import project_tls, workload
 from beepboop_security.keyring import KeyRing
 
 from .config import settings
@@ -72,7 +72,7 @@ async def credential(scope):
 
 
 async def model_credential():
-    if settings.model_base_url.rstrip("/") != "http://data-broker:8113/v1":
+    if settings.model_base_url.rstrip("/") != "https://data-broker:8113/v1":
         raise ValueError("Inference model must use the private broker")
     return await credential("model.invoke")
 
@@ -81,7 +81,7 @@ async def attach(request):
     if (
         request.url.host != "data-broker"
         or request.url.port != 8113
-        or request.url.scheme != "http"
+        or request.url.scheme != "https"
     ):
         raise ValueError("Inference credentials cannot leave the private broker")
     scope = (
@@ -102,6 +102,7 @@ def client():
         trust_env=False,
         follow_redirects=False,
         timeout=settings.request_timeout or None,
+        verify=project_tls.verify(settings.model_base_url),
     )
 
 

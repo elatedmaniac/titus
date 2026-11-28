@@ -55,10 +55,13 @@ def main() -> int:
 
             r = asyncio.run(probe())
         else:
+            from beepboop_security import project_tls
+
             r = httpx.get(
                 f"{settings.model_base_url.rstrip('/')}/models",
                 headers={"Authorization": f"Bearer {settings.model_api_key}"},
                 timeout=10,
+                verify=project_tls.verify(settings.model_base_url),
             )
         ids = [m.get("id") for m in r.json().get("data", [])] if r.status_code == 200 else []
         if settings.model in ids:

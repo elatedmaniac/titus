@@ -5,6 +5,7 @@ import time
 import uuid
 
 import httpx
+from beepboop_security import project_tls
 
 from . import tool_catalog
 from .config import settings
@@ -53,7 +54,12 @@ async def request(method, path, operation, *, resource_id=None, body=None, key=N
         headers["If-Match"] = f'"{revision}"'
     async with (
         asyncio.timeout(20),
-        httpx.AsyncClient(timeout=20, trust_env=False, follow_redirects=False) as client,
+        httpx.AsyncClient(
+            timeout=20,
+            trust_env=False,
+            follow_redirects=False,
+            verify=project_tls.verify(settings.graph_provisioner_url),
+        ) as client,
     ):
         for attempt in range(8):
             async with client.stream(

@@ -4,6 +4,7 @@ import json
 import uuid
 
 import httpx
+from beepboop_security import project_tls
 from .config import settings
 from . import resources
 from .context import current
@@ -62,6 +63,7 @@ async def call(method, path, body=None):
                 trust_env=False,
                 follow_redirects=False,
                 event_hooks={"request": [grant]},
+                verify=project_tls.verify(settings.graph_provisioner_url),
             ) as client,
             client.stream(
                 method, settings.graph_provisioner_url.rstrip("/") + path, json=body

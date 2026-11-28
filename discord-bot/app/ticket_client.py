@@ -30,6 +30,7 @@ import uuid
 from typing import Any
 
 import httpx
+from beepboop_security import project_tls
 
 from . import tool_catalog
 from .config import settings
@@ -123,6 +124,7 @@ async def _control_plane(
         trust_env=False,
         follow_redirects=False,
         transport=_transport,
+        verify=project_tls.verify(settings.graph_provisioner_url),
     ) as client:
         # control_path above accepts only /work... and returns /v1/tickets...; the base_url is the
         # control plane from settings.

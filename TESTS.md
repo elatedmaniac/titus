@@ -48,7 +48,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | docling-ingest, qdrant | 2 | 0 + 2 suites | 0 |
 | ds-kernel | 9 | 28 + 3 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
-| shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 54 | 0 |
+| shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 57 | 0 |
 | data-broker (control plane) | 47 | 254 | 16 |
 | data-broker (control plane), live | 17 | 0 + 17 suites | 0 |
 | congress-sync | 8 | 39 | 5 |
@@ -61,7 +61,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | broker-authn | 4 | 12 | 0 |
 | joern | 7 | 99 | 5 |
 | Semgrep project rules | 1 | 1 | 0 |
-| host (cross-service) | 9 | 64 + 4 suites | 1 |
+| host (cross-service) | 9 | 71 + 4 suites | 1 |
 | research-graph (host) | 1 | 13 | 0 |
 | host scripts | 2 | 7 | 0 |
 | docker-exporter | 1 | 10 | 0 |
@@ -326,7 +326,7 @@ Run: copied into each image as /app/security_contract_tests.
 | `shared/security/tests/test_admission.py` | Unit | 4 |  |
 | `shared/security/tests/test_delegation.py` | Unit | 5 |  |
 | `shared/security/tests/test_principals.py` | Unit | 6 | The shared roster parser (beepboop_security.principals), against a hand-written expectation. |
-| `shared/security/tests/test_project_tls.py` | Unit | 6 | `project_tls.context` against real TLS servers on loopback, with certificates made here. |
+| `shared/security/tests/test_project_tls.py` | Unit | 9 | `project_tls.context` against real TLS servers on loopback, with certificates made here. |
 | `shared/security/tests/test_revocations.py` | Unit | 5 |  |
 | `shared/security/tests/test_rotation.py` | Unit | 1 |  |
 | `shared/security/tests/test_task_http.py` | Unit | 9 |  |
@@ -522,7 +522,7 @@ Run: `scripts/test.sh cross` (contracts, alerting, container policy, env loading
 | `tests/cross/offshore_download_test.py` | Cross-service | 5 | offshore-leaks/crossmatch.py downloads a file whose URL comes out of GLEIF's API response: only https on GLEIF's domain is fetched, a redirect elsewhere is refused before the body is kept, and a body over the limit is dropped. No network: `urlopen` is replaced. |
 | `tests/cross/rust_boundaries_test.py` | Cross-service | suite | Check broker and egress contracts using disposable containers and synthetic Docker inputs. |
 | `tests/cross/secret_patterns_test.py` | Cross-service | 2 | The secret scan finds each credential shape this project handles, wherever it appears. |
-| `tests/cross/tls_test.py` | Cross-service | 38 | TLS between containers (docs/encryption.md), held as properties of the source. |
+| `tests/cross/tls_test.py` | Cross-service | 45 | TLS between containers (docs/encryption.md), held as properties of the source. |
 
 ### research-graph (host)
 

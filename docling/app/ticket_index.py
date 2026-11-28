@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+from beepboop_security import project_tls
 from qdrant_client.models import (
     FieldCondition,
     Filter,
@@ -189,6 +190,7 @@ class FeedClient:
             trust_env=False,
             follow_redirects=False,
             transport=self.transport,
+            verify=project_tls.verify(self.base_url),
         ) as client:
             response = client.get(
                 "/v1/tickets/feed",

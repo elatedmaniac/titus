@@ -73,11 +73,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Ok(());
     }
     if std::env::args().nth(1).as_deref() == Some("healthcheck") {
-        reqwest::Client::builder()
-            .no_proxy()
-            .timeout(std::time::Duration::from_secs(5))
+        // The broker and the data-science API answer over TLS only (docs/encryption.md);
+        // the certificate names this loopback address.
+        let verified = || {
+            broker_authn::tls::client(std::path::Path::new(broker_authn::tls::CA))
+                .map(|builder| builder.timeout(std::time::Duration::from_secs(5)))
+        };
+        verified()?
             .build()?
-            .get("http://127.0.0.1:8113/graphs-readyz")
+            .get("https://127.0.0.1:8113/graphs-readyz")
             .send()
             .await?
             .error_for_status()?;
@@ -92,11 +96,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .error_for_status()?;
         }
         if std::env::var("CONTROL_NATIVE_DS").as_deref() == Ok("true") {
-            reqwest::Client::builder()
-                .no_proxy()
-                .timeout(std::time::Duration::from_secs(5))
+            verified()?
                 .build()?
-                .get("http://127.0.0.1:8100/healthz")
+                .get("https://127.0.0.1:8100/healthz")
                 .send()
                 .await?
                 .error_for_status()?;
@@ -205,7 +207,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             titus_control_plane::session_supervisor::Supervisor::open_with(sandbox.clone())
                 .map_err(|_| "native DS initialization failed")?;
         let router = titus_control_plane::session_supervisor::router(supervisor.clone());
-        let listener = tokio::net::TcpListener::bind("0.0.0.0:8100").await?;
+        let listener = titus_control_plane::tls::Listener::bind("0.0.0.0:8100", tls()?).await?;
         servers.spawn(supervisor.run_reaper(rx.clone()));
         let rx = rx.clone();
         servers.spawn(async move {
@@ -215,7 +217,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .map_err(|_| "DS transport failed")
         });
     }
-    let listener = tokio::net::TcpListener::bind("0.0.0.0:8113").await?;
+    let listener = titus_control_plane::tls::Listener::bind("0.0.0.0:8113", tls()?).await?;
     servers.spawn(async move {
         axum::serve(listener, app)
             .with_graceful_shutdown(stopping(rx))

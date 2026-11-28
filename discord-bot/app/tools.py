@@ -29,6 +29,7 @@ from collections.abc import Callable, Iterator, Sequence
 from urllib.parse import urlparse
 
 import httpx
+from beepboop_security import project_tls
 import serpapi
 
 from . import (
@@ -128,6 +129,7 @@ _docling = httpx.AsyncClient(
 _ds = httpx.AsyncClient(
     base_url=settings.ds_kernel_url or "http://ds-kernel:8100",
     timeout=300.0,
+    verify=project_tls.verify(settings.ds_kernel_url),
     event_hooks={"request": [_acting_user(DS_KERNEL_AUDIENCE)]},
 )
 _tavily = httpx.AsyncClient(base_url="https://api.tavily.com", timeout=60.0)

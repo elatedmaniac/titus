@@ -9,6 +9,7 @@ from datetime import datetime
 from typing import Any
 
 import httpx
+from beepboop_security import project_tls
 from aiohttp import web
 
 from .config import settings
@@ -27,9 +28,11 @@ def _fmt(name: str, kind: str, help_: str, samples: list[str]) -> list[str]:
 async def _ds_kernel_sessions(client: httpx.AsyncClient) -> dict[str, Any] | None:
     """Ask ds-kernel for its sessions."""
     try:
-        r = await client.get(
-            f"{settings.ds_kernel_url or 'http://ds-kernel:8100'}/healthz", timeout=5
-        )
+        # Not the shared client: this server is verified against the project CA alone.
+        async with httpx.AsyncClient(
+            timeout=5, trust_env=False, verify=project_tls.verify(settings.ds_kernel_url)
+        ) as ds:
+            r = await ds.get(f"{settings.ds_kernel_url or 'http://ds-kernel:8100'}/healthz")
         r.raise_for_status()
         return r.json()
     except Exception:  # noqa: BLE001

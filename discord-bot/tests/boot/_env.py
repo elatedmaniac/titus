@@ -63,5 +63,5 @@ OVERLAY = {
     "DISCORD_BROWSER_MCP_URL": "http://playwright-mcp:8931/mcp",
     "DISCORD_FEED_DB_PATH": "/tmp/selftest-discord/{suite}/feeds.db",
     "DISCORD_GRAPH_PROVISIONER_URL": "http://rag-provisioner:8120",
-    "DISCORD_GRAPH_BROKER_URL": "http://data-broker:8113",
+    "DISCORD_GRAPH_BROKER_URL": "https://data-broker:8113",
 }
