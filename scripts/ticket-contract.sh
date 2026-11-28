@@ -31,6 +31,8 @@ scratch_postgres_start "$name" tickets-db tickets-db,127.0.0.1 -p 127.0.0.1::543
   -v "$PWD/tickets/initdb:/docker-entrypoint-initdb.d:ro"
 port=$(docker port "$name" 5432/tcp | head -1 | sed 's/.*://')
 # A CA that signed nothing here: the suite must refuse the server under it.
+# Its key goes to /dev/null: nothing is ever signed with it, so there is no key to protect.
+# nosemgrep: trailofbits.generic.openssl-insecure-flags.openssl-insecure-flags
 openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=another CA" \
   -addext "basicConstraints=critical,CA:TRUE" -addext "keyUsage=critical,keyCertSign" \
   -keyout /dev/null -out "$SCRATCH_DIR/other-ca.crt" 2>/dev/null
