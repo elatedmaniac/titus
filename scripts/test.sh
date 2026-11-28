@@ -176,21 +176,24 @@ artifacts() {
   docker exec nginx /usr/local/bin/nginx-runtime healthcheck
 }
 
-# congress-sync's loader tests against a throwaway Postgres on a private, internal bridge.
+# congress-sync's loader tests against a throwaway Postgres on a private, internal bridge,
+# started the way congress-db is (scripts/scratch-postgres.sh): TLS only, and the tests
+# connect as the service does, verifying the server against the CA.
 # A skipped test fails this target: here the database is present, so nothing may skip.
 congress_db() {
-  local net="congress-test-$$" db="congress-test-db-$$" pg i
-  pg=$(sed -n 's/^ *image: \(postgres:[^ ]*\)$/\1/p' docker-compose.yml | head -1)
+  local net="congress-test-$$" db="congress-test-db-$$"
   docker compose build congress-sync >/dev/null 2>&1 || { echo "  congress-sync build FAILED"; return 1; }
   docker network create --internal "$net" >/dev/null || return 1
-  docker run -d --rm --name "$db" --network "$net" -e POSTGRES_PASSWORD=test -e POSTGRES_DB=congress "$pg" >/dev/null \
-    || { docker network rm "$net" >/dev/null; return 1; }
-  for i in $(seq 60); do docker exec "$db" pg_isready -U postgres -d congress >/dev/null 2>&1 && break; sleep 1; done
-  run congress docker run --rm --network "$net" -w /app \
-      -e CONGRESS_TEST_DB_URL="postgresql://postgres:test@$db:5432/congress" \
+  # shellcheck source=scripts/scratch-postgres.sh
+  source "$HERE/scripts/scratch-postgres.sh"
+  scratch_postgres_start "$db" congress-db congress-db --network "$net" --network-alias congress-db \
+      -e POSTGRES_PASSWORD=test -e POSTGRES_DB=congress \
+    || { scratch_postgres_stop "$db"; docker network rm "$net" >/dev/null; return 1; }
+  run congress docker run --rm --network "$net" -w /app -v "$db-pub:/certs:ro" \
+      -e CONGRESS_TEST_DB_URL="postgresql://postgres:test@congress-db:5432/congress?sslmode=verify-full&sslrootcert=/certs/ca.crt" \
       -e UNITTEST_FAIL_ON_SKIP=1 -v "$HERE/scripts/unittest-summary.py:/tmp/unittest-summary.py:ro" \
       --entrypoint python strands-agents-congress-sync /tmp/unittest-summary.py tests . "test_*.py"
-  docker rm -f "$db" >/dev/null 2>&1; docker network rm "$net" >/dev/null 2>&1
+  scratch_postgres_stop "$db"; docker network rm "$net" >/dev/null 2>&1
 }
 
 # Control-plane checks that need the running stack; until now only run by hand.
@@ -213,6 +216,7 @@ case "${1:-all}" in
              run alerting python3 scripts/unittest-summary.py tests/cross - alerting_test.py
              run container-pol python3 scripts/unittest-summary.py tests/cross - container_policy_test.py
              run secret-patterns python3 scripts/unittest-summary.py tests/cross - secret_patterns_test.py
+             run tls python3 scripts/unittest-summary.py tests/cross - tls_test.py
              run env-loading python3 tests/cross/env_loading_test.py
              run offshore-dl python3 scripts/unittest-summary.py tests/cross - offshore_download_test.py
              run tests-index python3 scripts/tests-index.py --check

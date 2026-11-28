@@ -160,7 +160,7 @@ def main() -> int:
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)-7s %(name)s | %(message)s"
     )
-    url = os.environ["CONGRESS_DB_URL"]
+    url = db.verified(os.environ["CONGRESS_DB_URL"])
     server = http.server.ThreadingHTTPServer(
         ("0.0.0.0", int(os.environ.get("PORT", "8120"))),  # noqa: S104 - inside the container
         Handler,

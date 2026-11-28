@@ -45,7 +45,9 @@ a gate, with rollback at every step. Each phase is one PR.
   `user: "999:999"`, `cap_drop: ALL`, `no-new-privileges`, `mem_limit: 1g`, volume
   `tickets-db-data`, `shared_buffers=256MB`. New network `tickets-net` (`internal: true`), joined
   only by `data-broker` and `tickets-backup`. Not `congress-db`: the control plane cannot reach
-  `congress-net`, and the two stores have different owners and retention.
+  `congress-net`, and the two stores have different owners and retention. The server answers
+  TCP only over TLS and each client verifies it against the project CA
+  ([encryption.md](encryption.md)).
 - **Backup `tickets-backup`**: the `congress/backup.sh` pattern (nightly `pg_dump -Fc`, keep 7).
   Turn bodies are erasable, so the dump excludes `turns` data (`--exclude-table-data`), or an
   erased turn survives seven nights in backups.

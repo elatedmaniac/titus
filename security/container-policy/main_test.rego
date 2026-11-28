@@ -58,6 +58,23 @@ test_roster_write if {
 test_private_keys if {
  m := {"type":"volume","source":"qdrant-tls","target":"/keys","read_only":true,"propagation":"","escapes_repository":false}
  blocked(object.union(safe_service,{"mounts":[m]}))
+ blocked(object.union(safe_service,{"id":"docker-compose.yml:qdrant","mounts":[m]}))
+ count(violations(fixture(object.union(safe_service,{"id":"docker-compose.yml:tls-issuer","mounts":[object.union(m,{"read_only":false})]})))) == 0
+}
+# A server's certificate volume: written by the issuer, read by the service it is named for.
+test_leaf_volumes if {
+ m := {"type":"volume","source":"tls-tickets-db","target":"/tls","read_only":true,"propagation":"","escapes_repository":false}
+ count(violations(fixture(object.union(safe_service,{"id":"docker-compose.yml:tickets-db","mounts":[m]})))) == 0
+ count(violations(fixture(object.union(safe_service,{"id":"docker-compose.yml:tls-issuer","mounts":[object.union(m,{"read_only":false})]})))) == 0
+ blocked(object.union(safe_service,{"id":"docker-compose.yml:tickets-db","mounts":[object.union(m,{"read_only":false})]}))
+ blocked(object.union(safe_service,{"id":"docker-compose.yml:tickets-backup","mounts":[m]}))
+ blocked(object.union(safe_service,{"id":"docker-compose.yml:congress-db","mounts":[m]}))
+}
+test_published_ca_has_one_writer if {
+ m := {"type":"volume","source":"ca-pub","target":"/certs","read_only":true,"propagation":"","escapes_repository":false}
+ count(violations(fixture(object.union(safe_service,{"mounts":[m]})))) == 0
+ blocked(object.union(safe_service,{"mounts":[object.union(m,{"read_only":false})]}))
+ count(violations(fixture(object.union(safe_service,{"id":"docker-compose.yml:tls-issuer","mounts":[object.union(m,{"read_only":false})]})))) == 0
 }
 test_propagation if {
  m := {"type":"bind","source":"./config","target":"/config","read_only":true,"propagation":"rshared","escapes_repository":false}

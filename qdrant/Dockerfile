@@ -7,11 +7,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf 
 # Expose REST and optional gRPC ports.
 EXPOSE 6333 6334
 
-# Prepare private TLS and public CA directories.
-RUN mkdir -p /qdrant/tls /certs && chown 10013:1000 /qdrant/tls /certs && chmod 750 /qdrant/tls
-
-COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-RUN chmod 0755 /usr/local/bin/docker-entrypoint.sh
+# The server certificate and key come from tls-issuer, in a volume mounted read-only at /tls
+# (docker-compose.yml); this image creates no TLS material.
 
 # Probe local server availability.
 # Loopback liveness probe of a server whose certificate names the service, not localhost;
@@ -19,13 +16,5 @@ RUN chmod 0755 /usr/local/bin/docker-entrypoint.sh
 # nosemgrep: trailofbits.generic.curl-insecure.curl-insecure
 HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 CMD curl -k -f https://localhost:6333/ || exit 1
 
-# Generate TLS material before executing Qdrant.
-# The user is set in docker-compose.yml (10013:1000) and checked by scripts/container-policy.py.
-# nosemgrep: dockerfile.security.missing-user-entrypoint.missing-user-entrypoint
-ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
-# As above: the compose file sets the user.
-# nosemgrep: dockerfile.security.missing-user.missing-user
-CMD ["./entrypoint.sh"]
-
-# Runtime requires no root privileges.
+# Runtime requires no root privileges. The entrypoint is the base image's.
 USER 10013:1000

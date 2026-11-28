@@ -129,6 +129,7 @@ updates:
       - /sandbox-broker
       - /security/browser-egress
       - /security/docker-read-api
+      - /tls-issuer
     schedule:
       interval: monthly
     cooldown:

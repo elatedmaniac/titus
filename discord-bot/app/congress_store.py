@@ -57,6 +57,10 @@ async def _connection():
         dbname="congress",
         user="congress_reader",
         password=settings.congress_db_password,
+        # The server's certificate and name are checked against the project CA
+        # (docs/encryption.md); there is no setting that turns this down.
+        sslmode="verify-full",
+        sslrootcert=settings.congress_db_ca,
         connect_timeout=3,
         autocommit=True,
     )

@@ -130,6 +130,7 @@ class Settings(BaseSettings):
     # politics tools use congress.gov as before.
     congress_store: bool = True
     congress_db_host: str = ""
+    congress_db_ca: str = "/certs/ca.crt"  # the project CA the store's certificate chains to
     congress_db_password: str = ""  # the read-only congress_reader role
     congress_graph_url: str = ""
     congress_graph_password: str = ""  # Neo4j Community has one user: READ sessions, templates only
