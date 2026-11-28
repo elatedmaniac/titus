@@ -65,7 +65,7 @@ services:
 
   # Route disposable browser traffic through the validating proxy.
   playwright-mcp:
-    image: mcr.microsoft.com/playwright/mcp@sha256:cc70a6922ff856f3aba0fe97d0d94220dc9a7f367f6d332facc6d81d9a91e60e
+    image: mcr.microsoft.com/playwright/mcp@sha256:2dfc17e08e8db54678ec965ce9ffb4100be0aa68135774d761bac9035ceb6668
     container_name: playwright-mcp
     command:
       - --isolated
@@ -559,7 +559,7 @@ services:
   # forbids commercial use. The bot's sanctions_screen tool reads it; see docs/sanctions-cache.md.
   sanctions-index:
     profiles: [discord]
-    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.6@sha256:79b4f1de4c15e6eca824723086a51e5934406d614d410cc11be77748cafac537
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.7@sha256:8aa3b18f6a26880f4c2fa1ffb37a48213e201b0b6a1a47412c66b1f5d533de91
     container_name: sanctions-index
     hostname: sanctions-index
     user: "1000:1000"
@@ -637,7 +637,7 @@ services:
   offshore-graph:
     # ICIJ Offshore Leaks (public, ODbL) for the bot's read-only offshore_* tools.
     # Loaded by offshore-leaks/load.sh with neo4j-admin bulk import, then served read-only.
-    image: neo4j:5.26.33-community@sha256:577eb43120e8688e62e753e962c47d30044ecaa95147ee5386c29f226b878008
+    image: neo4j:5.26.33-community@sha256:51d0314ef86074f519003da8dd4daaa9fff72b8479672b742d7cab7f3064e3ed
     container_name: offshore-graph
     hostname: offshore-graph
     user: "7474:7474"
@@ -779,7 +779,7 @@ services:
     # congress-db by congress-sync as whole generations: readers see one complete generation.
     # Neo4j Community has one user; the bot opens READ sessions and runs fixed templates only.
     profiles: [discord]
-    image: neo4j:5.26.33-community@sha256:577eb43120e8688e62e753e962c47d30044ecaa95147ee5386c29f226b878008
+    image: neo4j:5.26.33-community@sha256:51d0314ef86074f519003da8dd4daaa9fff72b8479672b742d7cab7f3064e3ed
     container_name: congress-graph
     hostname: congress-graph
     user: "7474:7474"
@@ -1472,7 +1472,7 @@ services:
       start_period: 10s
 
   cloudflared:
-    image: cloudflare/cloudflared:2026.11.0@sha256:b94b96edf2c9c4360f8879c8580cfaa99077f19c849ec595ca2f711b27d4f344
+    image: cloudflare/cloudflared:2026.11.1@sha256:e613aadbc2d9511785d2e67a86b0c8ac18dd63a3f9af0d06faf04cbfdcb35f2d
     container_name: cloudflared
     command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
     # Remove all Linux capabilities.
