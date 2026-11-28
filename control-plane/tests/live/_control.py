@@ -222,7 +222,7 @@ with httpx.Client(base_url=p["base"],trust_env=False,timeout=p.get("timeout",30)
 """
 
 
-def http(container, method, path, *, base="http://127.0.0.1:8110", **request):
+def http(container, method, path, *, base="https://127.0.0.1:8110", **request):
     """One HTTP request from inside the container's network namespace."""
     # An https base is verified against the CA the container itself mounts.
     volumes = [(mounts(container)["/certs"], "/certs", True)] if base.startswith("https://") else []

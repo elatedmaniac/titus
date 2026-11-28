@@ -4,6 +4,7 @@ from __future__ import annotations
 
 
 import httpx
+from beepboop_security import project_tls
 
 from . import principals
 from .config import settings
@@ -17,6 +18,7 @@ class LinkClient:
             # Short-lived workload token per request; static secret only as a logged fallback.
             auth=IdentityAuth(settings.link_internal_token),
             timeout=10.0,
+            verify=project_tls.verify(settings.link_url),
         )
 
     async def aclose(self) -> None:

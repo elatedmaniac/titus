@@ -12,6 +12,10 @@ use hyper::{
     service::service_fn, upgrade::Upgraded,
 };
 use hyper_util::rt::{TokioIo, TokioTimer};
+use rustls::{
+    ClientConfig, RootCertStore,
+    pki_types::{CertificateDer, ServerName, pem::PemObject},
+};
 use sha1::{Digest, Sha1};
 use tokio::{
     io::{AsyncRead, AsyncWrite},
@@ -37,8 +41,44 @@ const RESPONSE_HEADERS: [&str; 3] = [
     "sec-websocket-extensions",
 ];
 
+/// How the authorizer is reached: over TLS, verified against one CA file, as the name in
+/// its address (docs/encryption.md). The running service has no other way; the plaintext
+/// variant exists only in test builds, for the suite's loopback authorizer.
+pub enum Transport {
+    Tls(tokio_rustls::TlsConnector, ServerName<'static>),
+    #[cfg(test)]
+    Plain,
+}
+
+impl Transport {
+    /// TLS 1.3, trusting the certificates in `ca` and nothing else, for the host of
+    /// `authorizer` (`host:port`).
+    pub fn verified(ca: &std::path::Path, authorizer: &str) -> Result<Self> {
+        let mut roots = RootCertStore::empty();
+        for certificate in CertificateDer::pem_file_iter(ca)? {
+            roots.add(certificate?)?;
+        }
+        if roots.is_empty() {
+            return Err("no certificate in the CA file".into());
+        }
+        let config =
+            ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
+                .with_protocol_versions(&[&rustls::version::TLS13])?
+                .with_root_certificates(roots)
+                .with_no_client_auth();
+        let host = authorizer
+            .rsplit_once(':')
+            .map_or(authorizer, |(host, _)| host);
+        Ok(Self::Tls(
+            tokio_rustls::TlsConnector::from(Arc::new(config)),
+            ServerName::try_from(host.to_owned())?,
+        ))
+    }
+}
+
 pub struct Guard {
     pub authorizer: String,
+    pub transport: Transport,
     /// Path on the authorizer, e.g. `/dashboard-auth/dev` (204 + X-Access-Expires = allow).
     pub auth_path: String,
     pub upstream: String,
@@ -121,7 +161,13 @@ fn credentials(headers: &HeaderMap) -> Result<HeaderMap> {
 }
 
 async fn connect(address: &str) -> Result<(hyper::client::conn::http1::SendRequest<Body>, Driver)> {
-    let socket = TcpStream::connect(address).await?;
+    handshake(TcpStream::connect(address).await?).await
+}
+
+async fn handshake<S>(socket: S) -> Result<(hyper::client::conn::http1::SendRequest<Body>, Driver)>
+where
+    S: AsyncRead + AsyncWrite + Unpin + Send + 'static,
+{
     let (sender, connection) = hyper::client::conn::http1::Builder::new()
         .max_buf_size(MAX_HEADERS)
         .handshake(TokioIo::new(socket))
@@ -151,9 +197,16 @@ impl Guard {
             && request.uri().authority().is_none()
     }
 
-    async fn authorized(&self, credentials: &HeaderMap) -> Result<Instant> {
+    pub(crate) async fn authorized(&self, credentials: &HeaderMap) -> Result<Instant> {
         timeout(self.auth_timeout, async {
-            let (mut sender, _driver) = connect(&self.authorizer).await?;
+            let socket = TcpStream::connect(&self.authorizer).await?;
+            let (mut sender, _driver) = match &self.transport {
+                Transport::Tls(connector, name) => {
+                    handshake(connector.connect(name.clone(), socket).await?).await?
+                }
+                #[cfg(test)]
+                Transport::Plain => handshake(socket).await?,
+            };
             let mut request = Request::builder()
                 .uri(self.auth_path.as_str())
                 .body(Empty::new())?;

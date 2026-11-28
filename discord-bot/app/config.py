@@ -67,7 +67,7 @@ class Settings(BaseSettings):
     command_owner_role: str = Field("", pattern=r"^([0-9]{15,21})?$")
 
     # ── Identity ─────────────────────────────────────────────────────────────
-    link_url: str = "http://discord-link:8110"
+    link_url: str = "https://discord-link:8110"
     ds_task_actor_token: str = ""
     docling_task_actor_token: str = ""
     task_grants_required: bool = True

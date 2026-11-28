@@ -161,7 +161,7 @@ def lookup_ctx():
 
 async def lookup_cases():
     refused = httpx.Response(
-        400, request=httpx.Request("POST", "http://discord-link:8110/task-bundles")
+        400, request=httpx.Request("POST", "https://discord-link:8110/task-bundles")
     )
     with bind(lookup_ctx()):
         token = tool_catalog.current_tool.set("report_publish")

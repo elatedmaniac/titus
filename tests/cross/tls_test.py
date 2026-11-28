@@ -100,10 +100,10 @@ LAUNCHER = "llama-cpp/launch/src/main.rs"
 
 # The control plane: one process, one certificate, several listeners (control-plane/src/main.rs).
 # A listener is converted together with every client it has, so the ports are listed by
-# what they speak today. The plaintext ones are the rest of stage 4 (docs/encryption.md).
+# what they speak. None is plaintext since the last part of stage 4 (docs/encryption.md).
 CONTROL_PLANE = "data-broker"
-CONTROL_PLANE_TLS = {"8120", "8113", "8100"}
-CONTROL_PLANE_PLAINTEXT = {"8110"}
+CONTROL_PLANE_TLS = {"8120", "8113", "8100", "8110"}
+CONTROL_PLANE_PLAINTEXT = set()
 # Services whose own process dials its listeners on loopback, so the certificate names
 # localhost and 127.0.0.1: the control plane's broker asks the provisioner beside it.
 LOOPBACK_CLIENTS = {CONTROL_PLANE}
@@ -138,6 +138,25 @@ BROKER_CLIENT_MODULES = {
     "discord-bot/app/tools.py": ["ds_kernel_url"],
     "discord-bot/app/metrics.py": ["ds_kernel_url"],
     "discord-bot/app/bot.py": ["ds_kernel_url"],
+}
+# The identity service (:8110) is dialled as discord-link. Every compose service that dials
+# it, and where the published CA is mounted for it. The Python ones go through
+# beepboop_security.workload (ISSUER_URL) or, in the bot, settings.link_url.
+IDENTITY = "https://discord-link:8110"
+IDENTITY_CLIENTS = {
+    "discord-bot": "/certs",
+    "docling-ingest": "/certs",
+    "rag-mcp": "/certs",
+    "grafana": "/certs",
+    "nginx": "/etc/nginx/ca",
+}
+# Tracked files that may still spell the plaintext address, and why.
+IDENTITY_PLAINTEXT_ALLOWED = {
+    # The configuration check of the standalone broker binary, which the control plane's
+    # image does not ship: it accepts this one legacy value or an https:// authority.
+    "broker-authn/src/production.rs",
+    # The fixture of a Semgrep rule: the URL is what the rule must match.
+    "security/semgrep/project/python/httpx-url-not-fixed.py",
 }
 
 
@@ -684,14 +703,15 @@ class InferenceClients(unittest.TestCase):
                 )
 
     def test_the_gateway_asks_the_identity_service_over_loopback(self):
-        # Plaintext is left on one address only: the identity listener of the gateway's own
-        # process. That holds while the binary that serves the gateway is the one that binds
-        # the listener, on every address, loopback included.
+        # The identity service is a listener of the gateway's own process, so it is asked on
+        # loopback, over TLS like any other client. That holds while the binary that serves
+        # the gateway is the one that binds the listener, on every address, loopback
+        # included, and the certificate names that address (LOOPBACK_CLIENTS).
         source = (ROOT / GATEWAY).read_text().split("#[cfg(test)]")[0]
-        self.assertIn('const IDENTITY: &str = "http://127.0.0.1:8110";', source)
-        self.assertEqual(re.findall(r'http://[^"\s]*', source), ["http://127.0.0.1:8110"])
+        self.assertIn('const IDENTITY: &str = "https://127.0.0.1:8110";', source)
+        self.assertEqual(re.findall(r'http://[^"\s]*', source), [])
         main = (ROOT / "control-plane/src/main.rs").read_text()
-        self.assertIn('TcpListener::bind("0.0.0.0:8110")', main)
+        self.assertIn('tls::Listener::bind("0.0.0.0:8110", tls()?)', main)
         self.assertIn("broker_authn::managed_graph::application()", main)
         self.assertIn(
             ".merge(crate::inference::router()?)",
@@ -713,13 +733,15 @@ class InferenceClients(unittest.TestCase):
                 self.assertIn(part, client)
         self.assertNotIn("danger_accept_invalid", source + client)
         # The server is named once, in BACKEND, and both uses of BACKEND go out through a
-        # client `tls::client` builds: the completion and the readiness probe.
+        # client `tls::client` builds, the only kind this file makes: the completion and the
+        # readiness probe.
         self.assertEqual(source.count(INFERENCE), 1)
         self.assertEqual(source.count("{BACKEND}"), 2)
         self.assertRegex(
-            source, r'\.backend\s*\.post\(format!\("\{BACKEND\}/v1/chat/completions"\)\)'
+            source, r'\.client\s*\.post\(format!\("\{BACKEND\}/v1/chat/completions"\)\)'
         )
-        self.assertIn('(&backend, format!("{BACKEND}/health")),', source)
+        self.assertIn('format!("{BACKEND}/health"),', source)
+        self.assertNotIn("reqwest::Client::builder()", source)
         self.assertEqual(source.count("tls::client(Path::new(tls::CA))"), 2)
         # The control plane's image build runs the tests that try each refusal.
         dockerfile = (ROOT / "control-plane/Dockerfile").read_text()
@@ -948,6 +970,115 @@ class BrokerClients(unittest.TestCase):
             check=False,
         ).stdout.split()
         self.assertEqual(found, [])
+
+
+class IdentityClients(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.services = compose()["services"]
+        cls.host = IDENTITY.split("//")[1].split(":")[0]
+
+    def test_the_name_dialled_is_on_the_certificate(self):
+        self.assertIn(self.host, leaves()[CONTROL_PLANE][1])
+        self.assertIn(self.host, names_of(CONTROL_PLANE, self.services[CONTROL_PLANE])[0])
+
+    def test_every_client_has_the_published_ca(self):
+        for name, target in IDENTITY_CLIENTS.items():
+            with self.subTest(client=name):
+                self.assertTrue(
+                    any(
+                        m["target"] == target and m["source"] == "ca-pub" and m["read_only"]
+                        for m in mounts(self.services[name])
+                    )
+                )
+
+    def test_the_shared_client_dials_https_and_verifies(self):
+        source = (ROOT / "shared/security/beepboop_security/workload.py").read_text()
+        self.assertIn(f'ISSUER_URL = "{IDENTITY}"', source)
+        self.assertEqual(source.count("base_url=ISSUER_URL,"), 2)
+        self.assertEqual(source.count("verify=project_tls.verify(ISSUER_URL),"), 2)
+
+    def test_the_issuer_expects_the_audience_the_clients_send(self):
+        # A client assertion's audience is ISSUER_URL + path (workload.assertion); the
+        # issuer compares it with these constants.
+        for name, paths in (
+            ("identity_workload.rs", ("/oauth/workload/token", "/oauth/workload/keys")),
+            ("identity_inference.rs", ("/oauth/inference/token", "/oauth/inference/keys")),
+        ):
+            source = (ROOT / "control-plane/src" / name).read_text()
+            for path in paths:
+                with self.subTest(file=name, path=path):
+                    self.assertIn(f'"{IDENTITY}{path}"', source)
+
+    def test_the_bot_dials_https_and_verifies(self):
+        self.assertIn(
+            f'link_url: str = "{IDENTITY}"', (ROOT / "discord-bot/app/config.py").read_text()
+        )
+        for name in ("identity.py", "inference_auth.py"):
+            with self.subTest(module=name):
+                source = (ROOT / "discord-bot/app" / name).read_text()
+                self.assertIn("base_url=settings.link_url,", source)
+                self.assertIn("verify=project_tls.verify(settings.link_url),", source)
+        # No other bot module builds a client for the address.
+        building = sorted(
+            path.name
+            for path in (ROOT / "discord-bot/app").glob("*.py")
+            if "base_url=settings.link_url" in path.read_text()
+        )
+        self.assertEqual(building, ["identity.py", "inference_auth.py"])
+
+    def test_nginx_verifies_every_request_it_proxies_to_the_identity_service(self):
+        seen = 0
+        for name in ("nginx/nginx.conf", "nginx/dashboard-access.conf", "nginx/dashboards.conf"):
+            text = (ROOT / name).read_text()
+            self.assertNotIn(f"http://{self.host}", text)
+            for block in text.split(f"{IDENTITY};")[1:]:
+                seen += 1
+                block = block.split("}")[0]
+                for line in (
+                    "proxy_ssl_verify on;",
+                    "proxy_ssl_trusted_certificate /etc/nginx/ca/ca.crt;",
+                    f"proxy_ssl_name {self.host};",
+                    "proxy_ssl_protocols TLSv1.3;",
+                ):
+                    with self.subTest(file=name, line=line):
+                        self.assertIn(line, block)
+        self.assertEqual(seen, 3)
+
+    def test_the_websocket_guard_reaches_its_authorizer_only_over_verified_tls(self):
+        main = (ROOT / "nginx/ws-guard/src/main.rs").read_text()
+        self.assertIn(
+            "transport: Transport::verified(std::path::Path::new(&ca), &authorizer)?", main
+        )
+        self.assertIn('setting("WS_GUARD_CA", "/etc/nginx/ca/ca.crt")', main)
+        guard = (ROOT / "nginx/ws-guard/src/guard.rs").read_text()
+        self.assertIn(".with_protocol_versions(&[&rustls::version::TLS13])?", guard)
+        # The plaintext transport is compiled into test builds only.
+        self.assertRegex(guard, r"#\[cfg\(test\)\]\n\s+Plain,")
+        self.assertRegex(guard, r"#\[cfg\(test\)\]\n\s+Transport::Plain =>")
+        self.assertEqual(guard.count("Plain"), 2)
+
+    def test_grafana_reads_the_identity_service_over_verified_tls(self):
+        config = policy.parse(
+            ROOT / "monitoring/grafana/provisioning/datasources/datasources.yml", "yaml"
+        )
+        (source,) = [d for d in config["datasources"] if d["name"] == self.host]
+        self.assertEqual(source["url"], IDENTITY)
+        self.assertEqual(source["jsonData"]["allowedHosts"], [IDENTITY])
+        self.assertEqual(source["jsonData"]["customHealthCheckUrl"], f"{IDENTITY}/healthz")
+        self.assertIs(source["jsonData"]["tlsAuthWithCACert"], True)
+        self.assertEqual(source["secureJsonData"]["tlsCACert"], "$__file{/certs/ca.crt}")
+
+    def test_no_tracked_source_dials_the_identity_service_in_plaintext(self):
+        found = subprocess.run(
+            ["git", "grep", "-l", "-E", rf"http://({self.host}|127\.0\.0\.1):8110"]
+            + ["--", ":!*.md", ":!*/tests/*", ":!security/capability-broker-poc/*"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        ).stdout.split()
+        self.assertEqual(set(found), IDENTITY_PLAINTEXT_ALLOWED)
 
 
 if __name__ == "__main__":

@@ -89,10 +89,10 @@ status() {
   done
   # The control plane has no interpreter: read its identity and DS verdicts from its network namespace.
   if running strands-agents-data-broker-1; then
-    # The data-science API answers over TLS only (docs/encryption.md): it is verified against
-    # the CA volume the control plane itself mounts. The identity service is still plaintext.
+    # Both listeners answer over TLS only (docs/encryption.md): they are verified against the
+    # CA volume the control plane itself mounts.
     local ca; ca=$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/certs"}}{{.Name}}{{end}}{{end}}' strands-agents-data-broker-1)
-    for url in http://127.0.0.1:8110 https://127.0.0.1:8100; do
+    for url in https://127.0.0.1:8110 https://127.0.0.1:8100; do
       docker run --rm --network container:strands-agents-data-broker-1 -v "$ca:/certs:ro" --entrypoint python strands-agents-discord-bot \
         -c 'import ssl,sys,urllib.request
 context=None

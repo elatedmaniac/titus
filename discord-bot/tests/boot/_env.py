@@ -21,7 +21,7 @@ OVERLAY = {
     "DISCORD_ALLOWED_CHANNELS": "1",
     "DISCORD_REQUIRED_ROLE": "1",
     "DISCORD_LINK_INTERNAL_TOKEN": "xxxxxxxxxxxxxxxx",
-    "DISCORD_LINK_URL": "http://discord-link:8110",
+    "DISCORD_LINK_URL": "https://discord-link:8110",
     "DISCORD_AUTHORIZED_EMAILS": "eval@example.com",
     "DISCORD_PRINCIPALS": (
         "eval@example.com admin\n"

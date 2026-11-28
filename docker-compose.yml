@@ -421,6 +421,8 @@ services:
     volumes:
       # Private workload keyring (Ed25519); the key never leaves this volume.
       - rag-mcp-identity:/data/rag-mcp
+      # The project CA: rag-mcp verifies the identity service with it (docs/encryption.md).
+      - ca-pub:/certs:ro
     networks:
       rag-net:
         ipv4_address: 172.24.0.25
@@ -1455,6 +1457,8 @@ services:
       - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
       - grafana-data:/var/lib/grafana
+      # The project CA: the discord-link datasource verifies the identity service with it.
+      - ca-pub:/certs:ro
     # Keep Grafana private.
     cap_drop:
       - ALL

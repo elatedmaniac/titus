@@ -21,11 +21,13 @@ const WINDOW: Duration = Duration::from_secs(900);
 const BACKEND: &str = "https://llama-cpp:8000";
 /// The identity service: a listener of the process this gateway runs in (`control-plane`
 /// binds both), asked over loopback so that no token or key set crosses a container network.
-const IDENTITY: &str = "http://127.0.0.1:8110";
+/// It answers over TLS only, like every listener of that process, and its certificate names
+/// this address.
+const IDENTITY: &str = "https://127.0.0.1:8110";
 
 struct Gateway {
+    /// For the identity service and the inference server alike: both are under the project CA.
     client: reqwest::Client,
-    backend: reqwest::Client,
     model: String,
     budget: Arc<Semaphore>,
 }
@@ -37,13 +39,9 @@ pub fn router() -> Result<Router, Box<dyn std::error::Error>> {
     if model.is_empty() || model.len() > 256 {
         return Err("invalid inference model".into());
     }
-    let client = reqwest::Client::builder()
-        .no_proxy()
-        .redirect(reqwest::redirect::Policy::none())
-        .connect_timeout(Duration::from_secs(5))
-        .build()?;
-    // A missing or unreadable CA stops the start: there is no unverified way to the backend.
-    let backend = tls::client(Path::new(tls::CA))?
+    // A missing or unreadable CA stops the start: there is no unverified way to the identity
+    // service or to the backend.
+    let client = tls::client(Path::new(tls::CA))?
         .connect_timeout(Duration::from_secs(5))
         .build()?;
     Ok(Router::new()
@@ -51,7 +49,6 @@ pub fn router() -> Result<Router, Box<dyn std::error::Error>> {
         .route("/v1/chat/completions", post(invoke))
         .with_state(Arc::new(Gateway {
             client,
-            backend,
             model,
             budget: Arc::new(Semaphore::new(2)),
         })))
@@ -261,7 +258,7 @@ async fn invoke(
     let started = tokio::time::Instant::now();
     let mut checked = started;
     let upstream = gateway
-        .backend
+        .client
         .post(format!("{BACKEND}/v1/chat/completions"))
         .bearer_auth(backend_key)
         .json(&body)
@@ -358,18 +355,12 @@ pub async fn ready() -> Result<(), Failure> {
     if secret("/run/inference/backend-key")?.len() < 16 {
         return Err(Failure(503, "inference_backend_not_configured"));
     }
-    let client = reqwest::Client::builder()
-        .no_proxy()
-        .redirect(reqwest::redirect::Policy::none())
-        .timeout(Duration::from_secs(2))
-        .build()
-        .map_err(|_| Failure(503, "inference_unavailable"))?;
-    let backend = tls::client(Path::new(tls::CA))
+    let client = tls::client(Path::new(tls::CA))
         .and_then(|builder| Ok(builder.timeout(Duration::from_secs(2)).build()?))
         .map_err(|_| Failure(503, "inference_unavailable"))?;
-    for (client, url) in [
-        (&client, format!("{IDENTITY}/oauth/inference/jwks")),
-        (&backend, format!("{BACKEND}/health")),
+    for url in [
+        format!("{IDENTITY}/oauth/inference/jwks"),
+        format!("{BACKEND}/health"),
     ] {
         client
             .get(url)

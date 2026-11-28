@@ -15,7 +15,7 @@ document says which of the hops between them are encrypted and why the rest are 
 | Any client to `tickets-db` or `congress-db` | TLS 1.3; the server answers TCP only over TLS and every client verifies the certificate and the name ([below](#postgresql)) | `pg_stat_ssl` ([below](#reading-the-live-state)) |
 | Any client to `congress-graph` or `offshore-graph` | TLS 1.3 on bolt; the server answers bolt only over TLS, HTTP and HTTPS are off, and every client verifies the certificate and the name ([below](#neo4j)) | the container's health, and `openssl s_client` ([below](#reading-the-live-state)) |
 | The control plane's inference gateway, or Prometheus, to `llama-cpp` | HTTPS, TLS 1.3; the server has no plaintext start and both clients verify the certificate and the name ([below](#llama-cpp)) | the container's health, and Prometheus `up{job="llama-cpp"}` ([below](#reading-the-live-state)) |
-| Any client to the control plane's provisioner (`rag-provisioner:8120`), broker (`data-broker:8113`) or data-science API (`data-broker:8100`) | HTTPS, TLS 1.3; the listener has no plaintext side and every client verifies the certificate and the name ([below](#the-control-plane)) | the control plane's health, and Prometheus `up{job="control-plane"}` ([below](#reading-the-live-state)) |
+| Any client to the control plane: its identity service (`discord-link:8110`), broker (`data-broker:8113`), provisioner (`rag-provisioner:8120`) or data-science API (`data-broker:8100`) | HTTPS, TLS 1.3; the listener has no plaintext side and every client verifies the certificate and the name ([below](#the-control-plane)) | the control plane's health, and Prometheus `up{job="control-plane"}` ([below](#reading-the-live-state)) |
 | Every other hop between containers | none: plaintext on a bridge network of this one host ([not covered](#not-covered)) | - |
 
 The plaintext hops never leave the host. Each bridge network is a kernel bridge local to it,
@@ -255,8 +255,8 @@ directly take the CA file from `DISCORD_MODEL_CA`.
 
 The gateway's other outbound requests go to the identity service (to authorize each
 completion, and for its key set at readiness). That service is a listener of the gateway's
-own process, so the gateway asks it at `127.0.0.1:8110`: those requests never reach a
-container network. The identity listener's other clients are stage 4.
+own process, so the gateway asks it at `127.0.0.1:8110`, over TLS like every other client
+([the control plane](#the-control-plane)): those requests never reach a container network.
 
 **What holds this.** `tests/cross/tls_test.py`: the service starts through the image's
 launcher with its certificate and the CA mounted and no port published; the launcher passes
@@ -286,8 +286,8 @@ listeners, `localhost` and `127.0.0.1`.
 A listener is converted together with every client it has, one listener at a time, because
 a listener cannot speak both. `CONTROL_PLANE_TLS` and `CONTROL_PLANE_PLAINTEXT` in
 `tests/cross/tls_test.py` say which ports are which; `control-plane/src/main.rs` is where
-they are bound. Converted so far: the provisioner (`:8120`), the broker (`:8113`) and the
-data-science API (`:8100`). The identity service (`:8110`) is still plaintext.
+they are bound. All four are converted: the identity service (`:8110`), the broker
+(`:8113`), the provisioner (`:8120`) and the data-science API (`:8100`).
 
 **The server.** `control-plane/src/tls.rs` wraps the TCP listener: a connection reaches the
 router only after a TLS 1.3 handshake with the issuer's certificate (`/tls/cert.pem`,
@@ -315,6 +315,18 @@ Without the certificate files the process does not start.
 | docling's ticket feed (`docling/app/ticket_index.py`) | `INGEST_TICKET_FEED_URL=https://data-broker:8113`, the same way | as above |
 | the container healthcheck (`control-plane healthcheck`) | verified HTTPS to `127.0.0.1:8113` and `127.0.0.1:8100` through `broker-authn/src/tls.rs` | a control plane with an expired or foreign certificate is unhealthy |
 
+**The clients of `:8110`**, the identity service, which issues every service token.
+
+| client | how it verifies | what refuses a weaker setting |
+|---|---|---|
+| the bot (`discord-bot/app/identity.py`, `inference_auth.py`) | `link_url` defaults to `https://discord-link:8110`; both clients are built with `project_tls.verify(settings.link_url)` | `inference_auth` refuses an issuer address other than the shared `ISSUER_URL` |
+| the bot, docling and rag-mcp asking for workload tokens (`shared/security/beepboop_security/workload.py`) | `ISSUER_URL = "https://discord-link:8110"`, both clients built with `project_tls.verify(ISSUER_URL)` | the address is a constant; the issuer accepts a client assertion only for the audience `ISSUER_URL` + path, so the two sides cannot disagree about it silently |
+| nginx: the dashboard authorization subrequest and the two proxied identity routes (`nginx/dashboard-access.conf`, `nginx/nginx.conf`) | `proxy_ssl_verify on` against `/etc/nginx/ca/ca.crt`, `proxy_ssl_name discord-link`, `proxy_ssl_protocols TLSv1.3` | there is no plaintext listener to answer an `http://` upstream |
+| nginx's WebSocket guard (`nginx/ws-guard`) | rustls, TLS 1.3, trusting only the CA file, for the name in its authorizer address | the plaintext transport exists in test builds only; without the CA file the guard does not start |
+| Grafana's `discord-link` datasource | `url: https://discord-link:8110`, `tlsAuthWithCACert` with the CA read from `/certs/ca.crt` | as nginx |
+| the inference gateway in the same process (`broker-authn/src/inference.rs`) | `https://127.0.0.1:8110` through `broker-authn/src/tls.rs` | the gateway builds no other kind of client |
+| the container healthcheck and `scripts/test.sh status` | verified HTTPS to `127.0.0.1:8110` | - |
+
 `project_tls.verify(url)` gives an `https://` URL the project context. If the CA file cannot
 be read the client is still built, with a context that trusts nothing, so every request
 fails rather than the import: the bot builds some of these clients when its modules load.
@@ -328,13 +340,19 @@ TLS or plaintext, and a converted one has no plaintext bind; the listener's conf
 is TLS 1.3 with the issued certificate; every service whose environment names the
 provisioner is a listed client and verifies; both Prometheus jobs do; the bot's four
 addresses are `https://` and on the certificate, and every bot module that builds a client
-for one of them is listed and verifies; no tracked source names `http://rag-provisioner`
-or `http://data-broker:8113` or `:8100`. The behaviour is exercised by tests that start real
+for one of them is listed and verifies; every client of the identity service has the CA
+mounted, the shared client and the bot dial `https://` and verify, the issuer's audience
+constants equal the address the clients send, nginx's three proxy blocks, the WebSocket
+guard and Grafana's datasource verify; no tracked source names `http://rag-provisioner`,
+`http://data-broker:8113` or `:8100`, or `http://discord-link:8110` (two files are excused
+by name, with the reason beside them). The behaviour is exercised by tests that start real
 servers: the listener's (`control-plane/src/tls.rs`, run by the image build) serve a
 verified TLS 1.3 request by name and by loopback address and refuse TLS 1.2, plaintext and
 a client trusting another CA; the Python client's
 (`shared/security/tests/test_project_tls.py`, run in each image's boot suite) refuse another
-CA, another name and a TLS 1.2-only server.
+CA, another name and a TLS 1.2-only server; the WebSocket guard's (`nginx/ws-guard`, run by
+the nginx image build) refuse an authorizer under another CA, with another name, or in
+plaintext.
 
 ## At rest
 
@@ -388,9 +406,12 @@ bash scripts/ca-export.sh
 
 ## Not covered
 
-- **The other hops between containers** are plaintext today; see the stages below. They carry
-  service tokens and passwords across bridge networks of this host only. The largest left is
-  the identity service (`discord-link:8110`), which issues those tokens.
+- **The other hops between containers** are plaintext; no stage below covers them yet. They
+  carry service tokens across bridge networks of this host only. The bot's are the
+  `http://` addresses in `discord-bot/config.yaml` and `discord-bot/app/config.py`
+  (guardrails, binary-analysis, file-vault, the sanctions API, the browser MCP, docling);
+  the control plane's completion notice to the bot (`CONTROL_OPERATION_NOTIFY_URL`) is
+  another, and so is every Prometheus job without `scheme: https`.
 - **Databases and graphs the control plane launches on demand**
   ([postgres-resources.md](postgres-resources.md)): the control plane connects to them
   without TLS (`control-plane/src/postgres_provisioner.rs`, `control-plane/src/graph_runtime.rs`),
@@ -425,8 +446,7 @@ bash scripts/ca-export.sh
 
 ## Planned stages
 
-Stages 1 to 3 and the first two parts of stage 4 are what this document describes as done. The
-rest is planned, not built.
+Stages 1 to 4 are what this document describes as done.
 Each adds lines to `leaves.conf` and converts the clients of one server:
 
 1. **Done: the issuer, Qdrant and PostgreSQL.** The issuer, Qdrant taking its leaf from it,
@@ -440,8 +460,8 @@ Each adds lines to `leaves.conf` and converts the clients of one server:
      nginx's dashboard lease, Prometheus and the broker in the same process.
    - **Done: the broker** (`:8113`) **and the data-science API** (`:8100`). Clients: the
      bot and docling.
-   - The identity service (`discord-link:8110`), the largest: the bot, docling, rag-mcp,
-     ds-kernel, nginx's auth subrequests, ws-guard and Grafana.
+   - **Done: the identity service** (`discord-link:8110`). Clients: the bot, docling,
+     rag-mcp, nginx's auth subrequests, the WebSocket guard and Grafana.
 
 The graphs and databases the control plane launches on demand are in none of these stages;
 they stay listed under [Not covered](#not-covered).
