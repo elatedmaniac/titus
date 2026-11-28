@@ -6,9 +6,23 @@
 # boot-tested by hand (scripts/test.sh); a weekly stream of version PRs would not get that.
 # Semgrep Supply Chain reports the same advisories with reachability (docs/linting.md).
 #
+# Every entry waits seven days before proposing a newly published version (`cooldown`).
+# Most malicious releases are taken down within days of publication, so a version that is
+# still there after a week is far less likely to be one. The wait applies to version
+# updates only; a security update is proposed at once.
+#
 # Base images and the CI action do get version updates: they are pinned by digest or
 # commit, so without this they never move, and nothing else here scans what is inside them.
 version: 2
+# The nginx base image is a Docker Hardened Image on dhi.io, which answers only to a
+# signed-in account. The two values are Dependabot secrets of this repository (Settings →
+# Secrets and variables → Dependabot): a Docker account name and an access token for it.
+registries:
+  dhi:
+    type: docker-registry
+    url: dhi.io
+    username: ${{secrets.DHI_USERNAME}}
+    password: ${{secrets.DHI_TOKEN}}
 updates:
   - package-ecosystem: pip
     directories:
@@ -21,6 +35,8 @@ updates:
       - /rag-mcp
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 0
     commit-message:
       prefix: deps
@@ -41,6 +57,8 @@ updates:
       - /security/docker-read-api
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 0
     commit-message:
       prefix: deps
@@ -55,6 +73,8 @@ updates:
       - /vscode-extension
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 0
     commit-message:
       prefix: deps
@@ -67,6 +87,8 @@ updates:
     directory: /discord-bot/reasoner
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 0
     commit-message:
       prefix: deps
@@ -79,12 +101,15 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: ci
 
   # Base images in Dockerfiles. One grouped PR a month; each image it touches must be
   # rebuilt and boot-tested before merging.
   - package-ecosystem: docker
+    registries: [dhi]
     directories:
       - /binary-analysis
       - /congress/sync
@@ -106,6 +131,8 @@ updates:
       - /security/docker-read-api
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 3
     commit-message:
       prefix: deps
@@ -126,6 +153,8 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 3
     commit-message:
       prefix: deps
