@@ -95,6 +95,7 @@ def samples():
             'curl -H "Authorization: Bearer ' + chars(48, URLSAFE) + '"',
             "http-bearer-token",
         ),
+        "bearer hex key": ("Authorization: Bearer " + secrets.token_hex(16), "http-bearer-token"),
         "signed token": ("got " + jwt(), "jwt"),
         # Beside one of the names this stack gives its credentials (.env.example, pass).
         "service token by name": (
@@ -102,6 +103,19 @@ def samples():
             "credential-by-name",
         ),
         "database password by name": ("TICKETS_DB_PASSWORD=" + chars(32), "credential-by-name"),
+        # Letters only: nothing but the name says it is a credential.
+        "letters-only password by name": (
+            "CONGRESS_DB_PASSWORD=" + chars(32, string.ascii_letters),
+            "credential-by-name",
+        ),
+        "letters-only oauth secret": (
+            '"client_secret": "' + chars(40, string.ascii_letters) + '"',
+            "oauth-field-value",
+        ),
+        "token with PUBLIC_KEY in its value": (
+            "RAG_MCP_TOKEN=" + chars(12) + "PUBLIC_KEY" + chars(12),
+            "credential-by-name",
+        ),
         "api key by name": ("FRED_API_KEY=" + secrets.token_hex(16), "credential-by-name"),
         "oauth client secret in json": (
             '{"client_secret": "' + chars(40) + '"}',
@@ -133,6 +147,10 @@ HARMLESS = [
     "AGENT_TOKEN_PUBLIC_KEY=MCowBQYDK2VwAyEAGb9ECWmEzf6FQbrBZ9w7lshQhqowtrbLDFw4rXAxZuE",
     '{"access_token": token, "refresh_token": refresh_token_value}',
     "refresh_token = load_refresh_token_from_store",
+    # An empty value, with another credential's name on the next line.
+    "LINK_TOKEN_SIGNING_KEYS=\nAGENT_TOKEN_PUBLIC_KEY=  # the public half",
+    "Authorization: Bearer token-from-the-control-plane-goes-here",
+    "the bearer authenticates-with-a-short-lived-workload-credential",
 ]
 
 

@@ -206,8 +206,22 @@ id = "http-bearer-token"
 description = "A bearer token written out in an Authorization header or a curl command"
 regex = '''(?i)\bbearer\s+([A-Za-z0-9_~+/.-]{32,}={0,2})'''
 secretGroup = 1
-entropy = 4.3
+# Low enough for a 32-character hex key, which is what several of this stack's bearer
+# credentials are; the allowlist below, not the threshold, passes over prose and placeholders.
+entropy = 3.0
 keywords = ["bearer"]
+
+[[rules.allowlists]]
+description = "The synthetic token the rag-mcp guard suite presents to its own guard"
+condition = "AND"
+paths = ['''^rag-mcp/tests/boot/guard_test\.py$''']
+regexTarget = "secret"
+regexes = ['''^s3cret-token-of-sufficient-length$''']
+
+[[rules.allowlists]]
+description = "Two or more words joined by hyphens, dots or underscores, with no digit: a placeholder or an identifier"
+regexTarget = "secret"
+regexes = ['''^[A-Za-z]+(?:[-._][A-Za-z]+)+$''']
 
 # A value beside one of the names this stack gives its credentials (.env.example and
 # config/pass-entries.txt: FRED_API_KEY, DOCLING_AGENT_TOKEN, TICKETS_DB_PASSWORD, ...). The
@@ -219,14 +233,16 @@ description = "A literal value assigned to a variable named like one of this sta
 # The value must stand alone (end at a quote, a separator or the line's end), which leaves out
 # an expression such as `secrets.token_urlsafe(32)`, and must start with a letter or digit,
 # an underscore or a hyphen, which leaves out a path and a `${NAME}` reference.
-regex = '''\b[A-Z][A-Z0-9_]*_(?:TOKEN|API_KEY|PASSWORD|SECRET|SIGNING_KEYS?|KEY)["']?\s*[:=]\s*["']?([A-Za-z0-9_-][A-Za-z0-9_+/=.~-]{15,})(?:["'\s,;]|$)'''
+# Name, separator and value are on one line: an empty `NAME=` does not take the next line's
+# name for its value.
+regex = '''\b[A-Z][A-Z0-9_]*_(?:TOKEN|API_KEY|PASSWORD|SECRET|SIGNING_KEYS?|KEY)["']?[ \t]*[:=][ \t]*["']?([A-Za-z0-9_-][A-Za-z0-9_+/=.~-]{15,})(?:["'\s,;]|$)'''
 secretGroup = 1
 entropy = 3.0
 
 [[rules.allowlists]]
-description = "Public keys are published on purpose"
+description = "A value assigned to a *_PUBLIC_KEY name: published on purpose. Only the name exempts it"
 regexTarget = "match"
-regexes = ['''PUBLIC_KEY''']
+regexes = ['''^[A-Z][A-Z0-9_]*PUBLIC_KEY["']?\s*[:=]''']
 
 [[rules.allowlists]]
 description = "Words joined by hyphens or dots, with no digit: a placeholder or an identifier, not a generated value"
@@ -237,12 +253,12 @@ regexes = ['''^[A-Za-z]+(?:[-._][A-Za-z]+)+$''']
 [[rules]]
 id = "oauth-field-value"
 description = "A literal value in an OAuth client_secret, refresh_token, access_token or id_token field"
-regex = '''(?i)\b(?:client_secret|refresh_token|access_token|id_token)["']?\s*[:=]\s*["']?([A-Za-z0-9_-][A-Za-z0-9_+/=.~-]{15,})(?:["'\s,;}]|$)'''
+regex = '''(?i)\b(?:client_secret|refresh_token|access_token|id_token)["']?[ \t]*[:=][ \t]*["']?([A-Za-z0-9_-][A-Za-z0-9_+/=.~-]{15,})(?:["'\s,;}]|$)'''
 secretGroup = 1
 entropy = 3.0
 keywords = ["client_secret", "refresh_token", "access_token", "id_token"]
 
 [[rules.allowlists]]
-description = "Words joined by hyphens, dots or underscores, with no digit: a placeholder or an identifier"
+description = "Two or more words joined by hyphens, dots or underscores, with no digit: a placeholder or an identifier. One unbroken run of letters is not exempt"
 regexTarget = "secret"
-regexes = ['''^[A-Za-z]+(?:[-._][A-Za-z]+)*$''']
+regexes = ['''^[A-Za-z]+(?:[-._][A-Za-z]+)+$''']
