@@ -129,7 +129,9 @@ tools.
   not backed up. To rebuild from scratch, stop both, `docker volume rm
   strands-agents_sanctions-index-data`, and start them.
 - **Updates:** the images are pinned by digest. To move to a newer yente or Elasticsearch, change
-  the tag and digest together and re-run `python3 scripts/container-policy.py` (the digest also
-  goes in the inventory's `image_users`).
+  the tag and digest together and re-run `python3 scripts/container-policy.py`. The new
+  reference goes in the inventory's `image_users` with the user the image itself declares
+  (`root` when it declares none); the script reads that from the pulled image and fails when the
+  two differ.
 - **Not set:** yente's `YENTE_UPDATE_TOKEN` (for `/updatez`) and API key. Only containers on
   `sanctions-net` can reach it, so add them before putting any consumer outside that network.

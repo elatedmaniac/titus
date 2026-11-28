@@ -76,6 +76,54 @@ class Normalization(unittest.TestCase):
             with self.assertRaises(ValueError):
                 policy.mount(value, ROOT)
 
+    def test_inventory_users_are_the_images_own(self):
+        # Against the images on this host: an entry is the default a service gets when the
+        # compose file sets no user, so it must be what the image says, not what was typed.
+        import json
+
+        users = json.loads((policy.POLICY / "inventory.json").read_text())["image_users"]
+        absent = policy.verify_image_users(users)
+        self.assertLess(len(absent), len(users), "no inventory image is on this host")
+
+    def test_inventory_user_that_differs_from_the_image_fails(self):
+        reference = "example/app:1@sha256:" + "0" * 64
+        with patch.object(policy, "image_default_user", return_value=policy.ROOT_USER):
+            self.assertEqual(policy.verify_image_users({reference: "root"}), [])
+            with self.assertRaisesRegex(ValueError, "inventory says '1000:1000'.*'root'"):
+                policy.verify_image_users({reference: "1000:1000"})
+        # An image that is not here is reported, not passed and not failed.
+        with patch.object(policy, "image_default_user", return_value=None):
+            self.assertEqual(policy.verify_image_users({reference: "1000:1000"}), [reference])
+        with self.assertRaisesRegex(ValueError, "pinned by digest"):
+            policy.image_default_user("example/app:1")
+
+    def test_image_without_a_user_is_read_as_root(self):
+        done = subprocess.CompletedProcess([], 0, '""\n', "")
+        with patch.object(policy.subprocess, "run", return_value=done) as run:
+            self.assertEqual(
+                policy.image_default_user("example/app:1@sha256:" + "0" * 64), policy.ROOT_USER
+            )
+        # Looked up by digest alone: the tag is dropped.
+        self.assertEqual(run.call_args.args[0][-1], "example/app@sha256:" + "0" * 64)
+
+    def test_unlisted_third_party_image_is_refused(self):
+        import json
+        import shutil
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "container-policy"
+            shutil.copytree(policy.POLICY, copy)
+            config = json.loads((copy / "inventory.json").read_text())
+            dropped = next(k for k in config["image_users"] if "cloudflared" in k)
+            del config["image_users"][dropped]
+            (copy / "inventory.json").write_text(json.dumps(config))
+            with (
+                patch.object(policy, "POLICY", copy),
+                self.assertRaisesRegex(ValueError, "cloudflared.*not in the inventory"),
+            ):
+                policy.inputs()
+
     def test_scanner_error_fails(self):
         with (
             patch.object(
