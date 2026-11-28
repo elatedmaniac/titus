@@ -89,11 +89,19 @@ status() {
   done
   # The control plane has no interpreter: read its identity and DS verdicts from its network namespace.
   if running strands-agents-data-broker-1; then
-    for port in 8110 8100; do
-      docker run --rm --network container:strands-agents-data-broker-1 --entrypoint python strands-agents-discord-bot \
-        -c 'import urllib.request,sys;print(urllib.request.urlopen(sys.argv[1],timeout=10).read().decode())' "http://127.0.0.1:$port/healthz" 2>/dev/null \
-        | python3 -c "$STATUS_PY" "control-plane:$port" 2>/dev/null \
-        || printf '  %-18s UNHEALTHY (no /healthz answer)\n' "control-plane:$port"
+    # The data-science API answers over TLS only (docs/encryption.md): it is verified against
+    # the CA volume the control plane itself mounts. The identity service is still plaintext.
+    local ca; ca=$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/certs"}}{{.Name}}{{end}}{{end}}' strands-agents-data-broker-1)
+    for url in http://127.0.0.1:8110 https://127.0.0.1:8100; do
+      docker run --rm --network container:strands-agents-data-broker-1 -v "$ca:/certs:ro" --entrypoint python strands-agents-discord-bot \
+        -c 'import ssl,sys,urllib.request
+context=None
+if sys.argv[1].startswith("https://"):
+    context=ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT); context.minimum_version=ssl.TLSVersion.TLSv1_3
+    context.load_verify_locations("/certs/ca.crt")
+print(urllib.request.urlopen(sys.argv[1],timeout=10,context=context).read().decode())' "$url/healthz" 2>/dev/null \
+        | python3 -c "$STATUS_PY" "control-plane:${url##*:}" 2>/dev/null \
+        || printf '  %-18s UNHEALTHY (no /healthz answer)\n' "control-plane:${url##*:}"
     done
   fi
   for c in discord-bot rag-mcp; do
