@@ -94,7 +94,7 @@ body:
   - type: textarea
     id: done
     attributes:
-      label: How we will know it is done
+      label: Definition of Done
       description: A check someone else can run that fails today and passes afterwards. A test to add, a command and its expected output, or a page and what it must show.
       placeholder: "`python3 scripts/tests-index.py --check` passes in a clone made with `git clone` and nothing else."
     validations:
