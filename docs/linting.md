@@ -164,6 +164,13 @@ off there with `--exclude-rule`, for the reasons `community.toml` gives for the 
   `psycopg`'s `sql.SQL(...).format(sql.Identifier(...))`, which is that driver's safe way to
   compose identifiers. ruff `S608` owns SQL text.
 
+That workflow needs the `SEMGREP_APP_TOKEN` secret, and fails when it is empty: without a
+token `semgrep ci` scans nothing and still exits 0, which would leave the required check
+`semgrep/ci` passing on nothing. Dependabot's pull requests read their own copy of the secret
+(`gh secret set SEMGREP_APP_TOKEN --app dependabot`). A pull request from a fork is never
+given secrets, so there the hosted scan is skipped with a warning and `sast/repo-rules` is
+the gate.
+
 What the dependency scan does not see: the Python `requirements.txt` files pin top-level
 packages only, so a vulnerable package that arrives transitively is not reported.
 

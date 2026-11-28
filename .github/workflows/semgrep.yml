@@ -25,6 +25,20 @@ jobs:
     steps:
     # A commit, not a tag: a tag can be repointed. This is v6.
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    # Without the token `semgrep ci` prints "run semgrep login", scans nothing and exits 0,
+    # so this required check would pass having checked nothing. Dependabot's pull requests
+    # read the Dependabot copy of the secret. A pull request from a fork is never given
+    # secrets, so it cannot be held to this: it is warned, and sast/repo-rules is its gate.
+    - name: Require the Semgrep token
+      if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+      run: |
+        if [ -z "$SEMGREP_APP_TOKEN" ]; then
+          echo "::error::SEMGREP_APP_TOKEN is empty, so the hosted scan would check nothing. Set it under Actions secrets (and Dependabot secrets for Dependabot's pull requests)."
+          exit 1
+        fi
+    - name: Warn that a fork is not scanned by the platform
+      if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+      run: echo "::warning::Pull request from a fork - no Semgrep token is available, so the hosted scan is skipped. sast/repo-rules still scans this change."
     # Three platform rules are off for this repo; the reasons are in docs/linting.md
     # ("Dependencies and the hosted scan") and security/semgrep/community.toml.
     - run: >-
