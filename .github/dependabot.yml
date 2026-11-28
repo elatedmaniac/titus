@@ -9,6 +9,15 @@
 # Base images and the CI action do get version updates: they are pinned by digest or
 # commit, so without this they never move, and nothing else here scans what is inside them.
 version: 2
+# The nginx base image is a Docker Hardened Image on dhi.io, which answers only to a
+# signed-in account. The two values are Dependabot secrets of this repository (Settings →
+# Secrets and variables → Dependabot): a Docker account name and an access token for it.
+registries:
+  dhi:
+    type: docker-registry
+    url: dhi.io
+    username: ${{secrets.DHI_USERNAME}}
+    password: ${{secrets.DHI_TOKEN}}
 updates:
   - package-ecosystem: pip
     directories:
@@ -85,6 +94,7 @@ updates:
   # Base images in Dockerfiles. One grouped PR a month; each image it touches must be
   # rebuilt and boot-tested before merging.
   - package-ecosystem: docker
+    registries: [dhi]
     directories:
       - /binary-analysis
       - /congress/sync
