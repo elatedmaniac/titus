@@ -1,0 +1,83 @@
+body.wide { max-width: 1180px; }
+a { color: var(--accent); }
+h3 { font-size: 0.95rem; margin: 0 0 8px; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.8rem; white-space: nowrap; }
+.pill.open { color: var(--ok); } .pill.blocked { color: var(--bad); } .pill.proposed { color: var(--accent); } .pill.closed { color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { font-size: 0.78rem; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; }
+.chip.hot { color: var(--fg); border-color: var(--accent); }
+/* A goal's status: the word carries it, the colour only repeats it. */
+.chip.goal { color: var(--fg); font-weight: 600; white-space: nowrap; }
+.chip.goal.live, .chip.goal.done { border-color: var(--ok); color: var(--ok); }
+.chip.goal.wait { border-color: var(--accent); color: var(--accent); }
+.chip.goal.stuck { border-color: var(--bad); color: var(--bad); }
+.chip.goal.idle { color: var(--muted); }
+.goal-status { margin: 0 0 8px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-bottom: 10px; }
+.filters input { flex: 1 1 240px; }
+.table-wrap { overflow-x: auto; }
+tr.link { cursor: pointer; }
+tr.link:hover td, tr.link:focus-within td { background: var(--bg); }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 16px; }
+@media (min-width: 900px) { .columns { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+/* On a narrow screen the panels that need a person (milestones, questions) come before the timeline. */
+@media (max-width: 899px) { .columns > div:last-child { order: -1; } .columns > div:first-child > section:first-child { margin-top: 14px; } }
+.columns > div > section:first-child { margin-top: 0; }
+.meta { margin: 2px 0 10px; }
+.kv { margin: 4px 0; }
+.kv b { font-weight: 600; }
+ul.plain, ol.plain { margin: 0; padding: 0; list-style: none; }
+ul.plain > li, ol.plain > li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+ul.plain > li:last-child, ol.plain > li:last-child { border-bottom: 0; }
+ol.rail > li { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; align-items: start; }
+.step { width: 1.7em; height: 1.7em; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 0.8rem; font-weight: 600; }
+.step.done { border-color: var(--ok); color: var(--ok); } .step.active { border-color: var(--accent); color: var(--accent); }
+.step.blocked { border-color: var(--bad); color: var(--bad); } .step.skipped { opacity: 0.5; }
+.event { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 2px 10px; }
+.event .said { overflow-wrap: anywhere; }
+.event .sub { grid-column: 2; font-size: 0.85rem; }
+@media (max-width: 560px) { .event { grid-template-columns: minmax(0, 1fr); } .event .sub { grid-column: 1; } }
+.turn { grid-column: 1 / -1; margin-top: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.turn pre, pre.context { white-space: pre-wrap; overflow-wrap: anywhere; margin: 4px 0 10px; font: 0.88rem/1.45 ui-monospace, monospace; }
+.turn table { font-size: 0.85rem; margin-bottom: 10px; }
+details > summary { cursor: pointer; color: var(--muted); }
+button.link { background: transparent; color: var(--accent); border: 0; padding: 0; }
+.empty { color: var(--muted); margin: 0; }
+form.answer, form.feedback { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+form.answer textarea, form.feedback textarea { flex: 1 1 100%; font: inherit; padding: 7px 9px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+form.answer input[type=text] { flex: 1 1 220px; min-width: 0; }
+form.answer input[type=number] { min-width: 0; width: 9em; }
+.options { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 100%; }
+label.option { flex-direction: row; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; color: var(--fg); font-size: 0.95rem; cursor: pointer; }
+label.option input { min-width: 0; padding: 0; }
+label.option:has(input:checked) { border-color: var(--accent); }
+form.upload { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+form.upload input[type=file] { flex: 1 1 100%; min-width: 0; }
+form.upload progress { flex: 1 1 100%; height: 10px; accent-color: var(--accent); }
+form.upload p { flex: 1 1 100%; margin: 0; font-size: 0.85rem; }
+.triage { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.triage h3 { margin-top: 12px; }
+.emap { display: flex; height: 22px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.emap span { flex: 1 1 0; min-width: 0; background: var(--accent); }
+.emap .e0 { opacity: 0.04; } .emap .e1 { opacity: 0.12; } .emap .e2 { opacity: 0.22; } .emap .e3 { opacity: 0.32; } .emap .e4 { opacity: 0.44; }
+.emap .e5 { opacity: 0.56; } .emap .e6 { opacity: 0.7; } .emap .e7 { opacity: 0.85; } .emap .e8 { opacity: 1; background: var(--bad); }
+ul.strings > li { padding: 3px 0; border-bottom: 0; }
+.fb { display: inline; }
+p.actions { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+p.actions .fb form.feedback { flex: 1 1 100%; }
+form.feedback input[type=text] { flex: 1 1 240px; font: inherit; padding: 7px 9px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.fb form.feedback { flex: 1 1 100%; }
+.sub .fb form.feedback, li .fb form.feedback { margin-bottom: 4px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: ui-monospace, monospace; font-size: 0.85rem; overflow-wrap: anywhere; }
+/* What is happening on a ticket now, and whether the agent has seen a piece of feedback. */
+ul.now { margin: 10px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; }
+ul.now li { padding: 2px 0 2px 16px; position: relative; }
+ul.now li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+ul.now li.live::before { background: var(--ok); }
+ul.now li.wait::before { background: var(--accent); }
+ul.now li.idle { color: var(--muted); }
+.event .seen { color: var(--muted); }
+.event .seen.no { color: var(--accent); }
+.event .seen.yes, .event .seen.now { color: var(--ok); }

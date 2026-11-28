@@ -1,0 +1,15 @@
+{
+  "program": "research",
+  "facts": [
+    ["direct_parent", ["sub", "mid"], "S1 gleif_parent(sub)"],
+    ["direct_parent", ["mid", "top"], "S2 gleif_parent(mid)"]
+  ],
+  "expect": [
+    ["owned_by", ["sub", "mid"]],
+    ["owned_by", ["mid", "top"]],
+    ["owned_by", ["sub", "top"]]
+  ],
+  "forbid": [
+    ["owned_by", ["top", "sub"]]
+  ]
+}

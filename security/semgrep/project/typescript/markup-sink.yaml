@@ -1,0 +1,26 @@
+rules:
+- id: markup-sink
+  message: >-
+    The pages and webviews here build DOM with createElement and textContent, never from a
+    markup string (settings-ui/test/no-markup.test.ts holds the same line for that project).
+    Text from the agent, a ticket or a rule file must not reach an HTML parser.
+  severity: ERROR
+  languages: [typescript, javascript]
+  metadata:
+    category: security
+    cwe: "CWE-79: Improper Neutralization of Input During Web Page Generation"
+    confidence: HIGH
+  paths:
+    include: ["settings-ui/src/", "vscode-extension/src/", "vscode-extension/media/"]
+  pattern-either:
+  - pattern: $E.innerHTML = $X
+  - pattern: $E.outerHTML = $X
+  - pattern: $E.innerHTML += $X
+  - pattern: $E.insertAdjacentHTML(...)
+  - pattern: document.write(...)
+  - pattern: document.writeln(...)
+  - pattern: eval(...)
+  - pattern: new Function(...)
+  - pattern: $R.createContextualFragment(...)
+  - pattern: $P.parseFromString($X, "text/html")
+  - pattern: $E.setHTMLUnsafe(...)

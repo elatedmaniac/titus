@@ -1,0 +1,1658 @@
+services:
+  llama-cpp:
+    build:
+      context: ./llama-cpp
+      dockerfile: Dockerfile
+      args:
+        # Bake the selected weights into the image.
+        LLAMA_REPO: ${LLAMA_REPO:-unsloth/Qwen3.8-27B-GGUF}
+        LLAMA_FILE: ${LLAMA_FILE:-Qwen3.8-27B-UD-Q3_K_XL.gguf}
+        LLAMA_REVISION: ${LLAMA_REVISION:-4ca720788d1e01f1bff70c033e0d0028fd02e502}
+        LLAMA_SHA256: ${LLAMA_SHA256:-8c2a45ff85e7674ca185ec8eb6cdeab0e617ed9d8018caed0b64380eb2a67a5e}
+    container_name: llama-cpp
+    user: "10010:1000"
+    # Use the model baked into the image.
+    environment:
+      # Set the context size and GPU offload budget.
+      LLAMA_NGL: ${LLAMA_NGL:-99}
+      # 40,960 measured 2026-10-24: same decode and prefill speed as 28,672 with K/V q8_0,
+      # 15.1 GB VRAM on the 16 GB card. V in q4_0 halves decode here; keep q8_0.
+      LLAMA_CTX: ${LLAMA_CTX:-40960}
+      # Context is divided across slots. One slot gets the entire configured window.
+      LLAMA_PARALLEL: ${LLAMA_PARALLEL:-1}
+      LLAMA_CACHE_K: ${LLAMA_CACHE_K:-q8_0}
+      LLAMA_CACHE_V: ${LLAMA_CACHE_V:-q8_0}
+      LLAMA_CACHE_REUSE: ${LLAMA_CACHE_REUSE:-0}
+      # Use workload-tuned sampling defaults.
+      LLAMA_TEMP: ${LLAMA_TEMP:-0.1}
+      LLAMA_TOP_P: ${LLAMA_TOP_P:-0.95}
+      LLAMA_TOP_K: ${LLAMA_TOP_K:-20}
+      # Require an inference API key at startup.
+      LLAMA_API_KEY: ${VLLM_API_KEY:-}
+      LLAMA_EXTRA_ARGS: ${LLAMA_EXTRA_ARGS:-}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # Use a private IPC namespace.
+    shm_size: 1gb
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # The image is `scratch` plus llama-server and its libraries (no shell, no curl);
+    # nothing in it writes to disk, so the root filesystem is read-only. The NVIDIA
+    # runtime bind-mounts the driver libraries over it at start.
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    restart: unless-stopped
+    # Restrict inference access to llm-net members with an API key.
+    networks:
+      llm-net:
+        ipv4_address: 172.23.0.11
+    healthcheck:
+      # The static launcher probes /health itself: there is no curl in the image.
+      test: ["CMD", "/launch", "health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      # Allow time for cold model loading.
+      start_period: 300s
+
+  # Route disposable browser traffic through the validating proxy.
+  playwright-mcp:
+    image: mcr.microsoft.com/playwright/mcp@sha256:cc70a6922ff856f3aba0fe97d0d94220dc9a7f367f6d332facc6d81d9a91e60e
+    container_name: playwright-mcp
+    command:
+      - --isolated
+      - --host=0.0.0.0
+      - --port=8931
+      - --block-service-workers
+      - --proxy-server=http://172.26.0.2:3128
+      - --proxy-bypass=<-loopback>
+      - --allowed-hosts=playwright-mcp:8931
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,uid=1000,gid=1000
+      - /home/node:size=256m,uid=1000,gid=1000
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 2g
+    cpus: 2
+    pids_limit: 256
+    restart: unless-stopped
+    networks:
+      browser-net:
+        ipv4_address: 172.26.0.10
+
+  browser-egress:
+    image: strands-browser-egress
+    build: ./security/browser-egress
+    container_name: browser-egress
+    networks:
+      browser-net:
+        ipv4_address: 172.26.0.2
+      browser-egress-net:
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 32
+    restart: unless-stopped
+
+  docker-read-api:
+    image: strands-docker-read-api
+    build: ./security/docker-read-api
+    container_name: docker-read-api
+    volumes:
+      # :ro protects the mount; endpoint/method authorization is in the Rust gateway.
+      - /run/user/1000/docker.sock:/var/run/docker.sock:ro
+    networks: [monitor-api]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 128
+    restart: unless-stopped
+
+  qdrant:
+    build:
+      context: ./qdrant
+      dockerfile: Dockerfile
+    container_name: qdrant-rag
+    hostname: qdrant
+    # Run Qdrant as a non-root user.
+    user: "10013:1000"
+    networks:
+      # Connect Qdrant to rag-net.
+      rag-net:
+        ipv4_address: 172.24.0.13
+    ports:
+      # Publish the database port on host loopback only.
+      - "127.0.0.1:6333:6333"  # HTTPS REST API — local MCP server only
+    volumes:
+      - qdrant-data:/qdrant/storage
+      # Provide writable snapshot storage.
+      - qdrant-snapshots:/qdrant/snapshots
+      # Keep generated TLS private keys in a dedicated volume.
+      - qdrant-tls:/qdrant/tls
+      # Publish only the CA certificate to verifiers.
+      - ca-pub:/certs
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+      QDRANT__STORAGE__PERFORMANCE__MAX_SEARCH_THREADS: 4
+      QDRANT__SERVICE__ENABLE_TLS: "true"
+      QDRANT__TLS__CERT: /qdrant/tls/cert.pem
+      QDRANT__TLS__KEY: /qdrant/tls/key.pem
+      # Require an API key for database requests.
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?set QDRANT_API_KEY in your .env}
+      QDRANT__SERVICE__JWT_RBAC: "true"
+    # Remove all Linux capabilities.
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      # Loopback liveness probe of a server whose certificate names the service, not localhost;
+      # the probe carries no data. Clients verify against the internal CA.
+      # nosemgrep: trailofbits.generic.curl-insecure.curl-insecure
+      test: ["CMD", "curl", "-k", "-f", "https://localhost:6333/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  docling-ingest:
+    build:
+      context: ./docling
+      additional_contexts:
+        shared-security: ./shared/security
+        shared-http: ./shared
+      dockerfile: Dockerfile
+      args:
+        INGEST_DEVICE: ${INGEST_DEVICE:-cpu}
+    # Tag CPU and CUDA image variants separately.
+    image: strands-agents-docling-ingest:${INGEST_DEVICE:-cpu}
+    container_name: docling-ingest
+    # Wait for Qdrant before initializing the collection.
+    depends_on:
+      data-broker:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    volumes:
+      # Mount the live roster read-only.
+      - roster:/roster:ro
+      # Mount Qdrant's CA certificate read-only.
+      - ca-pub:/certs:ro
+      # Persist source documents, parsed content and the registry.
+      - docling-data:/data/docling
+      # Persist authored work items separately from derived document data.
+      - ticket-vault:/data/tickets
+      # VirusTotal key for the malware hash gate (scripts/virustotal-api-key.py). A
+      # directory mount: an absent key reads as "credential not ready", never a crash.
+      - ./.secrets/virustotal:/run/secrets/virustotal:ro
+    environment:
+      AUTH_REVOCATIONS_FILE: /roster/revocations.json
+      # Malware hash gate: off | monitor | enforce. Hash lookups only; bytes never leave.
+      INGEST_VT_SCANNING: monitor  # off | monitor | enforce (docs/virustotal-scanning.md)
+      # Free public tier defaults; a premium key only raises these.
+      INGEST_VT_PER_MINUTE: ${INGEST_VT_PER_MINUTE:-4}
+      INGEST_VT_PER_DAY: ${INGEST_VT_PER_DAY:-500}
+      INGEST_VT_PER_MONTH: ${INGEST_VT_PER_MONTH:-15500}
+      INGEST_VT_INTERACTIVE_RESERVE: ${INGEST_VT_INTERACTIVE_RESERVE:-150}
+      INGEST_VT_UNKNOWN_ALLOW_KINDS: ${INGEST_VT_UNKNOWN_ALLOW_KINDS:-text,html,xml}
+      INGEST_QDRANT_URL: https://qdrant:6333
+      INGEST_PROVISIONER_URL: http://rag-provisioner:8120
+      INGEST_QDRANT_CA_CERT: /certs/ca.crt
+      # Use a dedicated document collection.
+      INGEST_COLLECTION: research-docs
+      # Changing the embedding dimension requires a new collection.
+      INGEST_EMBEDDING_MODEL: BAAI/bge-base-en-v1.5
+      INGEST_EMBEDDING_DIM: "768"
+      # Match chunk size to the encoder's token limit.
+      INGEST_MAX_TOKENS: "512"
+      # Limit concurrent conversion workers.
+      INGEST_WORKERS: "1"
+      INGEST_MAX_UPLOAD_BYTES: "104857600"
+      # Limit upload bytes without imposing a page-count limit.
+      INGEST_PRINCIPALS: ${PRINCIPALS:-}
+      # Enable Cedar authorization explicitly.
+      INGEST_PUBLIC_CORPUS_OWNER: ${PUBLIC_CORPUS_OWNER:-${RAG_MCP_ACTING_USER:-}}
+      INGEST_AUTHZ_ENABLED: "true"
+      INGEST_AUTHZ_AUTHORIZED: ${AUTHORIZED_EMAILS:-${DISCORD_AUTHORIZED_EMAILS:-}}
+      # Use dedicated Access audiences and a bounded thread budget.
+      OMP_NUM_THREADS: ${INGEST_THREADS:-4}
+      MKL_NUM_THREADS: ${INGEST_THREADS:-4}
+      # Configure the identity verification public key and service audience.
+      INGEST_AGENT_TOKEN_PUBLIC_KEY: ${AGENT_TOKEN_PUBLIC_KEY:?set the agent token public key}
+      INGEST_TASK_GRANTS_REQUIRED: "true"
+      # After the work-item cutover the vault is a read-only archive (writes return 410).
+      INGEST_TICKET_ROUTES_RETIRED: "true"
+      # Semantic ticket index: tails the control plane's ticket feed into the work-items collection.
+      INGEST_TICKET_INDEX_ENABLED: "true"
+      INGEST_TICKET_FEED_URL: http://data-broker:8113
+      INGEST_DOCUMENT_TIMEOUT: ${INGEST_DOCUMENT_TIMEOUT:-14400}
+      INGEST_JOB_MAX_ATTEMPTS: ${INGEST_JOB_MAX_ATTEMPTS:-3}
+      # Select CUDA only with a compatible image and visible device.
+      INGEST_DEVICE: ${INGEST_DEVICE:-cpu}
+    # Reserve a GPU for CUDA-capable images.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # Keep the service private and remove all Linux capabilities.
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+    # Connect ingestion to rag-net only.
+    networks:
+      rag-net:
+        ipv4_address: 172.24.0.14
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8090/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      # Keep health pending until model loading and boot checks complete.
+      start_period: 120s
+
+  # Run corpus tests against a separate collection and registry.
+  docling-test:
+    # Use CPU for the test fixture by default.
+    image: strands-agents-docling-ingest:${INGEST_TEST_DEVICE:-cpu}
+    container_name: docling-test
+    profiles: [test]
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    volumes:
+      - ca-pub:/certs:ro
+      - docling-test-data:/tmp/docling-test
+      # A valid, empty projection: revocation stays enforced, nothing is revoked.
+      - ./tests/fixtures/revocations-empty.json:/run/revocations.json:ro
+    environment:
+      AUTH_REVOCATIONS_FILE: /run/revocations.json
+      INGEST_QDRANT_URL: https://qdrant:6333
+      INGEST_QDRANT_API_KEY: ${QDRANT_API_KEY:?set QDRANT_API_KEY in your .env}
+      INGEST_QDRANT_CA_CERT: /certs/ca.crt
+      # The isolation. Same embedding model, so the same vector size.
+      INGEST_COLLECTION: test-research-docs
+      INGEST_EMBEDDING_MODEL: BAAI/bge-base-en-v1.5
+      INGEST_EMBEDDING_DIM: "768"
+      INGEST_MAX_TOKENS: "512"
+      INGEST_WORKERS: "1"
+      INGEST_MAX_UPLOAD_BYTES: "104857600"
+      # Limit upload bytes without imposing a page-count limit.
+      INGEST_AUTHZ_AUTHORIZED: owner@example.com,eval@example.com
+      # The smoke suite writes as its first authorized principal; the curator check needs it named.
+      INGEST_PUBLIC_CORPUS_OWNER: owner@example.com
+      # boss is an admin who is not the curator (must get 403); owner is curator and admin.
+      INGEST_AUTHZ_ADMINS: boss@example.com,owner@example.com
+      # Configure synthetic contributor and administrator identities.
+      INGEST_PRINCIPALS: "owner@example.com admin\neval@example.com contributor\nboss@example.com admin"
+      # Verify test identity tokens with the configured public key.
+      INGEST_AGENT_TOKEN_PUBLIC_KEY: ${AGENT_TOKEN_PUBLIC_KEY:-}
+      # Allow the test runner to control whether identity tokens are configured.
+      INGEST_SELFCHECK_ALLOW_NO_IDENTITY: "1"
+      INGEST_DATA_DIR: /tmp/docling-test
+      INGEST_TASK_GRANTS_REQUIRED: "false" # compatibility suite in scratch storage only
+      INGEST_ALLOW_TEST_IDENTITY_HEADERS: "true"
+      # Run live checks before reporting healthy.
+      INGEST_SELFTEST_LIVE: "1"
+      INGEST_AUTHZ_ENABLED: "true"
+      INGEST_DEVICE: ${INGEST_TEST_DEVICE:-cpu}
+    # Same reservation as production: inert on :cpu, required on :cuda.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+    networks:
+      rag-net:
+        ipv4_address: 172.24.0.24
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8090/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      # Allow time for model loading and live ingestion checks.
+      start_period: 900s
+
+  # Expose the corpus through the RAG MCP adapter.
+  rag-mcp:
+    build:
+      context: ./rag-mcp
+      additional_contexts:
+        shared-security: ./shared/security
+        shared-http: ./shared
+      dockerfile: Dockerfile
+    container_name: rag-mcp
+    depends_on:
+      docling-ingest:
+        condition: service_healthy
+    environment:
+      RAG_MCP_DOCLING_URL: http://docling-ingest:8090
+      # Require the service principal at application startup.
+      RAG_MCP_ACTING_USER: ${RAG_MCP_ACTING_USER:-}
+      RAG_MCP_AUTHORIZED_EMAILS: ${AUTHORIZED_EMAILS:-${DISCORD_AUTHORIZED_EMAILS:-}}
+      # Require a bearer token for MCP requests.
+      RAG_MCP_TOKEN: ${RAG_MCP_TOKEN:-}
+      # Require client confirmation for corpus mutations.
+      RAG_MCP_REQUIRE_APPROVAL: ${RAG_MCP_REQUIRE_APPROVAL:-true}
+      RAG_MCP_PORT: "8091"
+    ports:
+      # Loopback ONLY. Anything else would publish the corpus to the LAN.
+      - "127.0.0.1:8091:8091"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    tmpfs:
+      - /tmp
+    volumes:
+      # Private workload keyring (Ed25519); the key never leaves this volume.
+      - rag-mcp-identity:/data/rag-mcp
+    networks:
+      rag-net:
+        ipv4_address: 172.24.0.25
+    healthcheck:
+      # Check boot results and listener availability.
+      test: ["CMD", "python", "-m", "app.healthcheck"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  data-broker:
+    image: strands-data-broker
+    build:
+      context: .
+      dockerfile: control-plane/Dockerfile
+    environment:
+      BROKER_MODE: managed-graphs
+      GRAPH_RESOLVER_URL: http://127.0.0.1:8120/internal/graphs
+      CONTROL_NATIVE_PROVISIONER: "true"
+      CONTROL_RESOURCE_API: "true"
+      CONTROL_GOALS_ENABLED: "true"
+      # Work items (tickets) as a hash-chained event store under /v1/tickets; needs the catalog API.
+      CONTROL_TICKET_API: "true"
+      # sqlite | shadow: SQLite is the ticket store in both; shadow also keeps tickets-db at
+      # the same head (docs/ticket-storage-roadmap.md). tickets-db must be migrated first.
+      CONTROL_TICKET_STORE: shadow
+      TICKETS_APP_PASSWORD: ${TICKETS_APP_PASSWORD:-}
+      CONTROL_TOOL_CATALOG: "true"
+      CONTROL_APPROVALS: monitor  # off | monitor | enforce (docs/tool-catalog.md)
+      # Tell the bot when an operation finishes (app/operation_watch.py); unset = no notifications.
+      CONTROL_OPERATION_NOTIFY_URL: ${CONTROL_OPERATION_NOTIFY_URL:-http://172.20.0.21:9102/operations/completed}
+      CONTROL_OPERATION_NOTIFY_TOKEN: ${OPERATION_NOTIFY_TOKEN:-}
+      CONTROL_NATIVE_DS: "true"
+      CONTROL_DS_BROKER_INPROCESS: "true"
+      DS_QUEUE_WAIT_SECONDS: "5"
+      DS_STATE_DIR: /state
+      DS_WORKSPACE_DIR: /workspace
+      DS_AGENT_TOKEN_PUBLIC_KEY: ${AGENT_TOKEN_PUBLIC_KEY:-}
+      CONTROL_RESOURCE_COLLECTIONS: "true"
+      CONTROL_RESOURCE_SHARING: "false"  # off until the second-identity sharing test passes
+      # Concurrency budgets; saturation refuses with 429 rather than queueing unbounded.
+      CONTROL_READ_SLOTS: ${CONTROL_READ_SLOTS:-8}
+      CONTROL_DISPATCH_WORKERS: ${CONTROL_DISPATCH_WORKERS:-8}
+      CONTROL_IDENTITY: "true"
+      # The only principal rag-mcp may act for (acting-identity tokens).
+      RAG_MCP_ACTING_USER: ${RAG_MCP_ACTING_USER:-}
+      CONTROL_RESOURCE_POSTGRES: "true"
+      INGEST_DB_NETWORK: ${COMPOSE_PROJECT_NAME:-strands-agents}_managed-graph-net
+      INGEST_DB_EXCHANGE_VOLUME: ${COMPOSE_PROJECT_NAME:-strands-agents}_rag-tenants
+      INGEST_DB_STORE_LIMIT: "4"
+      INGEST_DB_OWNER_LIMIT: "2"
+      # Legacy ds-kernel rollback only: re-add CONTROL_SANDBOX_SOCKET=/run/control-sockets/sandbox.sock.
+      BROKER_IMAGE: strands-agents-ds-kernel
+      BROKER_INPUT_VOLUME: ${COMPOSE_PROJECT_NAME:-strands-agents}_agent-workspace
+      INFERENCE_MODEL: ${DISCORD_MODEL:-Qwen/Qwen3.8-27B}
+      AUTH_REVOCATIONS_FILE: /roster/revocations.json
+      INGEST_GRAPH_PROVISIONING_ENABLED: "true"
+      INGEST_GRAPH_NETWORK: ${COMPOSE_PROJECT_NAME:-strands-agents}_managed-graph-net
+      INGEST_GRAPH_STORE_LIMIT: "32"
+      INGEST_GRAPH_OWNER_LIMIT: "30"
+      INGEST_QDRANT_URL: https://qdrant:6333
+      INGEST_QDRANT_API_KEY: ${QDRANT_API_KEY:?set QDRANT_API_KEY}
+      # Public verification key only; console grants are minted after live Cedar.
+      INGEST_AGENT_TOKEN_PUBLIC_KEY: ${AGENT_TOKEN_PUBLIC_KEY:?set the agent token public key}
+      INGEST_DASHBOARD_OWNER: ${DASHBOARD_OWNER:-${PUBLIC_CORPUS_OWNER:-${RAG_MCP_ACTING_USER:-}}}
+      INGEST_PUBLIC_CORPUS_OWNER: ${PUBLIC_CORPUS_OWNER:-${RAG_MCP_ACTING_USER:-}}
+      INGEST_PRIVATE_STORE_LIMIT: "32"
+      LINK_CF_ACCOUNT_ID: df79afb4bd8b8f1eed2d2c25bfaa47e2
+      LINK_CF_REVOKE_TOKEN_FILE: /run/access-revocation/token
+      LINK_CREDENTIAL_KEY_FILE: /run/credentials/key
+      LINK_CF_OFFBOARD_GROUP_ID: ${CF_OFFBOARD_GROUP_ID:-}
+      LINK_CF_OFFBOARD_APP_IDS: ${CF_OFFBOARD_APP_IDS:-}
+      LINK_CF_INVITED_GROUP_ID: ${CF_INVITED_GROUP_ID:-}
+      LINK_CF_INVITED_APP_IDS: ${CF_INVITED_APP_IDS:-}
+      # Internal callers authenticate with short-lived workload tokens (docs/workload-credentials.md).
+      # Share the authorized roster configuration with the bot.
+      LINK_PRINCIPALS: ${PRINCIPALS:-}
+      # Seed for the channel registry (first start only); /admin channel changes it after.
+      LINK_ALLOWED_CHANNELS: ${DISCORD_ALLOWED_CHANNELS:-}
+      LINK_EXEC_CHANNELS: ${DISCORD_EXEC_CHANNELS:-}
+      # Where it renders the roster (and, beside it, `channels`) for every reader, on each change.
+      LINK_ROSTER_PATH: /roster/principals
+      # Configure the read-only principal API token.
+      LINK_READONLY_TOKEN: ${LINK_READONLY_TOKEN:-}
+      # Verify the link ceremony's Cloudflare Access identity.
+      LINK_CF_ACCESS_TEAM_DOMAIN: ${CF_ACCESS_TEAM_DOMAIN:?set the Access issuer}
+      LINK_CF_ACCESS_AUD: ${CF_ACCESS_AUD_LINK:?set the dedicated identity Access audience}
+      LINK_CF_ACCESS_AUD_AGENT: ${CF_ACCESS_AUD_AGENT:-}
+      LINK_CF_ACCESS_AUD_DEV: ${DEV_ACCESS_AUD:?set the dedicated dev Access audience}
+      # Require dedicated Access audiences for dashboard admission.
+      LINK_DASHBOARD_OWNER: ${DASHBOARD_OWNER:-${PUBLIC_CORPUS_OWNER:-${RAG_MCP_ACTING_USER:-}}}
+      LINK_PUBLIC_CORPUS_OWNER: ${PUBLIC_CORPUS_OWNER:-${RAG_MCP_ACTING_USER:-}}
+      LINK_CF_ACCESS_AUD_QDRANT: ${CF_ACCESS_AUD_QDRANT:-}
+      # Must match the nginx server_name and the cloudflared ingress rule.
+      LINK_PUBLIC_URL: https://${LINK_HOST:?set LINK_HOST in .env}
+      # Setup links are single-use, bound to one Discord id and still gated by the
+      # invitation and Access; a day lets invitees finish on their own time.
+      LINK_NONCE_TTL_SECONDS: "86400"
+      # Configure the private Ed25519 signing seed for downstream identity tokens.
+      LINK_INFERENCE_ENABLED: "true"
+      LINK_INFERENCE_MODEL: ${DISCORD_MODEL:-Qwen/Qwen3.8-27B}
+      LINK_INFERENCE_MAX_TOKENS: 16384
+      LINK_TOKEN_SIGNING_KEY: ${LINK_TOKEN_SIGNING_KEY:-}
+      # Rotation: first key signs, all keys are published; see docs/identity-key-rotation.md.
+      LINK_TOKEN_SIGNING_KEYS: ${LINK_TOKEN_SIGNING_KEYS:-}
+      # Provide a writable home on tmpfs.
+      HOME: /tmp
+    user: "10001:968"
+    group_add: ["1000"]
+    cgroup: host
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1g
+    cpus: 2
+    pids_limit: 256
+    restart: unless-stopped
+    stop_grace_period: 45s
+    volumes:
+      - roster:/roster
+      - ca-pub:/certs:ro
+      - rag-tenants:/data/docling
+      - link-data:/data/link
+      - session-state:/state
+      - agent-workspace:/workspace
+      - /run/user/1000/docker.sock:/var/run/docker.sock:ro
+      - /sys/fs/cgroup:/host-cgroup:ro
+      - type: bind
+        source: ./.secrets/google-oauth
+        target: /run/google-oauth
+        read_only: true
+        bind:
+          create_host_path: false
+      # AES-256-GCM key sealing people's own API keys (docs/byok.md): 32 random bytes.
+      - type: bind
+        source: ./.secrets/credentials
+        target: /run/credentials
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./.secrets/access-revocation
+        target: /run/access-revocation
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./.secrets/inference
+        target: /run/inference
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      rag-net:
+        # discord-link: workload credential issuer for docling-ingest and rag-mcp.
+        aliases: [rag-provisioner, discord-link]
+      managed-graph-net: {}
+      llm-net: {}
+      # The shadow follower's only route to tickets-db.
+      tickets-net: {}
+      strands-network:
+        aliases: [discord-link]
+        ipv4_address: 172.20.0.23
+    healthcheck:
+      test: [CMD, /usr/local/bin/control-plane, healthcheck]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+    depends_on:
+      qdrant:
+        condition: service_healthy
+
+  # OpenSanctions on premise (https://www.opensanctions.org/docs/on-premise/): yente is the
+  # matching/search API, sanctions-index its Elasticsearch index. The index is a cache of the
+  # public datasets, rebuilt from data.opensanctions.org, so it is not backed up. The free
+  # non-commercial manifest (civic.yml) is used: no delivery token, and the data licence
+  # forbids commercial use. The bot's sanctions_screen tool reads it; see docs/sanctions-cache.md.
+  sanctions-index:
+    profiles: [discord]
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.6@sha256:79b4f1de4c15e6eca824723086a51e5934406d614d410cc11be77748cafac537
+    container_name: sanctions-index
+    hostname: sanctions-index
+    user: "1000:1000"
+    networks:
+      # Reachable only from yente; security is off because nothing else can connect.
+      sanctions-net:
+    environment:
+      node.name: sanctions-index
+      cluster.name: opensanctions-index
+      discovery.type: single-node
+      # The kernel setting only matters for the full index; memory lock needs a privilege
+      # this container does not have.
+      bootstrap.memory_lock: "false"
+      xpack.security.enabled: "false"
+      path.logs: /tmp/logs
+      ES_JAVA_OPTS: -Xms${SANCTIONS_INDEX_HEAP:-4g} -Xmx${SANCTIONS_INDEX_HEAP:-4g}
+    volumes:
+      - sanctions-index-data:/usr/share/elasticsearch/data
+    # Not read-only: Elasticsearch writes its keystore into its config directory at start
+    # (the Neo4j services are writable for the same kind of reason). Non-root, no capabilities.
+    tmpfs:
+      - /tmp:uid=1000,gid=1000
+    mem_limit: 8g
+    pids_limit: 512
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:9200/_cluster/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+  sanctions-yente:
+    profiles: [discord]
+    image: ghcr.io/opensanctions/yente:5.5.1@sha256:2ff812c94ba848b11fe44cfb43d5f60f641c1e5aff3e4660f820cc4b53a92116
+    container_name: sanctions-yente
+    hostname: sanctions-yente
+    user: "10000:10000"
+    networks:
+      sanctions-net:
+      # Its API, for the bot: a network without the index on it.
+      sanctions-api-net:
+      # Downloads from data.opensanctions.org (hourly check; a full index build on first start).
+      strands-network:
+    environment:
+      YENTE_INDEX_TYPE: elasticsearch
+      YENTE_INDEX_URL: http://sanctions-index:9200
+      # Non-commercial. The commercial manifest needs OPENSANCTIONS_DELIVERY_TOKEN and a licence.
+      YENTE_MANIFEST: /app/manifests/civic.yml
+      YENTE_LOG_JSON: "true"
+    read_only: true
+    tmpfs:
+      - /tmp:uid=10000,gid=10000
+    mem_limit: 2g
+    pids_limit: 256
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    depends_on:
+      sanctions-index:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  offshore-graph:
+    # ICIJ Offshore Leaks (public, ODbL) for the bot's read-only offshore_* tools.
+    # Loaded by offshore-leaks/load.sh with neo4j-admin bulk import, then served read-only.
+    image: neo4j:5.26.33-community@sha256:577eb43120e8688e62e753e962c47d30044ecaa95147ee5386c29f226b878008
+    container_name: offshore-graph
+    hostname: offshore-graph
+    user: "7474:7474"
+    networks:
+      # Reachable only from the bot.
+      offshore-net:
+    volumes:
+      - offshore-graph-data:/data
+    tmpfs:
+      - /logs:uid=7474,gid=7474
+      - /var/lib/neo4j/run:uid=7474,gid=7474
+    environment:
+      NEO4J_AUTH: neo4j/${OFFSHORE_GRAPH_PASSWORD:-unset-offshore-graph-password}
+      # load.sh flips this to false only while it builds indexes.
+      NEO4J_server_databases_default__to__read__only: ${OFFSHORE_GRAPH_READ_ONLY:-true}
+      NEO4J_server_memory_heap_initial__size: 1G
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 2G
+      NEO4J_db_transaction_timeout: 30s
+      NEO4J_dbms_usage__report_enabled: "false"
+      NEO4J_server_http_enabled: "false"
+    mem_limit: 4g
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/localhost/7687"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  tickets-db:
+    # The ticket and feedback store (docs/ticket-storage-roadmap.md). Only the control plane
+    # connects, as tickets_app; tickets_owner runs migrations and tickets_backup reads for the
+    # nightly dump. Same pin as congress-db. The control plane's shadow follower writes to it
+    # (CONTROL_TICKET_STORE) and nothing serves from it yet; an empty password stops the first
+    # start (the image and initdb both refuse it).
+    profiles: [discord]
+    image: postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f
+    container_name: tickets-db
+    hostname: tickets-db
+    networks:
+      tickets-net:
+    volumes:
+      - tickets-db-data:/var/lib/postgresql
+      - ./tickets/initdb:/docker-entrypoint-initdb.d:ro
+    tmpfs:
+      - /var/run/postgresql:uid=999,gid=999
+    environment:
+      POSTGRES_DB: tickets
+      POSTGRES_USER: tickets_owner
+      POSTGRES_PASSWORD: ${TICKETS_DB_PASSWORD:-}
+      TICKETS_APP_PASSWORD: ${TICKETS_APP_PASSWORD:-}
+      TICKETS_BACKUP_PASSWORD: ${TICKETS_BACKUP_PASSWORD:-}
+    command: ["postgres", "-c", "shared_buffers=256MB"]
+    # Runs as postgres from the start, so the entrypoint never needs root and the container
+    # keeps no capabilities.
+    user: "999:999"
+    shm_size: 128m
+    mem_limit: 1g
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-U", "tickets_owner", "-d", "tickets"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  tickets-backup:
+    # Nightly pg_dump of tickets-db, newest seven kept, turn bodies left out (tickets/backup.sh).
+    profiles: [discord]
+    image: postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f
+    container_name: tickets-backup
+    entrypoint: ["/bin/bash", "/backup.sh"]
+    networks:
+      tickets-net:
+    volumes:
+      - ./tickets/backup.sh:/backup.sh:ro
+      - tickets-db-backup:/var/lib/postgresql
+    environment:
+      TICKETS_BACKUP_PASSWORD: ${TICKETS_BACKUP_PASSWORD:-}
+    user: "999:999"
+    mem_limit: 512m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    depends_on:
+      tickets-db:
+        condition: service_healthy
+
+  congress-db:
+    # The congress store (congress/README.md): members since 1987, terms, parties,
+    # committees, caucuses and votes. Written only by congress-sync; the bot reads it as
+    # congress_reader (read-only, 5 s statements). Same pin as the managed Postgres images.
+    profiles: [discord]
+    image: postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f
+    container_name: congress-db
+    hostname: congress-db
+    networks:
+      congress-net:
+    volumes:
+      - congress-db-data:/var/lib/postgresql
+      - ./congress/initdb:/docker-entrypoint-initdb.d:ro
+    tmpfs:
+      - /var/run/postgresql:uid=999,gid=999
+    environment:
+      POSTGRES_DB: congress
+      POSTGRES_USER: congress_sync
+      POSTGRES_PASSWORD: ${CONGRESS_DB_PASSWORD:?set CONGRESS_DB_PASSWORD in pass}
+      CONGRESS_READER_PASSWORD: ${CONGRESS_READER_PASSWORD:?set CONGRESS_READER_PASSWORD in pass}
+    # Runs as postgres from the start (the data directory is already its own), so the
+    # entrypoint never needs root's chown/setuid and the container keeps no capabilities.
+    user: "999:999"
+    shm_size: 256m
+    mem_limit: 2g
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-U", "congress_sync", "-d", "congress"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  congress-graph:
+    # The congress store's relationship graph (congress/ontology.yaml), rebuilt from
+    # congress-db by congress-sync as whole generations: readers see one complete generation.
+    # Neo4j Community has one user; the bot opens READ sessions and runs fixed templates only.
+    profiles: [discord]
+    image: neo4j:5.26.33-community@sha256:577eb43120e8688e62e753e962c47d30044ecaa95147ee5386c29f226b878008
+    container_name: congress-graph
+    hostname: congress-graph
+    user: "7474:7474"
+    networks:
+      congress-net:
+    volumes:
+      - congress-graph-data:/data
+    tmpfs:
+      - /logs:uid=7474,gid=7474
+      - /var/lib/neo4j/run:uid=7474,gid=7474
+    environment:
+      NEO4J_AUTH: neo4j/${CONGRESS_GRAPH_PASSWORD:?set CONGRESS_GRAPH_PASSWORD in pass}
+      NEO4J_server_memory_heap_initial__size: 1G
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 1G
+      NEO4J_db_transaction_timeout: 120s
+      NEO4J_dbms_usage__report_enabled: "false"
+      NEO4J_server_http_enabled: "false"
+    mem_limit: 3g
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/localhost/7687"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  congress-backup:
+    # Nightly pg_dump of congress-db, newest seven kept (congress/backup.sh).
+    profiles: [discord]
+    image: postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f
+    container_name: congress-backup
+    entrypoint: ["/bin/bash", "/backup.sh"]
+    networks:
+      congress-net:
+    volumes:
+      - ./congress/backup.sh:/backup.sh:ro
+      - congress-db-backup:/var/lib/postgresql
+    environment:
+      CONGRESS_DB_PASSWORD: ${CONGRESS_DB_PASSWORD:?}
+    user: "999:999"
+    mem_limit: 512m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    depends_on:
+      congress-db:
+        condition: service_healthy
+
+  congress-sync:
+    # Loads the congress store on a schedule (congress/sync): staged, gated, swapped in one
+    # transaction. Needs the internet (strands-network) and congress-net only.
+    profiles: [discord]
+    build:
+      context: ./congress/sync
+    image: strands-agents-congress-sync
+    container_name: congress-sync
+    networks:
+      strands-network:
+      congress-net:
+    environment:
+      CONGRESS_DB_URL: postgresql://congress_sync:${CONGRESS_DB_PASSWORD:?}@congress-db/congress
+      CONGRESS_GRAPH_URL: bolt://congress-graph:7687
+      CONGRESS_GRAPH_PASSWORD: ${CONGRESS_GRAPH_PASSWORD:?}
+    volumes:
+      # Sources fetched by hand (hosts that refuse automated downloads); git-ignored.
+      - ./congress/data:/data:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 2g
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    depends_on:
+      congress-db:
+        condition: service_healthy
+
+  # Local guardrail classifiers (Guardrails Hub ToxicLanguage, ProtectAI
+  # injection) for the bot's user, tool and reply surfaces (discord-bot/app/guardrails.py).
+  # Models are baked in at build; guard-net is internal, so it has no route out.
+  guardrails:
+    profiles: [discord]
+    build:
+      context: ./guardrails
+      dockerfile: Dockerfile
+    container_name: guardrails
+    environment:
+      GUARDS_THREADS: "4"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 4g
+    restart: unless-stopped
+    networks:
+      guard-net:
+        ipv4_address: 10.77.7.10
+
+  # Static reverse engineering of a submitted file (binary-analysis/): REA driving Ghidra
+  # headless behind a front that offers only static views. It never runs what it is given.
+  # gVisor, no capabilities, a read-only root, memory-backed scratch that dies with the
+  # container, and rea-net is internal: there is no route out.
+  binary-analysis:
+    profiles: [discord]
+    build:
+      context: ./binary-analysis
+      additional_contexts:
+        shared-http: ./shared
+      dockerfile: Dockerfile
+    container_name: binary-analysis
+    runtime: runsc-bounded
+    environment:
+      # Heap for Ghidra's analysis; a file near the 1 GiB limit needs most of it.
+      GHIDRA_HEADLESS_MAXMEM: 6G
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+      - /state:size=2g,uid=10015,gid=10015,mode=700
+    mem_limit: 12g
+    memswap_limit: 12g
+    cpus: 4
+    pids_limit: 512
+    restart: unless-stopped
+    # Files people upload for analysis (file-vault), read-only: triage reads them where
+    # they are stored instead of receiving a copy.
+    volumes:
+      - file-vault:/vault:ro
+      # Triage results, kept by sha256 so a file is triaged once.
+      - analysis-results:/results
+      # Members extracted from vault files, and the engine's scratch for the file under
+      # analysis: on disk, because a 1 GiB file and its project do not fit in memory.
+      - analysis-work:/work
+    networks:
+      rea-net:
+        ipv4_address: 10.77.8.10
+
+  # Resumable uploads of files up to 15 GB into a content-addressed store on disk
+  # (file-vault/, docs/file-vault.md). It stores bytes and never reads them. vault-net is
+  # internal: nginx brings a signed-in person's chunks, the bot creates and registers
+  # uploads, and there is no route out. The store is kept one year per upload.
+  file-vault:
+    profiles: [discord]
+    build:
+      context: ./file-vault
+      additional_contexts:
+        shared-http: ./shared
+      dockerfile: Dockerfile
+    container_name: file-vault
+    environment:
+      # The Origin a browser's upload request must carry: the agent site.
+      VAULT_SITE_ORIGIN: https://${AGENT_HOST:?set AGENT_HOST in .env}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    volumes:
+      - file-vault:/vault
+    mem_limit: 512m
+    pids_limit: 128
+    restart: unless-stopped
+    networks:
+      vault-net:
+        ipv4_address: 10.77.9.10
+
+  discord-bot:
+    # Enable this service with the Discord profile.
+    profiles: [discord]
+    build:
+      context: ./discord-bot
+      additional_contexts:
+        shared-security: ./shared/security
+        shared-http: ./shared
+        congress-sync: ./congress/sync
+      dockerfile: Dockerfile
+    container_name: discord-bot
+    depends_on:
+      # Wait for identity resolution before starting the bot.
+      data-broker:
+        condition: service_healthy
+      docling-ingest:
+        condition: service_healthy
+    # Validate required credentials in service startup checks.
+    environment:
+      AUTH_REVOCATIONS_FILE: /roster/revocations.json
+      # This deployment's hosts (.env). The bot admits API requests only for the agent
+      # host, and builds the links it posts from these.
+      DISCORD_SITE_ORIGIN: https://${AGENT_HOST:?set AGENT_HOST in .env}
+      DISCORD_TICKETS_URL: https://${AGENT_HOST:?set AGENT_HOST in .env}/tickets/
+      DISCORD_ARTIFACTS_URL: https://${DASHBOARD_HOST:?set DASHBOARD_HOST in .env}/artifacts
+      DISCORD_ACCESS_LAUNCHER_URL: https://${CF_ACCESS_TEAM_DOMAIN:?set the Access issuer}/AddMfaDevice
+      # Require the production Discord bot token.
+      DISCORD_BOT_TOKEN: ${BEEPBOOP_DISCORD_BOT_TOKEN:-}
+      DISCORD_APPLICATION_ID: ${BEEPBOOP_DISCORD_CLIENT_ID:-}
+      # Restrict the bot to approved guilds.
+      DISCORD_GUILD_ID: ${DISCORD_GUILD_ID:-}
+      DISCORD_ALLOWED_CHANNELS: ${DISCORD_ALLOWED_CHANNELS:-}
+      DISCORD_REQUIRED_ROLE: ${DISCORD_REQUIRED_ROLE:-}
+      # Require code-execution approval outside configured channels.
+      DISCORD_EXEC_CHANNELS: ${DISCORD_EXEC_CHANNELS:-}
+      DISCORD_ADMIN_ROLE: ${DISCORD_ADMIN_ROLE:-}
+      DISCORD_COMMAND_READER_ROLE: ${DISCORD_COMMAND_READER_ROLE:-}
+      DISCORD_COMMAND_OPERATOR_ROLE: ${DISCORD_COMMAND_OPERATOR_ROLE:-}
+      DISCORD_COMMAND_ADMIN_ROLE: ${DISCORD_COMMAND_ADMIN_ROLE:-}
+      DISCORD_COMMAND_OWNER_ROLE: ${DISCORD_COMMAND_OWNER_ROLE:-}
+      # Persist the security-feed registry in SQLite.
+      # Add product and vendor alert triggers.
+      # 0 disables polling entirely.
+      DISCORD_FEED_OWNER_ID: ${DISCORD_FEED_OWNER_ID:-}
+      DISCORD_PUBLIC_CORPUS_OWNER: ${PUBLIC_CORPUS_OWNER:-${RAG_MCP_ACTING_USER:-}}
+      # Expose bot and kernel metrics on the private network.
+      # Service calls present workload tokens from this workload's own keyring.
+      # Bind metrics to the monitoring-facing interface.
+      DISCORD_PRINCIPALS: ${PRINCIPALS:-}
+      DISCORD_AUTHORIZED_EMAILS: ${AUTHORIZED_EMAILS:-${DISCORD_AUTHORIZED_EMAILS:-}}
+      # Register kernel tools only when a kernel URL is configured.
+      # Register browser tools only when the MCP endpoint is configured.
+      # Operator fallbacks for the unmetered third-party providers (docs/byok.md). A person's
+      # own key (/keys set) comes first; SerpApi and QuiverQuant run on a person's key only.
+      DISCORD_TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+      DISCORD_FRED_API_KEY: ${FRED_API_KEY:-}
+      DISCORD_CONGRESS_API_KEY: ${CONGRESS_API_KEY:-}
+      DISCORD_FEC_API_KEY: ${FEC_API_KEY:-}
+      DISCORD_LDA_API_KEY: ${LDA_API_KEY:-}
+      DISCORD_COMTRADE_API_KEY: ${COMTRADE_API_KEY:-}
+      DISCORD_OFFSHORE_GRAPH_PASSWORD: ${OFFSHORE_GRAPH_PASSWORD:-}
+      DISCORD_CONGRESS_DB_PASSWORD: ${CONGRESS_READER_PASSWORD:-}
+      DISCORD_CONGRESS_GRAPH_PASSWORD: ${CONGRESS_GRAPH_PASSWORD:-}
+      # Configure optional dataset-provider credentials.
+      DISCORD_KAGGLE_USERNAME: ${KAGGLE_USERNAME:-}
+      DISCORD_KAGGLE_KEY: ${KAGGLE_KEY:-}
+      # Configure the optional Hugging Face token.
+      DISCORD_HF_TOKEN: ${HF_TOKEN:-}
+      # Authorized OpenAI-compatible inference through the existing broker.
+      DISCORD_MODEL: ${DISCORD_MODEL:-Qwen/Qwen3.8-27B}
+      # Configure inference response budgets.
+      # Owned graphs are authorized by the persistent provisioner registry.
+      # Where work items live: docling (legacy markdown vault) or control-plane (/v1/tickets).
+      # tiered (core + load_tools, default) or flat (every tool each turn); docs/tool-routing-plan.md.
+      DISCORD_OPERATION_NOTIFY_TOKEN: ${OPERATION_NOTIFY_TOKEN:-}
+      HOME: /tmp
+    # Keep the bot private and remove all Linux capabilities.
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+    volumes:
+      # Mount the live roster read-only.
+      - roster:/roster:ro
+      # Persist feed polling state.
+      - feed-data:/data/feeds
+      # report_publish writes bundles here; nginx serves the volume at /artifacts.
+      - agent-workspace:/artifacts
+      - inference-identity:/data/inference-identity
+      # Mount shared telemetry configuration read-only for boot checks.
+      - ./monitoring/grafana/dashboards:/dashboards:ro
+      - ./monitoring/alloy/config.alloy:/collector/config.alloy:ro
+      # The rules workbench's graph corpora (app/rule_corpora.py), read-only.
+      - ./research-graph/out:/corpora/research-graph:ro
+      - ./security/joern/results/graph:/corpora/joern:ro
+    read_only: true
+    # The workspace volume is group 1000, group-writable (ds-kernel's); the bot is uid 10003.
+    group_add: ["1000"]
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      strands-network:
+        ipv4_address: 172.20.0.21
+      # Read-only ICIJ Offshore Leaks graph.
+      offshore-net:
+      # yente's API only (sanctions_screen); the Elasticsearch index is not on this network.
+      sanctions-api-net:
+      # The congress store and graph (read-only roles).
+      congress-net:
+      # Let the bot reach the isolated kernel network.
+      ds-net:
+        ipv4_address: 172.22.0.21
+      # Connect to document services; inference is broker-only.
+      rag-net:
+        ipv4_address: 172.24.0.21
+      # Connect the bot to the isolated browser transport.
+      browser-net:
+        ipv4_address: 172.26.0.21
+      # Reach the guardrails sidecar (internal only).
+      guard-net:
+        ipv4_address: 10.77.7.21
+      # Reach the binary-analysis sidecar (internal only).
+      rea-net:
+        ipv4_address: 10.77.8.21
+      # Create and register uploads in the file vault (internal only).
+      vault-net:
+        ipv4_address: 10.77.9.21
+
+  # Legacy supervisor, retained only for rollback of the native DS cutover; the
+  # worker image it builds is still required by the in-process sandbox broker.
+  # Start explicitly with --profile legacy-ds; never alongside CONTROL_NATIVE_DS=true.
+  # Rollback also needs CONTROL_SANDBOX_SOCKET and the control-sockets mount on data-broker.
+  ds-kernel:
+    profiles: [legacy-ds]
+    build:
+      context: ./ds-kernel
+      additional_contexts:
+        shared-security: ./shared/security
+        shared-http: ./shared
+      args:
+        DS_UID: "10004"
+        DS_GID: "1000"
+    image: strands-agents-ds-kernel
+    container_name: ds-kernel
+    group_add: ["10001"]
+    depends_on:
+      data-broker:
+        condition: service_healthy
+    volumes:
+      - roster:/roster:ro
+      - agent-workspace:/workspace
+      - session-state:/state
+      - control-sockets:/run/control-sockets:ro
+    environment:
+      AUTH_REVOCATIONS_FILE: /roster/revocations.json
+      DS_PRINCIPALS: ${PRINCIPALS:-}
+      DS_AGENT_TOKEN_PUBLIC_KEY: ${AGENT_TOKEN_PUBLIC_KEY:-}
+      DS_TASK_GRANTS_REQUIRED: "true"
+      DS_BROKER_URL: http://sandbox
+      DS_BROKER_SOCKET: /run/control-sockets/sandbox.sock
+      DS_MAX_SESSIONS: "8"
+      DS_MAX_SESSIONS_PER_OWNER: "2"
+      DS_EXEC_PER_USER: "2"
+      DS_EXEC_STARTS_PER_MINUTE: "30"
+      DS_QUEUE_WAIT_SECONDS: "5"
+      HOME: /tmp
+    networks:
+      ds-net:
+        ipv4_address: 172.22.0.22
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,uid=10004,gid=1000
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1g
+    cpus: 2
+    pids_limit: 128
+    restart: unless-stopped
+
+  docker-exporter:
+    build:
+      context: ./monitoring/docker-exporter
+      dockerfile: Dockerfile
+    container_name: docker-exporter
+    environment:
+      DOCKER_URL: http://docker-read-api:2375
+      # Enable optional GPU metric collection.
+      EXPORTER_GPU: ${EXPORTER_GPU:-1}
+      EXPORTER_PORT: "9101"
+      CLOUDFLARE_AUDIT_ENABLED: "1"
+      CLOUDFLARE_AUDIT_ACCOUNT_ID: ${CLOUDFLARE_AUDIT_ACCOUNT_ID:-df79afb4bd8b8f1eed2d2c25bfaa47e2}
+      CLOUDFLARE_AUDIT_TOKEN_FILE: /run/secrets/cloudflare-audit-token
+      CLOUDFLARE_AUDIT_EXPECTED_EMAILS: ${DASHBOARD_OWNER:-${PUBLIC_CORPUS_OWNER:-${RAG_MCP_ACTING_USER:-}}}
+      # link-dev admits any Google + MFA login; the roster decides. Allows there
+      # are checked against the roster instead of the owner list.
+      CLOUDFLARE_AUDIT_IDENTITY_ONLY_DOMAINS: ${LINK_HOST:?set LINK_HOST in .env}
+      CLOUDFLARE_AUDIT_ROSTER_FILE: /roster/principals
+    volumes:
+      - exporter-audit-state:/state/cloudflare-audit
+      - roster:/roster:ro
+      - ./.secrets/cloudflare-audit-token:/run/secrets/cloudflare-audit-token:ro
+    # Collect GPU metrics through the Docker exporter.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu, utility]
+    # No host port. Reachable only from strands-network, i.e. by Prometheus.
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    restart: unless-stopped
+    networks:
+      monitor-api:
+      strands-network:
+        ipv4_address: 172.20.0.30
+  prometheus:
+    # Wait for Qdrant to publish its CA certificate.
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    image: prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
+    container_name: prometheus
+    # Write the inference scrape credential to tmpfs at startup.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        umask 077
+        printf '%s' "$$VLLM_API_KEY" > /run/prom/llamacpp.key
+        exec /bin/prometheus \
+          --config.file=/etc/prometheus/prometheus.yml \
+          --storage.tsdb.path=/prometheus \
+          --storage.tsdb.retention.time=30d \
+          --web.enable-lifecycle
+    environment:
+      # Authenticate inference metric scrapes.
+      VLLM_API_KEY: ${VLLM_API_KEY:?VLLM_API_KEY must be set — prometheus scrapes llama-cpp/metrics}
+      # The `dashboard` external label (prometheus.yml): what every alert link starts with.
+      DASHBOARD_URL: https://${DASHBOARD_HOST:?set DASHBOARD_HOST in .env}
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      # Mount alert rules separately.
+      - ./monitoring/prometheus/rules:/etc/prometheus/rules:ro
+      # Mount the CA certificate for verified Qdrant scrapes.
+      - ca-pub:/certs:ro
+      - prometheus-data:/prometheus
+    tmpfs:
+      # uid 65534 = nobody, which is who the upstream image runs as.
+      - /run/prom:uid=65534,gid=65534,mode=0700
+    # No host port: Grafana reaches it over strands-network.
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    networks:
+      strands-network:
+        ipv4_address: 172.20.0.31
+      # Connect monitoring to the scrape targets' networks.
+      rag-net:
+        ipv4_address: 172.24.0.31
+      llm-net:
+        ipv4_address: 172.23.0.31
+      alert-net:
+        ipv4_address: 10.77.5.31
+    healthcheck:
+      # A container probing its own loopback listener; nothing crosses a network.
+      # nosemgrep: trailofbits.generic.wget-unencrypted-url.wget-unencrypted-url
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9090/-/healthy"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  alertmanager:
+    image: prom/alertmanager:v0.35.0@sha256:e638797febd034838eca8b98cdbd46f951e9bf7f178777aa8669167406a9946c
+    container_name: alertmanager
+    # Refuse to start without a delivery target: silent alerting is what this service prevents.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        hook=/run/secrets/alertmanager-discord-webhook
+        if [ ! -f "$$hook" ] || [ "$$(grep -c . "$$hook")" != 1 ] || ! grep -Eq '^https://(discord|discordapp)\.com/api/webhooks/[0-9]+/[A-Za-z0-9_-]+[[:space:]]*$$' "$$hook"; then
+          echo "alertmanager: $$hook must hold one Discord webhook URL; refusing to start" >&2
+          exit 1
+        fi
+        exec /bin/alertmanager \
+          --config.file=/etc/alertmanager/alertmanager.yml \
+          --storage.path=/alertmanager \
+          --web.listen-address=:9093 \
+          --cluster.listen-address=
+    volumes:
+      - ./monitoring/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - ./monitoring/alertmanager/templates:/etc/alertmanager/templates:ro
+      - ./.secrets/alertmanager-discord-webhook:/run/secrets/alertmanager-discord-webhook:ro
+      - alertmanager-data:/alertmanager
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    mem_limit: 128m
+    pids_limit: 64
+    restart: unless-stopped
+    networks:
+      # The API is unauthenticated and can silence alerts: only Prometheus and Grafana reach it.
+      alert-net:
+        ipv4_address: 10.77.5.10
+      # Outbound to Discord only; nothing else joins this network.
+      alert-egress:
+    healthcheck:
+      # A container probing its own loopback listener; nothing crosses a network.
+      # nosemgrep: trailofbits.generic.wget-unencrypted-url.wget-unencrypted-url
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9093/-/healthy"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  grafana:
+    # Pin Grafana to a compatible release.
+    image: grafana/grafana:13.3.1@sha256:0615ec4fbd4072004b7d86b46ded63013a74b7d6eb1119273dd89e8fa25c13cf
+    container_name: grafana
+    environment:
+      # Accept proxy identity only from nginx.
+      GF_AUTH_PROXY_ENABLED: "true"
+      GF_AUTH_PROXY_HEADER_NAME: X-Auth-Email
+      GF_AUTH_PROXY_HEADER_PROPERTY: email
+      GF_AUTH_PROXY_AUTO_SIGN_UP: "true"
+      # Allow both nginx interface addresses.
+      GF_AUTH_PROXY_WHITELIST: 172.20.0.15, 172.24.0.15
+      # Read the user role from nginx's verified proxy header.
+      GF_AUTH_PROXY_HEADERS: Email:X-Auth-Email Role:X-Auth-Role
+      # Assign the configured organization role.
+      GF_USERS_AUTO_ASSIGN_ORG_ROLE: Admin
+      # Disable direct sign-in and self-service accounts.
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      # Disable the built-in administrator account.
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SERVER_ROOT_URL: https://${DASHBOARD_HOST:?set DASHBOARD_HOST in .env}/
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      # Pin the Infinity datasource plugin.
+      GF_INSTALL_PLUGINS: yesoreyeram-infinity-datasource 4.0.0
+      # Disable automatic plugin preinstallation.
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      # Configure Grafana's signed document-service identity.
+      DOCLING_AGENT_TOKEN: ${DOCLING_AGENT_TOKEN:-}
+      # Configure the read-only principal API token.
+      LINK_READONLY_TOKEN: ${LINK_READONLY_TOKEN:-}
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    # Keep Grafana private.
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    networks:
+      strands-network:
+        ipv4_address: 172.20.0.32
+      # Connect the datasource to docling on rag-net.
+      rag-net:
+        ipv4_address: 172.24.0.32
+      # Show and silence alerts from Grafana.
+      alert-net:
+        ipv4_address: 10.77.5.32
+    healthcheck:
+      # A container probing its own loopback listener; nothing crosses a network.
+      # nosemgrep: trailofbits.generic.wget-unencrypted-url.wget-unencrypted-url
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+  loki:
+    # Built from the pinned Loki image plus a static probe for the health check
+    # (monitoring/loki/Dockerfile): the upstream image has no shell.
+    build:
+      context: ./monitoring/loki
+    image: strands-agents-loki
+    container_name: loki
+    command: ["-config.file=/etc/loki/loki.yml"]
+    volumes:
+      - ./monitoring/loki/loki.yml:/etc/loki/loki.yml:ro
+      - loki-data:/loki
+    # No host port; Grafana queries it over strands-network.
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    networks:
+      strands-network:
+        ipv4_address: 172.20.0.33
+    healthcheck:
+      # monitoring/loki/healthcheck.go: GET this container's own /ready.
+      test: ["CMD", "/usr/local/bin/healthcheck"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  # Collect container logs with Alloy.
+  alloy:
+    # Shared with the security-test collector; keep the build tag explicit.
+    image: strands-agents-alloy
+    build:
+      context: ./monitoring/alloy
+      dockerfile: Dockerfile
+    container_name: alloy
+    command:
+      - run
+      - /etc/alloy/config.alloy
+      # Persist log collection positions.
+      - --storage.path=/alloy-data
+      # Disable Alloy usage reporting.
+      - --disable-reporting
+      # Bind Alloy's UI and metrics to container loopback.
+      - --server.http.listen-addr=127.0.0.1:12345
+    volumes:
+      - ./monitoring/alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - alloy-data:/alloy-data
+    # No Docker socket group membership; the collector uses the read API.
+    user: "10005:10005"
+    tmpfs:
+      - /tmp:uid=10005,gid=10005,mode=0700
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    restart: unless-stopped
+    # Probe Alloy's local health endpoint.
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/12345"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    depends_on:
+      loki:
+        condition: service_healthy
+    networks:
+      monitor-api:
+      strands-network:
+        # Assign the collector's fixed network address.
+        ipv4_address: 172.20.0.34
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+      # The names nginx serves; filled into its configuration at build (nginx/Dockerfile).
+      args:
+        AGENT_HOST: ${AGENT_HOST:?set AGENT_HOST in .env}
+        DASHBOARD_HOST: ${DASHBOARD_HOST:?set DASHBOARD_HOST in .env}
+        LINK_HOST: ${LINK_HOST:?set LINK_HOST in .env}
+        QDRANT_HOST: ${QDRANT_HOST:?set QDRANT_HOST in .env}
+        NEO4J_HOST: ${NEO4J_HOST:?set NEO4J_HOST in .env}
+    container_name: nginx
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=256m,mode=0700,uid=65532,gid=65532
+    depends_on:
+      # nginx validates the upstream trust file at boot; Qdrant publishes it.
+      qdrant:
+        condition: service_healthy
+    volumes:
+      # Mount downloadable artifacts read-only.
+      - agent-workspace:/artifacts:ro
+      # Public CA only, for verified TLS to the Qdrant dashboard/API.
+      - ca-pub:/etc/nginx/ca:ro
+    # Keep nginx tunnel-only and remove all Linux capabilities.
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    networks:
+      strands-network:
+        ipv4_address: 172.20.0.15
+      dev-access:
+        ipv4_address: 172.21.0.15
+      rag-net:                      # Internal dashboard and database routes.
+        ipv4_address: 172.24.0.15
+      vault-net:                    # Upload chunks to the file vault.
+        ipv4_address: 10.77.9.15
+    healthcheck:
+      # Run the credential-free nginx healthcheck.
+      test: ["CMD", "/usr/local/bin/nginx-runtime", "healthcheck"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.11.0@sha256:b94b96edf2c9c4360f8879c8580cfaa99077f19c849ec595ca2f711b27d4f344
+    container_name: cloudflared
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    # Remove all Linux capabilities.
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    # Use remotely managed tunnel ingress.
+    networks:
+      dev-access:
+        ipv4_address: 172.21.0.100
+
+secrets:
+  # Supply the model download token as a build secret.
+  hf_token:
+    environment: HF_TOKEN
+
+volumes:
+  # Uploaded files, content-addressed (file-vault). Large: budget 400 GiB.
+  file-vault:
+  # What triage found in each vault file (binary-analysis). Small.
+  analysis-results:
+  # Extracted members (a cache, capped at 40 GiB) and analysis scratch (binary-analysis).
+  analysis-work:
+  rag-mcp-identity:
+  control-sockets:
+  inference-identity:
+  rag-tenants:
+  session-state:
+  # The rendered roster: written by the control-plane identity module.
+  roster:
+  # Separate private TLS material from the public CA certificate.
+  qdrant-tls:
+  ca-pub:
+  qdrant-data:
+    driver: local
+  qdrant-snapshots:
+    driver: local
+  # Persist the shared artifact workspace.
+  agent-workspace:
+    driver: local
+  ticket-vault:
+  docling-data:
+    driver: local
+  docling-test-data:
+    driver: local
+  link-data:
+    driver: local
+
+  # Persist observability data.
+  exporter-audit-state:
+  alloy-data:
+  prometheus-data:
+  alertmanager-data:
+  grafana-data:
+  loki-data:
+  feed-data:
+  offshore-graph-data:
+  tickets-db-data:
+  tickets-db-backup:
+  congress-db-data:
+  congress-graph-data:
+  congress-db-backup:
+  sanctions-index-data:
+networks:
+  monitor-api:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.3.0/24
+  browser-egress-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.77.4.0/24
+  alert-net:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.5.0/24
+  alert-egress:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.77.6.0/24
+  managed-graph-net:
+    internal: true
+  offshore-net:
+    internal: true
+  sanctions-net:
+    name: sanctions-net
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.10.0/24
+  sanctions-api-net:
+    name: sanctions-api-net
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.11.0/24
+  congress-net:
+    internal: true
+  tickets-net:
+    internal: true
+  guard-net:
+    name: guard-net
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.7.0/24
+  vault-net:
+    name: vault-net
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.9.0/24
+  rea-net:
+    name: rea-net
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.8.0/24
+  strands-network:
+    name: strands-network
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+          gateway: 172.20.0.1
+  dev-access:
+    name: dev-access
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.21.0.0/16
+          gateway: 172.21.0.1
+  # Separate inference and document-service networks.
+  llm-net:
+    # Disable external egress from the inference network.
+    name: llm-net
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.23.0.0/16
+          gateway: 172.23.0.1
+  rag-net:
+    name: rag-net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.24.0.0/16
+          gateway: 172.24.0.1
+  # Internal browser transport. Only the proxy has a separate egress network.
+  browser-net:
+    name: browser-net
+    internal: true
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.26.0.0/16
+          gateway: 172.26.0.1
+
+
+  ds-net:
+    name: ds-net
+    driver: bridge
+    # Bot-to-supervisor control only. Untrusted workers join NO networks.
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.22.0.0/16
+          gateway: 172.22.0.1

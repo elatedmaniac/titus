@@ -1,0 +1,44 @@
+[package]
+name = "broker-authn"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+publish = false
+
+[dependencies]
+base64 = "=0.22.1"
+futures-util = { version = "=0.3.34", default-features = false, features = ["std"] }
+axum = "=0.8.6"
+cedar-policy = "=4.11.1"
+reqwest = { version = "=0.12.24", default-features = false, features = ["json", "rustls-tls"] }
+tokio = { version = "=1.53.1", features = ["macros", "rt-multi-thread", "net", "time", "sync", "signal"] }
+sha2 = "=0.10.9"
+uuid = { version = "=1.18.1", features = ["v4"] }
+libc = "=0.2.186"
+jsonwebtoken = { version = "=10.3.0", default-features = false, features = ["rust_crypto", "use_pem"] }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.151"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+# Above the defaults: what turns a malformed request into a panic or a wrong number. The build
+# runs clippy with -D warnings, so each of these is an error. Test code is exempt (clippy.toml
+# and the allow at the top of each tests/*.rs). Not here: indexing_slicing, see docs/linting.md.
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+unimplemented = "warn"
+dbg_macro = "warn"
+get_unwrap = "warn"
+mem_forget = "warn"
+string_slice = "warn"
+cast_possible_truncation = "warn"
+cast_possible_wrap = "warn"
+cast_sign_loss = "warn"
+
+[profile.release]
+strip = true
+lto = "thin"

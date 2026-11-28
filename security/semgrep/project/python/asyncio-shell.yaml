@@ -1,0 +1,15 @@
+rules:
+- id: asyncio-shell
+  message: >-
+    A shell is never needed: use asyncio.create_subprocess_exec with an argv list. ruff's
+    S602/S605 refuse a shell for the subprocess and os modules but do not see asyncio.
+  severity: ERROR
+  languages: [python]
+  metadata:
+    category: security
+    cwe: "CWE-78: Improper Neutralization of Special Elements used in an OS Command"
+    confidence: HIGH
+  pattern-either:
+  - pattern: asyncio.create_subprocess_shell(...)
+  - pattern: asyncio.subprocess.create_subprocess_shell(...)
+  - pattern: $LOOP.subprocess_shell(...)

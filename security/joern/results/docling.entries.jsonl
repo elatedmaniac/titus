@@ -1,0 +1,63 @@
+{"kind":"decorated","name":"vt_allowed_unknown","file":"config.py","line":124,"decorator":"property","params":"self"}
+{"kind":"decorated","name":"_team_domain_must_be_cloudflare","file":"config.py","line":161,"decorator":"field_validator(\"cf_access_team_domain\")(classmethod","params":"cls,v"}
+{"kind":"decorated","name":"authorized","file":"config.py","line":172,"decorator":"property","params":"self"}
+{"kind":"decorated","name":"admins","file":"config.py","line":181,"decorator":"property","params":"self"}
+{"kind":"decorated","name":"resolve_device","file":"config.py","line":193,"decorator":"lru_cache(maxsize = 1)","params":""}
+{"kind":"decorated","name":"sha256","file":"fetch.py","line":28,"decorator":"property","params":"self"}
+{"kind":"decorated","name":"create","file":"graph_provisioning.py","line":166,"decorator":"router.post(\"\")","params":"body,request"}
+{"kind":"decorated","name":"listing","file":"graph_provisioning.py","line":195,"decorator":"router.get(\"\")","params":"request"}
+{"kind":"decorated","name":"status","file":"graph_provisioning.py","line":216,"decorator":"router.get(\"/{graph_id}\")","params":"graph_id,request"}
+{"kind":"decorated","name":"recover","file":"graph_provisioning.py","line":240,"decorator":"router.post(\"/{graph_id}/recover\")","params":"graph_id,request"}
+{"kind":"decorated","name":"resolve","file":"graph_provisioning.py","line":247,"decorator":"internal_router.get(\"/{graph_id}/{operation}\")","params":"graph_id,operation,request"}
+{"kind":"decorated","name":"labels","file":"graph_runtime.py","line":36,"decorator":"staticmethod","params":"graph_id"}
+{"kind":"decorated","name":"_scan","file":"jobs.py","line":68,"decorator":"property","params":"self"}
+{"kind":"decorated","name":"queue_depth","file":"jobs.py","line":261,"decorator":"property","params":"self"}
+{"kind":"decorated","name":"lifespan","file":"main.py","line":86,"decorator":"asynccontextmanager","params":"app"}
+{"kind":"decorated","name":"private_workspace","file":"main.py","line":184,"decorator":"app.middleware(\"http\")","params":"request,call_next"}
+{"kind":"decorated","name":"metrics","file":"main.py","line":320,"decorator":"app.get(\"/metrics\", response_class = PlainTextResponse)","params":"registry"}
+{"kind":"decorated","name":"healthz","file":"main.py","line":369,"decorator":"app.get(\"/healthz\", response_model = HealthResponse)","params":""}
+{"kind":"decorated","name":"readyz","file":"main.py","line":392,"decorator":"app.get(\"/readyz\")","params":"store"}
+{"kind":"decorated","name":"scan_refused","file":"main.py","line":512,"decorator":"app.exception_handler(ScanRefused)","params":"request,exc"}
+{"kind":"decorated","name":"ingest_upload","file":"main.py","line":542,"decorator":"app.post(\"/documents\", response_model = JobAccepted, status_code = status.HTTP_202_ACCEPTED)","params":"acting,pipeline,registry,store,file,options,force"}
+{"kind":"decorated","name":"ingest_url","file":"main.py","line":627,"decorator":"app.post(\"/documents/url\", response_model = JobAccepted, status_code = status.HTTP_202_ACCEPTED, dependencies = [Depends(authz.bound_json(\"url\"))])","params":"acting,pipeline,registry,store,request,force"}
+{"kind":"decorated","name":"work_open","file":"main.py","line":812,"decorator":"app.post(\"/work\", response_model = WorkItem, status_code = status.HTTP_201_CREATED, dependencies = _WRITE)","params":"acting,request"}
+{"kind":"decorated","name":"work_note","file":"main.py","line":836,"decorator":"app.post(\"/work/{item_id}/notes\", response_model = WorkItem, dependencies = _WRITE)","params":"item_id,acting,request"}
+{"kind":"decorated","name":"work_checkpoint","file":"main.py","line":850,"decorator":"app.put(\"/work/{item_id}/checkpoint\", response_model = WorkItem, dependencies = _WRITE)","params":"item_id,acting,request"}
+{"kind":"decorated","name":"work_close_proposal","file":"main.py","line":872,"decorator":"app.post(\"/work/{item_id}/close-proposal\", response_model = WorkItem, dependencies = _WRITE)","params":"item_id,acting,request"}
+{"kind":"decorated","name":"work_close","file":"main.py","line":888,"decorator":"app.post(\"/work/{item_id}/close\", response_model = WorkItem, dependencies = _WRITE)","params":"item_id,acting,request"}
+{"kind":"decorated","name":"work_reopen","file":"main.py","line":908,"decorator":"app.post(\"/work/{item_id}/reopen\", response_model = WorkItem, dependencies = _WRITE)","params":"item_id,acting,request"}
+{"kind":"decorated","name":"work_read","file":"main.py","line":924,"decorator":"app.get(\"/work/{item_id}\", response_model = WorkItem)","params":"item_id,acting"}
+{"kind":"decorated","name":"work_list","file":"main.py","line":935,"decorator":"app.get(\"/work\", response_model = list[WorkItem])","params":"response,acting,thread,open_only,status_filter,limit,offset"}
+{"kind":"decorated","name":"preview_feed","file":"main.py","line":964,"decorator":"app.post(\"/feeds/preview\", response_model = FeedPreviewResponse)","params":"acting,request"}
+{"kind":"decorated","name":"extract_url","file":"main.py","line":989,"decorator":"app.post(\"/extract\", response_model = ExtractResponse)","params":"acting,request"}
+{"kind":"decorated","name":"reingest","file":"main.py","line":1032,"decorator":"app.put(\"/documents/{doc_id}\", response_model = JobAccepted, status_code = status.HTTP_202_ACCEPTED, dependencies = [Depends(authz.require(\"reingest\"))])","params":"doc_id,pipeline,registry,options"}
+{"kind":"decorated","name":"list_documents","file":"main.py","line":1088,"decorator":"app.get(\"/documents\", response_model = DocumentList, dependencies = [Depends(authz.require(\"read\"))])","params":"registry,limit,offset"}
+{"kind":"decorated","name":"get_document","file":"main.py","line":1107,"decorator":"app.get(\"/documents/{doc_id}\", response_model = DocumentSummary, dependencies = [Depends(authz.require(\"read\"))])","params":"doc_id,registry,store"}
+{"kind":"decorated","name":"get_document_chunks","file":"main.py","line":1122,"decorator":"app.get(\"/documents/{doc_id}/chunks\", dependencies = [Depends(authz.require(\"read\"))])","params":"doc_id,store,limit"}
+{"kind":"decorated","name":"get_document_markdown","file":"main.py","line":1138,"decorator":"app.get(\"/documents/{doc_id}/markdown\", response_class = PlainTextResponse, dependencies = [Depends(authz.require(\"read\"))])","params":"doc_id,registry"}
+{"kind":"decorated","name":"delete_document","file":"main.py","line":1158,"decorator":"app.delete(\"/documents/{doc_id}\", response_model = DeleteResult, dependencies = [Depends(authz.bound_path(\"doc_id\")), Depends(authz.require(\"delete\"))])","params":"doc_id,registry,store"}
+{"kind":"decorated","name":"search","file":"main.py","line":1188,"decorator":"app.post(\"/search\", response_model = SearchResponse, dependencies = [Depends(authz.require(\"read\"))])","params":"request,store,embedder,actor"}
+{"kind":"decorated","name":"ticket_search","file":"main.py","line":1257,"decorator":"app.post(\"/tickets/search\", response_model = TicketSearchResponse, dependencies = [Depends(authz.require(\"read\"))])","params":"request,actor"}
+{"kind":"decorated","name":"cancel_job","file":"main.py","line":1288,"decorator":"app.delete(\"/jobs/{job_id}\")","params":"job_id,actor,registry"}
+{"kind":"decorated","name":"get_job","file":"main.py","line":1309,"decorator":"app.get(\"/jobs/{job_id}\", response_model = JobStatus, dependencies = [Depends(authz.require(\"read\"))])","params":"job_id,registry"}
+{"kind":"decorated","name":"list_jobs","file":"main.py","line":1317,"decorator":"app.get(\"/jobs\", response_model = list[JobStatus], dependencies = [Depends(authz.require(\"read\"))])","params":"registry,limit"}
+{"kind":"decorated","name":"scan_status","file":"main.py","line":1385,"decorator":"app.get(\"/scan/status\")","params":"acting"}
+{"kind":"decorated","name":"list_quarantine","file":"main.py","line":1390,"decorator":"app.get(\"/quarantine\", response_model = QuarantineList)","params":"acting,status_filter,limit,offset"}
+{"kind":"decorated","name":"show_quarantine","file":"main.py","line":1414,"decorator":"app.get(\"/quarantine/{sha256}\", response_model = QuarantineDetail)","params":"sha256,acting"}
+{"kind":"decorated","name":"release_quarantine","file":"main.py","line":1438,"decorator":"app.post(\"/quarantine/{sha256}/release\", response_model = ReleaseResult)","params":"sha256,body,acting"}
+{"kind":"decorated","name":"deny_quarantine","file":"main.py","line":1500,"decorator":"app.post(\"/quarantine/{sha256}/deny\", response_model = DenyResult)","params":"sha256,body,acting"}
+{"kind":"decorated","name":"scan_backfill","file":"main.py","line":1537,"decorator":"app.post(\"/admin/scan-backfill\")","params":"acting"}
+{"kind":"decorated","name":"reconcile","file":"main.py","line":1604,"decorator":"app.post(\"/admin/reconcile\", response_model = ReconcileResult, dependencies = [Depends(authz.require(\"admin\"))])","params":"request,row,action,recovery"}
+{"kind":"decorated","name":"bounded_validation_error","file":"main.py","line":1648,"decorator":"app.exception_handler(RequestValidationError)","params":"request,exc"}
+{"kind":"decorated","name":"lifespan","file":"provisioner.py","line":25,"decorator":"asynccontextmanager","params":"app"}
+{"kind":"decorated","name":"health","file":"provisioner.py","line":95,"decorator":"app.get(\"/healthz\")","params":""}
+{"kind":"decorated","name":"lease","file":"provisioner.py","line":100,"decorator":"app.post(\"/lease\")","params":"body,authorization"}
+{"kind":"decorated","name":"dashboard_lease","file":"provisioner.py","line":174,"decorator":"app.post(\"/dashboard-lease\")","params":"authorization"}
+{"kind":"decorated","name":"metrics","file":"provisioner.py","line":223,"decorator":"app.get(\"/metrics\")","params":"registry"}
+{"kind":"decorated","name":"_write_evidence","file":"registry.py","line":322,"decorator":"staticmethod","params":"directory,filename,data,metadata"}
+{"kind":"decorated","name":"engines","file":"scanner.py","line":79,"decorator":"property","params":"self"}
+{"kind":"decorated","name":"mode","file":"scanner.py","line":622,"decorator":"property","params":"self"}
+{"kind":"decorated","name":"ok","file":"selftest.py","line":87,"decorator":"property","params":"self"}
+{"kind":"decorated","name":"lag","file":"ticket_index.py","line":237,"decorator":"property","params":"self"}
+{"kind":"decorated","name":"_locked","file":"tickets.py","line":275,"decorator":"contextlib.contextmanager","params":""}
+{"kind":"const","name":"_WRITE","file":"main.py","line":803,"code":"[Depends(_work_writable)]"}

@@ -1,0 +1,20 @@
+{
+  "methods": ["mutable_payload", "wrong_scope", "helper_exception", "ignored_result", "rejected_branch", "repeated_calls", "no_effect"],
+  "path_limit": 8,
+  "flows": [
+    {
+      "source_method": "behavior.py:<module>.repeated_calls",
+      "source_parameter": "scope",
+      "sink_method": "behavior.py:<module>.repeated_calls",
+      "sink_call": "emit",
+      "sink_argument_index": 1
+    },
+    {
+      "source_method": "behavior.py:<module>.missing",
+      "source_parameter": "scope",
+      "sink_method": "behavior.py:<module>.repeated_calls",
+      "sink_call": "emit",
+      "sink_argument_index": 1
+    }
+  ]
+}

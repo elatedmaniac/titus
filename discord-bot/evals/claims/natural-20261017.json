@@ -1,0 +1,3894 @@
+{
+ "seed": 11,
+ "answers": [
+  {
+   "subject": "CVE-2019-6803",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "Is CVE-2019-6803 in CISA's KEV catalog?",
+   "answer": "No \u2014 CVE-2019-6803 is **not** in CISA's KEV catalog.\n\nFor context:\n- **CVSS:** 6.1 (MEDIUM)\n- **EPSS:** 0.0187 (~1.9% probability of exploitation in the next 30 days)\n- **What it is:** XSS in Typora through 0.9.9.20.3 beta (via the left outline bar), with resultant remote command execution.\n\nSo it's a real, moderately-severity bug, but CISA has no confirmed in-the-wild exploitation on record for it.\n\n-# \ud83e\uddfe tools: threat_lookup",
+   "final": "No \u2014 CVE-2019-6803 is **not** in CISA's KEV catalog.\n\nFor context:\n- **CVSS:** 6.1 (MEDIUM)\n- **EPSS:** 0.0187 (~1.9% probability of exploitation in the next 30 days)\n- **What it is:** XSS in Typora through 0.9.9.20.3 beta (via the left outline bar), with resultant remote command execution.\n\nSo it's a real, moderately-severity bug, but CISA has no confirmed in-the-wild exploitation on record for it.\n\n-# \ud83d\udd0e checked: 5 proved from tool facts\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2019-6803) ok",
+   "claims": [
+    {
+     "sentence": "No \u2014 CVE-2019-6803 is **not** in CISA's KEV catalog.",
+     "predicate": "not_in_kev",
+     "args": [
+      "CVE-2019-6803"
+     ]
+    },
+    {
+     "sentence": "**CVSS:** 6.1 (MEDIUM)",
+     "predicate": "cvss",
+     "args": [
+      "CVE-2019-6803",
+      6.1
+     ]
+    },
+    {
+     "sentence": "**CVSS:** 6.1 (MEDIUM)",
+     "predicate": "severity",
+     "args": [
+      "CVE-2019-6803",
+      "MEDIUM"
+     ]
+    },
+    {
+     "sentence": "**EPSS:** 0.0187 (~1.9% probability of exploitation in the next 30 days)",
+     "predicate": "epss",
+     "args": [
+      "CVE-2019-6803",
+      0.0187
+     ]
+    },
+    {
+     "sentence": "**What it is:** XSS in Typora through 0.9.9.20.3 beta (via the left outline bar), with resultant remote command execution.",
+     "predicate": "affects",
+     "args": [
+      "CVE-2019-6803",
+      null,
+      "Typora"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2019-6803",
+      "2019-01-25"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2019-6803",
+      6.1
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2019-6803",
+      "MEDIUM"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2019-6803",
+      0.0187
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2019-6803"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-6803",
+      "typora",
+      "typora"
+     ],
+     "S1 threat_lookup(query=CVE-2019-6803)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=CVE-2019-6803",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 14.1
+  },
+  {
+   "subject": "T1600",
+   "split": "test",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1600, which tactics does it serve, and how is it used?",
+   "answer": "**T1600 \u2014 Weaken Encryption** (MITRE ATT&CK)\n\n- **Tactic:** Defense Impairment (TA0112)\n- **Platforms:** Network Devices\n- **What it is:** An adversary compromises a network device's encryption capability to bypass the encryption that would otherwise protect data communications.\n\n**How it's used:** Encryption protects transmitted traffic for confidentiality and integrity, and ciphers are computationally expensive to break without the key (longer keys raise the cost of cryptanalysis). Adversaries manipulate devices that perform encryption to degrade or eliminate that protection. The technique has two sub-techniques:\n\n- **T1600.001 \u2014 Reduce Key Space**\n- **T1600.002 \u2014 Disable Crypto Hardware**\n\nRelated behavior: **T1601 \u2014 Modify System Image**. The end goal is to make unauthorized disclosure easier and to facilitate data manipulation or Credential Access.\n\n**Example:** Cited in the ATT&CK entry is the *Cisco Synful Knock Evolution* case.\n\nWorks Cited\n- MITRE ATT&CK, \"T1600 Weaken Encryption\" \u2014 https://attack.mitre.org/techniques/T1600",
+   "final": "**T1600 \u2014 Weaken Encryption** (MITRE ATT&CK)\n\n- **Tactic:** Defense Impairment (TA0112)\n- **Platforms:** Network Devices\n- **What it is:** An adversary compromises a network device's encryption capability to bypass the encryption that would otherwise protect data communications.\n\n**How it's used:** Encryption protects transmitted traffic for confidentiality and integrity, and ciphers are computationally expensive to break without the key (longer keys raise the cost of cryptanalysis). Adversaries manipulate devices that perform encryption to degrade or eliminate that protection. The technique has two sub-techniques:\n\n- **T1600.001 \u2014 Reduce Key Space**\n- **T1600.002 \u2014 Disable Crypto Hardware**\n\nRelated behavior: **T1601 \u2014 Modify System Image**. The end goal is to make unauthorized disclosure easier and to facilitate data manipulation or Credential Access.\n\n**Example:** Cited in the ATT&CK entry is the *Cisco Synful Knock Evolution* case.\n\nWorks Cited\n- MITRE ATT&CK, \"T1600 Weaken Encryption\" \u2014 https://attack.mitre.org/techniques/T1600\n-# \ud83d\udd0e checked: 1 proved from tool facts \u00b7 3 not established by the research\n-# \u00b7 unverified: \u201c**T1600.001 \u2014 Reduce Key Space**\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c**T1600.002 \u2014 Disable Crypto Hardware**\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201cRelated behavior: **T1601 \u2014 Modify System Image**.\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: threat_lookup(query=T1600) ok",
+   "claims": [
+    {
+     "sentence": "**T1600 \u2014 Weaken Encryption** (MITRE ATT&CK)",
+     "predicate": "name",
+     "args": [
+      "T1600",
+      "Weaken Encryption"
+     ]
+    },
+    {
+     "sentence": "**Tactic:** Defense Impairment (TA0112)",
+     "predicate": "tactic",
+     "args": [
+      "T1600",
+      "TA0112"
+     ]
+    },
+    {
+     "sentence": "**T1600.001 \u2014 Reduce Key Space**",
+     "predicate": "name",
+     "args": [
+      "T1600.001",
+      "Reduce Key Space"
+     ]
+    },
+    {
+     "sentence": "**T1600.002 \u2014 Disable Crypto Hardware**",
+     "predicate": "name",
+     "args": [
+      "T1600.002",
+      "Disable Crypto Hardware"
+     ]
+    },
+    {
+     "sentence": "Related behavior: **T1601 \u2014 Modify System Image**.",
+     "predicate": "name",
+     "args": [
+      "T1601",
+      "Modify System Image"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1600",
+      "attack-pattern"
+     ],
+     "S1 threat_lookup(query=T1600)"
+    ],
+    [
+     "name",
+     [
+      "T1600",
+      "Weaken Encryption"
+     ],
+     "S1 threat_lookup(query=T1600)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0112",
+      "x-mitre-tactic"
+     ],
+     "S1 threat_lookup(query=T1600)"
+    ],
+    [
+     "name",
+     [
+      "TA0112",
+      "Defense Impairment"
+     ],
+     "S1 threat_lookup(query=T1600)"
+    ],
+    [
+     "alias",
+     [
+      "TA0112",
+      "defense-impairment"
+     ],
+     "S1 threat_lookup(query=T1600)"
+    ],
+    [
+     "tactic",
+     [
+      "T1600",
+      "TA0112"
+     ],
+     "S1 threat_lookup(query=T1600)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=T1600",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 18.6
+  },
+  {
+   "subject": "CVE-2018-8092",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "What is the EPSS score for CVE-2018-8092?",
+   "answer": "**EPSS for CVE-2018-8092: 0.0163** \u2014 a 1.63% probability of exploitation in the next 30 days.\n\nContext: it's a CRITICAL (CVSS 9.8) CSV injection in Mautic before 2.13.0, but CISA does not list it as known-exploited, consistent with the low EPSS.\n\n-# \ud83e\uddfe tools: threat_lookup",
+   "final": "**EPSS for CVE-2018-8092: 0.0163** \u2014 a 1.63% probability of exploitation in the next 30 days.\n\nContext: it's a CRITICAL (CVSS 9.8) CSV injection in Mautic before 2.13.0, but CISA does not list it as known-exploited, consistent with the low EPSS.\n\n-# \ud83d\udd0e checked: 4 proved from tool facts \u00b7 1 could not be read\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2018-8092) ok",
+   "claims": [
+    {
+     "sentence": "**EPSS for CVE-2018-8092: 0.0163** \u2014 a 1.63% probability of exploitation in the next 30 days.",
+     "predicate": "epss",
+     "args": [
+      "CVE-2018-8092",
+      0.0163
+     ]
+    },
+    {
+     "sentence": "Context: it's a CRITICAL (CVSS 9.8) CSV injection in Mautic before 2.13.0, but CISA does not list it as known-exploited, consistent with the low EPSS.",
+     "predicate": "severity",
+     "args": [
+      "CVE-2018-8092",
+      "CRITICAL"
+     ]
+    },
+    {
+     "sentence": "Context: it's a CRITICAL (CVSS 9.8) CSV injection in Mautic before 2.13.0, but CISA does not list it as known-exploited, consistent with the low EPSS.",
+     "predicate": "cvss",
+     "args": [
+      "CVE-2018-8092",
+      9.8
+     ]
+    },
+    {
+     "sentence": "Context: it's a CRITICAL (CVSS 9.8) CSV injection in Mautic before 2.13.0, but CISA does not list it as known-exploited, consistent with the low EPSS.",
+     "predicate": "affects",
+     "args": [
+      "CVE-2018-8092",
+      null,
+      "Mautic"
+     ]
+    },
+    {
+     "sentence": "Context: it's a CRITICAL (CVSS 9.8) CSV injection in Mautic before 2.13.0, but CISA does not list it as known-exploited, consistent with the low EPSS.",
+     "predicate": "not_in_kev",
+     "args": [
+      "CVE-2018-8092"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2018-8092",
+      "2018-04-18"
+     ],
+     "S1 threat_lookup(query=CVE-2018-8092)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2018-8092",
+      9.8
+     ],
+     "S1 threat_lookup(query=CVE-2018-8092)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2018-8092",
+      "CRITICAL"
+     ],
+     "S1 threat_lookup(query=CVE-2018-8092)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2018-8092",
+      0.0163
+     ],
+     "S1 threat_lookup(query=CVE-2018-8092)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2018-8092"
+     ],
+     "S1 threat_lookup(query=CVE-2018-8092)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-8092",
+      "mautic",
+      "mautic"
+     ],
+     "S1 threat_lookup(query=CVE-2018-8092)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=CVE-2018-8092",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 15.2
+  },
+  {
+   "subject": "T1055.008",
+   "split": "test",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1055.008, which tactics does it serve, and how is it used?",
+   "answer": "**T1055.008 \u2014 Ptrace System Calls** (a sub-technique of T1055 Process Injection, Linux platform)\n\n**Tactics:** Stealth (TA0005) and Privilege Escalation (TA0004).\n\n**What it is:** Adversaries inject malicious code into a running process via Linux's `ptrace` (process trace) system calls, executing arbitrary code in the address space of a separate live process to evade process-based defenses and possibly elevate privileges.\n\n**How it's used** \u2014 the injection procedure:\n1. **Attach** \u2014 `PTRACE_ATTACH` pauses the target process and returns a handle to it.\n2. **Write code** \u2014 `PTRACE_POKETEXT`/`PTRACE_POKEDATA` copy shellcode into the target's memory (e.g., into a `malloc` buffer); `PTRACE_PEEKTEXT` reads it back.\n3. **Redirect execution** \u2014 `PTRACE_GETREGS` reads the registers, the instruction pointer is overwritten to point at the shellcode, `PTRACE_SETREGS` commits it, and `PTRACE_CONT` resumes the process, which then runs the injected code.\n4. **Detach** \u2014 `PTRACE_DETACH` releases the target.\n\nA variant backs up the instructions after the current instruction pointer, copies shellcode there, and lets it run an `int 3` breakpoint so the attacker regains control and restores the original instructions \u2014 making the injection behave like a debugger.\n\n**Caveats:**\n- Injection may not be possible against processes that are not children of the tracer.\n- Since kernel 3.2, `process_vm_readv`/`process_vm_writev` can read/write foreign process memory without `ptrace`, but the attach/stop/register-control steps still require `ptrace`.\n\nWorks Cited\n- \"The Art of Memory Forensics: Detecting Malware and Threats in Windows, Linux, and Mac Memory (2014).\" 2014. [id a87355591cb5c314]\n- https://attack.mitre.org/techniques/T1055/008",
+   "final": "**T1055.008 \u2014 Ptrace System Calls** (a sub-technique of T1055 Process Injection, Linux platform)\n\n**Tactics:** Stealth (TA0005) and Privilege Escalation (TA0004).\n\n**What it is:** Adversaries inject malicious code into a running process via Linux's `ptrace` (process trace) system calls, executing arbitrary code in the address space of a separate live process to evade process-based defenses and possibly elevate privileges.\n\n**How it's used** \u2014 the injection procedure:\n1. **Attach** \u2014 `PTRACE_ATTACH` pauses the target process and returns a handle to it.\n2. **Write code** \u2014 `PTRACE_POKETEXT`/`PTRACE_POKEDATA` copy shellcode into the target's memory (e.g., into a `malloc` buffer); `PTRACE_PEEKTEXT` reads it back.\n3. **Redirect execution** \u2014 `PTRACE_GETREGS` reads the registers, the instruction pointer is overwritten to point at the shellcode, `PTRACE_SETREGS` commits it, and `PTRACE_CONT` resumes the process, which then runs the injected code.\n4. **Detach** \u2014 `PTRACE_DETACH` releases the target.\n\nA variant backs up the instructions after the current instruction pointer, copies shellcode there, and lets it run an `int 3` breakpoint so the attacker regains control and restores the original instructions \u2014 making the injection behave like a debugger.\n\n**Caveats:**\n- Injection may not be possible against processes that are not children of the tracer.\n- Since kernel 3.2, `process_vm_readv`/`process_vm_writev` can read/write foreign process memory without `ptrace`, but the attach/stop/register-control steps still require `ptrace`.\n\nWorks Cited\n- \"The Art of Memory Forensics: Detecting Malware and Threats in Windows, Linux, and Mac Memory (2014).\" 2014. [id a87355591cb5c314]\n- https://attack.mitre.org/techniques/T1055/008\n-# \ud83d\udd0e checked: 1 proved from tool facts \u00b7 1 not established by the research\n-# \u00b7 unverified: \u201c**T1055.008 \u2014 Ptrace System Calls** (a sub-technique of T1055 Process Injection, Linux platform)\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: threat_lookup(query=T1055.008) ok \u00b7 rag_search(query=ptrace process injection Linux process hollowing) ok",
+   "claims": [
+    {
+     "sentence": "**T1055.008 \u2014 Ptrace System Calls** (a sub-technique of T1055 Process Injection, Linux platform)",
+     "predicate": "name",
+     "args": [
+      "T1055.008",
+      "Ptrace System Calls"
+     ]
+    },
+    {
+     "sentence": "**T1055.008 \u2014 Ptrace System Calls** (a sub-technique of T1055 Process Injection, Linux platform)",
+     "predicate": "name",
+     "args": [
+      "T1055",
+      "Process Injection"
+     ]
+    },
+    {
+     "sentence": "**Tactics:** Stealth (TA0005) and Privilege Escalation (TA0004).",
+     "predicate": "tactic",
+     "args": [
+      "T1055.008",
+      "TA0005"
+     ]
+    },
+    {
+     "sentence": "**Tactics:** Stealth (TA0005) and Privilege Escalation (TA0004).",
+     "predicate": "tactic",
+     "args": [
+      "T1055.008",
+      "TA0004"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1055.008",
+      "attack-pattern"
+     ],
+     "S1 threat_lookup(query=T1055.008)"
+    ],
+    [
+     "name",
+     [
+      "T1055.008",
+      "Ptrace System Calls"
+     ],
+     "S1 threat_lookup(query=T1055.008)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0005",
+      "x-mitre-tactic"
+     ],
+     "S1 threat_lookup(query=T1055.008)"
+    ],
+    [
+     "name",
+     [
+      "TA0005",
+      "Stealth"
+     ],
+     "S1 threat_lookup(query=T1055.008)"
+    ],
+    [
+     "alias",
+     [
+      "TA0005",
+      "stealth"
+     ],
+     "S1 threat_lookup(query=T1055.008)"
+    ],
+    [
+     "tactic",
+     [
+      "T1055.008",
+      "TA0005"
+     ],
+     "S1 threat_lookup(query=T1055.008)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0004",
+      "x-mitre-tactic"
+     ],
+     "S1 threat_lookup(query=T1055.008)"
+    ],
+    [
+     "name",
+     [
+      "TA0004",
+      "Privilege Escalation"
+     ],
+     "S1 threat_lookup(query=T1055.008)"
+    ],
+    [
+     "alias",
+     [
+      "TA0004",
+      "privilege-escalation"
+     ],
+     "S1 threat_lookup(query=T1055.008)"
+    ],
+    [
+     "tactic",
+     [
+      "T1055.008",
+      "TA0004"
+     ],
+     "S1 threat_lookup(query=T1055.008)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=T1055.008",
+     "ok"
+    ],
+    [
+     "rag_search",
+     "query=ptrace process injection Linux process hollowing",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 22.9
+  },
+  {
+   "subject": "T1201",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1201, which tactics does it serve, and how is it used?",
+   "answer": "**T1201 \u2014 Password Policy Discovery**\n\n- **Tactic:** Discovery (TA0007) \u2014 it's a pure discovery technique, not an attack action itself.\n- **Platforms:** Windows, Linux, macOS, IaaS, Network Devices, Identity Provider, SaaS, Office Suite.\n\n**What it is:** An adversary enumerates the password policy in force on a network or cloud environment \u2014 minimum length, complexity, lockout thresholds, history, expiration.\n\n**Why it's used:** The policy tells the attacker how to run brute-force/dictionary attacks (T1110) *efficiently and stealthily*:\n- If minimum length is 8, skip short candidates like `pass123`.\n- If lockout triggers after 3\u20134 failed attempts, throttle attempts per account so they don't trip lockout and alert defenders.\n- Complexity rules shape the candidate wordlist.\n\n**How it's done (per the ATT&CK entry):**\n- Windows: `net accounts (/domain)`, `Get-ADDefaultDomainPasswordPolicy`\n- Linux: `chage -l <username>`, `cat /etc/pam.d/common-password`\n- macOS: `pwpolicy getaccountpolicies`\n- Network devices: via the device CLI (T1059.008)\n\n**Detection angle:** these are all standard admin commands, so the signal is *context* \u2014 a non-admin or newly compromised account running them, or a burst of policy queries across many hosts, is the anomaly worth alerting on.\n\nSource: https://attack.mitre.org/techniques/T1201",
+   "final": "**T1201 \u2014 Password Policy Discovery**\n\n- **Tactic:** Discovery (TA0007) \u2014 it's a pure discovery technique, not an attack action itself.\n- **Platforms:** Windows, Linux, macOS, IaaS, Network Devices, Identity Provider, SaaS, Office Suite.\n\n**What it is:** An adversary enumerates the password policy in force on a network or cloud environment \u2014 minimum length, complexity, lockout thresholds, history, expiration.\n\n**Why it's used:** The policy tells the attacker how to run brute-force/dictionary attacks (T1110) *efficiently and stealthily*:\n- If minimum length is 8, skip short candidates like `pass123`.\n- If lockout triggers after 3\u20134 failed attempts, throttle attempts per account so they don't trip lockout and alert defenders.\n- Complexity rules shape the candidate wordlist.\n\n**How it's done (per the ATT&CK entry):**\n- Windows: `net accounts (/domain)`, `Get-ADDefaultDomainPasswordPolicy`\n- Linux: `chage -l <username>`, `cat /etc/pam.d/common-password`\n- macOS: `pwpolicy getaccountpolicies`\n- Network devices: via the device CLI (T1059.008)\n\n**Detection angle:** these are all standard admin commands, so the signal is *context* \u2014 a non-admin or newly compromised account running them, or a burst of policy queries across many hosts, is the anomaly worth alerting on.\n\nSource: https://attack.mitre.org/techniques/T1201\n-# \ud83d\udd0e checked: 1 proved from tool facts\n-# \ud83e\uddfe tools: threat_lookup(query=T1201) ok \u00b7 rag_search(query=password policy discovery T1201) ok",
+   "claims": [
+    {
+     "sentence": "T1201 \u2014 Password Policy Discovery",
+     "predicate": "name",
+     "args": [
+      "T1201",
+      "Password Policy Discovery"
+     ]
+    },
+    {
+     "sentence": "Tactic: Discovery (TA0007) \u2014 it's a pure discovery technique, not an attack action itself.",
+     "predicate": "tactic",
+     "args": [
+      "T1201",
+      "TA0007"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1201",
+      "attack-pattern"
+     ],
+     "S1 threat_lookup(query=T1201)"
+    ],
+    [
+     "name",
+     [
+      "T1201",
+      "Password Policy Discovery"
+     ],
+     "S1 threat_lookup(query=T1201)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0007",
+      "x-mitre-tactic"
+     ],
+     "S1 threat_lookup(query=T1201)"
+    ],
+    [
+     "name",
+     [
+      "TA0007",
+      "Discovery"
+     ],
+     "S1 threat_lookup(query=T1201)"
+    ],
+    [
+     "alias",
+     [
+      "TA0007",
+      "discovery"
+     ],
+     "S1 threat_lookup(query=T1201)"
+    ],
+    [
+     "tactic",
+     [
+      "T1201",
+      "TA0007"
+     ],
+     "S1 threat_lookup(query=T1201)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=T1201",
+     "ok"
+    ],
+    [
+     "rag_search",
+     "query=password policy discovery T1201",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 15.7
+  },
+  {
+   "subject": "CVE-2023-40044",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "Is CVE-2023-40044 in CISA's KEV catalog?",
+   "answer": "**Yes.** CVE-2023-40044 is in CISA's KEV catalog \u2014 added 2023-10-05, with a remediation deadline of 2023-10-26.\n\nQuick context:\n- **CVSS 10.0 (CRITICAL)**, EPSS 0.9035 (~90% exploitation probability in 30 days)\n- **Ransomware campaign use: known**\n- Pre-auth RCE in WS_FTP Server < 8.7.4 / 8.8.2 via .NET deserialization in the Ad Hoc Transfer module\n\nThis is a patch-now vulnerability.\n\n-# \ud83e\uddfe tools: threat_lookup",
+   "final": "**Yes.** CVE-2023-40044 is in CISA's KEV catalog \u2014 added 2023-10-05, with a remediation deadline of 2023-10-26.\n\nQuick context:\n- **CVSS 10.0 (CRITICAL)**, EPSS 0.9035 (~90% exploitation probability in 30 days)\n- **Ransomware campaign use: known**\n- Pre-auth RCE in WS_FTP Server < 8.7.4 / 8.8.2 via .NET deserialization in the Ad Hoc Transfer module\n\nThis is a patch-now vulnerability.\n\n-# \ud83d\udd0e checked: 6 proved from tool facts\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2023-40044) ok",
+   "claims": [
+    {
+     "sentence": "CVE-2023-40044 is in CISA's KEV catalog \u2014 added 2023-10-05, with a remediation deadline of 2023-10-26.",
+     "predicate": "kev",
+     "args": [
+      "CVE-2023-40044",
+      "2023-10-05",
+      "2023-10-26"
+     ]
+    },
+    {
+     "sentence": "CVSS 10.0 (CRITICAL), EPSS 0.9035 (~90% exploitation probability in 30 days)",
+     "predicate": "cvss",
+     "args": [
+      "CVE-2023-40044",
+      10.0
+     ]
+    },
+    {
+     "sentence": "CVSS 10.0 (CRITICAL), EPSS 0.9035 (~90% exploitation probability in 30 days)",
+     "predicate": "severity",
+     "args": [
+      "CVE-2023-40044",
+      "CRITICAL"
+     ]
+    },
+    {
+     "sentence": "CVSS 10.0 (CRITICAL), EPSS 0.9035 (~90% exploitation probability in 30 days)",
+     "predicate": "epss",
+     "args": [
+      "CVE-2023-40044",
+      0.9035
+     ]
+    },
+    {
+     "sentence": "Ransomware campaign use: known",
+     "predicate": "ransomware_use",
+     "args": [
+      "CVE-2023-40044",
+      "Known"
+     ]
+    },
+    {
+     "sentence": "Pre-auth RCE in WS_FTP Server < 8.7.4 / 8.8.2 via .NET deserialization in the Ad Hoc Transfer module",
+     "predicate": "affects",
+     "args": [
+      "CVE-2023-40044",
+      null,
+      "WS_FTP Server"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2023-40044",
+      "2023-09-27"
+     ],
+     "S1 threat_lookup(query=CVE-2023-40044)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2023-40044",
+      10.0
+     ],
+     "S1 threat_lookup(query=CVE-2023-40044)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2023-40044",
+      "CRITICAL"
+     ],
+     "S1 threat_lookup(query=CVE-2023-40044)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2023-40044",
+      0.9035
+     ],
+     "S1 threat_lookup(query=CVE-2023-40044)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2023-40044",
+      "2023-10-05",
+      "2023-10-26"
+     ],
+     "S1 threat_lookup(query=CVE-2023-40044)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2023-40044",
+      "Known"
+     ],
+     "S1 threat_lookup(query=CVE-2023-40044)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-40044",
+      "progress",
+      "ws_ftp_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-40044)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-40044",
+      "progress",
+      "ws_ftp_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-40044)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=CVE-2023-40044",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 17.4
+  },
+  {
+   "subject": "lei:648800XR7OJHY6VWQP84",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "Was Bedemand Ovesen A/S ever dissolved or struck off?",
+   "answer": "No \u2014 it's still active.\n\n- **GLEIF/LEI record** (LEI 648800XR7OJHY6VWQP84): company status **ACTIVE**, LEI record ISSUED, created 2020-04-01, registered as 41274301, legal address Gustav Johannsens Vej 1, st., Odense C, DK.\n- **CVR** (41274301): status **AKTIV** / \"Normal\" per ownr.dk and Proff, founded 01.04.2020, 1 director (Carsten Yngve Ovesen), 100% owned by Dammco Holding ApS, 1 employee as of July 2026.\n- It also filed a 2025 annual report (a \"milliongevinst\" article in Fyens Stiftstidende), so it's not merely registered but operating.\n\nNo dissolution or strike-off in any of these records.\n\nWorks Cited\n- https://cvrapi.dk/virksomhed/dk/aps-stm-nr-6432/41274301\n- https://www.proff.dk/firma/bedemand-ovesen-as/odense-c/begravelsesbureauer-drift-av-kirkeg%C3%A5rder-og-krematorier/GYOKGSI10LZ\n- https://ownr.dk/companies/public-profile/41274301\n- https://fyens.dk/odense/overskuddet-stiger-bedemand-ovesen-a-s-fik-milliongevinst",
+   "final": "No \u2014 it's still active.\n\n- **GLEIF/LEI record** (LEI 648800XR7OJHY6VWQP84): company status **ACTIVE**, LEI record ISSUED, created 2020-04-01, registered as 41274301, legal address Gustav Johannsens Vej 1, st., Odense C, DK.\n- **CVR** (41274301): status **AKTIV** / \"Normal\" per ownr.dk and Proff, founded 01.04.2020, 1 director (Carsten Yngve Ovesen), 100% owned by Dammco Holding ApS, 1 employee as of July 2026.\n- It also filed a 2025 annual report (a \"milliongevinst\" article in Fyens Stiftstidende), so it's not merely registered but operating.\n\nNo dissolution or strike-off in any of these records.\n\nWorks Cited\n- https://cvrapi.dk/virksomhed/dk/aps-stm-nr-6432/41274301\n- https://www.proff.dk/firma/bedemand-ovesen-as/odense-c/begravelsesbureauer-drift-av-kirkeg%C3%A5rder-og-krematorier/GYOKGSI10LZ\n- https://ownr.dk/companies/public-profile/41274301\n- https://fyens.dk/odense/overskuddet-stiger-bedemand-ovesen-a-s-fik-milliongevinst\n-# \ud83d\udd0e checked: 4 proved from tool facts \u00b7 2 not established by the research \u00b7 1 could not be read\n-# \u00b7 unverified: \u201cstatus **AKTIV** / \"Normal\" per ownr.dk and Proff, founded 01.04.2020, 1 director (Carsten Yngve Ovesen), 100% owned by Dammco Holding Ap\u2026\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: lei_lookup(query=Bedemand Ovesen A/S) ok \u00b7 web_search(query=\"Bedemand Ovesen\" CVR 41277301 selskab.dk) ok \u00b7 web_search(query=\"Bedemand Ovesen\" CVR 41277301) ok \u00b7 web_fetch(url=https://www.selskab.dk/41277301) invalid \u00b7 web_search(query=\"Bedemand Ovesen\" Odense CVR) ok",
+   "claims": [
+    {
+     "sentence": "company status **ACTIVE**, LEI record ISSUED, created 2020-04-01, registered as 41274301, legal address Gustav Johannsens Vej 1, st., Odense C, DK.",
+     "predicate": "entity_status",
+     "args": [
+      "648800XR7OJHY6VWQP84",
+      "ACTIVE"
+     ]
+    },
+    {
+     "sentence": "company status **ACTIVE**, LEI record ISSUED, created 2020-04-01, registered as 41274301, legal address Gustav Johannsens Vej 1, st., Odense C, DK.",
+     "predicate": "lei_status",
+     "args": [
+      "648800XR7OJHY6VWQP84",
+      "ISSUED"
+     ]
+    },
+    {
+     "sentence": "company status **ACTIVE**, LEI record ISSUED, created 2020-04-01, registered as 41274301, legal address Gustav Johannsens Vej 1, st., Odense C, DK.",
+     "predicate": "created",
+     "args": [
+      "648800XR7OJHY6VWQP84",
+      "2020-04-01"
+     ]
+    },
+    {
+     "sentence": "company status **ACTIVE**, LEI record ISSUED, created 2020-04-01, registered as 41274301, legal address Gustav Johannsens Vej 1, st., Odense C, DK.",
+     "predicate": "jurisdiction",
+     "args": [
+      "648800XR7OJHY6VWQP84",
+      "DK"
+     ]
+    },
+    {
+     "sentence": "status **AKTIV** / \"Normal\" per ownr.dk and Proff, founded 01.04.2020, 1 director (Carsten Yngve Ovesen), 100% owned by Dammco Holding ApS, 1 employee as of July 2026.",
+     "predicate": "entity_status",
+     "args": [
+      "41274301",
+      "ACTIVE"
+     ]
+    },
+    {
+     "sentence": "status **AKTIV** / \"Normal\" per ownr.dk and Proff, founded 01.04.2020, 1 director (Carsten Yngve Ovesen), 100% owned by Dammco Holding ApS, 1 employee as of July 2026.",
+     "predicate": "created",
+     "args": [
+      "41274301",
+      "2020-04-01"
+     ]
+    },
+    {
+     "sentence": "status **AKTIV** / \"Normal\" per ownr.dk and Proff, founded 01.04.2020, 1 director (Carsten Yngve Ovesen), 100% owned by Dammco Holding ApS, 1 employee as of July 2026.",
+     "predicate": "owned_by",
+     "args": [
+      "41274301",
+      "Dammco Holding ApS"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "lei:648800XR7OJHY6VWQP84",
+      "Bedemand Ovesen A/S"
+     ],
+     "S1 lei_lookup(query=Bedemand Ovesen A/S)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:648800XR7OJHY6VWQP84",
+      "DK"
+     ],
+     "S1 lei_lookup(query=Bedemand Ovesen A/S)"
+    ],
+    [
+     "created",
+     [
+      "lei:648800XR7OJHY6VWQP84",
+      "2020-04-01"
+     ],
+     "S1 lei_lookup(query=Bedemand Ovesen A/S)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:648800XR7OJHY6VWQP84",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(query=Bedemand Ovesen A/S)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:648800XR7OJHY6VWQP84",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(query=Bedemand Ovesen A/S)"
+    ]
+   ],
+   "ledger": [
+    [
+     "lei_lookup",
+     "query=Bedemand Ovesen A/S",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Bedemand Ovesen\" CVR 41277301 selskab.dk",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Bedemand Ovesen\" CVR 41277301",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://www.selskab.dk/41277301",
+     "invalid"
+    ],
+    [
+     "web_search",
+     "query=\"Bedemand Ovesen\" Odense CVR",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 47.5
+  },
+  {
+   "subject": "uei:MMLKPW9JLX64",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "Is SCIENCE APPLICATIONS INTERNATIONAL CORPORATION a federal contractor with offshore ties?",
+   "answer": "Yes \u2014 both parts check out in the records:\n\n**Federal contractor: yes.** SAIC (UEI MMLKPW9JLX64) appears in the federal contractor list with **$22.4B in contracts FY2022\u2013FY2026** \u2014 one of the largest in the top 50,000.\n\n**Offshore ties: yes, one confirmed entity.** In the ICIJ Offshore Leaks (Paradise Papers \u2013 Appleby), SAIC appears as an officer/shareholder of **SAIC (Bermuda) Ltd.**, a Bermuda company incorporated 1996-12-04 via Appleby, registered at Canon's Court, Hamilton. The record shows:\n- **Shareholders:** Science Applications International Corporation and the Overseas Private Investment Corporation (OPIC)\n- **Directors/presidents over time:** Roger Dale Brown, John W. Armstrong, Stephen Greene, John Robert Hartley (from 2005-10-01), with Paul Elliott Levi as VP/treasurer\n- **Auditors:** PwC Bermuda, then Deloitte & Touche Bermuda (2000\u20132012)\n- **US business address:** 10260 Campus Point Drive, San Diego \u2014 SAIC's HQ\n\n**Caveats:**\n- The contractor match is a strong exact-name match, but the offshore record is from the Paradise Papers (data current only to that leak's date), so it reflects the 1996\u20132010s era, not necessarily today's structure.\n- GLEIF shows SAIC's LEI record is now also known as **Leidos, Inc.** (the 2013 rebrand), so the Bermuda entity's current status isn't in these records.\n- Per ICIJ, inclusion in the leaks does not suggest wrongdoing \u2014 Bermuda holding companies for a US defense contractor are a common, legitimate structure.\n\nWorks Cited\n- ICIJ Offshore Leaks Database, node 80122198 (SAIC officer record) and node 82002629 (SAIC (Bermuda) Ltd.) \u2014 https://offshoreleaks.icij.org/nodes/82002629\n- GLEIF LEI records: 5493006I78VIN6J1BQ95 (Leidos/SAIC), 549300LZPNZIXQGZPZ48 (SAIC Gemini, Inc.)",
+   "final": "Yes \u2014 both parts check out in the records:\n\n**Federal contractor: yes.** SAIC (UEI MMLKPW9JLX64) appears in the federal contractor list with **$22.4B in contracts FY2022\u2013FY2026** \u2014 one of the largest in the top 50,000.\n\n**Offshore ties: yes, one confirmed entity.** In the ICIJ Offshore Leaks (Paradise Papers \u2013 Appleby), SAIC appears as an officer/shareholder of **SAIC (Bermuda) Ltd.**, a Bermuda company incorporated 1996-12-04 via Appleby, registered at Canon's Court, Hamilton. The record shows:\n- **Shareholders:** Science Applications International Corporation and the Overseas Private Investment Corporation (OPIC)\n- **Directors/presidents over time:** Roger Dale Brown, John W. Armstrong, Stephen Greene, John Robert Hartley (from 2005-10-01), with Paul Elliott Levi as VP/treasurer\n- **Auditors:** PwC Bermuda, then Deloitte & Touche Bermuda (2000\u20132012)\n- **US business address:** 10260 Campus Point Drive, San Diego \u2014 SAIC's HQ\n\n**Caveats:**\n- The contractor match is a strong exact-name match, but the offshore record is from the Paradise Papers (data current only to that leak's date), so it reflects the 1996\u20132010s era, not necessarily today's structure.\n- GLEIF shows SAIC's LEI record is now also known as **Leidos, Inc.** (the 2013 rebrand), so the Bermuda entity's current status isn't in these records.\n- Per ICIJ, inclusion in the leaks does not suggest wrongdoing \u2014 Bermuda holding companies for a US defense contractor are a common, legitimate structure.\n\nWorks Cited\n- ICIJ Offshore Leaks Database, node 80122198 (SAIC officer record) and node 82002629 (SAIC (Bermuda) Ltd.) \u2014 https://offshoreleaks.icij.org/nodes/82002629\n- GLEIF LEI records: 5493006I78VIN6J1BQ95 (Leidos/SAIC), 549300LZPNZIXQGZPZ48 (SAIC Gemini, Inc.)\n-# \ud83d\udd0e checked: 3 proved from tool facts \u00b7 3 not established by the research\n-# \u00b7 unverified: \u201cSAIC (UEI MMLKPW9JLX64) appears in the federal contractor list with **$22.4B in contracts FY2022\u2013FY2026** \u2014 one of the largest in the top\u2026\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201cIn the ICIJ Offshore Leaks (Paradise Papers \u2013 Appleby), SAIC appears as an officer/shareholder of **SAIC (Bermuda) Ltd.**, a Bermuda comp\u2026\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201cGLEIF shows SAIC's LEI record is now also known as **Leidos, Inc.** (the 2013 rebrand), so the Bermuda entity's current status isn't in t\u2026\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: offshore_contractors(name=SCIENCE APPLICATIONS INTERNATIONAL) ok \u00b7 offshore_node(\u2026) ok \u00d72 \u00b7 lei_lookup(query=SCIENCE APPLICATIONS INTERNATIONAL CORPORATION) ok",
+   "claims": [
+    {
+     "sentence": "SAIC (UEI MMLKPW9JLX64) appears in the federal contractor list with **$22.4B in contracts FY2022\u2013FY2026** \u2014 one of the largest in the top 50,000.",
+     "predicate": "award",
+     "args": [
+      null,
+      "MMLKPW9JLX64",
+      22400000000,
+      null,
+      null
+     ]
+    },
+    {
+     "sentence": "In the ICIJ Offshore Leaks (Paradise Papers \u2013 Appleby), SAIC appears as an officer/shareholder of **SAIC (Bermuda) Ltd.**, a Bermuda company incorporated 1996-12-04 via Appleby, registered at Canon's Court, Hamilton.",
+     "predicate": "offshore_record",
+     "args": [
+      "82002629",
+      null,
+      "Paradise Papers"
+     ]
+    },
+    {
+     "sentence": "In the ICIJ Offshore Leaks (Paradise Papers \u2013 Appleby), SAIC appears as an officer/shareholder of **SAIC (Bermuda) Ltd.**, a Bermuda company incorporated 1996-12-04 via Appleby, registered at Canon's Court, Hamilton.",
+     "predicate": "jurisdiction",
+     "args": [
+      "82002629",
+      "Bermuda"
+     ]
+    },
+    {
+     "sentence": "In the ICIJ Offshore Leaks (Paradise Papers \u2013 Appleby), SAIC appears as an officer/shareholder of **SAIC (Bermuda) Ltd.**, a Bermuda company incorporated 1996-12-04 via Appleby, registered at Canon's Court, Hamilton.",
+     "predicate": "created",
+     "args": [
+      "82002629",
+      "1996-12-04"
+     ]
+    },
+    {
+     "sentence": "In the ICIJ Offshore Leaks (Paradise Papers \u2013 Appleby), SAIC appears as an officer/shareholder of **SAIC (Bermuda) Ltd.**, a Bermuda company incorporated 1996-12-04 via Appleby, registered at Canon's Court, Hamilton.",
+     "predicate": "offshore_link",
+     "args": [
+      "80122198",
+      "OFFICER_OF",
+      "82002629"
+     ]
+    },
+    {
+     "sentence": "GLEIF shows SAIC's LEI record is now also known as **Leidos, Inc.** (the 2013 rebrand), so the Bermuda entity's current status isn't in these records.",
+     "predicate": "alias",
+     "args": [
+      "5493006I78VIN6J1BQ95",
+      "Leidos, Inc."
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "uei:MMLKPW9JLX64",
+      "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION"
+     ],
+     "S1 offshore_contractors(name=SCIENCE APPLICATIONS INTERNATIONAL)"
+    ],
+    [
+     "name",
+     [
+      "icij:80122198",
+      "Science Applications International Corporation"
+     ],
+     "S1 offshore_contractors(name=SCIENCE APPLICATIONS INTERNATIONAL)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80122198",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S1 offshore_contractors(name=SCIENCE APPLICATIONS INTERNATIONAL)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:MMLKPW9JLX64",
+      "icij:80122198",
+      "strong"
+     ],
+     "S1 offshore_contractors(name=SCIENCE APPLICATIONS INTERNATIONAL)"
+    ],
+    [
+     "name",
+     [
+      "icij:80122198",
+      "Science Applications International Corporation"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80122198",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:82002629",
+      "SAIC (Bermuda) Ltd."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80122198",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:81030086",
+      "Science Applications International Corporation; 10260 Campus Point Drive MS F-2; San Diego; California 92121; United States of America"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80122198",
+      "REGISTERED_ADDRESS",
+      "icij:81030086"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:81064086",
+      "SAIC International Finance; 1299 Prospect Street, Suite 303; La Jolla; CA 92037; United States of America"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80122198",
+      "REGISTERED_ADDRESS",
+      "icij:81064086"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:81064087",
+      "10260 Campus Point Drive; San Diego California 92121; United States of America"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80122198",
+      "REGISTERED_ADDRESS",
+      "icij:81064087"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:5493006I78VIN6J1BQ95",
+      "LEIDOS, INC."
+     ],
+     "S3 lei_lookup(query=SCIENCE APPLICATIONS INTERNATIONAL CORPORATION)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:5493006I78VIN6J1BQ95",
+      "US-DE"
+     ],
+     "S3 lei_lookup(query=SCIENCE APPLICATIONS INTERNATIONAL CORPORATION)"
+    ],
+    [
+     "created",
+     [
+      "lei:5493006I78VIN6J1BQ95",
+      "1980-10-21"
+     ],
+     "S3 lei_lookup(query=SCIENCE APPLICATIONS INTERNATIONAL CORPORATION)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:5493006I78VIN6J1BQ95",
+      "ACTIVE"
+     ],
+     "S3 lei_lookup(query=SCIENCE APPLICATIONS INTERNATIONAL CORPORATION)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:5493006I78VIN6J1BQ95",
+      "ISSUED"
+     ],
+     "S3 lei_lookup(query=SCIENCE APPLICATIONS INTERNATIONAL CORPORATION)"
+    ],
+    [
+     "alias",
+     [
+      "lei:5493006I78VIN6J1BQ95",
+      "Science Applications International Corporation"
+     ],
+     "S3 lei_lookup(query=SCIENCE APPLICATIONS INTERNATIONAL CORPORATION)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300LZPNZIXQGZPZ48",
+      "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION"
+     ],
+     "S3 lei_lookup(query=SCIENCE APPLICATIONS INTERNATIONAL CORPORATION)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:549300LZPNZIXQGZPZ48",
+      "US-DE"
+     ],
+     "S3 lei_lookup(query=SCIENCE APPLICATIONS INTERNATIONAL CORPORATION)"
+    ],
+    [
+     "created",
+     [
+      "lei:549300LZPNZIXQGZPZ48",
+      "2013-02-01"
+     ],
+     "S3 lei_lookup(query=SCIENCE APPLICATIONS INTERNATIONAL CORPORATION)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:549300LZPNZIXQGZPZ48",
+      "ACTIVE"
+     ],
+     "S3 lei_lookup(query=SCIENCE APPLICATIONS INTERNATIONAL CORPORATION)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:549300LZPNZIXQGZPZ48",
+      "ISSUED"
+     ],
+     "S3 lei_lookup(query=SCIENCE APPLICATIONS INTERNATIONAL CORPORATION)"
+    ],
+    [
+     "alias",
+     [
+      "lei:549300LZPNZIXQGZPZ48",
+      "SAIC Gemini, Inc."
+     ],
+     "S3 lei_lookup(query=SCIENCE APPLICATIONS INTERNATIONAL CORPORATION)"
+    ],
+    [
+     "name",
+     [
+      "icij:82002629",
+      "SAIC (Bermuda) Ltd."
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:82002629",
+      "Entity",
+      "Paradise Papers - Appleby"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:82002629",
+      "BM"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:82002629",
+      "1996-12-04"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80000191",
+      "Appleby Services (Bermuda) Ltd."
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80000191",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80000191",
+      "Appleby Services (Bermuda) Ltd."
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80000191",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80037709",
+      "PricewaterhouseCoopers - Bermuda"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80037709",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80038357",
+      "Armstrong - John W"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80038357",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80038357",
+      "Armstrong - John W"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80038357",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80042082",
+      "Brown - Roger Dale"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80042082",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80042082",
+      "Brown - Roger Dale"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80042082",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80048809",
+      "Chisholm - Helen Ann"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80048809",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80056032",
+      "Deloitte & Touche Ltd. - Bermuda"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80056032",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80069987",
+      "Glancy - John Elliott"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80069987",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80071896",
+      "Greene - Stephen"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80071896",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80071896",
+      "Greene - Stephen"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80071896",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80075234",
+      "Hartley - John Robert"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80075234",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80075234",
+      "Hartley - John Robert"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80075234",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80092802",
+      "Levi - Paul Elliott"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80092802",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80092802",
+      "Levi - Paul Elliott"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80092802",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80092802",
+      "Levi - Paul Elliott"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80092802",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80098754",
+      "Martin - Diana"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80098754",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80103990",
+      "Morris - A Shaun"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80103990",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80105626",
+      "Nasir - Aqeelah"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80105626",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80109573",
+      "Overseas Private Investment Corporation"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80109573",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80111032",
+      "Pavlics - Peter"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80111032",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80111032",
+      "Pavlics - Peter"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80111032",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80111032",
+      "Pavlics - Peter"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80111032",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80120252",
+      "Sager - Paul A"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80120252",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80120252",
+      "Sager - Paul A"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80120252",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80120252",
+      "Sager - Paul A"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80120252",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80122198",
+      "Science Applications International Corporation"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80122198",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80125611",
+      "Slubowski - Jerry Paul"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80125611",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80125611",
+      "Slubowski - Jerry Paul"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80125611",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80125611",
+      "Slubowski - Jerry Paul"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80125611",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80142465",
+      "Watts - Katherine D B"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80142465",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80143647",
+      "White - F Chesley"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80143647",
+      "OFFICER_OF",
+      "icij:82002629"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:81027090",
+      "Canon's Court; 22 Victoria Street; Hamilton; HM 12; Bermuda"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:82002629",
+      "REGISTERED_ADDRESS",
+      "icij:81027090"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:81029389",
+      "Argyle House; 41a Cedar Avenue; Hamilton HM 12; Bermuda"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:82002629",
+      "REGISTERED_ADDRESS",
+      "icij:81029389"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:81030086",
+      "Science Applications International Corporation; 10260 Campus Point Drive MS F-2; San Diego; California 92121; United States of America"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:82002629",
+      "REGISTERED_ADDRESS",
+      "icij:81030086"
+     ],
+     "S4 offshore_node(\u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "offshore_contractors",
+     "name=SCIENCE APPLICATIONS INTERNATIONAL",
+     "ok"
+    ],
+    [
+     "offshore_node",
+     "\u2026",
+     "ok"
+    ],
+    [
+     "lei_lookup",
+     "query=SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+     "ok"
+    ],
+    [
+     "offshore_node",
+     "\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 37.1
+  },
+  {
+   "subject": "lei:81560094D26EEBF09095",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "Who are the officers or intermediaries connected to A.T. DUE S.R.L. in the ICIJ data?",
+   "answer": "No exact match for \"A.T. DUE S.R.L.\" in the ICIJ Offshore Leaks database. The closest hits are:\n\n- **A.T. (HOLDING) LIMITED** \u2014 Bahamas, 1994 (node 20028155)\n- **A.T. CONSULTING CORPORATION** \u2014 Bahamas, 1993 (node 20016530)\n- **A.T. BAHAMAS LTD** \u2014 Bahamas, 2007 (node 20149831)\n- **DUE DILIGENCE S.A.** \u2014 Panama, 2015 (node 10171129)\n- **TECURBAR S.R.L.** \u2014 Seychelles/Niue (nodes 10021529, 10049515)\n\nNone of these is \"A.T. DUE S.R.L.\" \u2014 the search matched partial words, not the full name.\n\nCould you double-check the exact name? If you have a node ID, a jurisdiction, or a person's name associated with it, I can narrow it down.",
+   "final": "No exact match for \"A.T. DUE S.R.L.\" in the ICIJ Offshore Leaks database. The closest hits are:\n\n- **A.T. (HOLDING) LIMITED** \u2014 Bahamas, 1994 (node 20028155)\n- **A.T. CONSULTING CORPORATION** \u2014 Bahamas, 1993 (node 20016530)\n- **A.T. BAHAMAS LTD** \u2014 Bahamas, 2007 (node 20149831)\n- **DUE DILIGENCE S.A.** \u2014 Panama, 2015 (node 10171129)\n- **TECURBAR S.R.L.** \u2014 Seychelles/Niue (nodes 10021529, 10049515)\n\nNone of these is \"A.T. DUE S.R.L.\" \u2014 the search matched partial words, not the full name.\n\nCould you double-check the exact name? If you have a node ID, a jurisdiction, or a person's name associated with it, I can narrow it down.\n-# \ud83e\uddfe tools: offshore_search(name=A.T. DUE S.R.L.) ok \u00b7 offshore_search(name=A.T. DUE, \u2026) ok",
+   "claims": [],
+   "facts": [
+    [
+     "name",
+     [
+      "icij:10171129",
+      "DUE DILIGENCE S.A."
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10171129",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10171129",
+      "PA"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "created",
+     [
+      "icij:10171129",
+      "2015-06-24"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "name",
+     [
+      "icij:10164460",
+      "MASSIBEA DUE S.A."
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10164460",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10164460",
+      "PA"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "created",
+     [
+      "icij:10164460",
+      "2013-10-28"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "name",
+     [
+      "icij:20148367",
+      "Silma Due Ltd"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20148367",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20148367",
+      "BS"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "created",
+     [
+      "icij:20148367",
+      "2007-05-07"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "name",
+     [
+      "icij:10137697",
+      "VISION DUE LTD."
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10137697",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10137697",
+      "VG"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "created",
+     [
+      "icij:10137697",
+      "2010-06-25"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "name",
+     [
+      "icij:20149831",
+      "A.T. BAHAMAS LTD"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20149831",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20149831",
+      "BS"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "created",
+     [
+      "icij:20149831",
+      "2007-08-08"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "name",
+     [
+      "icij:20028155",
+      "A.T. (HOLDING) LIMITED"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20028155",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20028155",
+      "BS"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "created",
+     [
+      "icij:20028155",
+      "1994-11-30"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "name",
+     [
+      "icij:20016530",
+      "A.T. CONSULTING CORPORATION"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20016530",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20016530",
+      "BS"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "created",
+     [
+      "icij:20016530",
+      "1993-08-12"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "name",
+     [
+      "icij:10021529",
+      "TECURBAR S.R.L."
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10021529",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10021529",
+      "SC"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "created",
+     [
+      "icij:10021529",
+      "2007-04-09"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10021529",
+      "2010-01-04"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "name",
+     [
+      "icij:10049515",
+      "TECURBAR S.R.L."
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10049515",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10049515",
+      "NU"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "created",
+     [
+      "icij:10049515",
+      "2001-06-22"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10049515",
+      "2007-04-25"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "name",
+     [
+      "icij:10043173",
+      "MIKI S.R.L."
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10043173",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10043173",
+      "NU"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "created",
+     [
+      "icij:10043173",
+      "2004-02-09"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10043173",
+      "2007-04-25"
+     ],
+     "S1 offshore_search(name=A.T. DUE S.R.L.)"
+    ],
+    [
+     "name",
+     [
+      "icij:20028155",
+      "A.T. (HOLDING) LIMITED"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20028155",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20028155",
+      "BS"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20028155",
+      "1994-11-30"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20016530",
+      "A.T. CONSULTING CORPORATION"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20016530",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20016530",
+      "BS"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20016530",
+      "1993-08-12"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20149831",
+      "A.T. BAHAMAS LTD"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20149831",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20149831",
+      "BS"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20149831",
+      "2007-08-08"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:10171129",
+      "DUE DILIGENCE S.A."
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10171129",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10171129",
+      "PA"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:10171129",
+      "2015-06-24"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:10137697",
+      "VISION DUE LTD."
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10137697",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10137697",
+      "VG"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:10137697",
+      "2010-06-25"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:10164460",
+      "MASSIBEA DUE S.A."
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10164460",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10164460",
+      "PA"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:10164460",
+      "2013-10-28"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20148367",
+      "Silma Due Ltd"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20148367",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20148367",
+      "BS"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20148367",
+      "2007-05-07"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20107159",
+      "A.T. HOME INVESTMENTS, INC."
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20107159",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20107159",
+      "BS"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20107159",
+      "2000-03-30"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20004810",
+      "A.T. CRICKET CORPORATION N.V."
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20004810",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20004810",
+      "BS"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20004810",
+      "1991-04-08"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20174652",
+      "DUE SORELLE CO. LTD."
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20174652",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20174652",
+      "BS"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20174652",
+      "2015-07-30"
+     ],
+     "S2 offshore_search(name=A.T. DUE, \u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "offshore_search",
+     "name=A.T. DUE S.R.L.",
+     "ok"
+    ],
+    [
+     "offshore_search",
+     "name=A.T. DUE, \u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 11.2
+  },
+  {
+   "subject": "lei:984500A476EH046A4D85",
+   "split": "test",
+   "domain": "corruption",
+   "question": "Who owns XS Global Asia Pacific Limited?",
+   "answer": "Per GLEIF's LEI records, the ownership chain is:\n\n- **XS Global Asia Pacific Limited** (LEI 984500A476EH046A4D85) \u2014 a Hong Kong company, active, registered 2025-02-24, at 6th Floor, Wyndham Place, 40-44 Wyndham Street, Central, HK.\n  - **Direct parent: XS-GLOBAL, LLC** (LEI 98450044E652FM710A80)\n  - **Ultimate parent: XS-GLOBAL, LLC** \u2014 the same entity, so the chain stops there.\n\n**XS-GLOBAL, LLC** is a Florida, US LLC (registered L19000262720, active, LEI issued 2019-10-18) at 1441 Brickell Avenue, Suite 1210, Miami, FL. It reports **no parent of its own** (GLEIF reason: NO_KNOWN_PERSON), so per the records the ownership ends at this Miami LLC.\n\nCaveats: these are self-reported parent links checked by the LEI issuer, not a finding of who the natural persons behind XS-GLOBAL, LLC are. If you want, I can dig further \u2014 e.g., check SEC EDGAR for filings by XS-GLOBAL, LLC, or search the Offshore Leaks database for related entities.\n\n-# \ud83e\uddfe tools: lei_lookup \u00d73",
+   "final": "Per GLEIF's LEI records, the ownership chain is:\n\n- **XS Global Asia Pacific Limited** (LEI 984500A476EH046A4D85) \u2014 a Hong Kong company, active, registered 2025-02-24, at 6th Floor, Wyndham Place, 40-44 Wyndham Street, Central, HK.\n  - **Direct parent: XS-GLOBAL, LLC** (LEI 98450044E652FM710A80)\n  - **Ultimate parent: XS-GLOBAL, LLC** \u2014 the same entity, so the chain stops there.\n\n**XS-GLOBAL, LLC** is a Florida, US LLC (registered L19000262720, active, LEI issued 2019-10-18) at 1441 Brickell Avenue, Suite 1210, Miami, FL. It reports **no parent of its own** (GLEIF reason: NO_KNOWN_PERSON), so per the records the ownership ends at this Miami LLC.\n\nCaveats: these are self-reported parent links checked by the LEI issuer, not a finding of who the natural persons behind XS-GLOBAL, LLC are. If you want, I can dig further \u2014 e.g., check SEC EDGAR for filings by XS-GLOBAL, LLC, or search the Offshore Leaks database for related entities.\n\n-# \ud83d\udd0e checked: 8 proved from tool facts \u00b7 1 could not be read\n-# \ud83e\uddfe tools: lei_lookup(query=XS Global Asia Pacific Limited) ok \u00b7 lei_lookup(\u2026) ok \u00d72",
+   "claims": [
+    {
+     "sentence": "XS Global Asia Pacific Limited (LEI 984500A476EH046A4D85) \u2014 a Hong Kong company, active, registered 2025-02-24, at 6th Floor, Wyndham Place, 40-44 Wyndham Street, Central, HK.",
+     "predicate": "jurisdiction",
+     "args": [
+      "984500A476EH046A4D85",
+      "Hong Kong"
+     ]
+    },
+    {
+     "sentence": "XS Global Asia Pacific Limited (LEI 984500A476EH046A4D85) \u2014 a Hong Kong company, active, registered 2025-02-24, at 6th Floor, Wyndham Place, 40-44 Wyndham Street, Central, HK.",
+     "predicate": "entity_status",
+     "args": [
+      "984500A476EH046A4D85",
+      "ACTIVE"
+     ]
+    },
+    {
+     "sentence": "XS Global Asia Pacific Limited (LEI 984500A476EH046A4D85) \u2014 a Hong Kong company, active, registered 2025-02-24, at 6th Floor, Wyndham Place, 40-44 Wyndham Street, Central, HK.",
+     "predicate": "created",
+     "args": [
+      "984500A476EH046A4D85",
+      "2025-02-24"
+     ]
+    },
+    {
+     "sentence": "Direct parent: XS-GLOBAL, LLC (LEI 98450044E652FM710A80)",
+     "predicate": "direct_parent",
+     "args": [
+      "984500A476EH046A4D85",
+      "98450044E652FM710A80"
+     ]
+    },
+    {
+     "sentence": "Ultimate parent: XS-GLOBAL, LLC \u2014 the same entity, so the chain stops there.",
+     "predicate": "ultimate_parent",
+     "args": [
+      "984500A476EH046A4D85",
+      "98450044E652FM710A80"
+     ]
+    },
+    {
+     "sentence": "XS-GLOBAL, LLC is a Florida, US LLC (registered L19000262720, active, LEI issued 2019-10-18) at 1441 Brickell Avenue, Suite 1210, Miami, FL.",
+     "predicate": "jurisdiction",
+     "args": [
+      "98450044E652FM710A80",
+      "Florida, US"
+     ]
+    },
+    {
+     "sentence": "XS-GLOBAL, LLC is a Florida, US LLC (registered L19000262720, active, LEI issued 2019-10-18) at 1441 Brickell Avenue, Suite 1210, Miami, FL.",
+     "predicate": "entity_status",
+     "args": [
+      "98450044E652FM710A80",
+      "ACTIVE"
+     ]
+    },
+    {
+     "sentence": "XS-GLOBAL, LLC is a Florida, US LLC (registered L19000262720, active, LEI issued 2019-10-18) at 1441 Brickell Avenue, Suite 1210, Miami, FL.",
+     "predicate": "created",
+     "args": [
+      "98450044E652FM710A80",
+      "2019-10-18"
+     ]
+    },
+    {
+     "sentence": "It reports no parent of its own (GLEIF reason: NO_KNOWN_PERSON), so per the records the ownership ends at this Miami LLC.",
+     "predicate": "parent_unreported",
+     "args": [
+      "98450044E652FM710A80",
+      null,
+      "NO_KNOWN_PERSON"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "lei:984500A476EH046A4D85",
+      "XS Global Asia Pacific Limited"
+     ],
+     "S1 lei_lookup(query=XS Global Asia Pacific Limited)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:984500A476EH046A4D85",
+      "HK"
+     ],
+     "S1 lei_lookup(query=XS Global Asia Pacific Limited)"
+    ],
+    [
+     "created",
+     [
+      "lei:984500A476EH046A4D85",
+      "2025-02-24"
+     ],
+     "S1 lei_lookup(query=XS Global Asia Pacific Limited)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:984500A476EH046A4D85",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(query=XS Global Asia Pacific Limited)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:984500A476EH046A4D85",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(query=XS Global Asia Pacific Limited)"
+    ],
+    [
+     "name",
+     [
+      "lei:98450044E652FM710A80",
+      "XS-GLOBAL, LLC"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:984500A476EH046A4D85",
+      "lei:98450044E652FM710A80"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:98450044E652FM710A80",
+      "XS-GLOBAL, LLC"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:984500A476EH046A4D85",
+      "lei:98450044E652FM710A80"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:984500A476EH046A4D85",
+      "XS Global Asia Pacific Limited"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:984500A476EH046A4D85",
+      "HK"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "lei:984500A476EH046A4D85",
+      "2025-02-24"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:984500A476EH046A4D85",
+      "ACTIVE"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:984500A476EH046A4D85",
+      "ISSUED"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "parent_unreported",
+     [
+      "lei:98450044E652FM710A80",
+      "ultimate",
+      "NO_KNOWN_PERSON"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "parent_unreported",
+     [
+      "lei:98450044E652FM710A80",
+      "direct",
+      "NO_KNOWN_PERSON"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:98450044E652FM710A80",
+      "XS-GLOBAL, LLC"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:98450044E652FM710A80",
+      "US-FL"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "lei:98450044E652FM710A80",
+      "2019-10-18"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:98450044E652FM710A80",
+      "ACTIVE"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:98450044E652FM710A80",
+      "ISSUED"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "lei_lookup",
+     "query=XS Global Asia Pacific Limited",
+     "ok"
+    ],
+    [
+     "lei_lookup",
+     "\u2026",
+     "ok"
+    ],
+    [
+     "lei_lookup",
+     "\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 38.0
+  },
+  {
+   "subject": "lei:2549003IJTTIN80RHQ50",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "How much federal money has Fanatics Collectibles Hong Kong Limited been awarded?",
+   "answer": "**$0.** USAspending has no recipient record for \"Fanatics Collectibles Hong Kong Limited\" and no federal awards matching it.\n\nThe only \"Fanatics\" keyword hits in federal awards are unrelated entities (a military recruiting event and a warbird display group), none of which is the Fanatics Collectibles entity. So per the federal spending record, this company has received no federal money.",
+   "final": "**$0.** USAspending has no recipient record for \"Fanatics Collectibles Hong Kong Limited\" and no federal awards matching it.\n\nThe only \"Fanatics\" keyword hits in federal awards are unrelated entities (a military recruiting event and a warbird display group), none of which is the Fanatics Collectibles entity. So per the federal spending record, this company has received no federal money.\n-# \ud83d\udd0e checked: 1 proved from tool facts\n-# \ud83e\uddfe tools: federal_recipient(query=Fanatics Collectibles Hong Kong Limited) empty \u00b7 federal_awards(\u2026) empty, ok",
+   "claims": [
+    {
+     "sentence": "USAspending has no recipient record for \"Fanatics Collectibles Hong Kong Limited\" and no federal awards matching it.",
+     "predicate": "absent",
+     "args": [
+      "usaspending",
+      "Fanatics Collectibles Hong Kong Limited"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "no_match",
+     [
+      "usaspending",
+      "Fanatics Collectibles Hong Kong Limited"
+     ],
+     "S1 federal_recipient(query=Fanatics Collectibles Hong Kong Limited)"
+    ],
+    [
+     "name",
+     [
+      "uei:ZMMZLEJ4B6G8",
+      "SALES GRAVY, INC."
+     ],
+     "S3 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_W912MM24P0003_9700_-NONE-_-NONE-",
+      "uei:ZMMZLEJ4B6G8",
+      12000.0,
+      "Department of Defense",
+      "2023-11-21"
+     ],
+     "S3 federal_awards(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "uei:MR6MUXA3H4D5",
+      "HISTORY FANATICS"
+     ],
+     "S3 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_N6883616P0456_9700_-NONE-_-NONE-",
+      "uei:MR6MUXA3H4D5",
+      4500.0,
+      "Department of Defense",
+      "2016-04-18"
+     ],
+     "S3 federal_awards(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "uei:MR6MUXA3H4D5",
+      "HISTORY FANATICS"
+     ],
+     "S3 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_N6883616P0451_9700_-NONE-_-NONE-",
+      "uei:MR6MUXA3H4D5",
+      4000.0,
+      "Department of Defense",
+      "2016-04-15"
+     ],
+     "S3 federal_awards(\u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "federal_recipient",
+     "query=Fanatics Collectibles Hong Kong Limited",
+     "empty"
+    ],
+    [
+     "federal_awards",
+     "\u2026",
+     "empty"
+    ],
+    [
+     "federal_awards",
+     "\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 11.9
+  },
+  {
+   "subject": "lei:254900UE72GFD1TILH19",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "When was TreasurySpring Linden FTF IC incorporated, and is it still active?",
+   "answer": "Per the GLEIF record (LEI 254900UE72GFD1TILH19):\n\n- **Incorporated:** 2025-07-18 (Jersey, registered as 160870)\n- **Status:** ACTIVE\n- Legal address: Ordnance House, 31 Pier Road, St Helier, JE\n- Direct parent: TreasurySpring Management (Jersey) Limited; ultimate parent: TreasurySpring Limited\n\nNote: the \"created\" date is the LEI record's creation date, which for a newly registered entity typically matches incorporation, but the record doesn't explicitly label it as the incorporation date.",
+   "final": "Per the GLEIF record (LEI 254900UE72GFD1TILH19):\n\n- **Incorporated:** 2025-07-18 (Jersey, registered as 160870)\n- **Status:** ACTIVE\n- Legal address: Ordnance House, 31 Pier Road, St Helier, JE\n- Direct parent: TreasurySpring Management (Jersey) Limited; ultimate parent: TreasurySpring Limited\n\nNote: the \"created\" date is the LEI record's creation date, which for a newly registered entity typically matches incorporation, but the record doesn't explicitly label it as the incorporation date.\n-# \ud83d\udd0e checked: 5 proved from tool facts \u00b7 1 could not be read\n-# \ud83e\uddfe tools: lei_lookup(query=TreasurySpring Linden FTF IC) ok \u00b7 lei_lookup(\u2026) ok",
+   "claims": [
+    {
+     "sentence": "Per the GLEIF record (LEI 254900UE72GFD1TILH19):",
+     "predicate": "name",
+     "args": [
+      "254900UE72GFD1TILH19",
+      null
+     ]
+    },
+    {
+     "sentence": "- **Incorporated:** 2025-07-18 (Jersey, registered as 160870)",
+     "predicate": "created",
+     "args": [
+      "254900UE72GFD1TILH19",
+      "2025-07-18"
+     ]
+    },
+    {
+     "sentence": "- **Incorporated:** 2025-07-18 (Jersey, registered as 160870)",
+     "predicate": "jurisdiction",
+     "args": [
+      "254900UE72GFD1TILH19",
+      "Jersey"
+     ]
+    },
+    {
+     "sentence": "- **Status:** ACTIVE",
+     "predicate": "entity_status",
+     "args": [
+      "254900UE72GFD1TILH19",
+      "ACTIVE"
+     ]
+    },
+    {
+     "sentence": "- Direct parent: TreasurySpring Management (Jersey) Limited; ultimate parent: TreasurySpring Limited",
+     "predicate": "direct_parent",
+     "args": [
+      "254900UE72GFD1TILH19",
+      "TreasurySpring Management (Jersey) Limited"
+     ]
+    },
+    {
+     "sentence": "- Direct parent: TreasurySpring Management (Jersey) Limited; ultimate parent: TreasurySpring Limited",
+     "predicate": "ultimate_parent",
+     "args": [
+      "254900UE72GFD1TILH19",
+      "TreasurySpring Limited"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "lei:254900UE72GFD1TILH19",
+      "TreasurySpring Linden FTF IC"
+     ],
+     "S1 lei_lookup(query=TreasurySpring Linden FTF IC)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900UE72GFD1TILH19",
+      "JE"
+     ],
+     "S1 lei_lookup(query=TreasurySpring Linden FTF IC)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900UE72GFD1TILH19",
+      "2025-07-18"
+     ],
+     "S1 lei_lookup(query=TreasurySpring Linden FTF IC)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:254900UE72GFD1TILH19",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(query=TreasurySpring Linden FTF IC)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:254900UE72GFD1TILH19",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(query=TreasurySpring Linden FTF IC)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900JQGH9N9EDU7S84",
+      "TreasurySpring Limited"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:254900UE72GFD1TILH19",
+      "lei:254900JQGH9N9EDU7S84"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:2549003L5B8MS3CLZ894",
+      "TREASURYSPRING MANAGEMENT (JERSEY) LIMITED"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:254900UE72GFD1TILH19",
+      "lei:2549003L5B8MS3CLZ894"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900UE72GFD1TILH19",
+      "TreasurySpring Linden FTF IC"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900UE72GFD1TILH19",
+      "JE"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900UE72GFD1TILH19",
+      "2025-07-18"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:254900UE72GFD1TILH19",
+      "ACTIVE"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:254900UE72GFD1TILH19",
+      "ISSUED"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "lei_lookup",
+     "query=TreasurySpring Linden FTF IC",
+     "ok"
+    ],
+    [
+     "lei_lookup",
+     "\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 17.2
+  }
+ ]
+}

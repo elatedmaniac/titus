@@ -1,0 +1,146 @@
+# ProPublica Nonprofit Explorer: IRS tax-exempt organisations and their Form 990 financials.
+# Query-API class source, no key. The first source whose operations declare the facts they
+# record (`facts:`): the research brief and the claims checker read them, so an answer's
+# revenue, assets or ruling date for a nonprofit is held to the record.
+id: propublica_nonprofits
+class: query_api
+title: ProPublica Nonprofit Explorer
+rank: 2
+domain: nonprofits
+subjects: [nonprofits, charities, foundations, irs, form 990, tax-exempt]
+coverage: >-
+  Every organisation in the IRS Exempt Organizations Business Master File (1.8 million),
+  with Form 990 financial extracts (revenue, expenses, assets, liabilities) by tax year
+  where the IRS has released them. Search by name, state, NTEE category or 501(c)
+  subsection; one organisation by EIN. Organisations are identified as ein:<9 digits>.
+cite_as: "ProPublica Nonprofit Explorer (projects.propublica.org/nonprofits), retrieved {retrieved_at}"
+base_url: https://projects.propublica.org/nonprofits/api/v2
+hosts: [projects.propublica.org]
+limits: {rows: 2000, seconds: 60, bytes: 20000000}
+approval: none
+operations:
+  search:
+    description: >-
+      Organisations matching a name query (25 per page, 400 at most). Optional filters:
+      state[id] a two-letter state, ntee[id] an NTEE major group 1-10, c_code[id] a
+      501(c) subsection number (3 for charities). Use the EIN from a hit for `organization`.
+    path: /search.json
+    params:
+      q: {type: string, required: true, description: "Name words, e.g. 'red cross'"}
+      "state[id]": {type: string, pattern: "^[A-Z]{2}$", description: "Two-letter state code"}
+      "ntee[id]": {type: integer, description: "NTEE major group 1-10"}
+      "c_code[id]": {type: integer, description: "501(c) subsection number, e.g. 3"}
+      page: {type: integer, default: 0, description: "Page number from 0"}
+    response:
+      format: json
+      records: organizations
+      error: [error]
+    columns: [ein, strein, name, sub_name, city, state, ntee_code, subseccd]
+    facts:
+      # A hit names the organisation: the checker resolves the names an answer uses to its EIN.
+      name:
+        args: {id: ein, name: name}
+        prefix: {id: "ein:"}
+      nonprofit_state:
+        meaning: the US state in which the IRS lists the organisation
+        cues: based|located|headquartered|state|in [A-Z]{2}\b
+        args: {id: ein, state: state}
+        kinds: {id: entity, state: text}
+        single: state
+        prefix: {id: "ein:"}
+  organization:
+    description: >-
+      One organisation by EIN: name, city and state, NTEE code, 501(c) subsection, IRS ruling
+      date, and the latest BMF totals (assets, income, revenue) for its tax period. Call
+      `filings` for the Form 990 series by year.
+    path: /organizations/{ein}.json
+    params:
+      ein: {type: string, required: true, pattern: "^[0-9]{9}$", description: "Nine-digit EIN, no dash", in: path}
+    response:
+      format: json
+      records: organization
+      single: true
+      error: [error]
+    columns: [ein, name, city, state, ntee_code, subsection_code, ruling_date, tax_period, asset_amount, income_amount, revenue_amount]
+    units: {asset_amount: USD, income_amount: USD, revenue_amount: USD}
+    facts:
+      name:
+        args: {id: ein, name: name}
+        prefix: {id: "ein:"}
+      nonprofit_state:
+        meaning: the US state in which the IRS lists the organisation
+        cues: based|located|headquartered|state|in [A-Z]{2}\b
+        args: {id: ein, state: state}
+        kinds: {id: entity, state: text}
+        single: state
+        prefix: {id: "ein:"}
+      nonprofit_ruling:
+        meaning: the date the IRS recognised the organisation's tax-exempt status (its ruling date)
+        cues: ruling|recogni[sz]ed|exempt since|tax-exempt status|granted
+        args: {id: ein, date: ruling_date}
+        kinds: {id: entity, date: date}
+        single: date
+        prefix: {id: "ein:"}
+        as_of: updated_at
+      nonprofit_revenue:
+        meaning: the organisation's total revenue in USD for a tax period; the period is the tax year exactly as the sentence writes it ('2023'), or the period end date as the IRS files it; never a day the sentence does not state
+        cues: revenue|income|took in|raised|brought in
+        args: {id: ein, period: tax_period, usd: revenue_amount}
+        kinds: {id: entity, period: date, usd: money}
+        single: usd
+        prefix: {id: "ein:"}
+        as_of: updated_at
+      nonprofit_assets:
+        meaning: the organisation's total assets in USD at the end of a tax period; the period is the tax year as the sentence writes it ('2023'), or the period end date as the IRS files it; never a day the sentence does not state
+        cues: assets|holds|worth|endowment
+        args: {id: ein, period: tax_period, usd: asset_amount}
+        kinds: {id: entity, period: date, usd: money}
+        single: usd
+        prefix: {id: "ein:"}
+        as_of: updated_at
+  filings:
+    description: >-
+      The organisation's Form 990 financial extracts by tax year: total revenue, functional
+      expenses, assets and liabilities at year end, with the PDF link where ProPublica has it.
+    path: /organizations/{ein}.json
+    params:
+      ein: {type: string, required: true, pattern: "^[0-9]{9}$", description: "Nine-digit EIN, no dash", in: path}
+    response:
+      format: json
+      records: filings_with_data
+      error: [error]
+    columns: [ein, tax_prd_yr, tax_prd, formtype, totrevenue, totfuncexpns, totassetsend, totliabend, pdf_url]
+    units: {totrevenue: USD, totfuncexpns: USD, totassetsend: USD, totliabend: USD}
+    facts:
+      nonprofit_revenue:
+        meaning: the organisation's total revenue in USD for a tax period; the period is the tax year exactly as the sentence writes it ('2023'), or the period end date as the IRS files it; never a day the sentence does not state
+        cues: revenue|income|took in|raised|brought in
+        args: {id: ein, period: tax_prd_yr, usd: totrevenue}
+        kinds: {id: entity, period: date, usd: money}
+        single: usd
+        prefix: {id: "ein:"}
+        as_of: updated
+      nonprofit_expenses:
+        meaning: the organisation's total functional expenses in USD for a tax year, written as the sentence does ('2023'); never a day the sentence does not state
+        cues: expens|spent|outlay|cost
+        args: {id: ein, period: tax_prd_yr, usd: totfuncexpns}
+        kinds: {id: entity, period: date, usd: money}
+        single: usd
+        prefix: {id: "ein:"}
+        as_of: updated
+      nonprofit_assets:
+        meaning: the organisation's total assets in USD at the end of a tax period; the period is the tax year as the sentence writes it ('2023'), or the period end date as the IRS files it; never a day the sentence does not state
+        cues: assets|holds|worth|endowment
+        args: {id: ein, period: tax_prd_yr, usd: totassetsend}
+        kinds: {id: entity, period: date, usd: money}
+        single: usd
+        prefix: {id: "ein:"}
+        as_of: updated
+      nonprofit_liabilities:
+        meaning: the organisation's total liabilities in USD at the end of a tax year, written as the sentence does ('2023'); never a day the sentence does not state
+        cues: liabilit|owes|debt
+        args: {id: ein, period: tax_prd_yr, usd: totliabend}
+        kinds: {id: entity, period: date, usd: money}
+        single: usd
+        prefix: {id: "ein:"}
+        as_of: updated

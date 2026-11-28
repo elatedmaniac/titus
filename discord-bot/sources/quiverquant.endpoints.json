@@ -1,0 +1,228 @@
+{
+ "schema": "https://api.quiverquant.com/docs/openapi.json",
+ "limits": "https://api.quiverquant.com/docs/rate-limits.md",
+ "skipped": [
+  "bulk/"
+ ],
+ "endpoints": [
+  {
+   "path": "historical/allpatents/{ticker}",
+   "tier": "Tier 2",
+   "summary": "Returns patents granted to the given ticker.",
+   "limit": "10/minute"
+  },
+  {
+   "path": "historical/congresstrading/{ticker}",
+   "tier": "Tier 1",
+   "summary": "Returns all the stock transactions by members of U.S. Congress involving the given ticker.",
+   "limit": "10/minute"
+  },
+  {
+   "path": "historical/corporatedonors/{ticker}",
+   "tier": "Tier 1",
+   "summary": "Returns all PAC (Political Action Committee) donations from a company to politicians, filtered by stock ticker. Includes donor committee name, transaction amount, date, cycle, and transaction type. Pa",
+   "limit": "100/minute"
+  },
+  {
+   "path": "historical/dailyprices/{ticker}",
+   "tier": "Tier 1",
+   "summary": "Returns daily end-of-day equity prices (open, high, low, close, volume) for the given ticker, newest first, from 2014 onward. Includes split- and dividend-adjusted prices and any corporate actions (di",
+   "limit": "100/minute"
+  },
+  {
+   "path": "historical/executivecompensation/{ticker}",
+   "tier": "Tier 2",
+   "summary": "Returns historical executive compensation data for a specific ticker. Paginated with a default of 200 results per page.",
+   "limit": "200/hour"
+  },
+  {
+   "path": "historical/govcontracts/{ticker}",
+   "tier": "Tier 1",
+   "summary": "Returns historical quarterly government contracts amounts for the given ticker.",
+   "limit": "10/minute"
+  },
+  {
+   "path": "historical/govcontractsall/{ticker}",
+   "tier": "Tier 1",
+   "summary": "Returns historical government contracts for the given ticker.",
+   "limit": "10/minute"
+  },
+  {
+   "path": "historical/housetrading/{ticker}",
+   "tier": "Tier 1",
+   "summary": "Returns all the stock transactions by U.S. Representatives involving the given ticker.",
+   "limit": "10/minute"
+  },
+  {
+   "path": "historical/lobbying/{ticker}",
+   "tier": "Tier 1",
+   "summary": "Returns all lobbying spending instances for the given ticker.",
+   "limit": "10/minute"
+  },
+  {
+   "path": "historical/offexchange/{ticker}",
+   "tier": "Tier 1",
+   "summary": "Returns daily historical off-exchange activity for the given ticker. Optional `date` (YYYYMMDD) restricts the response to that exact calendar date; non-trading dates return an empty list.",
+   "limit": "10/minute"
+  },
+  {
+   "path": "historical/senatetrading/{ticker}",
+   "tier": "Tier 1",
+   "summary": "Returns all the stock transactions by U.S. Senators involving the given ticker.",
+   "limit": "100/minute"
+  },
+  {
+   "path": "live/allpatents",
+   "tier": "Tier 2",
+   "summary": "Returns patents granted recently, max 30 day range.",
+   "limit": "200/hour"
+  },
+  {
+   "path": "live/appratings",
+   "tier": "Tier 2",
+   "summary": "Returns the last week of app ratings data.",
+   "limit": "5/hour"
+  },
+  {
+   "path": "live/congress/politicians",
+   "tier": "Tier 1",
+   "summary": "Returns currently active congress members with their trading stats (trade count, estimated trade volume) and live net worth. Defaults to active members only. Use chamber, party, and state filters to n",
+   "limit": "100/minute"
+  },
+  {
+   "path": "live/congress_stock_holdings",
+   "tier": "Tier 1",
+   "summary": "Returns estimate of current stock holdings of members of U.S. Congress. Use the bioguide_id, ticker, and sort_by_holding parameters to filter and sort the results.",
+   "limit": "200/hour"
+  },
+  {
+   "path": "live/congresstrading",
+   "tier": "Tier 1",
+   "summary": "Returns the most recent transactions by members of U.S. Congress.",
+   "limit": "200/hour"
+  },
+  {
+   "path": "live/earningsdistortionscores/{ticker}",
+   "tier": "Tier New Constructs",
+   "summary": "Access New Constructs' detailed ratings for stocks, ETFs, and mutual funds. Ratings are derived from proprietary analysis of SEC filings and cover Overall Risk/Reward, Economic vs. Reported EPS, ROIC,",
+   "limit": "10/minute"
+  },
+  {
+   "path": "live/govcontracts",
+   "tier": "Tier 1",
+   "summary": "Returns last quarter's government contract amounts for all companies.",
+   "limit": "10/minute"
+  },
+  {
+   "path": "live/govcontractsall",
+   "tier": "Tier 1",
+   "summary": "Returns recently announced contracts across all companies.",
+   "limit": "10/minute"
+  },
+  {
+   "path": "live/housetrading",
+   "tier": "Tier 1",
+   "summary": "Returns the most recent transactions by U.S. Representatives.",
+   "limit": "100/minute"
+  },
+  {
+   "path": "live/insiders",
+   "tier": "Tier 2",
+   "summary": "Returns recent insider transactions.",
+   "limit": "10/minute"
+  },
+  {
+   "path": "live/lobbying",
+   "tier": "Tier 1",
+   "summary": "Returns the most recent lobbying spending instances across all companies.",
+   "limit": "10/minute"
+  },
+  {
+   "path": "live/offexchange",
+   "tier": "Tier 1",
+   "summary": "Returns yesterday's off-exchange activity across all companies, ordered by DP total descending. Paginated via `page` (1-based) and `page_size` (default and max 20000); a page past the end returns an e",
+   "limit": "200/hour"
+  },
+  {
+   "path": "live/patentdrift",
+   "tier": "Tier 2",
+   "summary": "Returns historical patent drift data for all tickers.",
+   "limit": "10/minute"
+  },
+  {
+   "path": "live/patentmomentum",
+   "tier": "Tier 2",
+   "summary": "Returns historical patent momentum data for all tickers.",
+   "limit": "10/minute"
+  },
+  {
+   "path": "live/polymarkettrades",
+   "tier": "Tier 1",
+   "summary": "Returns Polymarket trades flagged as large or unusual bets. Sports-market trades are excluded by default.",
+   "limit": "100/minute"
+  },
+  {
+   "path": "live/quivernews",
+   "tier": "Tier 2",
+   "summary": "Returns recent news articles from Quiver News. Paginated with a default of 30 results per page. Can be filtered by ticker.",
+   "limit": "200/hour"
+  },
+  {
+   "path": "live/revolvingdoor",
+   "tier": "Tier 1",
+   "summary": "Returns lobbyists with prior government service (the \"revolving door\") listed on lobbying filings for publicly traded companies, newest first. Each row is one lobbyist on one filing, with the covered ",
+   "limit": "100/minute"
+  },
+  {
+   "path": "live/sec13f",
+   "tier": "Tier 2",
+   "summary": "Returns static portfolio holdings at specific filing periods.",
+   "limit": "10/minute"
+  },
+  {
+   "path": "live/sec13fchanges",
+   "tier": "Tier 2",
+   "summary": "Returns static portfolio holdings at specific filing periods.",
+   "limit": "10/minute"
+  },
+  {
+   "path": "live/senatetrading",
+   "tier": "Tier 1",
+   "summary": "Returns the most recent transactions by U.S. Senators.",
+   "limit": "100/minute"
+  },
+  {
+   "path": "live/topshareholders/{ticker}",
+   "tier": "Tier 2",
+   "summary": "Returns the top shareholders for a specific ticker, including both direct and derivative holdings.",
+   "limit": "200/hour"
+  },
+  {
+   "path": "live/warnnotices",
+   "tier": "Tier 2",
+   "summary": "Returns WARN Act notices (advance notice of mass layoffs and plant closures that employers must file with states) for publicly traded companies, newest first. Each row is one notice, with the employer",
+   "limit": "100/minute"
+  },
+  {
+   "path": "live/flights",
+   "tier": "Tier 1",
+   "summary": "Corporate jet flights."
+  },
+  {
+   "path": "live/legislation",
+   "tier": "Tier 1",
+   "summary": "Recent legislation: each bill's latest action, with the lobbyists and the trading members of Congress QuiverQuant links to it."
+  },
+  {
+   "path": "live/bill_summaries",
+   "tier": "Tier 1",
+   "summary": "Recent bill summaries (CRS text), newest first; filtered by a keyword query. The one keyword search over bills."
+  },
+  {
+   "path": "bulk/trumpstocktrades",
+   "tier": "Tier 1",
+   "summary": "Donald Trump's disclosed stock transactions, newest first (one page of 200).",
+   "limit": "5/hour"
+  }
+ ]
+}

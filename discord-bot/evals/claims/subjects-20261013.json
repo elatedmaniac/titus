@@ -1,0 +1,8587 @@
+{
+ "seed": 20261013,
+ "drawn_on": "2026-10-13",
+ "subjects": [
+  {
+   "key": "CVE-2023-34048",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2023-34048",
+      "2023-10-25"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2023-34048",
+      9.8
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2023-34048",
+      "CRITICAL"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2023-34048",
+      0.9943
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2023-34048",
+      "2024-01-22",
+      "2024-02-12"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2023-34048",
+      "Unknown"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-34048",
+      "vmware",
+      "vcenter_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-34048)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2023-44221",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2023-44221",
+      "2023-12-05"
+     ],
+     "S2 threat_lookup(query=CVE-2023-44221)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2023-44221",
+      7.2
+     ],
+     "S2 threat_lookup(query=CVE-2023-44221)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2023-44221",
+      "HIGH"
+     ],
+     "S2 threat_lookup(query=CVE-2023-44221)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2023-44221",
+      0.7625
+     ],
+     "S2 threat_lookup(query=CVE-2023-44221)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2023-44221",
+      "2025-05-01",
+      "2025-05-22"
+     ],
+     "S2 threat_lookup(query=CVE-2023-44221)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2023-44221",
+      "Unknown"
+     ],
+     "S2 threat_lookup(query=CVE-2023-44221)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-44221",
+      "sonicwall",
+      "sma_200_firmware"
+     ],
+     "S2 threat_lookup(query=CVE-2023-44221)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-44221",
+      "sonicwall",
+      "sma_210_firmware"
+     ],
+     "S2 threat_lookup(query=CVE-2023-44221)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-44221",
+      "sonicwall",
+      "sma_400_firmware"
+     ],
+     "S2 threat_lookup(query=CVE-2023-44221)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-44221",
+      "sonicwall",
+      "sma_410_firmware"
+     ],
+     "S2 threat_lookup(query=CVE-2023-44221)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-44221",
+      "sonicwall",
+      "sma_500v_firmware"
+     ],
+     "S2 threat_lookup(query=CVE-2023-44221)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2014-3931",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2014-3931",
+      "2017-03-31"
+     ],
+     "S3 threat_lookup(query=CVE-2014-3931)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2014-3931",
+      9.8
+     ],
+     "S3 threat_lookup(query=CVE-2014-3931)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2014-3931",
+      "CRITICAL"
+     ],
+     "S3 threat_lookup(query=CVE-2014-3931)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2014-3931",
+      0.2898
+     ],
+     "S3 threat_lookup(query=CVE-2014-3931)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2014-3931",
+      "2025-07-07",
+      "2025-07-28"
+     ],
+     "S3 threat_lookup(query=CVE-2014-3931)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2014-3931",
+      "Unknown"
+     ],
+     "S3 threat_lookup(query=CVE-2014-3931)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2014-3931",
+      "multi-router_looking_glass_project",
+      "multi-router_looking_glass"
+     ],
+     "S3 threat_lookup(query=CVE-2014-3931)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2020-10221",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2020-10221",
+      "2020-03-08"
+     ],
+     "S4 threat_lookup(query=CVE-2020-10221)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2020-10221",
+      8.8
+     ],
+     "S4 threat_lookup(query=CVE-2020-10221)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2020-10221",
+      "HIGH"
+     ],
+     "S4 threat_lookup(query=CVE-2020-10221)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2020-10221",
+      0.7712
+     ],
+     "S4 threat_lookup(query=CVE-2020-10221)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2020-10221",
+      "2021-11-03",
+      "2022-05-03"
+     ],
+     "S4 threat_lookup(query=CVE-2020-10221)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2020-10221",
+      "Unknown"
+     ],
+     "S4 threat_lookup(query=CVE-2020-10221)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-10221",
+      "rconfig",
+      "rconfig"
+     ],
+     "S4 threat_lookup(query=CVE-2020-10221)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2018-6789",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2018-6789",
+      "2018-02-08"
+     ],
+     "S5 threat_lookup(query=CVE-2018-6789)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2018-6789",
+      9.8
+     ],
+     "S5 threat_lookup(query=CVE-2018-6789)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2018-6789",
+      "CRITICAL"
+     ],
+     "S5 threat_lookup(query=CVE-2018-6789)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2018-6789",
+      0.8214
+     ],
+     "S5 threat_lookup(query=CVE-2018-6789)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2018-6789",
+      "2021-11-03",
+      "2022-05-03"
+     ],
+     "S5 threat_lookup(query=CVE-2018-6789)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2018-6789",
+      "Known"
+     ],
+     "S5 threat_lookup(query=CVE-2018-6789)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-6789",
+      "exim",
+      "exim"
+     ],
+     "S5 threat_lookup(query=CVE-2018-6789)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-6789",
+      "debian",
+      "debian_linux"
+     ],
+     "S5 threat_lookup(query=CVE-2018-6789)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-6789",
+      "debian",
+      "debian_linux"
+     ],
+     "S5 threat_lookup(query=CVE-2018-6789)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-6789",
+      "debian",
+      "debian_linux"
+     ],
+     "S5 threat_lookup(query=CVE-2018-6789)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-6789",
+      "canonical",
+      "ubuntu_linux"
+     ],
+     "S5 threat_lookup(query=CVE-2018-6789)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-6789",
+      "canonical",
+      "ubuntu_linux"
+     ],
+     "S5 threat_lookup(query=CVE-2018-6789)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-6789",
+      "canonical",
+      "ubuntu_linux"
+     ],
+     "S5 threat_lookup(query=CVE-2018-6789)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2020-3580",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2020-3580",
+      "2020-10-21"
+     ],
+     "S6 threat_lookup(query=CVE-2020-3580)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2020-3580",
+      6.1
+     ],
+     "S6 threat_lookup(query=CVE-2020-3580)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2020-3580",
+      "MEDIUM"
+     ],
+     "S6 threat_lookup(query=CVE-2020-3580)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2020-3580",
+      0.8558
+     ],
+     "S6 threat_lookup(query=CVE-2020-3580)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2020-3580",
+      "2021-11-03",
+      "2022-05-03"
+     ],
+     "S6 threat_lookup(query=CVE-2020-3580)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2020-3580",
+      "Known"
+     ],
+     "S6 threat_lookup(query=CVE-2020-3580)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-3580",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2020-3580)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-3580",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2020-3580)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-3580",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2020-3580)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-3580",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2020-3580)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-3580",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2020-3580)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-3580",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2020-3580)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-3580",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2020-3580)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-3580",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2020-3580)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-3580",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2020-3580)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2025-57819",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2025-57819",
+      "2025-08-28"
+     ],
+     "S7 threat_lookup(query=CVE-2025-57819)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2025-57819",
+      10.0
+     ],
+     "S7 threat_lookup(query=CVE-2025-57819)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2025-57819",
+      "CRITICAL"
+     ],
+     "S7 threat_lookup(query=CVE-2025-57819)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2025-57819",
+      0.8635
+     ],
+     "S7 threat_lookup(query=CVE-2025-57819)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2025-57819",
+      "2025-08-29",
+      "2025-09-19"
+     ],
+     "S7 threat_lookup(query=CVE-2025-57819)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2025-57819",
+      "Unknown"
+     ],
+     "S7 threat_lookup(query=CVE-2025-57819)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-57819",
+      "sangoma",
+      "freepbx"
+     ],
+     "S7 threat_lookup(query=CVE-2025-57819)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-57819",
+      "sangoma",
+      "freepbx"
+     ],
+     "S7 threat_lookup(query=CVE-2025-57819)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-57819",
+      "sangoma",
+      "freepbx"
+     ],
+     "S7 threat_lookup(query=CVE-2025-57819)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2025-13223",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2025-13223",
+      "2025-11-17"
+     ],
+     "S8 threat_lookup(query=CVE-2025-13223)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2025-13223",
+      8.8
+     ],
+     "S8 threat_lookup(query=CVE-2025-13223)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2025-13223",
+      "HIGH"
+     ],
+     "S8 threat_lookup(query=CVE-2025-13223)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2025-13223",
+      0.0503
+     ],
+     "S8 threat_lookup(query=CVE-2025-13223)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2025-13223",
+      "2025-11-19",
+      "2025-12-10"
+     ],
+     "S8 threat_lookup(query=CVE-2025-13223)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2025-13223",
+      "Unknown"
+     ],
+     "S8 threat_lookup(query=CVE-2025-13223)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-13223",
+      "google",
+      "chrome"
+     ],
+     "S8 threat_lookup(query=CVE-2025-13223)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-13223",
+      "siemens",
+      "cadra"
+     ],
+     "S8 threat_lookup(query=CVE-2025-13223)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2026-88779",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2026-88779",
+      "2026-10-04"
+     ],
+     "S9 threat_lookup(query=CVE-2026-88779)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2026-88779",
+      8.7
+     ],
+     "S9 threat_lookup(query=CVE-2026-88779)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2026-88779",
+      "HIGH"
+     ],
+     "S9 threat_lookup(query=CVE-2026-88779)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2026-88779",
+      0.0059
+     ],
+     "S9 threat_lookup(query=CVE-2026-88779)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2026-88779",
+      "2026-10-04",
+      "2026-10-07"
+     ],
+     "S9 threat_lookup(query=CVE-2026-88779)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2026-88779",
+      "Unknown"
+     ],
+     "S9 threat_lookup(query=CVE-2026-88779)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2026-88779",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S9 threat_lookup(query=CVE-2026-88779)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2026-88779",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S9 threat_lookup(query=CVE-2026-88779)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2026-88779",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S9 threat_lookup(query=CVE-2026-88779)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2026-88779",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S9 threat_lookup(query=CVE-2026-88779)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2026-88779",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S9 threat_lookup(query=CVE-2026-88779)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2026-88779",
+      "citrix",
+      "netscaler_gateway"
+     ],
+     "S9 threat_lookup(query=CVE-2026-88779)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2026-88779",
+      "citrix",
+      "netscaler_gateway"
+     ],
+     "S9 threat_lookup(query=CVE-2026-88779)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2016-0165",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2016-0165",
+      "2016-04-12"
+     ],
+     "S10 threat_lookup(query=CVE-2016-0165)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2016-0165",
+      7.8
+     ],
+     "S10 threat_lookup(query=CVE-2016-0165)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2016-0165",
+      "HIGH"
+     ],
+     "S10 threat_lookup(query=CVE-2016-0165)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2016-0165",
+      0.1373
+     ],
+     "S10 threat_lookup(query=CVE-2016-0165)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2016-0165",
+      "2023-06-22",
+      "2023-07-13"
+     ],
+     "S10 threat_lookup(query=CVE-2016-0165)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2016-0165",
+      "Unknown"
+     ],
+     "S10 threat_lookup(query=CVE-2016-0165)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-0165",
+      "microsoft",
+      "windows_10_1507"
+     ],
+     "S10 threat_lookup(query=CVE-2016-0165)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-0165",
+      "microsoft",
+      "windows_10_1511"
+     ],
+     "S10 threat_lookup(query=CVE-2016-0165)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-0165",
+      "microsoft",
+      "windows_7"
+     ],
+     "S10 threat_lookup(query=CVE-2016-0165)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-0165",
+      "microsoft",
+      "windows_8.1"
+     ],
+     "S10 threat_lookup(query=CVE-2016-0165)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-0165",
+      "microsoft",
+      "windows_rt_8.1"
+     ],
+     "S10 threat_lookup(query=CVE-2016-0165)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-0165",
+      "microsoft",
+      "windows_server_2008"
+     ],
+     "S10 threat_lookup(query=CVE-2016-0165)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-0165",
+      "microsoft",
+      "windows_server_2008"
+     ],
+     "S10 threat_lookup(query=CVE-2016-0165)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-0165",
+      "microsoft",
+      "windows_server_2012"
+     ],
+     "S10 threat_lookup(query=CVE-2016-0165)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-0165",
+      "microsoft",
+      "windows_server_2012"
+     ],
+     "S10 threat_lookup(query=CVE-2016-0165)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-0165",
+      "microsoft",
+      "windows_vista"
+     ],
+     "S10 threat_lookup(query=CVE-2016-0165)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2021-23874",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2021-23874",
+      "2021-02-10"
+     ],
+     "S11 threat_lookup(query=CVE-2021-23874)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2021-23874",
+      8.2
+     ],
+     "S11 threat_lookup(query=CVE-2021-23874)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2021-23874",
+      "HIGH"
+     ],
+     "S11 threat_lookup(query=CVE-2021-23874)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2021-23874",
+      0.0103
+     ],
+     "S11 threat_lookup(query=CVE-2021-23874)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2021-23874",
+      "2021-11-03",
+      "2021-11-17"
+     ],
+     "S11 threat_lookup(query=CVE-2021-23874)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2021-23874",
+      "Unknown"
+     ],
+     "S11 threat_lookup(query=CVE-2021-23874)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-23874",
+      "mcafee",
+      "total_protection"
+     ],
+     "S11 threat_lookup(query=CVE-2021-23874)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2021-1498",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2021-1498",
+      "2021-05-06"
+     ],
+     "S12 threat_lookup(query=CVE-2021-1498)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2021-1498",
+      9.8
+     ],
+     "S12 threat_lookup(query=CVE-2021-1498)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2021-1498",
+      "CRITICAL"
+     ],
+     "S12 threat_lookup(query=CVE-2021-1498)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2021-1498",
+      1.0
+     ],
+     "S12 threat_lookup(query=CVE-2021-1498)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2021-1498",
+      "2021-11-03",
+      "2021-11-17"
+     ],
+     "S12 threat_lookup(query=CVE-2021-1498)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2021-1498",
+      "Unknown"
+     ],
+     "S12 threat_lookup(query=CVE-2021-1498)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-1498",
+      "cisco",
+      "hyperflex_hx_data_platform"
+     ],
+     "S12 threat_lookup(query=CVE-2021-1498)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-1498",
+      "cisco",
+      "hyperflex_hx_data_platform"
+     ],
+     "S12 threat_lookup(query=CVE-2021-1498)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2024-45195",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2024-45195",
+      "2024-09-04"
+     ],
+     "S13 threat_lookup(query=CVE-2024-45195)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2024-45195",
+      7.5
+     ],
+     "S13 threat_lookup(query=CVE-2024-45195)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2024-45195",
+      "HIGH"
+     ],
+     "S13 threat_lookup(query=CVE-2024-45195)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2024-45195",
+      0.9998
+     ],
+     "S13 threat_lookup(query=CVE-2024-45195)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2024-45195",
+      "2025-02-04",
+      "2025-02-25"
+     ],
+     "S13 threat_lookup(query=CVE-2024-45195)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2024-45195",
+      "Unknown"
+     ],
+     "S13 threat_lookup(query=CVE-2024-45195)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-45195",
+      "apache",
+      "ofbiz"
+     ],
+     "S13 threat_lookup(query=CVE-2024-45195)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2012-0507",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2012-0507",
+      "2012-06-07"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2012-0507",
+      9.8
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2012-0507",
+      "CRITICAL"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2012-0507",
+      0.9819
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2012-0507",
+      "2022-03-03",
+      "2022-03-24"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2012-0507",
+      "Known"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "oracle",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "oracle",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "oracle",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "oracle",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "oracle",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "oracle",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "oracle",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "oracle",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "sun",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "oracle",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "oracle",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "oracle",
+      "jre"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "debian",
+      "debian_linux"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "debian",
+      "debian_linux"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "suse",
+      "linux_enterprise_desktop"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "suse",
+      "linux_enterprise_java"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "suse",
+      "linux_enterprise_java"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "suse",
+      "linux_enterprise_server"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "suse",
+      "linux_enterprise_server"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "suse",
+      "linux_enterprise_server"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "suse",
+      "linux_enterprise_server"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "suse",
+      "linux_enterprise_software_development_kit"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-0507",
+      "suse",
+      "linux_enterprise_software_development_kit"
+     ],
+     "S14 threat_lookup(query=CVE-2012-0507)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2012-1710",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2012-1710",
+      "2012-05-03"
+     ],
+     "S15 threat_lookup(query=CVE-2012-1710)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2012-1710",
+      9.8
+     ],
+     "S15 threat_lookup(query=CVE-2012-1710)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2012-1710",
+      "CRITICAL"
+     ],
+     "S15 threat_lookup(query=CVE-2012-1710)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2012-1710",
+      0.0783
+     ],
+     "S15 threat_lookup(query=CVE-2012-1710)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2012-1710",
+      "2022-05-25",
+      "2022-06-15"
+     ],
+     "S15 threat_lookup(query=CVE-2012-1710)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2012-1710",
+      "Known"
+     ],
+     "S15 threat_lookup(query=CVE-2012-1710)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2012-1710",
+      "oracle",
+      "fusion_middleware"
+     ],
+     "S15 threat_lookup(query=CVE-2012-1710)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2016-6925",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2016-6925",
+      "2016-09-14"
+     ],
+     "S1 threat_lookup(query=CVE-2016-6925)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2016-6925",
+      8.8
+     ],
+     "S1 threat_lookup(query=CVE-2016-6925)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2016-6925",
+      "HIGH"
+     ],
+     "S1 threat_lookup(query=CVE-2016-6925)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2016-6925",
+      0.0604
+     ],
+     "S1 threat_lookup(query=CVE-2016-6925)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2016-6925"
+     ],
+     "S1 threat_lookup(query=CVE-2016-6925)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-6925",
+      "adobe",
+      "flash_player"
+     ],
+     "S1 threat_lookup(query=CVE-2016-6925)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-6925",
+      "adobe",
+      "flash_player"
+     ],
+     "S1 threat_lookup(query=CVE-2016-6925)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-6925",
+      "adobe",
+      "flash_player"
+     ],
+     "S1 threat_lookup(query=CVE-2016-6925)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-6925",
+      "adobe",
+      "flash_player_desktop_runtime"
+     ],
+     "S1 threat_lookup(query=CVE-2016-6925)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-6925",
+      "adobe",
+      "flash_player"
+     ],
+     "S1 threat_lookup(query=CVE-2016-6925)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-6925",
+      "adobe",
+      "flash_player"
+     ],
+     "S1 threat_lookup(query=CVE-2016-6925)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2020-3891",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2020-3891",
+      "2020-04-01"
+     ],
+     "S2 threat_lookup(query=CVE-2020-3891)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2020-3891",
+      2.4
+     ],
+     "S2 threat_lookup(query=CVE-2020-3891)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2020-3891",
+      "LOW"
+     ],
+     "S2 threat_lookup(query=CVE-2020-3891)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2020-3891",
+      0.003
+     ],
+     "S2 threat_lookup(query=CVE-2020-3891)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2020-3891"
+     ],
+     "S2 threat_lookup(query=CVE-2020-3891)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-3891",
+      "apple",
+      "ipad_os"
+     ],
+     "S2 threat_lookup(query=CVE-2020-3891)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-3891",
+      "apple",
+      "iphone_os"
+     ],
+     "S2 threat_lookup(query=CVE-2020-3891)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-3891",
+      "apple",
+      "watchos"
+     ],
+     "S2 threat_lookup(query=CVE-2020-3891)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2022-22731",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2022-22731",
+      "2023-01-30"
+     ],
+     "S3 threat_lookup(query=CVE-2022-22731)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2022-22731",
+      6.5
+     ],
+     "S3 threat_lookup(query=CVE-2022-22731)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2022-22731",
+      "MEDIUM"
+     ],
+     "S3 threat_lookup(query=CVE-2022-22731)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2022-22731",
+      0.0078
+     ],
+     "S3 threat_lookup(query=CVE-2022-22731)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2022-22731"
+     ],
+     "S3 threat_lookup(query=CVE-2022-22731)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-22731",
+      "schneider-electric",
+      "ecostruxure_power_commission"
+     ],
+     "S3 threat_lookup(query=CVE-2022-22731)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2016-3357",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2016-3357",
+      "2016-09-14"
+     ],
+     "S4 threat_lookup(query=CVE-2016-3357)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2016-3357",
+      7.8
+     ],
+     "S4 threat_lookup(query=CVE-2016-3357)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2016-3357",
+      "HIGH"
+     ],
+     "S4 threat_lookup(query=CVE-2016-3357)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2016-3357",
+      0.5481
+     ],
+     "S4 threat_lookup(query=CVE-2016-3357)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2016-3357"
+     ],
+     "S4 threat_lookup(query=CVE-2016-3357)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-3357",
+      "microsoft",
+      "office"
+     ],
+     "S4 threat_lookup(query=CVE-2016-3357)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-3357",
+      "microsoft",
+      "office"
+     ],
+     "S4 threat_lookup(query=CVE-2016-3357)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-3357",
+      "microsoft",
+      "office"
+     ],
+     "S4 threat_lookup(query=CVE-2016-3357)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-3357",
+      "microsoft",
+      "office"
+     ],
+     "S4 threat_lookup(query=CVE-2016-3357)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-3357",
+      "microsoft",
+      "office_web_apps"
+     ],
+     "S4 threat_lookup(query=CVE-2016-3357)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-3357",
+      "microsoft",
+      "office_web_apps_server"
+     ],
+     "S4 threat_lookup(query=CVE-2016-3357)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-3357",
+      "microsoft",
+      "sharepoint_foundation"
+     ],
+     "S4 threat_lookup(query=CVE-2016-3357)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-3357",
+      "microsoft",
+      "sharepoint_foundation"
+     ],
+     "S4 threat_lookup(query=CVE-2016-3357)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-3357",
+      "microsoft",
+      "word_for_mac"
+     ],
+     "S4 threat_lookup(query=CVE-2016-3357)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-3357",
+      "microsoft",
+      "word_for_mac"
+     ],
+     "S4 threat_lookup(query=CVE-2016-3357)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-3357",
+      "microsoft",
+      "word_viewer"
+     ],
+     "S4 threat_lookup(query=CVE-2016-3357)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2022-21761",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2022-21761",
+      "2022-06-06"
+     ],
+     "S5 threat_lookup(query=CVE-2022-21761)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2022-21761",
+      4.4
+     ],
+     "S5 threat_lookup(query=CVE-2022-21761)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2022-21761",
+      "MEDIUM"
+     ],
+     "S5 threat_lookup(query=CVE-2022-21761)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2022-21761",
+      0.001
+     ],
+     "S5 threat_lookup(query=CVE-2022-21761)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2022-21761"
+     ],
+     "S5 threat_lookup(query=CVE-2022-21761)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-21761",
+      "google",
+      "android"
+     ],
+     "S5 threat_lookup(query=CVE-2022-21761)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-21761",
+      "google",
+      "android"
+     ],
+     "S5 threat_lookup(query=CVE-2022-21761)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-21761",
+      "google",
+      "android"
+     ],
+     "S5 threat_lookup(query=CVE-2022-21761)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2018-5685",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2018-5685",
+      "2018-01-14"
+     ],
+     "S6 threat_lookup(query=CVE-2018-5685)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2018-5685",
+      6.5
+     ],
+     "S6 threat_lookup(query=CVE-2018-5685)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2018-5685",
+      "MEDIUM"
+     ],
+     "S6 threat_lookup(query=CVE-2018-5685)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2018-5685",
+      0.0194
+     ],
+     "S6 threat_lookup(query=CVE-2018-5685)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2018-5685"
+     ],
+     "S6 threat_lookup(query=CVE-2018-5685)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-5685",
+      "graphicsmagick",
+      "graphicsmagick"
+     ],
+     "S6 threat_lookup(query=CVE-2018-5685)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-5685",
+      "debian",
+      "debian_linux"
+     ],
+     "S6 threat_lookup(query=CVE-2018-5685)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-5685",
+      "debian",
+      "debian_linux"
+     ],
+     "S6 threat_lookup(query=CVE-2018-5685)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-5685",
+      "debian",
+      "debian_linux"
+     ],
+     "S6 threat_lookup(query=CVE-2018-5685)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2021-24074",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2021-24074",
+      "2021-02-25"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2021-24074",
+      9.8
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2021-24074",
+      "CRITICAL"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2021-24074",
+      0.2616
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2021-24074"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_10"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_10"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_10"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_10"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_10"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_10"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_10"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_7"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_8.1"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_rt_8.1"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_server_2008"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_server_2008"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_server_2012"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_server_2012"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_server_2016"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_server_2016"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_server_2016"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-24074",
+      "microsoft",
+      "windows_server_2019"
+     ],
+     "S7 threat_lookup(query=CVE-2021-24074)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2021-46122",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2021-46122",
+      "2022-04-18"
+     ],
+     "S8 threat_lookup(query=CVE-2021-46122)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2021-46122",
+      7.2
+     ],
+     "S8 threat_lookup(query=CVE-2021-46122)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2021-46122",
+      "HIGH"
+     ],
+     "S8 threat_lookup(query=CVE-2021-46122)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2021-46122",
+      0.0155
+     ],
+     "S8 threat_lookup(query=CVE-2021-46122)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2021-46122"
+     ],
+     "S8 threat_lookup(query=CVE-2021-46122)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2021-46122",
+      "tp-link",
+      "tl-wr840n_firmware"
+     ],
+     "S8 threat_lookup(query=CVE-2021-46122)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2016-2271",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2016-2271",
+      "2016-02-19"
+     ],
+     "S9 threat_lookup(query=CVE-2016-2271)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2016-2271",
+      5.5
+     ],
+     "S9 threat_lookup(query=CVE-2016-2271)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2016-2271",
+      "MEDIUM"
+     ],
+     "S9 threat_lookup(query=CVE-2016-2271)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2016-2271",
+      0.0039
+     ],
+     "S9 threat_lookup(query=CVE-2016-2271)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2016-2271"
+     ],
+     "S9 threat_lookup(query=CVE-2016-2271)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2271",
+      "xen",
+      "xen"
+     ],
+     "S9 threat_lookup(query=CVE-2016-2271)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2271",
+      "xen",
+      "xen"
+     ],
+     "S9 threat_lookup(query=CVE-2016-2271)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2016-20013",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2016-20013",
+      "2022-02-19"
+     ],
+     "S10 threat_lookup(query=CVE-2016-20013)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2016-20013",
+      7.5
+     ],
+     "S10 threat_lookup(query=CVE-2016-20013)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2016-20013",
+      "HIGH"
+     ],
+     "S10 threat_lookup(query=CVE-2016-20013)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2016-20013",
+      0.0217
+     ],
+     "S10 threat_lookup(query=CVE-2016-20013)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2016-20013"
+     ],
+     "S10 threat_lookup(query=CVE-2016-20013)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-20013",
+      "sha256crypt_project",
+      "sha256crypt"
+     ],
+     "S10 threat_lookup(query=CVE-2016-20013)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-20013",
+      "sha512crypt_project",
+      "sha512crypt"
+     ],
+     "S10 threat_lookup(query=CVE-2016-20013)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2013-2565",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2013-2565",
+      "2019-02-15"
+     ],
+     "S11 threat_lookup(query=CVE-2013-2565)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2013-2565",
+      5.3
+     ],
+     "S11 threat_lookup(query=CVE-2013-2565)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2013-2565",
+      "MEDIUM"
+     ],
+     "S11 threat_lookup(query=CVE-2013-2565)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2013-2565",
+      0.016
+     ],
+     "S11 threat_lookup(query=CVE-2013-2565)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2013-2565"
+     ],
+     "S11 threat_lookup(query=CVE-2013-2565)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2013-2565",
+      "mambo-foundation",
+      "mambo_cms"
+     ],
+     "S11 threat_lookup(query=CVE-2013-2565)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2018-6469",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2018-6469",
+      "2018-02-06"
+     ],
+     "S12 threat_lookup(query=CVE-2018-6469)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2018-6469",
+      6.1
+     ],
+     "S12 threat_lookup(query=CVE-2018-6469)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2018-6469",
+      "MEDIUM"
+     ],
+     "S12 threat_lookup(query=CVE-2018-6469)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2018-6469",
+      0.009
+     ],
+     "S12 threat_lookup(query=CVE-2018-6469)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2018-6469"
+     ],
+     "S12 threat_lookup(query=CVE-2018-6469)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-6469",
+      "flickrrss_project",
+      "flickrrss"
+     ],
+     "S12 threat_lookup(query=CVE-2018-6469)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2016-5832",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2016-5832",
+      "2016-06-29"
+     ],
+     "S13 threat_lookup(query=CVE-2016-5832)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2016-5832",
+      7.5
+     ],
+     "S13 threat_lookup(query=CVE-2016-5832)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2016-5832",
+      "HIGH"
+     ],
+     "S13 threat_lookup(query=CVE-2016-5832)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2016-5832",
+      0.0283
+     ],
+     "S13 threat_lookup(query=CVE-2016-5832)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2016-5832"
+     ],
+     "S13 threat_lookup(query=CVE-2016-5832)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-5832",
+      "wordpress",
+      "wordpress"
+     ],
+     "S13 threat_lookup(query=CVE-2016-5832)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2022-40682",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2022-40682",
+      "2023-04-11"
+     ],
+     "S14 threat_lookup(query=CVE-2022-40682)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2022-40682",
+      7.8
+     ],
+     "S14 threat_lookup(query=CVE-2022-40682)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2022-40682",
+      "HIGH"
+     ],
+     "S14 threat_lookup(query=CVE-2022-40682)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2022-40682",
+      0.0016
+     ],
+     "S14 threat_lookup(query=CVE-2022-40682)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2022-40682"
+     ],
+     "S14 threat_lookup(query=CVE-2022-40682)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-40682",
+      "fortinet",
+      "forticlient"
+     ],
+     "S14 threat_lookup(query=CVE-2022-40682)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-40682",
+      "fortinet",
+      "forticlient"
+     ],
+     "S14 threat_lookup(query=CVE-2022-40682)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-40682",
+      "fortinet",
+      "forticlient"
+     ],
+     "S14 threat_lookup(query=CVE-2022-40682)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-40682",
+      "fortinet",
+      "forticlient"
+     ],
+     "S14 threat_lookup(query=CVE-2022-40682)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2015-7538",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2015-7538",
+      "2016-02-03"
+     ],
+     "S15 threat_lookup(query=CVE-2015-7538)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2015-7538",
+      8.8
+     ],
+     "S15 threat_lookup(query=CVE-2015-7538)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2015-7538",
+      "HIGH"
+     ],
+     "S15 threat_lookup(query=CVE-2015-7538)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2015-7538",
+      0.0222
+     ],
+     "S15 threat_lookup(query=CVE-2015-7538)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2015-7538"
+     ],
+     "S15 threat_lookup(query=CVE-2015-7538)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-7538",
+      "jenkins",
+      "jenkins"
+     ],
+     "S15 threat_lookup(query=CVE-2015-7538)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-7538",
+      "jenkins",
+      "jenkins"
+     ],
+     "S15 threat_lookup(query=CVE-2015-7538)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-7538",
+      "redhat",
+      "openshift"
+     ],
+     "S15 threat_lookup(query=CVE-2015-7538)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-7538",
+      "redhat",
+      "openshift"
+     ],
+     "S15 threat_lookup(query=CVE-2015-7538)"
+    ]
+   ]
+  },
+  {
+   "key": "T1622",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1622",
+      "attack-pattern"
+     ],
+     "S1 threat_lookup(query=T1622)"
+    ],
+    [
+     "name",
+     [
+      "T1622",
+      "Debugger Evasion"
+     ],
+     "S1 threat_lookup(query=T1622)"
+    ],
+    [
+     "tactic",
+     [
+      "T1622",
+      "stealth"
+     ],
+     "S1 threat_lookup(query=T1622)"
+    ],
+    [
+     "tactic",
+     [
+      "T1622",
+      "discovery"
+     ],
+     "S1 threat_lookup(query=T1622)"
+    ]
+   ]
+  },
+  {
+   "key": "T1657",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1657",
+      "attack-pattern"
+     ],
+     "S2 threat_lookup(query=T1657)"
+    ],
+    [
+     "name",
+     [
+      "T1657",
+      "Financial Theft"
+     ],
+     "S2 threat_lookup(query=T1657)"
+    ],
+    [
+     "tactic",
+     [
+      "T1657",
+      "impact"
+     ],
+     "S2 threat_lookup(query=T1657)"
+    ]
+   ]
+  },
+  {
+   "key": "T1564.014",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1564.014",
+      "attack-pattern"
+     ],
+     "S3 threat_lookup(query=T1564.014)"
+    ],
+    [
+     "name",
+     [
+      "T1564.014",
+      "Extended Attributes"
+     ],
+     "S3 threat_lookup(query=T1564.014)"
+    ],
+    [
+     "tactic",
+     [
+      "T1564.014",
+      "stealth"
+     ],
+     "S3 threat_lookup(query=T1564.014)"
+    ]
+   ]
+  },
+  {
+   "key": "T1110.001",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1110.001",
+      "attack-pattern"
+     ],
+     "S4 threat_lookup(query=T1110.001)"
+    ],
+    [
+     "name",
+     [
+      "T1110.001",
+      "Password Guessing"
+     ],
+     "S4 threat_lookup(query=T1110.001)"
+    ],
+    [
+     "tactic",
+     [
+      "T1110.001",
+      "credential-access"
+     ],
+     "S4 threat_lookup(query=T1110.001)"
+    ]
+   ]
+  },
+  {
+   "key": "T1496.004",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1496.004",
+      "attack-pattern"
+     ],
+     "S5 threat_lookup(query=T1496.004)"
+    ],
+    [
+     "name",
+     [
+      "T1496.004",
+      "Cloud Service Hijacking"
+     ],
+     "S5 threat_lookup(query=T1496.004)"
+    ],
+    [
+     "tactic",
+     [
+      "T1496.004",
+      "impact"
+     ],
+     "S5 threat_lookup(query=T1496.004)"
+    ]
+   ]
+  },
+  {
+   "key": "T1098.002",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1098.002",
+      "attack-pattern"
+     ],
+     "S6 threat_lookup(query=T1098.002)"
+    ],
+    [
+     "name",
+     [
+      "T1098.002",
+      "Additional Email Delegate Permissions"
+     ],
+     "S6 threat_lookup(query=T1098.002)"
+    ],
+    [
+     "tactic",
+     [
+      "T1098.002",
+      "persistence"
+     ],
+     "S6 threat_lookup(query=T1098.002)"
+    ],
+    [
+     "tactic",
+     [
+      "T1098.002",
+      "privilege-escalation"
+     ],
+     "S6 threat_lookup(query=T1098.002)"
+    ]
+   ]
+  },
+  {
+   "key": "T1543.005",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1543.005",
+      "attack-pattern"
+     ],
+     "S7 threat_lookup(query=T1543.005)"
+    ],
+    [
+     "name",
+     [
+      "T1543.005",
+      "Container Service"
+     ],
+     "S7 threat_lookup(query=T1543.005)"
+    ],
+    [
+     "tactic",
+     [
+      "T1543.005",
+      "persistence"
+     ],
+     "S7 threat_lookup(query=T1543.005)"
+    ],
+    [
+     "tactic",
+     [
+      "T1543.005",
+      "privilege-escalation"
+     ],
+     "S7 threat_lookup(query=T1543.005)"
+    ]
+   ]
+  },
+  {
+   "key": "T1055.008",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1055.008",
+      "attack-pattern"
+     ],
+     "S8 threat_lookup(query=T1055.008)"
+    ],
+    [
+     "name",
+     [
+      "T1055.008",
+      "Ptrace System Calls"
+     ],
+     "S8 threat_lookup(query=T1055.008)"
+    ],
+    [
+     "tactic",
+     [
+      "T1055.008",
+      "stealth"
+     ],
+     "S8 threat_lookup(query=T1055.008)"
+    ],
+    [
+     "tactic",
+     [
+      "T1055.008",
+      "privilege-escalation"
+     ],
+     "S8 threat_lookup(query=T1055.008)"
+    ]
+   ]
+  },
+  {
+   "key": "T1601.001",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1601.001",
+      "attack-pattern"
+     ],
+     "S9 threat_lookup(query=T1601.001)"
+    ],
+    [
+     "name",
+     [
+      "T1601.001",
+      "Patch System Image"
+     ],
+     "S9 threat_lookup(query=T1601.001)"
+    ],
+    [
+     "tactic",
+     [
+      "T1601.001",
+      "defense-impairment"
+     ],
+     "S9 threat_lookup(query=T1601.001)"
+    ]
+   ]
+  },
+  {
+   "key": "T1548.003",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1548.003",
+      "attack-pattern"
+     ],
+     "S10 threat_lookup(query=T1548.003)"
+    ],
+    [
+     "name",
+     [
+      "T1548.003",
+      "Sudo and Sudo Caching"
+     ],
+     "S10 threat_lookup(query=T1548.003)"
+    ],
+    [
+     "tactic",
+     [
+      "T1548.003",
+      "privilege-escalation"
+     ],
+     "S10 threat_lookup(query=T1548.003)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:2138002UVV2A4A7OFS33",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:213800YJQFMQN7AAA148",
+      "APQ GLOBAL LIMITED"
+     ],
+     "S1 lei_lookup(lei=2138002UVV2A4A7OFS33)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:2138002UVV2A4A7OFS33",
+      "lei:213800YJQFMQN7AAA148"
+     ],
+     "S1 lei_lookup(lei=2138002UVV2A4A7OFS33)"
+    ],
+    [
+     "name",
+     [
+      "lei:213800YJQFMQN7AAA148",
+      "APQ GLOBAL LIMITED"
+     ],
+     "S1 lei_lookup(lei=2138002UVV2A4A7OFS33)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:2138002UVV2A4A7OFS33",
+      "lei:213800YJQFMQN7AAA148"
+     ],
+     "S1 lei_lookup(lei=2138002UVV2A4A7OFS33)"
+    ],
+    [
+     "name",
+     [
+      "lei:2138002UVV2A4A7OFS33",
+      "DELPHOS IMPACT LIMITED"
+     ],
+     "S1 lei_lookup(lei=2138002UVV2A4A7OFS33)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:2138002UVV2A4A7OFS33",
+      "GG"
+     ],
+     "S1 lei_lookup(lei=2138002UVV2A4A7OFS33)"
+    ],
+    [
+     "created",
+     [
+      "lei:2138002UVV2A4A7OFS33",
+      "2021-08-18"
+     ],
+     "S1 lei_lookup(lei=2138002UVV2A4A7OFS33)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:254900XIPDIBQS049K34",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:254900YCN2DK9Z6FGC77",
+      "BXCI Falcon Fund SCSp"
+     ],
+     "S1 lei_lookup(lei=254900XIPDIBQS049K34)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:254900XIPDIBQS049K34",
+      "lei:254900YCN2DK9Z6FGC77"
+     ],
+     "S1 lei_lookup(lei=254900XIPDIBQS049K34)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900YCN2DK9Z6FGC77",
+      "BXCI Falcon Fund SCSp"
+     ],
+     "S1 lei_lookup(lei=254900XIPDIBQS049K34)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:254900XIPDIBQS049K34",
+      "lei:254900YCN2DK9Z6FGC77"
+     ],
+     "S1 lei_lookup(lei=254900XIPDIBQS049K34)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900XIPDIBQS049K34",
+      "BXCI Falcon HoldCo I ABL Borrower SCSp"
+     ],
+     "S1 lei_lookup(lei=254900XIPDIBQS049K34)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900XIPDIBQS049K34",
+      "LU"
+     ],
+     "S1 lei_lookup(lei=254900XIPDIBQS049K34)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900XIPDIBQS049K34",
+      "2025-09-01"
+     ],
+     "S1 lei_lookup(lei=254900XIPDIBQS049K34)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:529900K6OJQ84N6MJT31",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:W38RGI023J3WT1HWRP32",
+      "Siemens Aktiengesellschaft"
+     ],
+     "S1 lei_lookup(lei=529900K6OJQ84N6MJT31)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:529900K6OJQ84N6MJT31",
+      "lei:W38RGI023J3WT1HWRP32"
+     ],
+     "S1 lei_lookup(lei=529900K6OJQ84N6MJT31)"
+    ],
+    [
+     "name",
+     [
+      "lei:W38RGI023J3WT1HWRP32",
+      "Siemens Aktiengesellschaft"
+     ],
+     "S1 lei_lookup(lei=529900K6OJQ84N6MJT31)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:529900K6OJQ84N6MJT31",
+      "lei:W38RGI023J3WT1HWRP32"
+     ],
+     "S1 lei_lookup(lei=529900K6OJQ84N6MJT31)"
+    ],
+    [
+     "name",
+     [
+      "lei:529900K6OJQ84N6MJT31",
+      "\u30c9\u30c3\u30c8\u30de\u30c6\u30a3\u30af\u30b9\u682a\u5f0f\u4f1a\u793e"
+     ],
+     "S1 lei_lookup(lei=529900K6OJQ84N6MJT31)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:529900K6OJQ84N6MJT31",
+      "JP"
+     ],
+     "S1 lei_lookup(lei=529900K6OJQ84N6MJT31)"
+    ],
+    [
+     "created",
+     [
+      "lei:529900K6OJQ84N6MJT31",
+      "2018-12-04"
+     ],
+     "S1 lei_lookup(lei=529900K6OJQ84N6MJT31)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:2549006E3HBO9YAHPP17",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:254900F1H1H51SF49W82",
+      "JAIN GLOBAL LLC"
+     ],
+     "S1 lei_lookup(lei=2549006E3HBO9YAHPP17)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:2549006E3HBO9YAHPP17",
+      "lei:254900F1H1H51SF49W82"
+     ],
+     "S1 lei_lookup(lei=2549006E3HBO9YAHPP17)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900F1H1H51SF49W82",
+      "JAIN GLOBAL LLC"
+     ],
+     "S1 lei_lookup(lei=2549006E3HBO9YAHPP17)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:2549006E3HBO9YAHPP17",
+      "lei:254900F1H1H51SF49W82"
+     ],
+     "S1 lei_lookup(lei=2549006E3HBO9YAHPP17)"
+    ],
+    [
+     "name",
+     [
+      "lei:2549006E3HBO9YAHPP17",
+      "Jain Global (Jersey) Limited"
+     ],
+     "S1 lei_lookup(lei=2549006E3HBO9YAHPP17)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:2549006E3HBO9YAHPP17",
+      "JE"
+     ],
+     "S1 lei_lookup(lei=2549006E3HBO9YAHPP17)"
+    ],
+    [
+     "created",
+     [
+      "lei:2549006E3HBO9YAHPP17",
+      "2025-04-03"
+     ],
+     "S1 lei_lookup(lei=2549006E3HBO9YAHPP17)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:254900GK8D6Q570HOY30",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:213800T2KQIYJK52OE55",
+      "PRAXIS NOMINEES LIMITED"
+     ],
+     "S1 lei_lookup(lei=254900GK8D6Q570HOY30)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:254900GK8D6Q570HOY30",
+      "lei:213800T2KQIYJK52OE55"
+     ],
+     "S1 lei_lookup(lei=254900GK8D6Q570HOY30)"
+    ],
+    [
+     "name",
+     [
+      "lei:213800T2KQIYJK52OE55",
+      "PRAXIS NOMINEES LIMITED"
+     ],
+     "S1 lei_lookup(lei=254900GK8D6Q570HOY30)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:254900GK8D6Q570HOY30",
+      "lei:213800T2KQIYJK52OE55"
+     ],
+     "S1 lei_lookup(lei=254900GK8D6Q570HOY30)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900GK8D6Q570HOY30",
+      "P.A.S LIMITED"
+     ],
+     "S1 lei_lookup(lei=254900GK8D6Q570HOY30)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900GK8D6Q570HOY30",
+      "GG"
+     ],
+     "S1 lei_lookup(lei=254900GK8D6Q570HOY30)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900GK8D6Q570HOY30",
+      "2021-08-12"
+     ],
+     "S1 lei_lookup(lei=254900GK8D6Q570HOY30)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:549300OAOQCSB5LXTN43",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:VA8DFMRI2GY8Y7V79H93",
+      "Brookfield Renewable Partners L.P."
+     ],
+     "S1 lei_lookup(lei=549300OAOQCSB5LXTN43)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:549300OAOQCSB5LXTN43",
+      "lei:VA8DFMRI2GY8Y7V79H93"
+     ],
+     "S1 lei_lookup(lei=549300OAOQCSB5LXTN43)"
+    ],
+    [
+     "name",
+     [
+      "lei:C6J3FGIWG6MBDGTE8F80",
+      "BROOKFIELD CORPORATION"
+     ],
+     "S1 lei_lookup(lei=549300OAOQCSB5LXTN43)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:549300OAOQCSB5LXTN43",
+      "lei:C6J3FGIWG6MBDGTE8F80"
+     ],
+     "S1 lei_lookup(lei=549300OAOQCSB5LXTN43)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300OAOQCSB5LXTN43",
+      "BRE COLOMBIA HYDRO FINANCE LIMITED"
+     ],
+     "S1 lei_lookup(lei=549300OAOQCSB5LXTN43)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:549300OAOQCSB5LXTN43",
+      "BM"
+     ],
+     "S1 lei_lookup(lei=549300OAOQCSB5LXTN43)"
+    ],
+    [
+     "created",
+     [
+      "lei:549300OAOQCSB5LXTN43",
+      "2016-12-31"
+     ],
+     "S1 lei_lookup(lei=549300OAOQCSB5LXTN43)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:254900LUZ2EBJN7UZ843",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:254900SEBYW4Q7PWFW64",
+      "Trillion Capital Holdings Limited"
+     ],
+     "S1 lei_lookup(lei=254900LUZ2EBJN7UZ843)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:254900LUZ2EBJN7UZ843",
+      "lei:254900SEBYW4Q7PWFW64"
+     ],
+     "S1 lei_lookup(lei=254900LUZ2EBJN7UZ843)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900SEBYW4Q7PWFW64",
+      "Trillion Capital Holdings Limited"
+     ],
+     "S1 lei_lookup(lei=254900LUZ2EBJN7UZ843)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:254900LUZ2EBJN7UZ843",
+      "lei:254900SEBYW4Q7PWFW64"
+     ],
+     "S1 lei_lookup(lei=254900LUZ2EBJN7UZ843)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900LUZ2EBJN7UZ843",
+      "Trillion Capital Markets AG"
+     ],
+     "S1 lei_lookup(lei=254900LUZ2EBJN7UZ843)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900LUZ2EBJN7UZ843",
+      "CH"
+     ],
+     "S1 lei_lookup(lei=254900LUZ2EBJN7UZ843)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900LUZ2EBJN7UZ843",
+      "2022-01-18"
+     ],
+     "S1 lei_lookup(lei=254900LUZ2EBJN7UZ843)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:969500L8YKCTWB5XN012",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:969500RMW9RV57I1S583",
+      "MELVAN"
+     ],
+     "S1 lei_lookup(lei=969500L8YKCTWB5XN012)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:969500L8YKCTWB5XN012",
+      "lei:969500RMW9RV57I1S583"
+     ],
+     "S1 lei_lookup(lei=969500L8YKCTWB5XN012)"
+    ],
+    [
+     "name",
+     [
+      "lei:969500RMW9RV57I1S583",
+      "MELVAN"
+     ],
+     "S1 lei_lookup(lei=969500L8YKCTWB5XN012)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:969500L8YKCTWB5XN012",
+      "lei:969500RMW9RV57I1S583"
+     ],
+     "S1 lei_lookup(lei=969500L8YKCTWB5XN012)"
+    ],
+    [
+     "name",
+     [
+      "lei:969500L8YKCTWB5XN012",
+      "MELVAN TERRALIA"
+     ],
+     "S1 lei_lookup(lei=969500L8YKCTWB5XN012)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:969500L8YKCTWB5XN012",
+      "FR"
+     ],
+     "S1 lei_lookup(lei=969500L8YKCTWB5XN012)"
+    ],
+    [
+     "created",
+     [
+      "lei:969500L8YKCTWB5XN012",
+      "2026-03-23"
+     ],
+     "S1 lei_lookup(lei=969500L8YKCTWB5XN012)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:9598006RYNNSBP4ZPL58",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:9598003SM0NPBQG92Q25",
+      "INHERBA DEL MEDITERRANEO SL"
+     ],
+     "S1 lei_lookup(lei=9598006RYNNSBP4ZPL58)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:9598006RYNNSBP4ZPL58",
+      "lei:9598003SM0NPBQG92Q25"
+     ],
+     "S1 lei_lookup(lei=9598006RYNNSBP4ZPL58)"
+    ],
+    [
+     "name",
+     [
+      "lei:9598003SM0NPBQG92Q25",
+      "INHERBA DEL MEDITERRANEO SL"
+     ],
+     "S1 lei_lookup(lei=9598006RYNNSBP4ZPL58)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:9598006RYNNSBP4ZPL58",
+      "lei:9598003SM0NPBQG92Q25"
+     ],
+     "S1 lei_lookup(lei=9598006RYNNSBP4ZPL58)"
+    ],
+    [
+     "name",
+     [
+      "lei:9598006RYNNSBP4ZPL58",
+      "COBELSA SA"
+     ],
+     "S1 lei_lookup(lei=9598006RYNNSBP4ZPL58)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:9598006RYNNSBP4ZPL58",
+      "ES"
+     ],
+     "S1 lei_lookup(lei=9598006RYNNSBP4ZPL58)"
+    ],
+    [
+     "created",
+     [
+      "lei:9598006RYNNSBP4ZPL58",
+      "1985-06-13"
+     ],
+     "S1 lei_lookup(lei=9598006RYNNSBP4ZPL58)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:969500ARMYFV3S2B8340",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:969500ZXXJSEFIZF7B62",
+      "PERIAL INVESTMENT & DEVELOPMENT"
+     ],
+     "S1 lei_lookup(lei=969500ARMYFV3S2B8340)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:969500ARMYFV3S2B8340",
+      "lei:969500ZXXJSEFIZF7B62"
+     ],
+     "S1 lei_lookup(lei=969500ARMYFV3S2B8340)"
+    ],
+    [
+     "name",
+     [
+      "lei:9695000C0CA52QOTY946",
+      "PERIAL"
+     ],
+     "S1 lei_lookup(lei=969500ARMYFV3S2B8340)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:969500ARMYFV3S2B8340",
+      "lei:9695000C0CA52QOTY946"
+     ],
+     "S1 lei_lookup(lei=969500ARMYFV3S2B8340)"
+    ],
+    [
+     "name",
+     [
+      "lei:969500ARMYFV3S2B8340",
+      "HVDR"
+     ],
+     "S1 lei_lookup(lei=969500ARMYFV3S2B8340)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:969500ARMYFV3S2B8340",
+      "FR"
+     ],
+     "S1 lei_lookup(lei=969500ARMYFV3S2B8340)"
+    ],
+    [
+     "created",
+     [
+      "lei:969500ARMYFV3S2B8340",
+      "2026-09-09"
+     ],
+     "S1 lei_lookup(lei=969500ARMYFV3S2B8340)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:254900LDDWNACJKXG409",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:254900EMDPPO4B3OCU96",
+      "Rhodes Holding II S. \u00e0 r.l."
+     ],
+     "S1 lei_lookup(lei=254900LDDWNACJKXG409)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:254900LDDWNACJKXG409",
+      "lei:254900EMDPPO4B3OCU96"
+     ],
+     "S1 lei_lookup(lei=254900LDDWNACJKXG409)"
+    ],
+    [
+     "name",
+     [
+      "lei:529900O9GGNBKMJ9UO48",
+      "Nexteer Automotive Group Limited"
+     ],
+     "S1 lei_lookup(lei=254900LDDWNACJKXG409)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:254900LDDWNACJKXG409",
+      "lei:529900O9GGNBKMJ9UO48"
+     ],
+     "S1 lei_lookup(lei=254900LDDWNACJKXG409)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900LDDWNACJKXG409",
+      "\u30cd\u30af\u30b9\u30c6\u30a2\u30fb\u30aa\u30fc\u30c8\u30e2\u30fc\u30c6\u30a3\u30d6\u30fb\u30b8\u30e3\u30d1\u30f3\u5408\u540c\u4f1a\u793e"
+     ],
+     "S1 lei_lookup(lei=254900LDDWNACJKXG409)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900LDDWNACJKXG409",
+      "JP"
+     ],
+     "S1 lei_lookup(lei=254900LDDWNACJKXG409)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900LDDWNACJKXG409",
+      "2008-02-21"
+     ],
+     "S1 lei_lookup(lei=254900LDDWNACJKXG409)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:549300NVCOQ53696EA08",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:549300N3FL068JERBG02",
+      "WHITE MOUNTAINS INSURANCE GROUP, LTD."
+     ],
+     "S1 lei_lookup(lei=549300NVCOQ53696EA08)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:549300NVCOQ53696EA08",
+      "lei:549300N3FL068JERBG02"
+     ],
+     "S1 lei_lookup(lei=549300NVCOQ53696EA08)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300N3FL068JERBG02",
+      "WHITE MOUNTAINS INSURANCE GROUP, LTD."
+     ],
+     "S1 lei_lookup(lei=549300NVCOQ53696EA08)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:549300NVCOQ53696EA08",
+      "lei:549300N3FL068JERBG02"
+     ],
+     "S1 lei_lookup(lei=549300NVCOQ53696EA08)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300NVCOQ53696EA08",
+      "HG Global Ltd."
+     ],
+     "S1 lei_lookup(lei=549300NVCOQ53696EA08)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:549300NVCOQ53696EA08",
+      "BM"
+     ],
+     "S1 lei_lookup(lei=549300NVCOQ53696EA08)"
+    ],
+    [
+     "created",
+     [
+      "lei:549300NVCOQ53696EA08",
+      "2012-02-20"
+     ],
+     "S1 lei_lookup(lei=549300NVCOQ53696EA08)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:875500JOVU7YDPR9T565",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:549300RVPQSLNJDW9552",
+      "OX CAPITAL MANAGEMENT PTY LTD"
+     ],
+     "S1 lei_lookup(lei=875500JOVU7YDPR9T565)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:875500JOVU7YDPR9T565",
+      "lei:549300RVPQSLNJDW9552"
+     ],
+     "S1 lei_lookup(lei=875500JOVU7YDPR9T565)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300RVPQSLNJDW9552",
+      "OX CAPITAL MANAGEMENT PTY LTD"
+     ],
+     "S1 lei_lookup(lei=875500JOVU7YDPR9T565)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:875500JOVU7YDPR9T565",
+      "lei:549300RVPQSLNJDW9552"
+     ],
+     "S1 lei_lookup(lei=875500JOVU7YDPR9T565)"
+    ],
+    [
+     "name",
+     [
+      "lei:875500JOVU7YDPR9T565",
+      "Ox Capital Management HK Pty. Limited"
+     ],
+     "S1 lei_lookup(lei=875500JOVU7YDPR9T565)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:875500JOVU7YDPR9T565",
+      "HK"
+     ],
+     "S1 lei_lookup(lei=875500JOVU7YDPR9T565)"
+    ],
+    [
+     "created",
+     [
+      "lei:875500JOVU7YDPR9T565",
+      "2024-06-07"
+     ],
+     "S1 lei_lookup(lei=875500JOVU7YDPR9T565)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:894500YDH8HHMOKXA056",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:959800T2YK3Y90TK7J04",
+      "T2O ADMEDIA SERVICES, S.L."
+     ],
+     "S1 lei_lookup(lei=894500YDH8HHMOKXA056)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:894500YDH8HHMOKXA056",
+      "lei:959800T2YK3Y90TK7J04"
+     ],
+     "S1 lei_lookup(lei=894500YDH8HHMOKXA056)"
+    ],
+    [
+     "name",
+     [
+      "lei:959800T2YK3Y90TK7J04",
+      "T2O ADMEDIA SERVICES, S.L."
+     ],
+     "S1 lei_lookup(lei=894500YDH8HHMOKXA056)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:894500YDH8HHMOKXA056",
+      "lei:959800T2YK3Y90TK7J04"
+     ],
+     "S1 lei_lookup(lei=894500YDH8HHMOKXA056)"
+    ],
+    [
+     "name",
+     [
+      "lei:894500YDH8HHMOKXA056",
+      "ONTOP MEDIA GROUP SL"
+     ],
+     "S1 lei_lookup(lei=894500YDH8HHMOKXA056)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:894500YDH8HHMOKXA056",
+      "ES"
+     ],
+     "S1 lei_lookup(lei=894500YDH8HHMOKXA056)"
+    ],
+    [
+     "created",
+     [
+      "lei:894500YDH8HHMOKXA056",
+      "2008-05-11"
+     ],
+     "S1 lei_lookup(lei=894500YDH8HHMOKXA056)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:969500LK51KOCPJSX650",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:969500YO729KBJTIIX50",
+      "ARIANEGROUP HOLDING"
+     ],
+     "S1 lei_lookup(lei=969500LK51KOCPJSX650)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:969500LK51KOCPJSX650",
+      "lei:969500YO729KBJTIIX50"
+     ],
+     "S1 lei_lookup(lei=969500LK51KOCPJSX650)"
+    ],
+    [
+     "name",
+     [
+      "lei:969500YO729KBJTIIX50",
+      "ARIANEGROUP HOLDING"
+     ],
+     "S1 lei_lookup(lei=969500LK51KOCPJSX650)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:969500LK51KOCPJSX650",
+      "lei:969500YO729KBJTIIX50"
+     ],
+     "S1 lei_lookup(lei=969500LK51KOCPJSX650)"
+    ],
+    [
+     "name",
+     [
+      "lei:969500LK51KOCPJSX650",
+      "MAIASPACE"
+     ],
+     "S1 lei_lookup(lei=969500LK51KOCPJSX650)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:969500LK51KOCPJSX650",
+      "FR"
+     ],
+     "S1 lei_lookup(lei=969500LK51KOCPJSX650)"
+    ],
+    [
+     "created",
+     [
+      "lei:969500LK51KOCPJSX650",
+      "2016-12-14"
+     ],
+     "S1 lei_lookup(lei=969500LK51KOCPJSX650)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:984500AE5C041A48F976",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:213800GK3K7QZWWKXU03",
+      "METHOD INVESTMENTS & ADVISORY LTD"
+     ],
+     "S1 lei_lookup(lei=984500AE5C041A48F976)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:984500AE5C041A48F976",
+      "lei:213800GK3K7QZWWKXU03"
+     ],
+     "S1 lei_lookup(lei=984500AE5C041A48F976)"
+    ],
+    [
+     "name",
+     [
+      "lei:213800GK3K7QZWWKXU03",
+      "METHOD INVESTMENTS & ADVISORY LTD"
+     ],
+     "S1 lei_lookup(lei=984500AE5C041A48F976)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:984500AE5C041A48F976",
+      "lei:213800GK3K7QZWWKXU03"
+     ],
+     "S1 lei_lookup(lei=984500AE5C041A48F976)"
+    ],
+    [
+     "name",
+     [
+      "lei:984500AE5C041A48F976",
+      "METHOD QUANT APAC PTE. LTD."
+     ],
+     "S1 lei_lookup(lei=984500AE5C041A48F976)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:984500AE5C041A48F976",
+      "SG"
+     ],
+     "S1 lei_lookup(lei=984500AE5C041A48F976)"
+    ],
+    [
+     "created",
+     [
+      "lei:984500AE5C041A48F976",
+      "2023-05-13"
+     ],
+     "S1 lei_lookup(lei=984500AE5C041A48F976)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:894500W5KAMLF5PC3T23",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:984500L5O4479DCDCF14",
+      "LENSKART SOLUTIONS LIMITED"
+     ],
+     "S1 lei_lookup(lei=894500W5KAMLF5PC3T23)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:894500W5KAMLF5PC3T23",
+      "lei:984500L5O4479DCDCF14"
+     ],
+     "S1 lei_lookup(lei=894500W5KAMLF5PC3T23)"
+    ],
+    [
+     "name",
+     [
+      "lei:984500L5O4479DCDCF14",
+      "LENSKART SOLUTIONS LIMITED"
+     ],
+     "S1 lei_lookup(lei=894500W5KAMLF5PC3T23)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:894500W5KAMLF5PC3T23",
+      "lei:984500L5O4479DCDCF14"
+     ],
+     "S1 lei_lookup(lei=894500W5KAMLF5PC3T23)"
+    ],
+    [
+     "name",
+     [
+      "lei:894500W5KAMLF5PC3T23",
+      "Neso Brands Pte Ltd"
+     ],
+     "S1 lei_lookup(lei=894500W5KAMLF5PC3T23)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:894500W5KAMLF5PC3T23",
+      "SG"
+     ],
+     "S1 lei_lookup(lei=894500W5KAMLF5PC3T23)"
+    ],
+    [
+     "created",
+     [
+      "lei:894500W5KAMLF5PC3T23",
+      "2021-11-11"
+     ],
+     "S1 lei_lookup(lei=894500W5KAMLF5PC3T23)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:213800WMN3OHFUDHD642",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:213800GQH89O6QCDAX62",
+      "SEADRILL RIG HOLDING COMPANY LIMITED"
+     ],
+     "S1 lei_lookup(lei=213800WMN3OHFUDHD642)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:213800WMN3OHFUDHD642",
+      "lei:213800GQH89O6QCDAX62"
+     ],
+     "S1 lei_lookup(lei=213800WMN3OHFUDHD642)"
+    ],
+    [
+     "name",
+     [
+      "lei:213800LZ4WWG15NAC829",
+      "SEADRILL LIMITED"
+     ],
+     "S1 lei_lookup(lei=213800WMN3OHFUDHD642)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:213800WMN3OHFUDHD642",
+      "lei:213800LZ4WWG15NAC829"
+     ],
+     "S1 lei_lookup(lei=213800WMN3OHFUDHD642)"
+    ],
+    [
+     "name",
+     [
+      "lei:213800WMN3OHFUDHD642",
+      "SEADRILL FINANCE LIMITED"
+     ],
+     "S1 lei_lookup(lei=213800WMN3OHFUDHD642)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:213800WMN3OHFUDHD642",
+      "BM"
+     ],
+     "S1 lei_lookup(lei=213800WMN3OHFUDHD642)"
+    ],
+    [
+     "created",
+     [
+      "lei:213800WMN3OHFUDHD642",
+      "2021-10-15"
+     ],
+     "S1 lei_lookup(lei=213800WMN3OHFUDHD642)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:8945006F9QEWSS3LAH52",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:984500J1AB4680452B08",
+      "PF BIDCO PTY LTD"
+     ],
+     "S1 lei_lookup(lei=8945006F9QEWSS3LAH52)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:8945006F9QEWSS3LAH52",
+      "lei:984500J1AB4680452B08"
+     ],
+     "S1 lei_lookup(lei=8945006F9QEWSS3LAH52)"
+    ],
+    [
+     "parent_unreported",
+     [
+      "lei:8945006F9QEWSS3LAH52",
+      "ultimate: NON_PUBLIC"
+     ],
+     "S1 lei_lookup(lei=8945006F9QEWSS3LAH52)"
+    ],
+    [
+     "name",
+     [
+      "lei:8945006F9QEWSS3LAH52",
+      "PRINCIPAL FINANCE PTY. LTD."
+     ],
+     "S1 lei_lookup(lei=8945006F9QEWSS3LAH52)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:8945006F9QEWSS3LAH52",
+      "AU"
+     ],
+     "S1 lei_lookup(lei=8945006F9QEWSS3LAH52)"
+    ],
+    [
+     "created",
+     [
+      "lei:8945006F9QEWSS3LAH52",
+      "1985-08-16"
+     ],
+     "S1 lei_lookup(lei=8945006F9QEWSS3LAH52)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:213800YRD8DTVM842W79",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:213800IPXW6XRLVCL581",
+      "ROCKHOPPER EXPLORATION PLC"
+     ],
+     "S1 lei_lookup(lei=213800YRD8DTVM842W79)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:213800YRD8DTVM842W79",
+      "lei:213800IPXW6XRLVCL581"
+     ],
+     "S1 lei_lookup(lei=213800YRD8DTVM842W79)"
+    ],
+    [
+     "name",
+     [
+      "lei:213800IPXW6XRLVCL581",
+      "ROCKHOPPER EXPLORATION PLC"
+     ],
+     "S1 lei_lookup(lei=213800YRD8DTVM842W79)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:213800YRD8DTVM842W79",
+      "lei:213800IPXW6XRLVCL581"
+     ],
+     "S1 lei_lookup(lei=213800YRD8DTVM842W79)"
+    ],
+    [
+     "name",
+     [
+      "lei:213800YRD8DTVM842W79",
+      "ROCKHOPPER EXPLORATION (HYDROCARBONS) LIMITED"
+     ],
+     "S1 lei_lookup(lei=213800YRD8DTVM842W79)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:213800YRD8DTVM842W79",
+      "GB"
+     ],
+     "S1 lei_lookup(lei=213800YRD8DTVM842W79)"
+    ],
+    [
+     "created",
+     [
+      "lei:213800YRD8DTVM842W79",
+      "2005-02-25"
+     ],
+     "S1 lei_lookup(lei=213800YRD8DTVM842W79)"
+    ]
+   ]
+  },
+  {
+   "key": "uei:G14XZ8UA49F5",
+   "domain": "corruption",
+   "kind": "contractor",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "uei:G14XZ8UA49F5",
+      "WARNER ENTERPRISES, INC."
+     ],
+     "S1 offshore_contractors(name=warner enterprises, inc.)"
+    ],
+    [
+     "name",
+     [
+      "icij:10077210",
+      "WARNER ENTERPRISES INC."
+     ],
+     "S1 offshore_contractors(name=warner enterprises, inc.)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10077210",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_contractors(name=warner enterprises, inc.)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:G14XZ8UA49F5",
+      "icij:10077210",
+      "strong"
+     ],
+     "S1 offshore_contractors(name=warner enterprises, inc.)"
+    ],
+    [
+     "name",
+     [
+      "uei:G14XZ8UA49F5",
+      "WARNER ENTERPRISES, INC."
+     ],
+     "S2 federal_recipient(query=WARNER ENTERPRISES, INC.)"
+    ],
+    [
+     "name",
+     [
+      "uei:G14XZ8UA49F5",
+      "WARNER ENTERPRISES, INC."
+     ],
+     "S2 federal_recipient(query=WARNER ENTERPRISES, INC.)"
+    ],
+    [
+     "name",
+     [
+      "icij:10077210",
+      "WARNER ENTERPRISES INC."
+     ],
+     "S3 offshore_node(node_id=10077210, limit=15)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10077210",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S3 offshore_node(node_id=10077210, limit=15)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10077210",
+      "Panama"
+     ],
+     "S3 offshore_node(node_id=10077210, limit=15)"
+    ],
+    [
+     "created",
+     [
+      "icij:10077210",
+      "1985-06-20"
+     ],
+     "S3 offshore_node(node_id=10077210, limit=15)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10077210",
+      "1989-04-25"
+     ],
+     "S3 offshore_node(node_id=10077210, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:11000035",
+      "HILL, CARLOS E."
+     ],
+     "S3 offshore_node(node_id=10077210, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:11000035",
+      "INTERMEDIARY_OF",
+      "icij:10077210"
+     ],
+     "S3 offshore_node(node_id=10077210, limit=15)"
+    ]
+   ]
+  },
+  {
+   "key": "uei:PU6HHX2R11C7",
+   "domain": "corruption",
+   "kind": "contractor",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "uei:PU6HHX2R11C7",
+      "BECKMAN COULTER, INC"
+     ],
+     "S1 offshore_contractors(name=beckman coulter, inc)"
+    ],
+    [
+     "name",
+     [
+      "icij:80034558",
+      "Beckman Coulter Inc"
+     ],
+     "S1 offshore_contractors(name=beckman coulter, inc)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80034558",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S1 offshore_contractors(name=beckman coulter, inc)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:PU6HHX2R11C7",
+      "icij:80034558",
+      "strong"
+     ],
+     "S1 offshore_contractors(name=beckman coulter, inc)"
+    ],
+    [
+     "name",
+     [
+      "uei:Z4DRFM3LMJB8",
+      "BECKMAN COULTER, INC."
+     ],
+     "S2 federal_recipient(query=BECKMAN COULTER, INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:PU6HHX2R11C7",
+      "BECKMAN COULTER, INC"
+     ],
+     "S2 federal_recipient(query=BECKMAN COULTER, INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:Z4DRFM3LMJB8",
+      "BECKMAN COULTER, INC."
+     ],
+     "S2 federal_recipient(query=BECKMAN COULTER, INC)"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:PU6HHX2R11C7",
+      "uei:Z4DRFM3LMJB8"
+     ],
+     "S2 federal_recipient(query=BECKMAN COULTER, INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:SL9QPFFDJR34",
+      "BECKMAN COULTER, INC."
+     ],
+     "S2 federal_recipient(query=BECKMAN COULTER, INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:HRF9AWPZ5HP8",
+      "BECKMAN COULTER, INC."
+     ],
+     "S2 federal_recipient(query=BECKMAN COULTER, INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:LFJFSG5LNJN9",
+      "BECKMAN COULTER, INC."
+     ],
+     "S2 federal_recipient(query=BECKMAN COULTER, INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:Z4DRFM3LMJB8",
+      "BECKMAN COULTER, INC."
+     ],
+     "S2 federal_recipient(query=BECKMAN COULTER, INC)"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:LFJFSG5LNJN9",
+      "uei:Z4DRFM3LMJB8"
+     ],
+     "S2 federal_recipient(query=BECKMAN COULTER, INC)"
+    ],
+    [
+     "name",
+     [
+      "icij:80034558",
+      "Beckman Coulter Inc"
+     ],
+     "S3 offshore_node(node_id=80034558, limit=15)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80034558",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S3 offshore_node(node_id=80034558, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82002576",
+      "BECKMAN UNDERTAKINGS (BERMUDA) LIMITED"
+     ],
+     "S3 offshore_node(node_id=80034558, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80034558",
+      "OFFICER_OF",
+      "icij:82002576"
+     ],
+     "S3 offshore_node(node_id=80034558, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:81034744",
+      "250 South Kraemer Boulevard; Brea California 92821; United States of America"
+     ],
+     "S3 offshore_node(node_id=80034558, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80034558",
+      "REGISTERED_ADDRESS",
+      "icij:81034744"
+     ],
+     "S3 offshore_node(node_id=80034558, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:81034788",
+      "4300 N. Harbor Blvd, M/S A-42-C; Fullerton; CA 92835; United States of America"
+     ],
+     "S3 offshore_node(node_id=80034558, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80034558",
+      "REGISTERED_ADDRESS",
+      "icij:81034788"
+     ],
+     "S3 offshore_node(node_id=80034558, limit=15)"
+    ]
+   ]
+  },
+  {
+   "key": "uei:NPDVBNEAKQP7",
+   "domain": "corruption",
+   "kind": "contractor",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "uei:NPDVBNEAKQP7",
+      "BANK OF NEW YORK MELLON (THE)"
+     ],
+     "S1 offshore_contractors(name=bank of new york mellon (the))"
+    ],
+    [
+     "name",
+     [
+      "icij:82007021",
+      "Alcentra Investments Limited"
+     ],
+     "S1 offshore_contractors(name=bank of new york mellon (the))"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:82007021",
+      "Entity",
+      "Paradise Papers - Appleby"
+     ],
+     "S1 offshore_contractors(name=bank of new york mellon (the))"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:NPDVBNEAKQP7",
+      "icij:82007021",
+      "family"
+     ],
+     "S1 offshore_contractors(name=bank of new york mellon (the))"
+    ],
+    [
+     "name",
+     [
+      "uei:NPDVBNEAKQP7",
+      "BANK OF NEW YORK MELLON (THE)"
+     ],
+     "S2 federal_recipient(query=BANK OF NEW YORK MELLON (THE))"
+    ],
+    [
+     "name",
+     [
+      "uei:N3W1JUN7XLN9",
+      "THE BANK OF NEW YORK MELLON CORPORATION"
+     ],
+     "S2 federal_recipient(query=BANK OF NEW YORK MELLON (THE))"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:NPDVBNEAKQP7",
+      "uei:N3W1JUN7XLN9"
+     ],
+     "S2 federal_recipient(query=BANK OF NEW YORK MELLON (THE))"
+    ],
+    [
+     "name",
+     [
+      "uei:NPDVBNEAKQP7",
+      "BANK OF NEW YORK MELLON (THE)"
+     ],
+     "S2 federal_recipient(query=BANK OF NEW YORK MELLON (THE))"
+    ],
+    [
+     "name",
+     [
+      "icij:82007021",
+      "Alcentra Investments Limited"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:82007021",
+      "Entity",
+      "Paradise Papers - Appleby"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:82007021",
+      "Bermuda"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "created",
+     [
+      "icij:82007021",
+      "2001-03-08"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:80000191",
+      "Appleby Services (Bermuda) Ltd."
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80000191",
+      "OFFICER_OF",
+      "icij:82007021"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:80028169",
+      "BNY Alcentra Group Holdings Inc."
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80028169",
+      "OFFICER_OF",
+      "icij:82007021"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:80033107",
+      "Bank of New York Mellon Corporation - Corporate Headquarters"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80033107",
+      "OFFICER_OF",
+      "icij:82007021"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:80035123",
+      "Bennett - Robert Boyd"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80035123",
+      "OFFICER_OF",
+      "icij:82007021"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:80037383",
+      "Eve - Jennifer S"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80037383",
+      "OFFICER_OF",
+      "icij:82007021"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:80037709",
+      "PricewaterhouseCoopers - Bermuda"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80037709",
+      "OFFICER_OF",
+      "icij:82007021"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:80042147",
+      "Bruce - Stephen"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80042147",
+      "OFFICER_OF",
+      "icij:82007021"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:80042147",
+      "Bruce - Stephen"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80042147",
+      "OFFICER_OF",
+      "icij:82007021"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:80042147",
+      "Bruce - Stephen"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80042147",
+      "OFFICER_OF",
+      "icij:82007021"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:80044906",
+      "Carr - Gary J"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80044906",
+      "OFFICER_OF",
+      "icij:82007021"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:80044906",
+      "Carr - Gary J"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80044906",
+      "OFFICER_OF",
+      "icij:82007021"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:80044906",
+      "Carr - Gary J"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80044906",
+      "OFFICER_OF",
+      "icij:82007021"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:80052091",
+      "Cook - Margo"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80052091",
+      "OFFICER_OF",
+      "icij:82007021"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:80054591",
+      "Damico - Christopher"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80054591",
+      "OFFICER_OF",
+      "icij:82007021"
+     ],
+     "S3 offshore_node(node_id=82007021, limit=15)"
+    ]
+   ]
+  },
+  {
+   "key": "uei:FKLYV5GNJ5D8",
+   "domain": "corruption",
+   "kind": "contractor",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "uei:FKLYV5GNJ5D8",
+      "TECHNOSOFT INC"
+     ],
+     "S1 offshore_contractors(name=technosoft inc)"
+    ],
+    [
+     "name",
+     [
+      "icij:101732651",
+      "TECHNOSOFT INC."
+     ],
+     "S1 offshore_contractors(name=technosoft inc)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:101732651",
+      "Entity",
+      "Paradise Papers - Barbados corporate registry"
+     ],
+     "S1 offshore_contractors(name=technosoft inc)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:FKLYV5GNJ5D8",
+      "icij:101732651",
+      "medium"
+     ],
+     "S1 offshore_contractors(name=technosoft inc)"
+    ],
+    [
+     "name",
+     [
+      "uei:PW4FUELQ1E97",
+      "TECHNOSOFT INC"
+     ],
+     "S2 federal_recipient(query=TECHNOSOFT INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:FKLYV5GNJ5D8",
+      "TECHNOSOFT INC"
+     ],
+     "S2 federal_recipient(query=TECHNOSOFT INC)"
+    ],
+    [
+     "name",
+     [
+      "icij:101732651",
+      "TECHNOSOFT INC."
+     ],
+     "S3 offshore_node(node_id=101732651, limit=15)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:101732651",
+      "Entity",
+      "Paradise Papers - Barbados corporate registry"
+     ],
+     "S3 offshore_node(node_id=101732651, limit=15)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:101732651",
+      "Barbados"
+     ],
+     "S3 offshore_node(node_id=101732651, limit=15)"
+    ],
+    [
+     "created",
+     [
+      "icij:101732651",
+      "2009-11-23"
+     ],
+     "S3 offshore_node(node_id=101732651, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110020964",
+      "TRIDENT CORPORATE SERVICES (B'DOS) LTD"
+     ],
+     "S3 offshore_node(node_id=101732651, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110020964",
+      "OFFICER_OF",
+      "icij:101732651"
+     ],
+     "S3 offshore_node(node_id=101732651, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110063142",
+      "GUARDIAN NOMINEES (BARBADOS) LIMITED"
+     ],
+     "S3 offshore_node(node_id=101732651, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110063142",
+      "OFFICER_OF",
+      "icij:101732651"
+     ],
+     "S3 offshore_node(node_id=101732651, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:120006498",
+      "THE PHOENIX CENTRE, GEORGE STREET, BELLEVILLE , ST.MICHAEL, BARBADOS."
+     ],
+     "S3 offshore_node(node_id=101732651, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:101732651",
+      "REGISTERED_ADDRESS",
+      "icij:120006498"
+     ],
+     "S3 offshore_node(node_id=101732651, limit=15)"
+    ]
+   ]
+  },
+  {
+   "key": "uei:HDGMK3RKNGC1",
+   "domain": "corruption",
+   "kind": "contractor",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "uei:HDGMK3RKNGC1",
+      "IRIDIUM SATELLITE LLC"
+     ],
+     "S1 offshore_contractors(name=iridium satellite llc)"
+    ],
+    [
+     "name",
+     [
+      "icij:80081570",
+      "Iridium Satellite LLC"
+     ],
+     "S1 offshore_contractors(name=iridium satellite llc)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80081570",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S1 offshore_contractors(name=iridium satellite llc)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:HDGMK3RKNGC1",
+      "icij:80081570",
+      "strong"
+     ],
+     "S1 offshore_contractors(name=iridium satellite llc)"
+    ],
+    [
+     "name",
+     [
+      "uei:HDGMK3RKNGC1",
+      "IRIDIUM SATELLITE LLC"
+     ],
+     "S2 federal_recipient(query=IRIDIUM SATELLITE LLC)"
+    ],
+    [
+     "name",
+     [
+      "uei:HLRBBNMS1EB8",
+      "IRIDIUM SATELLITE LLC"
+     ],
+     "S2 federal_recipient(query=IRIDIUM SATELLITE LLC)"
+    ],
+    [
+     "name",
+     [
+      "uei:DTY2FJNJFCY5",
+      "IRIDIUM COMMUNICATIONS INC."
+     ],
+     "S2 federal_recipient(query=IRIDIUM SATELLITE LLC)"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:HLRBBNMS1EB8",
+      "uei:DTY2FJNJFCY5"
+     ],
+     "S2 federal_recipient(query=IRIDIUM SATELLITE LLC)"
+    ],
+    [
+     "name",
+     [
+      "icij:80081570",
+      "Iridium Satellite LLC"
+     ],
+     "S3 offshore_node(node_id=80081570, limit=15)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80081570",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S3 offshore_node(node_id=80081570, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82008189",
+      "Iridium Satellite (Bermuda) Ltd."
+     ],
+     "S3 offshore_node(node_id=80081570, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80081570",
+      "OFFICER_OF",
+      "icij:82008189"
+     ],
+     "S3 offshore_node(node_id=80081570, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:81039010",
+      "6707 Democracy Blvd; Suite 300; Bethesda; MD 20817; United States of America"
+     ],
+     "S3 offshore_node(node_id=80081570, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80081570",
+      "REGISTERED_ADDRESS",
+      "icij:81039010"
+     ],
+     "S3 offshore_node(node_id=80081570, limit=15)"
+    ]
+   ]
+  },
+  {
+   "key": "uei:J4Q3HP6NHK47",
+   "domain": "corruption",
+   "kind": "contractor",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "uei:J4Q3HP6NHK47",
+      "ROCKWELL COLLINS, INC."
+     ],
+     "S1 offshore_contractors(name=rockwell collins, inc.)"
+    ],
+    [
+     "name",
+     [
+      "icij:80118241",
+      "Rockwell Collins Inc"
+     ],
+     "S1 offshore_contractors(name=rockwell collins, inc.)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80118241",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S1 offshore_contractors(name=rockwell collins, inc.)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:J4Q3HP6NHK47",
+      "icij:80118241",
+      "strong"
+     ],
+     "S1 offshore_contractors(name=rockwell collins, inc.)"
+    ],
+    [
+     "name",
+     [
+      "uei:J4Q3HP6NHK47",
+      "ROCKWELL COLLINS, INC."
+     ],
+     "S2 federal_recipient(query=ROCKWELL COLLINS, INC.)"
+    ],
+    [
+     "name",
+     [
+      "uei:QJ58YL55YKF3",
+      "ROCKWELL COLLINS, INC."
+     ],
+     "S2 federal_recipient(query=ROCKWELL COLLINS, INC.)"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:J4Q3HP6NHK47",
+      "uei:QJ58YL55YKF3"
+     ],
+     "S2 federal_recipient(query=ROCKWELL COLLINS, INC.)"
+    ],
+    [
+     "name",
+     [
+      "uei:SWBKVD2EKUH7",
+      "ROCKWELL COLLINS, INC."
+     ],
+     "S2 federal_recipient(query=ROCKWELL COLLINS, INC.)"
+    ],
+    [
+     "name",
+     [
+      "uei:PPLZG8J3N9D4",
+      "RTX CORP"
+     ],
+     "S2 federal_recipient(query=ROCKWELL COLLINS, INC.)"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:SWBKVD2EKUH7",
+      "uei:PPLZG8J3N9D4"
+     ],
+     "S2 federal_recipient(query=ROCKWELL COLLINS, INC.)"
+    ],
+    [
+     "name",
+     [
+      "uei:CVEDWARBRCG5",
+      "ROCKWELL COLLINS, INC."
+     ],
+     "S2 federal_recipient(query=ROCKWELL COLLINS, INC.)"
+    ],
+    [
+     "name",
+     [
+      "uei:QJ58YL55YKF3",
+      "ROCKWELL COLLINS, INC."
+     ],
+     "S2 federal_recipient(query=ROCKWELL COLLINS, INC.)"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:CVEDWARBRCG5",
+      "uei:QJ58YL55YKF3"
+     ],
+     "S2 federal_recipient(query=ROCKWELL COLLINS, INC.)"
+    ],
+    [
+     "name",
+     [
+      "uei:QJ58YL55YKF3",
+      "ROCKWELL COLLINS, INC."
+     ],
+     "S2 federal_recipient(query=ROCKWELL COLLINS, INC.)"
+    ],
+    [
+     "name",
+     [
+      "uei:VMMHSPG6VT78",
+      "ROCKWELL COLLINS, INC."
+     ],
+     "S2 federal_recipient(query=ROCKWELL COLLINS, INC.)"
+    ],
+    [
+     "name",
+     [
+      "uei:QJ58YL55YKF3",
+      "ROCKWELL COLLINS, INC."
+     ],
+     "S2 federal_recipient(query=ROCKWELL COLLINS, INC.)"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:VMMHSPG6VT78",
+      "uei:QJ58YL55YKF3"
+     ],
+     "S2 federal_recipient(query=ROCKWELL COLLINS, INC.)"
+    ],
+    [
+     "name",
+     [
+      "icij:80118241",
+      "Rockwell Collins Inc"
+     ],
+     "S3 offshore_node(node_id=80118241, limit=15)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80118241",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S3 offshore_node(node_id=80118241, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82006606",
+      "Rockwell Collins International Holdings Limited"
+     ],
+     "S3 offshore_node(node_id=80118241, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80118241",
+      "OFFICER_OF",
+      "icij:82006606"
+     ],
+     "S3 offshore_node(node_id=80118241, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:81029521",
+      "1209 Orange Street; New Castle County; Wilmington Delaware 19801; United States of America"
+     ],
+     "S3 offshore_node(node_id=80118241, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80118241",
+      "REGISTERED_ADDRESS",
+      "icij:81029521"
+     ],
+     "S3 offshore_node(node_id=80118241, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:81031381",
+      "400 Collins Road NE; MS 124-323; Cedar Rapids; Iowa 52498-0001; United States of America"
+     ],
+     "S3 offshore_node(node_id=80118241, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80118241",
+      "REGISTERED_ADDRESS",
+      "icij:81031381"
+     ],
+     "S3 offshore_node(node_id=80118241, limit=15)"
+    ]
+   ]
+  },
+  {
+   "key": "uei:U7K4AJW9MWC9",
+   "domain": "corruption",
+   "kind": "contractor",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "uei:U7K4AJW9MWC9",
+      "DBR INVESTMENTS INC"
+     ],
+     "S1 offshore_contractors(name=dbr investments inc)"
+    ],
+    [
+     "name",
+     [
+      "icij:10052660",
+      "DBR Investments Inc."
+     ],
+     "S1 offshore_contractors(name=dbr investments inc)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10052660",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_contractors(name=dbr investments inc)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:U7K4AJW9MWC9",
+      "icij:10052660",
+      "medium"
+     ],
+     "S1 offshore_contractors(name=dbr investments inc)"
+    ],
+    [
+     "name",
+     [
+      "uei:TR3LNAFV7YT7",
+      "DBR INVESTMENTS INC"
+     ],
+     "S2 federal_recipient(query=DBR INVESTMENTS INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:U7K4AJW9MWC9",
+      "DBR INVESTMENTS INC"
+     ],
+     "S2 federal_recipient(query=DBR INVESTMENTS INC)"
+    ],
+    [
+     "name",
+     [
+      "icij:10052660",
+      "DBR Investments Inc."
+     ],
+     "S3 offshore_node(node_id=10052660, limit=15)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10052660",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S3 offshore_node(node_id=10052660, limit=15)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10052660",
+      "Panama"
+     ],
+     "S3 offshore_node(node_id=10052660, limit=15)"
+    ],
+    [
+     "created",
+     [
+      "icij:10052660",
+      "2006-10-13"
+     ],
+     "S3 offshore_node(node_id=10052660, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:11012361",
+      "DEL TOBOSO TRUST CO. S.A."
+     ],
+     "S3 offshore_node(node_id=10052660, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:11012361",
+      "INTERMEDIARY_OF",
+      "icij:10052660"
+     ],
+     "S3 offshore_node(node_id=10052660, limit=15)"
+    ]
+   ]
+  },
+  {
+   "key": "uei:LLLYTJ6LYD21",
+   "domain": "corruption",
+   "kind": "contractor",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "uei:LLLYTJ6LYD21",
+      "DARTMOUTH-HITCHCOCK CLINIC"
+     ],
+     "S1 offshore_contractors(name=dartmouth-hitchcock clinic)"
+    ],
+    [
+     "name",
+     [
+      "icij:80054834",
+      "Dartmouth-Hitchcock Clinic"
+     ],
+     "S1 offshore_contractors(name=dartmouth-hitchcock clinic)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80054834",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S1 offshore_contractors(name=dartmouth-hitchcock clinic)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:LLLYTJ6LYD21",
+      "icij:80054834",
+      "strong"
+     ],
+     "S1 offshore_contractors(name=dartmouth-hitchcock clinic)"
+    ],
+    [
+     "name",
+     [
+      "uei:LLLYTJ6LYD21",
+      "DARTMOUTH-HITCHCOCK CLINIC"
+     ],
+     "S2 federal_recipient(query=DARTMOUTH-HITCHCOCK CLINIC)"
+    ],
+    [
+     "name",
+     [
+      "uei:MWG2LL45LUT5",
+      "DARTMOUTH-HITCHCOCK HEALTH"
+     ],
+     "S2 federal_recipient(query=DARTMOUTH-HITCHCOCK CLINIC)"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:LLLYTJ6LYD21",
+      "uei:MWG2LL45LUT5"
+     ],
+     "S2 federal_recipient(query=DARTMOUTH-HITCHCOCK CLINIC)"
+    ],
+    [
+     "name",
+     [
+      "uei:LLLYTJ6LYD21",
+      "DARTMOUTH-HITCHCOCK CLINIC"
+     ],
+     "S2 federal_recipient(query=DARTMOUTH-HITCHCOCK CLINIC)"
+    ],
+    [
+     "name",
+     [
+      "icij:80054834",
+      "Dartmouth-Hitchcock Clinic"
+     ],
+     "S3 offshore_node(node_id=80054834, limit=15)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80054834",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S3 offshore_node(node_id=80054834, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82001148",
+      "Hamden Assurance Company Limited"
+     ],
+     "S3 offshore_node(node_id=80054834, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80054834",
+      "OFFICER_OF",
+      "icij:82001148"
+     ],
+     "S3 offshore_node(node_id=80054834, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:81043528",
+      "2 Maynard Street; Hanover; NH 03756; United States of America"
+     ],
+     "S3 offshore_node(node_id=80054834, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80054834",
+      "REGISTERED_ADDRESS",
+      "icij:81043528"
+     ],
+     "S3 offshore_node(node_id=80054834, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:81043529",
+      "One Medical Center Drive; Lebanon New Hampshire 03756; United States of America"
+     ],
+     "S3 offshore_node(node_id=80054834, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80054834",
+      "REGISTERED_ADDRESS",
+      "icij:81043529"
+     ],
+     "S3 offshore_node(node_id=80054834, limit=15)"
+    ]
+   ]
+  },
+  {
+   "key": "uei:C9C6HPQLL4A8",
+   "domain": "corruption",
+   "kind": "contractor",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "uei:C9C6HPQLL4A8",
+      "CATERPILLAR INC"
+     ],
+     "S1 offshore_contractors(name=caterpillar inc)"
+    ],
+    [
+     "name",
+     [
+      "icij:80045394",
+      "Caterpillar Inc."
+     ],
+     "S1 offshore_contractors(name=caterpillar inc)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80045394",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S1 offshore_contractors(name=caterpillar inc)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:C9C6HPQLL4A8",
+      "icij:80045394",
+      "strong"
+     ],
+     "S1 offshore_contractors(name=caterpillar inc)"
+    ],
+    [
+     "name",
+     [
+      "icij:95874",
+      "Caterpillar Inc."
+     ],
+     "S1 offshore_contractors(name=caterpillar inc)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:95874",
+      "Officer",
+      "Offshore Leaks"
+     ],
+     "S1 offshore_contractors(name=caterpillar inc)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:C9C6HPQLL4A8",
+      "icij:95874",
+      "strong"
+     ],
+     "S1 offshore_contractors(name=caterpillar inc)"
+    ],
+    [
+     "name",
+     [
+      "uei:C9C6HPQLL4A8",
+      "CATERPILLAR INC"
+     ],
+     "S1 offshore_contractors(name=caterpillar inc)"
+    ],
+    [
+     "name",
+     [
+      "icij:161407",
+      "CATERPILLAR FINANCIAL SERVICES ASIA PTE LTD"
+     ],
+     "S1 offshore_contractors(name=caterpillar inc)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:161407",
+      "Entity",
+      "Offshore Leaks"
+     ],
+     "S1 offshore_contractors(name=caterpillar inc)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:C9C6HPQLL4A8",
+      "icij:161407",
+      "family"
+     ],
+     "S1 offshore_contractors(name=caterpillar inc)"
+    ],
+    [
+     "name",
+     [
+      "uei:C9C6HPQLL4A8",
+      "CATERPILLAR INC"
+     ],
+     "S2 federal_recipient(query=CATERPILLAR INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:N9K8Y7U3RGA9",
+      "CATERPILLAR INC."
+     ],
+     "S2 federal_recipient(query=CATERPILLAR INC)"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:C9C6HPQLL4A8",
+      "uei:N9K8Y7U3RGA9"
+     ],
+     "S2 federal_recipient(query=CATERPILLAR INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:HA8DZ6D46K33",
+      "CATERPILLAR INC."
+     ],
+     "S2 federal_recipient(query=CATERPILLAR INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:N9K8Y7U3RGA9",
+      "CATERPILLAR INC."
+     ],
+     "S2 federal_recipient(query=CATERPILLAR INC)"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:HA8DZ6D46K33",
+      "uei:N9K8Y7U3RGA9"
+     ],
+     "S2 federal_recipient(query=CATERPILLAR INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:JG3DA18C6QQ3",
+      "CATERPILLAR INC"
+     ],
+     "S2 federal_recipient(query=CATERPILLAR INC)"
+    ],
+    [
+     "name",
+     [
+      "icij:161407",
+      "CATERPILLAR FINANCIAL SERVICES ASIA PTE LTD"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:161407",
+      "Entity",
+      "Offshore Leaks"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:161407",
+      "Singapore"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "created",
+     [
+      "icij:161407",
+      "1996-11-28"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:293658",
+      "May Chua"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:293658",
+      "INTERMEDIARY_OF",
+      "icij:161407"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:53253",
+      "PricewaterhouseCoopers"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:53253",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:54298",
+      "Coon Robert William"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:54298",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:56750",
+      "Caterpillar Financial Services Corporation"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56750",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:75043",
+      "David Thomas Walton"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:75043",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:76550",
+      "Stephen Paul Larson"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:76550",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:85556",
+      "Mok Fee Lee"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:85556",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:85556",
+      "Mok Fee Lee"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:85556",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:86917",
+      "Celine Tan Sze Lian"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:86917",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:87654",
+      "SIM LAY SEE"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:87654",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:94285",
+      "Charles David Brooks"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:94285",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:96622",
+      "Timothy John Gilbreath"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:96622",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:114033",
+      "Siew Boon Him"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:114033",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:109843",
+      "No. 7 Tractor Road Singapore 627968"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:161407",
+      "REGISTERED_ADDRESS",
+      "icij:109843"
+     ],
+     "S3 offshore_node(node_id=161407, limit=15)"
+    ]
+   ]
+  },
+  {
+   "key": "uei:CYNBW891QL15",
+   "domain": "corruption",
+   "kind": "contractor",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "uei:CYNBW891QL15",
+      "WESTERN DIGITAL TECHNOLOGIES, INC."
+     ],
+     "S1 offshore_contractors(name=western digital technologies, inc.)"
+    ],
+    [
+     "name",
+     [
+      "icij:80143254",
+      "Western Digital Technologies, Inc."
+     ],
+     "S1 offshore_contractors(name=western digital technologies, inc.)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80143254",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S1 offshore_contractors(name=western digital technologies, inc.)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:CYNBW891QL15",
+      "icij:80143254",
+      "strong"
+     ],
+     "S1 offshore_contractors(name=western digital technologies, inc.)"
+    ],
+    [
+     "name",
+     [
+      "uei:CYNBW891QL15",
+      "WESTERN DIGITAL TECHNOLOGIES, INC."
+     ],
+     "S2 federal_recipient(query=WESTERN DIGITAL TECHNOLOGIES, INC.)"
+    ],
+    [
+     "name",
+     [
+      "uei:NCRWA16AJMY3",
+      "WESTERN DIGITAL TECHNOLOGIES INC."
+     ],
+     "S2 federal_recipient(query=WESTERN DIGITAL TECHNOLOGIES, INC.)"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:CYNBW891QL15",
+      "uei:NCRWA16AJMY3"
+     ],
+     "S2 federal_recipient(query=WESTERN DIGITAL TECHNOLOGIES, INC.)"
+    ],
+    [
+     "name",
+     [
+      "icij:80143254",
+      "Western Digital Technologies, Inc."
+     ],
+     "S3 offshore_node(node_id=80143254, limit=15)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80143254",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S3 offshore_node(node_id=80143254, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82001342",
+      "WD Media (Bermuda) Ltd."
+     ],
+     "S3 offshore_node(node_id=80143254, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80143254",
+      "OFFICER_OF",
+      "icij:82001342"
+     ],
+     "S3 offshore_node(node_id=80143254, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:81032163",
+      "2711 Centerville Road, Suite 400; Wilmington DE 19808; United States of America"
+     ],
+     "S3 offshore_node(node_id=80143254, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80143254",
+      "REGISTERED_ADDRESS",
+      "icij:81032163"
+     ],
+     "S3 offshore_node(node_id=80143254, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:81047306",
+      "3355 Michelson Drive; Suite 100; Irvine Califonia 92612; United States of America"
+     ],
+     "S3 offshore_node(node_id=80143254, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80143254",
+      "REGISTERED_ADDRESS",
+      "icij:81047306"
+     ],
+     "S3 offshore_node(node_id=80143254, limit=15)"
+    ]
+   ]
+  },
+  {
+   "key": "uei:CNWPK177KQ79",
+   "domain": "corruption",
+   "kind": "contractor",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "uei:CNWPK177KQ79",
+      "WORKPLACE SOLUTIONS, INC."
+     ],
+     "S1 offshore_contractors(name=workplace solutions, inc.)"
+    ],
+    [
+     "name",
+     [
+      "icij:100318378",
+      "WORKPLACE SOLUTIONS INC."
+     ],
+     "S1 offshore_contractors(name=workplace solutions, inc.)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:100318378",
+      "Entity",
+      "Paradise Papers - Barbados corporate registry"
+     ],
+     "S1 offshore_contractors(name=workplace solutions, inc.)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:CNWPK177KQ79",
+      "icij:100318378",
+      "medium"
+     ],
+     "S1 offshore_contractors(name=workplace solutions, inc.)"
+    ],
+    [
+     "name",
+     [
+      "uei:CNWPK177KQ79",
+      "WORKPLACE SOLUTIONS, INC."
+     ],
+     "S2 federal_recipient(query=WORKPLACE SOLUTIONS, INC.)"
+    ],
+    [
+     "name",
+     [
+      "uei:KMDKFUKP3Q26",
+      "WORKPLACE SOLUTIONS, INC."
+     ],
+     "S2 federal_recipient(query=WORKPLACE SOLUTIONS, INC.)"
+    ],
+    [
+     "name",
+     [
+      "icij:100318378",
+      "WORKPLACE SOLUTIONS INC."
+     ],
+     "S3 offshore_node(node_id=100318378, limit=15)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:100318378",
+      "Entity",
+      "Paradise Papers - Barbados corporate registry"
+     ],
+     "S3 offshore_node(node_id=100318378, limit=15)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:100318378",
+      "Barbados"
+     ],
+     "S3 offshore_node(node_id=100318378, limit=15)"
+    ],
+    [
+     "created",
+     [
+      "icij:100318378",
+      "2000-04-12"
+     ],
+     "S3 offshore_node(node_id=100318378, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110022028",
+      "CORBIN EDWARD ANDERSON"
+     ],
+     "S3 offshore_node(node_id=100318378, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110022028",
+      "OFFICER_OF",
+      "icij:100318378"
+     ],
+     "S3 offshore_node(node_id=100318378, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110031783",
+      "HEADLEY-CORBIN HEATHER OCTAVIA M."
+     ],
+     "S3 offshore_node(node_id=100318378, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110031783",
+      "OFFICER_OF",
+      "icij:100318378"
+     ],
+     "S3 offshore_node(node_id=100318378, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110064222",
+      "HEADLEY-CORBIN HEATHER O M"
+     ],
+     "S3 offshore_node(node_id=100318378, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110064222",
+      "OFFICER_OF",
+      "icij:100318378"
+     ],
+     "S3 offshore_node(node_id=100318378, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:120006397",
+      "LOT 7A, GADOGAN ROAD, GRAZETTES, ST MICHAEL, BARBADOS."
+     ],
+     "S3 offshore_node(node_id=100318378, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:100318378",
+      "REGISTERED_ADDRESS",
+      "icij:120006397"
+     ],
+     "S3 offshore_node(node_id=100318378, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:120020378",
+      "CHAMBERS, BLADES & WILLIAMS BUILDING, TWEEDSIDE ROAD, ST. MICHAEL, BARBADOS."
+     ],
+     "S3 offshore_node(node_id=100318378, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:100318378",
+      "REGISTERED_ADDRESS",
+      "icij:120020378"
+     ],
+     "S3 offshore_node(node_id=100318378, limit=15)"
+    ]
+   ]
+  },
+  {
+   "key": "uei:KL3PTB7TL426",
+   "domain": "corruption",
+   "kind": "contractor",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "uei:KL3PTB7TL426",
+      "WELLINGTON MANAGEMENT COMPANY LLP"
+     ],
+     "S1 offshore_contractors(name=wellington management company llp)"
+    ],
+    [
+     "name",
+     [
+      "icij:80142977",
+      "Wellington Management Company, LLP"
+     ],
+     "S1 offshore_contractors(name=wellington management company llp)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80142977",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S1 offshore_contractors(name=wellington management company llp)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:KL3PTB7TL426",
+      "icij:80142977",
+      "strong"
+     ],
+     "S1 offshore_contractors(name=wellington management company llp)"
+    ],
+    [
+     "name",
+     [
+      "uei:KL3PTB7TL426",
+      "WELLINGTON MANAGEMENT COMPANY LLP"
+     ],
+     "S2 federal_recipient(query=WELLINGTON MANAGEMENT COMPANY LLP)"
+    ],
+    [
+     "name",
+     [
+      "icij:80142977",
+      "Wellington Management Company, LLP"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80142977",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82008402",
+      "Bay Pond MB"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80142977",
+      "OFFICER_OF",
+      "icij:82008402"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82008403",
+      "J. Caird MB"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80142977",
+      "OFFICER_OF",
+      "icij:82008403"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82008404",
+      "Quissett MB"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80142977",
+      "OFFICER_OF",
+      "icij:82008404"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82008405",
+      "Wolf Creek MB"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80142977",
+      "OFFICER_OF",
+      "icij:82008405"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82008406",
+      "Bay Pond BMD MB"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80142977",
+      "OFFICER_OF",
+      "icij:82008406"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82008408",
+      "Quissett BMD MB"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80142977",
+      "OFFICER_OF",
+      "icij:82008408"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82008409",
+      "Wolf Creek BMD MB"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80142977",
+      "OFFICER_OF",
+      "icij:82008409"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82008504",
+      "Hazelbrook MB"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80142977",
+      "OFFICER_OF",
+      "icij:82008504"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82008505",
+      "Hazelbrook BMD MB"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80142977",
+      "OFFICER_OF",
+      "icij:82008505"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82008541",
+      "Kirykos MB"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80142977",
+      "OFFICER_OF",
+      "icij:82008541"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82009945",
+      "Ithan Creek MB"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80142977",
+      "OFFICER_OF",
+      "icij:82009945"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82009946",
+      "Ithan Creek II MB"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80142977",
+      "OFFICER_OF",
+      "icij:82009946"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82014382",
+      "Placer Creek MB"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80142977",
+      "OFFICER_OF",
+      "icij:82014382"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82014383",
+      "Placer Creek BMD MB"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80142977",
+      "OFFICER_OF",
+      "icij:82014383"
+     ],
+     "S3 offshore_node(node_id=80142977, limit=15)"
+    ]
+   ]
+  },
+  {
+   "key": "uei:G7XJKGBAHMN4",
+   "domain": "corruption",
+   "kind": "contractor",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "uei:G7XJKGBAHMN4",
+      "RAYTHEON CANADA LIMITED"
+     ],
+     "S1 offshore_contractors(name=raytheon canada limited)"
+    ],
+    [
+     "name",
+     [
+      "icij:100624339",
+      "RAYTHEON CANADA LIMITED"
+     ],
+     "S1 offshore_contractors(name=raytheon canada limited)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:100624339",
+      "Entity",
+      "Paradise Papers - Barbados corporate registry"
+     ],
+     "S1 offshore_contractors(name=raytheon canada limited)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:G7XJKGBAHMN4",
+      "icij:100624339",
+      "medium"
+     ],
+     "S1 offshore_contractors(name=raytheon canada limited)"
+    ],
+    [
+     "name",
+     [
+      "uei:G7XJKGBAHMN4",
+      "RAYTHEON CANADA LIMITED"
+     ],
+     "S2 federal_recipient(query=RAYTHEON CANADA LIMITED)"
+    ],
+    [
+     "name",
+     [
+      "uei:NPBZP3SMZED7",
+      "RAYTHEON CANADA LIMITED"
+     ],
+     "S2 federal_recipient(query=RAYTHEON CANADA LIMITED)"
+    ],
+    [
+     "name",
+     [
+      "uei:KLW3ZYL15493",
+      "RAYTHEON COMPANY"
+     ],
+     "S2 federal_recipient(query=RAYTHEON CANADA LIMITED)"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:NPBZP3SMZED7",
+      "uei:KLW3ZYL15493"
+     ],
+     "S2 federal_recipient(query=RAYTHEON CANADA LIMITED)"
+    ],
+    [
+     "name",
+     [
+      "uei:DLHETZ8ULDJ7",
+      "RAYTHEON CANADA LIMITED"
+     ],
+     "S2 federal_recipient(query=RAYTHEON CANADA LIMITED)"
+    ],
+    [
+     "name",
+     [
+      "icij:100624339",
+      "RAYTHEON CANADA LIMITED"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:100624339",
+      "Entity",
+      "Paradise Papers - Barbados corporate registry"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:100624339",
+      "Barbados"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "created",
+     [
+      "icij:100624339",
+      "2004-10-15"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110022825",
+      "GUIDINGER RONALD W"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110022825",
+      "OFFICER_OF",
+      "icij:100624339"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110026845",
+      "DESMARAIS MARK"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110026845",
+      "OFFICER_OF",
+      "icij:100624339"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110027027",
+      "EVEN BRYAN J"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110027027",
+      "OFFICER_OF",
+      "icij:100624339"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110029277",
+      "BAUMGARTEN SUSAN E"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110029277",
+      "OFFICER_OF",
+      "icij:100624339"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110047569",
+      "WANG DAVID T"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110047569",
+      "OFFICER_OF",
+      "icij:100624339"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110058985",
+      "SCHOTTLAENDER COLIN"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110058985",
+      "OFFICER_OF",
+      "icij:100624339"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110060331",
+      "NESBITT DEBORAH E"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110060331",
+      "OFFICER_OF",
+      "icij:100624339"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110068275",
+      "DE REMIGIS JOSEPH"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110068275",
+      "OFFICER_OF",
+      "icij:100624339"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110070158",
+      "FISHER RONALD D"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110070158",
+      "OFFICER_OF",
+      "icij:100624339"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110096372",
+      "KINGSTON PHILIP H"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110096372",
+      "OFFICER_OF",
+      "icij:100624339"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110097339",
+      "SMITH DANIEL L"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110097339",
+      "OFFICER_OF",
+      "icij:100624339"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110100051",
+      "POZA HUGO B"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110100051",
+      "OFFICER_OF",
+      "icij:100624339"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110100826",
+      "O'BLENIS JAMES D"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110100826",
+      "OFFICER_OF",
+      "icij:100624339"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:110119785",
+      "CULLIGAN THOMAS M"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:110119785",
+      "OFFICER_OF",
+      "icij:100624339"
+     ],
+     "S3 offshore_node(node_id=100624339, limit=15)"
+    ]
+   ]
+  },
+  {
+   "key": "uei:EYMNW6SJM3Q5",
+   "domain": "corruption",
+   "kind": "contractor",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "uei:EYMNW6SJM3Q5",
+      "BARNES GROUP INC"
+     ],
+     "S1 offshore_contractors(name=barnes group inc)"
+    ],
+    [
+     "name",
+     [
+      "icij:80033529",
+      "Barnes Group Inc."
+     ],
+     "S1 offshore_contractors(name=barnes group inc)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80033529",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S1 offshore_contractors(name=barnes group inc)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:EYMNW6SJM3Q5",
+      "icij:80033529",
+      "strong"
+     ],
+     "S1 offshore_contractors(name=barnes group inc)"
+    ],
+    [
+     "name",
+     [
+      "uei:TFJMUN5RL718",
+      "BARNES GROUP INC."
+     ],
+     "S2 federal_recipient(query=BARNES GROUP INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:Z2BNYDGWB424",
+      "BARNES GROUP INC"
+     ],
+     "S2 federal_recipient(query=BARNES GROUP INC)"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:TFJMUN5RL718",
+      "uei:Z2BNYDGWB424"
+     ],
+     "S2 federal_recipient(query=BARNES GROUP INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:ENVRP3XZZZJ8",
+      "BARNES GROUP INC."
+     ],
+     "S2 federal_recipient(query=BARNES GROUP INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:Z2BNYDGWB424",
+      "BARNES GROUP INC"
+     ],
+     "S2 federal_recipient(query=BARNES GROUP INC)"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:ENVRP3XZZZJ8",
+      "uei:Z2BNYDGWB424"
+     ],
+     "S2 federal_recipient(query=BARNES GROUP INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:HCN3VGKH99J9",
+      "BARNES GROUP INC."
+     ],
+     "S2 federal_recipient(query=BARNES GROUP INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:Z2BNYDGWB424",
+      "BARNES GROUP INC"
+     ],
+     "S2 federal_recipient(query=BARNES GROUP INC)"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:HCN3VGKH99J9",
+      "uei:Z2BNYDGWB424"
+     ],
+     "S2 federal_recipient(query=BARNES GROUP INC)"
+    ],
+    [
+     "name",
+     [
+      "icij:80033529",
+      "Barnes Group Inc."
+     ],
+     "S3 offshore_node(node_id=80033529, limit=15)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80033529",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S3 offshore_node(node_id=80033529, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82003114",
+      "Barnes Group (Bermuda) FSC Limited"
+     ],
+     "S3 offshore_node(node_id=80033529, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80033529",
+      "OFFICER_OF",
+      "icij:82003114"
+     ],
+     "S3 offshore_node(node_id=80033529, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:81034343",
+      "123 Main Street, P.O. Box 489; Bristol; CT 06010-0489; United States of America"
+     ],
+     "S3 offshore_node(node_id=80033529, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80033529",
+      "REGISTERED_ADDRESS",
+      "icij:81034343"
+     ],
+     "S3 offshore_node(node_id=80033529, limit=15)"
+    ]
+   ]
+  },
+  {
+   "key": "uei:HJNQME41NBU4",
+   "domain": "corruption",
+   "kind": "contractor",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "uei:HJNQME41NBU4",
+      "WORCESTER POLYTECHNIC INSTITUTE"
+     ],
+     "S1 offshore_contractors(name=worcester polytechnic institute)"
+    ],
+    [
+     "name",
+     [
+      "icij:80145895",
+      "Worcester Polytechnic Institute"
+     ],
+     "S1 offshore_contractors(name=worcester polytechnic institute)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80145895",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S1 offshore_contractors(name=worcester polytechnic institute)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:HJNQME41NBU4",
+      "icij:80145895",
+      "medium"
+     ],
+     "S1 offshore_contractors(name=worcester polytechnic institute)"
+    ],
+    [
+     "name",
+     [
+      "uei:HJNQME41NBU4",
+      "WORCESTER POLYTECHNIC INSTITUTE"
+     ],
+     "S2 federal_recipient(query=WORCESTER POLYTECHNIC INSTITUTE)"
+    ],
+    [
+     "name",
+     [
+      "uei:HJNQME41NBU4",
+      "WORCESTER POLYTECHNIC INSTITUTE"
+     ],
+     "S2 federal_recipient(query=WORCESTER POLYTECHNIC INSTITUTE)"
+    ],
+    [
+     "name",
+     [
+      "icij:80145895",
+      "Worcester Polytechnic Institute"
+     ],
+     "S3 offshore_node(node_id=80145895, limit=15)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80145895",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S3 offshore_node(node_id=80145895, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:82002864",
+      "School, College and University Underwriters, Ltd."
+     ],
+     "S3 offshore_node(node_id=80145895, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80145895",
+      "OFFICER_OF",
+      "icij:82002864"
+     ],
+     "S3 offshore_node(node_id=80145895, limit=15)"
+    ],
+    [
+     "name",
+     [
+      "icij:81049474",
+      "100 Institute Road; Worcester; MA 01609; United States of America"
+     ],
+     "S3 offshore_node(node_id=80145895, limit=15)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80145895",
+      "REGISTERED_ADDRESS",
+      "icij:81049474"
+     ],
+     "S3 offshore_node(node_id=80145895, limit=15)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2023-4966",
+   "domain": "cyber",
+   "kind": "regression",
+   "split": "dev",
+   "regression": true,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2023-4966",
+      "2023-10-10"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2023-4966",
+      9.4
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2023-4966",
+      "CRITICAL"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2023-4966",
+      1.0
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2023-4966",
+      "2023-10-18",
+      "2023-11-08"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2023-4966",
+      "Known"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_gateway"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_gateway"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_gateway"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2024-3094",
+   "domain": "cyber",
+   "kind": "regression",
+   "split": "dev",
+   "regression": true,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2024-3094",
+      "2024-03-29"
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2024-3094",
+      10.0
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2024-3094",
+      "CRITICAL"
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2024-3094",
+      0.9046
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2024-3094"
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-3094",
+      "tukaani",
+      "xz"
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-3094",
+      "tukaani",
+      "xz"
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:549300YD55O8IUMG7H12",
+   "domain": "corruption",
+   "kind": "regression",
+   "split": "dev",
+   "regression": true,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:INR2EJN1ERAN0W5ZP974",
+      "MICROSOFT CORPORATION"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "lei:INR2EJN1ERAN0W5ZP974"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "name",
+     [
+      "lei:INR2EJN1ERAN0W5ZP974",
+      "MICROSOFT CORPORATION"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "lei:INR2EJN1ERAN0W5ZP974"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "KING.COM LIMITED"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "MT"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "created",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "2007-10-04"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ]
+   ]
+  }
+ ]
+}

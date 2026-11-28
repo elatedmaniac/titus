@@ -1,0 +1,11 @@
+// Tool catalog visibility, decided by discord-link from the live tier. The
+// manifest (control-plane/tools/datastore.json) supplies each tool's attributes.
+namespace ToolAccess {
+    entity User = { "tier": String };
+    entity Tool = { "min_tier": String, "private_ok": Bool };
+    action "invoke" appliesTo {
+        principal: [User],
+        resource: [Tool],
+        context: { "private": Bool },
+    };
+}

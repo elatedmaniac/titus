@@ -1,0 +1,17 @@
+{
+  "name": "titus-settings",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The agent's settings page: account, API keys, preferences, approvals (docs/settings-spa-plan.md).",
+  "type": "module",
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "typescript": "5.6.3",
+    "vitest": "4.1.12"
+  }
+}

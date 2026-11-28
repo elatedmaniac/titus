@@ -1,0 +1,5 @@
+{
+  "resolve_relative_imports": true,
+  "flows": [{"source_method":"main.ts::program:entry","source_parameter":"value","sink_method":"target.ts::program:sink","sink_call":"trim","sink_argument_index":0}],
+  "path_limit": 8
+}

@@ -1,0 +1,5 @@
+__pycache__
+*.pyc
+
+evals/*baseline*.json
+evals/compare/answers-*.json

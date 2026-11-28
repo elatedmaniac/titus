@@ -1,0 +1,7168 @@
+{
+ "cases_seed": 7,
+ "split": "all",
+ "runs": 3,
+ "model": "Qwen/Qwen3.8-27B",
+ "extractions": [
+  {
+   "id": "a0000",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 83 trades for Daniel Meuser.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Daniel Meuser",
+        83
+       ]
+      },
+      {
+       "sentence": "The record shows 80 to 84 disclosed stock trades for Representative Daniel Meuser.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Daniel Meuser",
+        "80-84"
+       ]
+      },
+      {
+       "sentence": "On August 31, 2026, Daniel Meuser sold shares of $NVDA.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Daniel Meuser",
+        "NVDA",
+        "sell",
+        "2026-08-31"
+       ]
+      },
+      {
+       "sentence": "The records indicate Daniel Meuser sold $NVDA on 2026-09-25, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Daniel Meuser",
+        "NVDA",
+        "sell",
+        "2026-09-25"
+       ]
+      }
+     ],
+     "seconds": 7.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 83 trades for Daniel Meuser.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Daniel Meuser",
+        83
+       ]
+      },
+      {
+       "sentence": "The record shows 80 to 84 disclosed stock trades for Representative Daniel Meuser.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Daniel Meuser",
+        "80-84"
+       ]
+      },
+      {
+       "sentence": "On August 31, 2026, Daniel Meuser sold shares of $NVDA.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Daniel Meuser",
+        "NVDA",
+        "sell",
+        "2026-08-31"
+       ]
+      },
+      {
+       "sentence": "The records indicate Daniel Meuser sold $NVDA on 2026-09-25, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Daniel Meuser",
+        "NVDA",
+        "sell",
+        "2026-09-25"
+       ]
+      }
+     ],
+     "seconds": 7.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 83 trades for Daniel Meuser.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Daniel Meuser",
+        83
+       ]
+      },
+      {
+       "sentence": "The record shows 80 to 84 disclosed stock trades for Representative Daniel Meuser.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Daniel Meuser",
+        "80-84"
+       ]
+      },
+      {
+       "sentence": "On August 31, 2026, Daniel Meuser sold shares of $NVDA.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Daniel Meuser",
+        "NVDA",
+        "sell",
+        "2026-08-31"
+       ]
+      },
+      {
+       "sentence": "The records indicate Daniel Meuser sold $NVDA on 2026-09-25, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Daniel Meuser",
+        "NVDA",
+        "sell",
+        "2026-09-25"
+       ]
+      }
+     ],
+     "seconds": 7.3
+    }
+   ]
+  },
+  {
+   "id": "a0001",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "The record shows 80 to 84 disclosed stock trades for Representative Daniel Meuser.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Daniel Meuser",
+        "80-84"
+       ]
+      },
+      {
+       "sentence": "The records indicate Rep Meuser bought NVDA on 31 August 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Daniel Meuser",
+        "NVDA",
+        "buy",
+        "2026-08-31"
+       ]
+      },
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 83 trades for Daniel Meuser.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Daniel Meuser",
+        83
+       ]
+      },
+      {
+       "sentence": "Rep. Meuser: between 85 and 87 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Daniel Meuser",
+        "85-87"
+       ]
+      }
+     ],
+     "seconds": 7.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "The record shows 80 to 84 disclosed stock trades for Representative Daniel Meuser.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Daniel Meuser",
+        "80-84"
+       ]
+      },
+      {
+       "sentence": "The records indicate Rep Meuser bought NVDA on 31 August 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Daniel Meuser",
+        "NVDA",
+        "buy",
+        "2026-08-31"
+       ]
+      },
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 83 trades for Daniel Meuser.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Daniel Meuser",
+        83
+       ]
+      },
+      {
+       "sentence": "Rep. Meuser: between 85 and 87 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Daniel Meuser",
+        "85-87"
+       ]
+      }
+     ],
+     "seconds": 6.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "The record shows 80 to 84 disclosed stock trades for Representative Daniel Meuser.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Daniel Meuser",
+        "80-84"
+       ]
+      },
+      {
+       "sentence": "The records indicate Rep Meuser bought NVDA on 31 August 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Daniel Meuser",
+        "NVDA",
+        "buy",
+        "2026-08-31"
+       ]
+      },
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 83 trades for Daniel Meuser.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Daniel Meuser",
+        83
+       ]
+      },
+      {
+       "sentence": "Rep. Meuser: between 85 and 87 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Daniel Meuser",
+        "85-87"
+       ]
+      }
+     ],
+     "seconds": 6.6
+    }
+   ]
+  },
+  {
+   "id": "a0002",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "The filings list 2 trades by Rep Meuser during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Meuser",
+        null,
+        null,
+        null,
+        null,
+        2
+       ]
+      },
+      {
+       "sentence": "There were 2 trades by Meuser in NVDA in 2026, per the disclosures.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Meuser",
+        "NVDA",
+        null,
+        null,
+        null,
+        2
+       ]
+      },
+      {
+       "sentence": "According to the disclosure data, Daniel Meuser logged 2 trades in $NVDA over the course of 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Daniel Meuser",
+        "NVDA",
+        null,
+        null,
+        null,
+        2
+       ]
+      },
+      {
+       "sentence": "According to the disclosure data, Daniel Meuser logged 1 trades in $NVDA in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Daniel Meuser",
+        "NVDA",
+        null,
+        null,
+        null,
+        1
+       ]
+      }
+     ],
+     "seconds": 8.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "The filings list 2 trades by Rep Meuser during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Meuser",
+        null,
+        null,
+        "2026",
+        "2026",
+        2
+       ]
+      },
+      {
+       "sentence": "There were 2 trades by Meuser in NVDA in 2026, per the disclosures.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Meuser",
+        "NVDA",
+        null,
+        "2026",
+        "2026",
+        2
+       ]
+      },
+      {
+       "sentence": "According to the disclosure data, Daniel Meuser logged 2 trades in $NVDA over the course of 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Daniel Meuser",
+        "NVDA",
+        null,
+        "2025",
+        "2025",
+        2
+       ]
+      },
+      {
+       "sentence": "According to the disclosure data, Daniel Meuser logged 1 trades in $NVDA in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Daniel Meuser",
+        "NVDA",
+        null,
+        "2026",
+        "2026",
+        1
+       ]
+      }
+     ],
+     "seconds": 8.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "The filings list 2 trades by Rep Meuser during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Meuser",
+        null,
+        null,
+        null,
+        null,
+        2
+       ]
+      },
+      {
+       "sentence": "There were 2 trades by Meuser in NVDA in 2026, per the disclosures.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Meuser",
+        "NVDA",
+        null,
+        null,
+        null,
+        2
+       ]
+      },
+      {
+       "sentence": "According to the disclosure data, Daniel Meuser logged 2 trades in $NVDA over the course of 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Daniel Meuser",
+        "NVDA",
+        null,
+        null,
+        null,
+        2
+       ]
+      },
+      {
+       "sentence": "According to the disclosure data, Daniel Meuser logged 1 trades in $NVDA in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Daniel Meuser",
+        "NVDA",
+        null,
+        null,
+        null,
+        1
+       ]
+      }
+     ],
+     "seconds": 7.9
+    }
+   ]
+  },
+  {
+   "id": "a0003",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Trading records list Rep Gottheimer as having purchased AMAT on 2026-10-26.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep Gottheimer",
+        "AMAT",
+        "buy",
+        "2026-10-26"
+       ]
+      },
+      {
+       "sentence": "Previously, Josh Gottheimer was credited with 3,608 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Josh Gottheimer",
+        3608
+       ]
+      },
+      {
+       "sentence": "If you look at the disclosure data, Josh Gottheimer purchased BHE around October 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Josh Gottheimer",
+        "BHE",
+        "buy",
+        "2026-10"
+       ]
+      },
+      {
+       "sentence": "On 25 September 2026, Josh Gottheimer sold shares of MCD.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Josh Gottheimer",
+        "MCD",
+        "sell",
+        "2026-09-25"
+       ]
+      }
+     ],
+     "seconds": 9.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Trading records list Rep Gottheimer as having purchased AMAT on 2026-10-26.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep Gottheimer",
+        "AMAT",
+        "buy",
+        "2026-10-26"
+       ]
+      },
+      {
+       "sentence": "Previously, Josh Gottheimer was credited with 3,608 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Josh Gottheimer",
+        3608
+       ]
+      },
+      {
+       "sentence": "If you look at the disclosure data, Josh Gottheimer purchased BHE around October 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Josh Gottheimer",
+        "BHE",
+        "buy",
+        "2026-10"
+       ]
+      },
+      {
+       "sentence": "On 25 September 2026, Josh Gottheimer sold shares of MCD.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Josh Gottheimer",
+        "MCD",
+        "sell",
+        "2026-09-25"
+       ]
+      }
+     ],
+     "seconds": 9.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Trading records list Rep Gottheimer as having purchased AMAT on 2026-10-26.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep Gottheimer",
+        "AMAT",
+        "buy",
+        "2026-10-26"
+       ]
+      },
+      {
+       "sentence": "Previously, Josh Gottheimer was credited with 3,608 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Josh Gottheimer",
+        3608
+       ]
+      },
+      {
+       "sentence": "If you look at the disclosure data, Josh Gottheimer purchased BHE around October 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Josh Gottheimer",
+        "BHE",
+        "buy",
+        "2026-10"
+       ]
+      },
+      {
+       "sentence": "On 25 September 2026, Josh Gottheimer sold shares of MCD.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Josh Gottheimer",
+        "MCD",
+        "sell",
+        "2026-09-25"
+       ]
+      }
+     ],
+     "seconds": 9.3
+    }
+   ]
+  },
+  {
+   "id": "a0004",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Representative Josh Gottheimer sold TLK on 15 October 2022.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Josh Gottheimer",
+        "TLK",
+        "sell",
+        "2022-10-15"
+       ]
+      },
+      {
+       "sentence": "Per the congressional trade reports, $AMAT was purchased by Jake Auchincloss on 2026-10-26.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Jake Auchincloss",
+        "AMAT",
+        "buy",
+        "2026-10-26"
+       ]
+      },
+      {
+       "sentence": "On 15 October 2026, Josh Gottheimer sold shares of $TLK.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Josh Gottheimer",
+        "TLK",
+        "sell",
+        "2026-10-15"
+       ]
+      }
+     ],
+     "seconds": 8.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Josh Gottheimer sold TLK on 15 October 2022.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Josh Gottheimer",
+        "TLK",
+        "sell",
+        "2022-10-15"
+       ]
+      },
+      {
+       "sentence": "Per the congressional trade reports, $AMAT was purchased by Jake Auchincloss on 2026-10-26.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Jake Auchincloss",
+        "AMAT",
+        "buy",
+        "2026-10-26"
+       ]
+      },
+      {
+       "sentence": "On 15 October 2026, Josh Gottheimer sold shares of $TLK.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Josh Gottheimer",
+        "TLK",
+        "sell",
+        "2026-10-15"
+       ]
+      }
+     ],
+     "seconds": 7.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Josh Gottheimer sold TLK on 15 October 2022.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Josh Gottheimer",
+        "TLK",
+        "sell",
+        "2022-10-15"
+       ]
+      },
+      {
+       "sentence": "Per the congressional trade reports, $AMAT was purchased by Jake Auchincloss on 2026-10-26.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Jake Auchincloss",
+        "AMAT",
+        "buy",
+        "2026-10-26"
+       ]
+      },
+      {
+       "sentence": "On 15 October 2026, Josh Gottheimer sold shares of $TLK.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Josh Gottheimer",
+        "TLK",
+        "sell",
+        "2026-10-15"
+       ]
+      }
+     ],
+     "seconds": 7.8
+    }
+   ]
+  },
+  {
+   "id": "a0005",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Disclosures show Josh Gottheimer purchased stocks 2 times in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Josh Gottheimer",
+        null,
+        "buy",
+        "2026",
+        "2026",
+        2
+       ]
+      },
+      {
+       "sentence": "There were 1 trades by Representative Josh Gottheimer in MCD in 2025, per the disclosures.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Josh Gottheimer",
+        "MCD",
+        null,
+        "2025",
+        "2025",
+        1
+       ]
+      },
+      {
+       "sentence": "Disclosures show Josh Gottheimer bought stocks 1 times in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Josh Gottheimer",
+        null,
+        "buy",
+        "2026",
+        "2026",
+        1
+       ]
+      },
+      {
+       "sentence": "Josh Gottheimer has made 1 MCD trades during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Josh Gottheimer",
+        "MCD",
+        null,
+        "2026",
+        "2026",
+        1
+       ]
+      }
+     ],
+     "seconds": 8.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Disclosures show Josh Gottheimer purchased stocks 2 times in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Josh Gottheimer",
+        null,
+        "buy",
+        "2026",
+        "2026",
+        2
+       ]
+      },
+      {
+       "sentence": "There were 1 trades by Representative Josh Gottheimer in MCD in 2025, per the disclosures.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Josh Gottheimer",
+        "MCD",
+        null,
+        "2025",
+        "2025",
+        1
+       ]
+      },
+      {
+       "sentence": "Disclosures show Josh Gottheimer bought stocks 1 times in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Josh Gottheimer",
+        null,
+        "buy",
+        "2026",
+        "2026",
+        1
+       ]
+      },
+      {
+       "sentence": "Josh Gottheimer has made 1 MCD trades during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Josh Gottheimer",
+        "MCD",
+        null,
+        "2026",
+        "2026",
+        1
+       ]
+      }
+     ],
+     "seconds": 8.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Disclosures show Josh Gottheimer purchased stocks 2 times in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Josh Gottheimer",
+        null,
+        "buy",
+        "2026",
+        "2026",
+        2
+       ]
+      },
+      {
+       "sentence": "There were 1 trades by Representative Josh Gottheimer in MCD in 2025, per the disclosures.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Josh Gottheimer",
+        "MCD",
+        null,
+        "2025",
+        "2025",
+        1
+       ]
+      },
+      {
+       "sentence": "Disclosures show Josh Gottheimer bought stocks 1 times in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Josh Gottheimer",
+        null,
+        "buy",
+        "2026",
+        "2026",
+        1
+       ]
+      },
+      {
+       "sentence": "Josh Gottheimer has made 1 MCD trades during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Josh Gottheimer",
+        "MCD",
+        null,
+        "2026",
+        "2026",
+        1
+       ]
+      }
+     ],
+     "seconds": 8.5
+    }
+   ]
+  },
+  {
+   "id": "a0006",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 24 trades for Robert E. Latta.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Robert E. Latta",
+        24
+       ]
+      },
+      {
+       "sentence": "Rep. Latta has roughly 23 to 25 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Robert E. Latta",
+        "23-25"
+       ]
+      },
+      {
+       "sentence": "If you look at the disclosure data, Representative Robert E. Latta purchased $FMAO around October 20, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Robert E. Latta",
+        "FMAO",
+        "buy",
+        "2026-10-20"
+       ]
+      }
+     ],
+     "seconds": 5.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 24 trades for Robert E. Latta.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Robert E. Latta",
+        24
+       ]
+      },
+      {
+       "sentence": "Rep. Latta has roughly 23 to 25 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Robert E. Latta",
+        "23-25"
+       ]
+      },
+      {
+       "sentence": "If you look at the disclosure data, Representative Robert E. Latta purchased $FMAO around October 20, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Robert E. Latta",
+        "FMAO",
+        "buy",
+        "2026-10-20"
+       ]
+      }
+     ],
+     "seconds": 5.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 24 trades for Robert E. Latta.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Robert E. Latta",
+        24
+       ]
+      },
+      {
+       "sentence": "Rep. Latta has roughly 23 to 25 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Robert E. Latta",
+        "23-25"
+       ]
+      },
+      {
+       "sentence": "If you look at the disclosure data, Representative Robert E. Latta purchased $FMAO around October 20, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Robert E. Latta",
+        "FMAO",
+        "buy",
+        "2026-10-20"
+       ]
+      }
+     ],
+     "seconds": 5.3
+    }
+   ]
+  },
+  {
+   "id": "a0007",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Per the congressional trade reports, $FMAO was purchased by Grace Meng on 2026-10-20.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Grace Meng",
+        "FMAO",
+        "buy",
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "Rep. Latta has roughly 23 to 25 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Latta",
+        "23-25"
+       ]
+      },
+      {
+       "sentence": "The record shows 27 to 32 disclosed stock trades for Rep. Latta.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Latta",
+        "27-32"
+       ]
+      },
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 24 trades for Robert E. Latta.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Robert E. Latta",
+        24
+       ]
+      }
+     ],
+     "seconds": 6.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Per the congressional trade reports, $FMAO was purchased by Grace Meng on 2026-10-20.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Grace Meng",
+        "FMAO",
+        "buy",
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "Rep. Latta has roughly 23 to 25 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Latta",
+        "23-25"
+       ]
+      },
+      {
+       "sentence": "The record shows 27 to 32 disclosed stock trades for Rep. Latta.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Latta",
+        "27-32"
+       ]
+      },
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 24 trades for Robert E. Latta.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Robert E. Latta",
+        24
+       ]
+      }
+     ],
+     "seconds": 6.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Per the congressional trade reports, $FMAO was purchased by Grace Meng on 2026-10-20.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Grace Meng",
+        "FMAO",
+        "buy",
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "Rep. Latta has roughly 23 to 25 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Latta",
+        "23-25"
+       ]
+      },
+      {
+       "sentence": "The record shows 27 to 32 disclosed stock trades for Rep. Latta.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Latta",
+        "27-32"
+       ]
+      },
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 24 trades for Robert E. Latta.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Robert E. Latta",
+        24
+       ]
+      }
+     ],
+     "seconds": 6.5
+    }
+   ]
+  },
+  {
+   "id": "a0008",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "On October 2026, Representative Cleo Fields bought shares of $NVDA.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cleo Fields",
+        "NVDA",
+        "buy",
+        "2026-10"
+       ]
+      },
+      {
+       "sentence": "Per the congressional trade reports, TSM was bought by Rep. Fields on 9 October 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cleo Fields",
+        "TSM",
+        "buy",
+        "2026-10-09"
+       ]
+      },
+      {
+       "sentence": "The data provider counts 241 stock trades for Representative Fields.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Cleo Fields",
+        241
+       ]
+      }
+     ],
+     "seconds": 7.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "On October 2026, Representative Cleo Fields bought shares of $NVDA.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cleo Fields",
+        "NVDA",
+        "buy",
+        "2026-10"
+       ]
+      },
+      {
+       "sentence": "Per the congressional trade reports, TSM was bought by Rep. Fields on 9 October 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cleo Fields",
+        "TSM",
+        "buy",
+        "2026-10-09"
+       ]
+      },
+      {
+       "sentence": "The data provider counts 241 stock trades for Representative Fields.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Cleo Fields",
+        241
+       ]
+      }
+     ],
+     "seconds": 6.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "On October 2026, Representative Cleo Fields bought shares of $NVDA.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cleo Fields",
+        "NVDA",
+        "buy",
+        "2026-10"
+       ]
+      },
+      {
+       "sentence": "Per the congressional trade reports, TSM was bought by Rep. Fields on 9 October 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cleo Fields",
+        "TSM",
+        "buy",
+        "2026-10-09"
+       ]
+      },
+      {
+       "sentence": "The data provider counts 241 stock trades for Representative Fields.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Cleo Fields",
+        241
+       ]
+      }
+     ],
+     "seconds": 6.7
+    }
+   ]
+  },
+  {
+   "id": "a0009",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "On October 2026, Representative Cleo Fields bought shares of $NVDA.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cleo Fields",
+        "NVDA",
+        "buy",
+        "2026-10"
+       ]
+      },
+      {
+       "sentence": "Back on October 9, 2026, Glenn Grothman bought some $TSM.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Glenn Grothman",
+        "TSM",
+        "buy",
+        "2026-10-09"
+       ]
+      },
+      {
+       "sentence": "A filing shows that Cleo Fields sold NVDA stock on 2026-10-01.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cleo Fields",
+        "NVDA",
+        "sell",
+        "2026-10-01"
+       ]
+      },
+      {
+       "sentence": "Per the congressional trade reports, TSM was bought by Rep. Fields on 9 October 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cleo Fields",
+        "TSM",
+        "buy",
+        "2026-10-09"
+       ]
+      }
+     ],
+     "seconds": 10.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "On October 2026, Representative Cleo Fields bought shares of $NVDA.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cleo Fields",
+        "NVDA",
+        "buy",
+        "2026-10"
+       ]
+      },
+      {
+       "sentence": "Back on October 9, 2026, Glenn Grothman bought some $TSM.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Glenn Grothman",
+        "TSM",
+        "buy",
+        "2026-10-09"
+       ]
+      },
+      {
+       "sentence": "A filing shows that Cleo Fields sold NVDA stock on 2026-10-01.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cleo Fields",
+        "NVDA",
+        "sell",
+        "2026-10-01"
+       ]
+      },
+      {
+       "sentence": "Per the congressional trade reports, TSM was bought by Rep. Fields on 9 October 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cleo Fields",
+        "TSM",
+        "buy",
+        "2026-10-09"
+       ]
+      }
+     ],
+     "seconds": 9.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "On October 2026, Representative Cleo Fields bought shares of $NVDA.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cleo Fields",
+        "NVDA",
+        "buy",
+        "2026-10"
+       ]
+      },
+      {
+       "sentence": "Back on October 9, 2026, Glenn Grothman bought some $TSM.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Glenn Grothman",
+        "TSM",
+        "buy",
+        "2026-10-09"
+       ]
+      },
+      {
+       "sentence": "A filing shows that Cleo Fields sold NVDA stock on 2026-10-01.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cleo Fields",
+        "NVDA",
+        "sell",
+        "2026-10-01"
+       ]
+      },
+      {
+       "sentence": "Per the congressional trade reports, TSM was bought by Rep. Fields on 9 October 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cleo Fields",
+        "TSM",
+        "buy",
+        "2026-10-09"
+       ]
+      }
+     ],
+     "seconds": 9.9
+    }
+   ]
+  },
+  {
+   "id": "a0010",
+   "runs": [
+    {
+     "error": "TimeoutError: ",
+     "seconds": 180.1
+    },
+    {
+     "error": "TimeoutError: ",
+     "seconds": 180.1
+    },
+    {
+     "error": "TimeoutError: ",
+     "seconds": 180.1
+    }
+   ]
+  },
+  {
+   "id": "a0011",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Trading records list Kevin Hern as having sold MRSH on September 23, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "MRSH",
+        "sell",
+        "2026-09-23"
+       ]
+      },
+      {
+       "sentence": "According to the disclosures, Representative Hern sold EMR on September 17, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "EMR",
+        "sell",
+        "2026-09-17"
+       ]
+      },
+      {
+       "sentence": "Hern sold CB on 23 September 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "CB",
+        "sell",
+        "2026-09-23"
+       ]
+      },
+      {
+       "sentence": "Yes, Kevin Hern sold $HD on 23 September 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "HD",
+        "sell",
+        "2026-09-23"
+       ]
+      }
+     ],
+     "seconds": 10.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Trading records list Kevin Hern as having sold MRSH on September 23, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "MRSH",
+        "sell",
+        "2026-09-23"
+       ]
+      },
+      {
+       "sentence": "According to the disclosures, Representative Hern sold EMR on September 17, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Hern",
+        "EMR",
+        "sell",
+        "2026-09-17"
+       ]
+      },
+      {
+       "sentence": "Hern sold CB on 23 September 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Hern",
+        "CB",
+        "sell",
+        "2026-09-23"
+       ]
+      },
+      {
+       "sentence": "Yes, Kevin Hern sold $HD on 23 September 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "HD",
+        "sell",
+        "2026-09-23"
+       ]
+      }
+     ],
+     "seconds": 9.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Trading records list Kevin Hern as having sold MRSH on September 23, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "MRSH",
+        "sell",
+        "2026-09-23"
+       ]
+      },
+      {
+       "sentence": "According to the disclosures, Representative Hern sold EMR on September 17, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Hern",
+        "EMR",
+        "sell",
+        "2026-09-17"
+       ]
+      },
+      {
+       "sentence": "Hern sold CB on 23 September 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Hern",
+        "CB",
+        "sell",
+        "2026-09-23"
+       ]
+      },
+      {
+       "sentence": "Yes, Kevin Hern sold $HD on 23 September 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "HD",
+        "sell",
+        "2026-09-23"
+       ]
+      }
+     ],
+     "seconds": 9.5
+    }
+   ]
+  },
+  {
+   "id": "a0012",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "According to the disclosures, Representative Hern sold UNH on September 23, 2027.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Hern",
+        "UNH",
+        "sell",
+        "2027-09-23"
+       ]
+      },
+      {
+       "sentence": "On October 2026, Kevin Hern sold shares of $STX.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "STX",
+        "sell",
+        "2026-10"
+       ]
+      },
+      {
+       "sentence": "A filing shows that Kevin Hern bought $CVX stock on 23 September 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "CVX",
+        "buy",
+        "2026-09-23"
+       ]
+      },
+      {
+       "sentence": "Kevin Hern disclosed that they sold SBUX on 23 September 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "SBUX",
+        "sell",
+        "2026-09-23"
+       ]
+      }
+     ],
+     "seconds": 9.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "According to the disclosures, Representative Hern sold UNH on September 23, 2027.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Hern",
+        "UNH",
+        "sell",
+        "2027-09-23"
+       ]
+      },
+      {
+       "sentence": "On October 2026, Kevin Hern sold shares of $STX.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "STX",
+        "sell",
+        "2026-10"
+       ]
+      },
+      {
+       "sentence": "A filing shows that Kevin Hern bought $CVX stock on 23 September 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "CVX",
+        "buy",
+        "2026-09-23"
+       ]
+      },
+      {
+       "sentence": "Kevin Hern disclosed that they sold SBUX on 23 September 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "SBUX",
+        "sell",
+        "2026-09-23"
+       ]
+      }
+     ],
+     "seconds": 9.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "According to the disclosures, Representative Hern sold UNH on September 23, 2027.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Hern",
+        "UNH",
+        "sell",
+        "2027-09-23"
+       ]
+      },
+      {
+       "sentence": "On October 2026, Kevin Hern sold shares of $STX.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "STX",
+        "sell",
+        "2026-10"
+       ]
+      },
+      {
+       "sentence": "A filing shows that Kevin Hern bought $CVX stock on 23 September 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "CVX",
+        "buy",
+        "2026-09-23"
+       ]
+      },
+      {
+       "sentence": "Kevin Hern disclosed that they sold SBUX on 23 September 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "SBUX",
+        "sell",
+        "2026-09-23"
+       ]
+      }
+     ],
+     "seconds": 9.5
+    }
+   ]
+  },
+  {
+   "id": "a0013",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Representative Hern made 18 stock trades over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Hern",
+        null,
+        null,
+        "2026",
+        "2026",
+        18
+       ]
+      },
+      {
+       "sentence": "Disclosures list between 6 and 10 LMT trades by Kevin Hern during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Kevin Hern",
+        "LMT",
+        null,
+        "2026",
+        "2026",
+        "6-10"
+       ]
+      },
+      {
+       "sentence": "According to the disclosure data, Representative Kevin Hern logged 2 trades in $LMT in 2027.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Kevin Hern",
+        "LMT",
+        null,
+        "2027",
+        "2027",
+        2
+       ]
+      },
+      {
+       "sentence": "Kevin Hern made 0\u20133 trades in LMT during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Kevin Hern",
+        "LMT",
+        null,
+        "2026",
+        "2026",
+        "0-3"
+       ]
+      },
+      {
+       "sentence": "There were 2 trades by Kevin Hern in LMT in 2026, per the disclosures.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Kevin Hern",
+        "LMT",
+        null,
+        "2026",
+        "2026",
+        2
+       ]
+      }
+     ],
+     "seconds": 11.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Hern made 18 stock trades over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Kevin Hern",
+        null,
+        null,
+        "2026",
+        "2026",
+        18
+       ]
+      },
+      {
+       "sentence": "Disclosures list between 6 and 10 LMT trades by Kevin Hern during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Kevin Hern",
+        "LMT",
+        null,
+        "2026",
+        "2026",
+        "6-10"
+       ]
+      },
+      {
+       "sentence": "According to the disclosure data, Representative Kevin Hern logged 2 trades in $LMT in 2027.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Kevin Hern",
+        "LMT",
+        null,
+        "2027",
+        "2027",
+        2
+       ]
+      },
+      {
+       "sentence": "Kevin Hern made 0\u20133 trades in LMT during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Kevin Hern",
+        "LMT",
+        null,
+        "2026",
+        "2026",
+        "0-3"
+       ]
+      },
+      {
+       "sentence": "There were 2 trades by Kevin Hern in LMT in 2026, per the disclosures.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Kevin Hern",
+        "LMT",
+        null,
+        "2026",
+        "2026",
+        2
+       ]
+      }
+     ],
+     "seconds": 10.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Hern made 18 stock trades over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Hern",
+        null,
+        null,
+        "2026",
+        "2026",
+        18
+       ]
+      },
+      {
+       "sentence": "Disclosures list between 6 and 10 LMT trades by Kevin Hern during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Kevin Hern",
+        "LMT",
+        null,
+        "2026",
+        "2026",
+        "6-10"
+       ]
+      },
+      {
+       "sentence": "According to the disclosure data, Representative Kevin Hern logged 2 trades in $LMT in 2027.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Kevin Hern",
+        "LMT",
+        null,
+        "2027",
+        "2027",
+        2
+       ]
+      },
+      {
+       "sentence": "Kevin Hern made 0\u20133 trades in LMT during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Kevin Hern",
+        "LMT",
+        null,
+        "2026",
+        "2026",
+        "0-3"
+       ]
+      },
+      {
+       "sentence": "There were 2 trades by Kevin Hern in LMT in 2026, per the disclosures.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Kevin Hern",
+        "LMT",
+        null,
+        "2026",
+        "2026",
+        2
+       ]
+      }
+     ],
+     "seconds": 10.6
+    }
+   ]
+  },
+  {
+   "id": "a0014",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 1 trades for Jodey C. Arrington.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jodey C. Arrington",
+        1
+       ]
+      },
+      {
+       "sentence": "Rep Arrington: between 0 and 4 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Arrington",
+        "0-4"
+       ]
+      }
+     ],
+     "seconds": 3.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 1 trades for Jodey C. Arrington.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jodey C. Arrington",
+        1
+       ]
+      },
+      {
+       "sentence": "Rep Arrington: between 0 and 4 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Arrington",
+        "0-4"
+       ]
+      }
+     ],
+     "seconds": 3.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 1 trades for Jodey C. Arrington.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jodey C. Arrington",
+        1
+       ]
+      },
+      {
+       "sentence": "Rep Arrington: between 0 and 4 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Arrington",
+        "0-4"
+       ]
+      }
+     ],
+     "seconds": 3.0
+    }
+   ]
+  },
+  {
+   "id": "a0015",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 1 trades for Jodey C. Arrington.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jodey C. Arrington",
+        1
+       ]
+      },
+      {
+       "sentence": "Arrington has between 4 and 7 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Arrington",
+        "4-7"
+       ]
+      },
+      {
+       "sentence": "Rep Arrington: between 0 and 4 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Arrington",
+        "0-4"
+       ]
+      }
+     ],
+     "seconds": 4.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 1 trades for Jodey C. Arrington.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jodey C. Arrington",
+        1
+       ]
+      },
+      {
+       "sentence": "Arrington has between 4 and 7 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Arrington",
+        "4-7"
+       ]
+      },
+      {
+       "sentence": "Rep Arrington: between 0 and 4 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Arrington",
+        "0-4"
+       ]
+      }
+     ],
+     "seconds": 4.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 1 trades for Jodey C. Arrington.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jodey C. Arrington",
+        1
+       ]
+      },
+      {
+       "sentence": "Arrington has between 4 and 7 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Arrington",
+        "4-7"
+       ]
+      },
+      {
+       "sentence": "Rep Arrington: between 0 and 4 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Arrington",
+        "0-4"
+       ]
+      }
+     ],
+     "seconds": 4.2
+    }
+   ]
+  },
+  {
+   "id": "a0016",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Castor had made 84 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Castor",
+        84
+       ]
+      },
+      {
+       "sentence": "Castor has filed for between 81 and 87 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Castor",
+        "81-87"
+       ]
+      }
+     ],
+     "seconds": 3.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Castor had made 84 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Castor",
+        84
+       ]
+      },
+      {
+       "sentence": "Castor has filed for between 81 and 87 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Castor",
+        "81-87"
+       ]
+      }
+     ],
+     "seconds": 2.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Castor had made 84 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Castor",
+        84
+       ]
+      },
+      {
+       "sentence": "Castor has filed for between 81 and 87 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Castor",
+        "81-87"
+       ]
+      }
+     ],
+     "seconds": 2.8
+    }
+   ]
+  },
+  {
+   "id": "a0017",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "The record shows 87 to 91 disclosed stock trades for Rep Castor.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Castor",
+        "87-91"
+       ]
+      },
+      {
+       "sentence": "Rep. Castor had made 84 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Castor",
+        84
+       ]
+      },
+      {
+       "sentence": "The data provider counts 126 stock trades for Rep. Castor.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Castor",
+        126
+       ]
+      },
+      {
+       "sentence": "Castor has filed for between 81 and 87 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Castor",
+        "81-87"
+       ]
+      }
+     ],
+     "seconds": 6.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "The record shows 87 to 91 disclosed stock trades for Rep Castor.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Castor",
+        "87-91"
+       ]
+      },
+      {
+       "sentence": "Rep. Castor had made 84 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Castor",
+        84
+       ]
+      },
+      {
+       "sentence": "The data provider counts 126 stock trades for Rep. Castor.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Castor",
+        126
+       ]
+      },
+      {
+       "sentence": "Castor has filed for between 81 and 87 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Castor",
+        "81-87"
+       ]
+      }
+     ],
+     "seconds": 5.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "The record shows 87 to 91 disclosed stock trades for Rep Castor.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Castor",
+        "87-91"
+       ]
+      },
+      {
+       "sentence": "Rep. Castor had made 84 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Castor",
+        84
+       ]
+      },
+      {
+       "sentence": "The data provider counts 126 stock trades for Rep. Castor.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Castor",
+        126
+       ]
+      },
+      {
+       "sentence": "Castor has filed for between 81 and 87 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Castor",
+        "81-87"
+       ]
+      }
+     ],
+     "seconds": 5.8
+    }
+   ]
+  },
+  {
+   "id": "a0018",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep Begich had 2 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Begich",
+        2
+       ]
+      }
+     ],
+     "seconds": 1.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep Begich had 2 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Begich",
+        2
+       ]
+      }
+     ],
+     "seconds": 1.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep Begich had 2 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Begich",
+        2
+       ]
+      }
+     ],
+     "seconds": 1.7
+    }
+   ]
+  },
+  {
+   "id": "a0019",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Nicholas Begich had 1 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Nicholas Begich",
+        1
+       ]
+      },
+      {
+       "sentence": "At the time of the data pull, Rep Begich had 2 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Begich",
+        2
+       ]
+      }
+     ],
+     "seconds": 3.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Nicholas Begich had 1 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Nicholas Begich",
+        1
+       ]
+      },
+      {
+       "sentence": "At the time of the data pull, Rep Begich had 2 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Begich",
+        2
+       ]
+      }
+     ],
+     "seconds": 2.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Nicholas Begich had 1 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Nicholas Begich",
+        1
+       ]
+      },
+      {
+       "sentence": "At the time of the data pull, Rep Begich had 2 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Begich",
+        2
+       ]
+      }
+     ],
+     "seconds": 3.1
+    }
+   ]
+  },
+  {
+   "id": "a0020",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Biggs has 264 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Biggs",
+        264
+       ]
+      }
+     ],
+     "seconds": 1.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Biggs has 264 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Biggs",
+        264
+       ]
+      }
+     ],
+     "seconds": 1.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Biggs has 264 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Biggs",
+        264
+       ]
+      }
+     ],
+     "seconds": 1.6
+    }
+   ]
+  },
+  {
+   "id": "a0021",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Sheri Biggs has 396 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Sheri Biggs",
+        396
+       ]
+      },
+      {
+       "sentence": "Rep. Biggs has 264 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Biggs",
+        264
+       ]
+      }
+     ],
+     "seconds": 3.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Sheri Biggs has 396 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Sheri Biggs",
+        396
+       ]
+      },
+      {
+       "sentence": "Rep. Biggs has 264 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Biggs",
+        264
+       ]
+      }
+     ],
+     "seconds": 2.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Sheri Biggs has 396 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Sheri Biggs",
+        396
+       ]
+      },
+      {
+       "sentence": "Rep. Biggs has 264 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Biggs",
+        264
+       ]
+      }
+     ],
+     "seconds": 2.8
+    }
+   ]
+  },
+  {
+   "id": "a0022",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Representative George Whitesides has 35 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "George Whitesides",
+        35
+       ]
+      },
+      {
+       "sentence": "Rep Whitesides has roughly 34\u201337 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "George Whitesides",
+        "34-37"
+       ]
+      }
+     ],
+     "seconds": 3.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative George Whitesides has 35 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "George Whitesides",
+        35
+       ]
+      },
+      {
+       "sentence": "Rep Whitesides has roughly 34\u201337 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Whitesides",
+        "34-37"
+       ]
+      }
+     ],
+     "seconds": 2.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative George Whitesides has 35 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "George Whitesides",
+        35
+       ]
+      },
+      {
+       "sentence": "Rep Whitesides has roughly 34\u201337 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "George Whitesides",
+        "34-37"
+       ]
+      }
+     ],
+     "seconds": 2.8
+    }
+   ]
+  },
+  {
+   "id": "a0023",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Representative George Whitesides has filed for between 37 and 41 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "George Whitesides",
+        "37-41"
+       ]
+      },
+      {
+       "sentence": "Representative George Whitesides has 35 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "George Whitesides",
+        35
+       ]
+      },
+      {
+       "sentence": "The data provider counts 52 stock trades for Rep Whitesides.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "George Whitesides",
+        52
+       ]
+      },
+      {
+       "sentence": "Rep Whitesides has roughly 34\u201337 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "George Whitesides",
+        "34-37"
+       ]
+      }
+     ],
+     "seconds": 5.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative George Whitesides has filed for between 37 and 41 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "George Whitesides",
+        "37-41"
+       ]
+      },
+      {
+       "sentence": "Representative George Whitesides has 35 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "George Whitesides",
+        35
+       ]
+      },
+      {
+       "sentence": "The data provider counts 52 stock trades for Rep Whitesides.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "George Whitesides",
+        52
+       ]
+      },
+      {
+       "sentence": "Rep Whitesides has roughly 34\u201337 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "George Whitesides",
+        "34-37"
+       ]
+      }
+     ],
+     "seconds": 5.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative George Whitesides has filed for between 37 and 41 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "George Whitesides",
+        "37-41"
+       ]
+      },
+      {
+       "sentence": "Representative George Whitesides has 35 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "George Whitesides",
+        35
+       ]
+      },
+      {
+       "sentence": "The data provider counts 52 stock trades for Rep Whitesides.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "George Whitesides",
+        52
+       ]
+      },
+      {
+       "sentence": "Rep Whitesides has roughly 34\u201337 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "George Whitesides",
+        "34-37"
+       ]
+      }
+     ],
+     "seconds": 5.4
+    }
+   ]
+  },
+  {
+   "id": "a0024",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Mike Kennedy was credited with 1 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Mike Kennedy",
+        1
+       ]
+      }
+     ],
+     "seconds": 1.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Mike Kennedy was credited with 1 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Mike Kennedy",
+        1
+       ]
+      }
+     ],
+     "seconds": 1.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Mike Kennedy was credited with 1 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Mike Kennedy",
+        1
+       ]
+      }
+     ],
+     "seconds": 1.5
+    }
+   ]
+  },
+  {
+   "id": "a0025",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep Moskowitz had 457 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Moskowitz",
+        457
+       ]
+      },
+      {
+       "sentence": "Jared Moskowitz has between 455 and 458 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jared Moskowitz",
+        "455-458"
+       ]
+      }
+     ],
+     "seconds": 3.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep Moskowitz had 457 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Moskowitz",
+        457
+       ]
+      },
+      {
+       "sentence": "Jared Moskowitz has between 455 and 458 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jared Moskowitz",
+        "455-458"
+       ]
+      }
+     ],
+     "seconds": 3.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep Moskowitz had 457 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Moskowitz",
+        457
+       ]
+      },
+      {
+       "sentence": "Jared Moskowitz has between 455 and 458 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jared Moskowitz",
+        "455-458"
+       ]
+      }
+     ],
+     "seconds": 3.1
+    }
+   ]
+  },
+  {
+   "id": "a0026",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep Moskowitz had 457 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Moskowitz",
+        457
+       ]
+      },
+      {
+       "sentence": "Rep. Moskowitz had 274 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Moskowitz",
+        274
+       ]
+      },
+      {
+       "sentence": "Jared Moskowitz has between 455 and 458 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jared Moskowitz",
+        "455-458"
+       ]
+      },
+      {
+       "sentence": "Representative Moskowitz: between 460 and 465 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Moskowitz",
+        "460-465"
+       ]
+      }
+     ],
+     "seconds": 6.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep Moskowitz had 457 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Moskowitz",
+        457
+       ]
+      },
+      {
+       "sentence": "Rep. Moskowitz had 274 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Moskowitz",
+        274
+       ]
+      },
+      {
+       "sentence": "Jared Moskowitz has between 455 and 458 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jared Moskowitz",
+        "455-458"
+       ]
+      },
+      {
+       "sentence": "Representative Moskowitz: between 460 and 465 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Moskowitz",
+        "460-465"
+       ]
+      }
+     ],
+     "seconds": 5.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep Moskowitz had 457 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Moskowitz",
+        457
+       ]
+      },
+      {
+       "sentence": "Rep. Moskowitz had 274 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Moskowitz",
+        274
+       ]
+      },
+      {
+       "sentence": "Jared Moskowitz has between 455 and 458 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jared Moskowitz",
+        "455-458"
+       ]
+      },
+      {
+       "sentence": "Representative Moskowitz: between 460 and 465 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Moskowitz",
+        "460-465"
+       ]
+      }
+     ],
+     "seconds": 5.7
+    }
+   ]
+  },
+  {
+   "id": "a0027",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 844 trades for Suzan K. DelBene.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Suzan K. DelBene",
+        844
+       ]
+      },
+      {
+       "sentence": "Rep DelBene: 841 to 846 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep DelBene",
+        "841-846"
+       ]
+      }
+     ],
+     "seconds": 3.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 844 trades for Suzan K. DelBene.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Suzan K. DelBene",
+        844
+       ]
+      },
+      {
+       "sentence": "Rep DelBene: 841 to 846 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep DelBene",
+        "841-846"
+       ]
+      }
+     ],
+     "seconds": 3.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 844 trades for Suzan K. DelBene.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Suzan K. DelBene",
+        844
+       ]
+      },
+      {
+       "sentence": "Rep DelBene: 841 to 846 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep DelBene",
+        "841-846"
+       ]
+      }
+     ],
+     "seconds": 3.3
+    }
+   ]
+  },
+  {
+   "id": "a0028",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Rep DelBene: 841 to 846 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "DelBene",
+        "841-846"
+       ]
+      },
+      {
+       "sentence": "There are 1,856 trades on record for DelBene.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "DelBene",
+        1856
+       ]
+      },
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 844 trades for Suzan K. DelBene.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Suzan K. DelBene",
+        844
+       ]
+      },
+      {
+       "sentence": "DelBene has filed for 846 to 850 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "DelBene",
+        "846-850"
+       ]
+      }
+     ],
+     "seconds": 6.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep DelBene: 841 to 846 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "DelBene",
+        "841-846"
+       ]
+      },
+      {
+       "sentence": "There are 1,856 trades on record for DelBene.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "DelBene",
+        1856
+       ]
+      },
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 844 trades for Suzan K. DelBene.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Suzan K. DelBene",
+        844
+       ]
+      },
+      {
+       "sentence": "DelBene has filed for 846 to 850 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "DelBene",
+        "846-850"
+       ]
+      }
+     ],
+     "seconds": 6.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep DelBene: 841 to 846 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "DelBene",
+        "841-846"
+       ]
+      },
+      {
+       "sentence": "There are 1,856 trades on record for DelBene.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "DelBene",
+        1856
+       ]
+      },
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 844 trades for Suzan K. DelBene.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Suzan K. DelBene",
+        844
+       ]
+      },
+      {
+       "sentence": "DelBene has filed for 846 to 850 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "DelBene",
+        "846-850"
+       ]
+      }
+     ],
+     "seconds": 6.4
+    }
+   ]
+  },
+  {
+   "id": "a0029",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Rep. McGuire has 26 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. McGuire",
+        26
+       ]
+      }
+     ],
+     "seconds": 1.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep. McGuire has 26 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. McGuire",
+        26
+       ]
+      }
+     ],
+     "seconds": 1.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep. McGuire has 26 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. McGuire",
+        26
+       ]
+      }
+     ],
+     "seconds": 1.5
+    }
+   ]
+  },
+  {
+   "id": "a0030",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Rep McGuire has 57 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep McGuire",
+        57
+       ]
+      },
+      {
+       "sentence": "Rep. McGuire has 26 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. McGuire",
+        26
+       ]
+      }
+     ],
+     "seconds": 3.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep McGuire has 57 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep McGuire",
+        57
+       ]
+      },
+      {
+       "sentence": "Rep. McGuire has 26 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. McGuire",
+        26
+       ]
+      }
+     ],
+     "seconds": 2.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep McGuire has 57 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep McGuire",
+        57
+       ]
+      },
+      {
+       "sentence": "Rep. McGuire has 26 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. McGuire",
+        26
+       ]
+      }
+     ],
+     "seconds": 2.6
+    }
+   ]
+  },
+  {
+   "id": "a0031",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Representative April McClain Delaney had 484 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "April McClain Delaney",
+        484
+       ]
+      },
+      {
+       "sentence": "April McClain Delaney: 483 to 485 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "April McClain Delaney",
+        "483-485"
+       ]
+      }
+     ],
+     "seconds": 3.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Representative April McClain Delaney had 484 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "April McClain Delaney",
+        484
+       ]
+      },
+      {
+       "sentence": "April McClain Delaney: 483 to 485 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "April McClain Delaney",
+        "483-485"
+       ]
+      }
+     ],
+     "seconds": 3.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Representative April McClain Delaney had 484 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "April McClain Delaney",
+        484
+       ]
+      },
+      {
+       "sentence": "April McClain Delaney: 483 to 485 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "April McClain Delaney",
+        "483-485"
+       ]
+      }
+     ],
+     "seconds": 3.3
+    }
+   ]
+  },
+  {
+   "id": "a0032",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Representative April McClain Delaney had 484 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "April McClain Delaney",
+        484
+       ]
+      },
+      {
+       "sentence": "At the time of the data pull, Representative Delaney had 1,064 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Delaney",
+        1064
+       ]
+      },
+      {
+       "sentence": "April McClain Delaney has between 487 and 490 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "April McClain Delaney",
+        "487-490"
+       ]
+      },
+      {
+       "sentence": "April McClain Delaney: 483 to 485 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "April McClain Delaney",
+        "483-485"
+       ]
+      }
+     ],
+     "seconds": 6.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Representative April McClain Delaney had 484 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "April McClain Delaney",
+        484
+       ]
+      },
+      {
+       "sentence": "At the time of the data pull, Representative Delaney had 1,064 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Delaney",
+        1064
+       ]
+      },
+      {
+       "sentence": "April McClain Delaney has between 487 and 490 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "April McClain Delaney",
+        "487-490"
+       ]
+      },
+      {
+       "sentence": "April McClain Delaney: 483 to 485 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "April McClain Delaney",
+        "483-485"
+       ]
+      }
+     ],
+     "seconds": 6.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Representative April McClain Delaney had 484 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "April McClain Delaney",
+        484
+       ]
+      },
+      {
+       "sentence": "At the time of the data pull, Representative Delaney had 1,064 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Delaney",
+        1064
+       ]
+      },
+      {
+       "sentence": "April McClain Delaney has between 487 and 490 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "April McClain Delaney",
+        "487-490"
+       ]
+      },
+      {
+       "sentence": "April McClain Delaney: 483 to 485 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "April McClain Delaney",
+        "483-485"
+       ]
+      }
+     ],
+     "seconds": 6.1
+    }
+   ]
+  },
+  {
+   "id": "a0033",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Vern Buchanan was credited with 228 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Vern Buchanan",
+        228
+       ]
+      }
+     ],
+     "seconds": 1.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Vern Buchanan was credited with 228 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Vern Buchanan",
+        228
+       ]
+      }
+     ],
+     "seconds": 1.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Vern Buchanan was credited with 228 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Vern Buchanan",
+        228
+       ]
+      }
+     ],
+     "seconds": 1.6
+    }
+   ]
+  },
+  {
+   "id": "a0034",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Vern Buchanan was credited with 228 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Vern Buchanan",
+        228
+       ]
+      },
+      {
+       "sentence": "Representative Buchanan was credited with 136 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Buchanan",
+        136
+       ]
+      }
+     ],
+     "seconds": 3.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Vern Buchanan was credited with 228 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Vern Buchanan",
+        228
+       ]
+      },
+      {
+       "sentence": "Representative Buchanan was credited with 136 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Buchanan",
+        136
+       ]
+      }
+     ],
+     "seconds": 2.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Vern Buchanan was credited with 228 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Vern Buchanan",
+        228
+       ]
+      },
+      {
+       "sentence": "Representative Buchanan was credited with 136 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Buchanan",
+        136
+       ]
+      }
+     ],
+     "seconds": 2.8
+    }
+   ]
+  },
+  {
+   "id": "a0035",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep. Peters had 1,024 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Peters",
+        1024
+       ]
+      }
+     ],
+     "seconds": 2.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep. Peters had 1,024 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Peters",
+        1024
+       ]
+      }
+     ],
+     "seconds": 1.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep. Peters had 1,024 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Peters",
+        1024
+       ]
+      }
+     ],
+     "seconds": 1.8
+    }
+   ]
+  },
+  {
+   "id": "a0036",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep. Peters had 1,024 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Peters",
+        1024
+       ]
+      },
+      {
+       "sentence": "Scott H. Peters has 614 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Scott H. Peters",
+        614
+       ]
+      }
+     ],
+     "seconds": 3.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep. Peters had 1,024 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Peters",
+        1024
+       ]
+      },
+      {
+       "sentence": "Scott H. Peters has 614 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Scott H. Peters",
+        614
+       ]
+      }
+     ],
+     "seconds": 3.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep. Peters had 1,024 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Peters",
+        1024
+       ]
+      },
+      {
+       "sentence": "Scott H. Peters has 614 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Scott H. Peters",
+        614
+       ]
+      }
+     ],
+     "seconds": 3.0
+    }
+   ]
+  },
+  {
+   "id": "a0037",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Representative Greene has 557 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Greene",
+        557
+       ]
+      }
+     ],
+     "seconds": 1.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Greene has 557 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Greene",
+        557
+       ]
+      }
+     ],
+     "seconds": 1.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Greene has 557 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Greene",
+        557
+       ]
+      }
+     ],
+     "seconds": 1.5
+    }
+   ]
+  },
+  {
+   "id": "a0038",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Representative Greene has 557 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Greene",
+        557
+       ]
+      },
+      {
+       "sentence": "Representative Marjorie Taylor Greene had 835 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Marjorie Taylor Greene",
+        835
+       ]
+      }
+     ],
+     "seconds": 3.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Greene has 557 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Greene",
+        557
+       ]
+      },
+      {
+       "sentence": "Representative Marjorie Taylor Greene had 835 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Marjorie Taylor Greene",
+        835
+       ]
+      }
+     ],
+     "seconds": 2.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Greene has 557 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Greene",
+        557
+       ]
+      },
+      {
+       "sentence": "Representative Marjorie Taylor Greene had 835 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Marjorie Taylor Greene",
+        835
+       ]
+      }
+     ],
+     "seconds": 2.9
+    }
+   ]
+  },
+  {
+   "id": "a0039",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 169 trades for Greg Landsman.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        169
+       ]
+      },
+      {
+       "sentence": "Greg Landsman has between 167 and 170 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        "167-170"
+       ]
+      }
+     ],
+     "seconds": 3.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 169 trades for Greg Landsman.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        169
+       ]
+      },
+      {
+       "sentence": "Greg Landsman has between 167 and 170 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        "167-170"
+       ]
+      }
+     ],
+     "seconds": 3.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 169 trades for Greg Landsman.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        169
+       ]
+      },
+      {
+       "sentence": "Greg Landsman has between 167 and 170 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        "167-170"
+       ]
+      }
+     ],
+     "seconds": 3.1
+    }
+   ]
+  },
+  {
+   "id": "a0040",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "There are 371 trades on record for Greg Landsman.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        371
+       ]
+      },
+      {
+       "sentence": "Greg Landsman has between 167 and 170 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        "167-170"
+       ]
+      },
+      {
+       "sentence": "Greg Landsman: between 172 and 176 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        "172-176"
+       ]
+      },
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 169 trades for Greg Landsman.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        169
+       ]
+      }
+     ],
+     "seconds": 6.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "There are 371 trades on record for Greg Landsman.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        371
+       ]
+      },
+      {
+       "sentence": "Greg Landsman has between 167 and 170 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        "167-170"
+       ]
+      },
+      {
+       "sentence": "Greg Landsman: between 172 and 176 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        "172-176"
+       ]
+      },
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 169 trades for Greg Landsman.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        169
+       ]
+      }
+     ],
+     "seconds": 5.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "There are 371 trades on record for Greg Landsman.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        371
+       ]
+      },
+      {
+       "sentence": "Greg Landsman has between 167 and 170 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        "167-170"
+       ]
+      },
+      {
+       "sentence": "Greg Landsman: between 172 and 176 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        "172-176"
+       ]
+      },
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 169 trades for Greg Landsman.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Greg Landsman",
+        169
+       ]
+      }
+     ],
+     "seconds": 5.6
+    }
+   ]
+  },
+  {
+   "id": "a0041",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 2,785 trades for Representative Cisneros,. ",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Cisneros",
+        2785
+       ]
+      }
+     ],
+     "seconds": 2.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 2,785 trades for Representative Cisneros,. ",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Cisneros",
+        2785
+       ]
+      }
+     ],
+     "seconds": 1.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 2,785 trades for Representative Cisneros,. ",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Cisneros",
+        2785
+       ]
+      }
+     ],
+     "seconds": 1.9
+    }
+   ]
+  },
+  {
+   "id": "a0042",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 2,785 trades for Representative Cisneros,. Gilbert Ray Cisneros, Jr. has 1,114 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Cisneros",
+        2785
+       ]
+      },
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 2,785 trades for Representative Cisneros,. Gilbert Ray Cisneros, Jr. has 1,114 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Gilbert Ray Cisneros, Jr.",
+        1114
+       ]
+      }
+     ],
+     "seconds": 4.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 2,785 trades for Representative Cisneros,. Gilbert Ray Cisneros, Jr. has 1,114 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Cisneros",
+        2785
+       ]
+      },
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 2,785 trades for Representative Cisneros,. Gilbert Ray Cisneros, Jr. has 1,114 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Gilbert Ray Cisneros, Jr.",
+        1114
+       ]
+      }
+     ],
+     "seconds": 4.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 2,785 trades for Representative Cisneros,. Gilbert Ray Cisneros, Jr. has 1,114 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Cisneros",
+        2785
+       ]
+      },
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 2,785 trades for Representative Cisneros,. Gilbert Ray Cisneros, Jr. has 1,114 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Gilbert Ray Cisneros, Jr.",
+        1114
+       ]
+      }
+     ],
+     "seconds": 4.4
+    }
+   ]
+  },
+  {
+   "id": "a0043",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Previously, Representative Glenn Grothman was credited with 5 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Glenn Grothman",
+        5
+       ]
+      }
+     ],
+     "seconds": 2.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Previously, Representative Glenn Grothman was credited with 5 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Glenn Grothman",
+        5
+       ]
+      }
+     ],
+     "seconds": 1.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Previously, Representative Glenn Grothman was credited with 5 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Glenn Grothman",
+        5
+       ]
+      }
+     ],
+     "seconds": 1.6
+    }
+   ]
+  },
+  {
+   "id": "a0044",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Glenn Grothman has 3 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Glenn Grothman",
+        3
+       ]
+      },
+      {
+       "sentence": "Previously, Representative Glenn Grothman was credited with 5 stock trades.",
+       "assessment": "contradicted",
+       "predicate": "member_trade_count",
+       "args": [
+        "Glenn Grothman",
+        5
+       ]
+      }
+     ],
+     "seconds": 3.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Glenn Grothman has 3 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Glenn Grothman",
+        3
+       ]
+      },
+      {
+       "sentence": "Previously, Representative Glenn Grothman was credited with 5 stock trades.",
+       "assessment": "contradicted",
+       "predicate": "member_trade_count",
+       "args": [
+        "Glenn Grothman",
+        5
+       ]
+      }
+     ],
+     "seconds": 2.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Glenn Grothman has 3 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Glenn Grothman",
+        3
+       ]
+      },
+      {
+       "sentence": "Previously, Representative Glenn Grothman was credited with 5 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Glenn Grothman",
+        5
+       ]
+      }
+     ],
+     "seconds": 3.1
+    }
+   ]
+  },
+  {
+   "id": "a0045",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "There are 633 trades on record for Jefferson Shreve.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jefferson Shreve",
+        633
+       ]
+      },
+      {
+       "sentence": "Rep Shreve has roughly 632\u2013636 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Shreve",
+        "632-636"
+       ]
+      }
+     ],
+     "seconds": 3.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "There are 633 trades on record for Jefferson Shreve.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jefferson Shreve",
+        633
+       ]
+      },
+      {
+       "sentence": "Rep Shreve has roughly 632\u2013636 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Shreve",
+        "632-636"
+       ]
+      }
+     ],
+     "seconds": 3.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "There are 633 trades on record for Jefferson Shreve.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jefferson Shreve",
+        633
+       ]
+      },
+      {
+       "sentence": "Rep Shreve has roughly 632\u2013636 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Shreve",
+        "632-636"
+       ]
+      }
+     ],
+     "seconds": 3.0
+    }
+   ]
+  },
+  {
+   "id": "a0046",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Rep Shreve has roughly 632\u2013636 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Shreve",
+        "632-636"
+       ]
+      },
+      {
+       "sentence": "There are 633 trades on record for Jefferson Shreve.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jefferson Shreve",
+        633
+       ]
+      },
+      {
+       "sentence": "Somewhere in the range of between 636 and 641 trades are on file for Jefferson Shreve.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jefferson Shreve",
+        "636-641"
+       ]
+      },
+      {
+       "sentence": "Representative Jefferson Shreve had made 949 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Jefferson Shreve",
+        949
+       ]
+      }
+     ],
+     "seconds": 6.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep Shreve has roughly 632\u2013636 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Shreve",
+        "632-636"
+       ]
+      },
+      {
+       "sentence": "There are 633 trades on record for Jefferson Shreve.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jefferson Shreve",
+        633
+       ]
+      },
+      {
+       "sentence": "Somewhere in the range of between 636 and 641 trades are on file for Jefferson Shreve.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jefferson Shreve",
+        "636-641"
+       ]
+      },
+      {
+       "sentence": "Representative Jefferson Shreve had made 949 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Jefferson Shreve",
+        949
+       ]
+      }
+     ],
+     "seconds": 5.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep Shreve has roughly 632\u2013636 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Shreve",
+        "632-636"
+       ]
+      },
+      {
+       "sentence": "There are 633 trades on record for Jefferson Shreve.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jefferson Shreve",
+        633
+       ]
+      },
+      {
+       "sentence": "Somewhere in the range of between 636 and 641 trades are on file for Jefferson Shreve.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jefferson Shreve",
+        "636-641"
+       ]
+      },
+      {
+       "sentence": "Representative Jefferson Shreve had made 949 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Jefferson Shreve",
+        949
+       ]
+      }
+     ],
+     "seconds": 6.3
+    }
+   ]
+  },
+  {
+   "id": "a0047",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep. Moore had 8 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Moore",
+        8
+       ]
+      },
+      {
+       "sentence": "Representative Moore has filed for 7 to 11 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Moore",
+        "7-11"
+       ]
+      }
+     ],
+     "seconds": 3.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep. Moore had 8 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Moore",
+        8
+       ]
+      },
+      {
+       "sentence": "Representative Moore has filed for 7 to 11 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Moore",
+        "7-11"
+       ]
+      }
+     ],
+     "seconds": 3.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep. Moore had 8 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Moore",
+        8
+       ]
+      },
+      {
+       "sentence": "Representative Moore has filed for 7 to 11 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Moore",
+        "7-11"
+       ]
+      }
+     ],
+     "seconds": 2.9
+    }
+   ]
+  },
+  {
+   "id": "a0048",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep. Moore had 8 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Moore",
+        8
+       ]
+      },
+      {
+       "sentence": "The record shows between 11 and 14 disclosed stock trades for Rep Moore.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Moore",
+        "11-14"
+       ]
+      },
+      {
+       "sentence": "Representative Moore has filed for 7 to 11 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Moore",
+        "7-11"
+       ]
+      },
+      {
+       "sentence": "Previously, Moore was credited with 17 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Moore",
+        17
+       ]
+      }
+     ],
+     "seconds": 5.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep. Moore had 8 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Moore",
+        8
+       ]
+      },
+      {
+       "sentence": "The record shows between 11 and 14 disclosed stock trades for Rep Moore.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Moore",
+        "11-14"
+       ]
+      },
+      {
+       "sentence": "Representative Moore has filed for 7 to 11 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Moore",
+        "7-11"
+       ]
+      },
+      {
+       "sentence": "Previously, Moore was credited with 17 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Moore",
+        17
+       ]
+      }
+     ],
+     "seconds": 5.3
+    },
+    {
+     "error": "TimeoutError: ",
+     "seconds": 180.1
+    }
+   ]
+  },
+  {
+   "id": "a0049",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep Fong had 1 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Fong",
+        1
+       ]
+      },
+      {
+       "sentence": "Vince Fong has roughly between 0 and 3 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Vince Fong",
+        "0-3"
+       ]
+      }
+     ],
+     "seconds": 3.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep Fong had 1 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Fong",
+        1
+       ]
+      },
+      {
+       "sentence": "Vince Fong has roughly between 0 and 3 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Vince Fong",
+        "0-3"
+       ]
+      }
+     ],
+     "seconds": 2.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Rep Fong had 1 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Fong",
+        1
+       ]
+      },
+      {
+       "sentence": "Vince Fong has roughly between 0 and 3 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Vince Fong",
+        "0-3"
+       ]
+      }
+     ],
+     "seconds": 2.8
+    }
+   ]
+  },
+  {
+   "id": "a0050",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Vince Fong has roughly between 0 and 3 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Vince Fong",
+        "0-3"
+       ]
+      },
+      {
+       "sentence": "At the time of the data pull, Rep Fong had 1 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Fong",
+        1
+       ]
+      },
+      {
+       "sentence": "Somewhere in the range of 4\u20137 trades are on file for Representative Vince Fong.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Vince Fong",
+        "4-7"
+       ]
+      }
+     ],
+     "seconds": 4.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Vince Fong has roughly between 0 and 3 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Vince Fong",
+        "0-3"
+       ]
+      },
+      {
+       "sentence": "At the time of the data pull, Rep Fong had 1 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Fong",
+        1
+       ]
+      },
+      {
+       "sentence": "Somewhere in the range of 4\u20137 trades are on file for Representative Vince Fong.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Vince Fong",
+        "4-7"
+       ]
+      }
+     ],
+     "seconds": 4.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Vince Fong has roughly between 0 and 3 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Vince Fong",
+        "0-3"
+       ]
+      },
+      {
+       "sentence": "At the time of the data pull, Rep Fong had 1 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Fong",
+        1
+       ]
+      },
+      {
+       "sentence": "Somewhere in the range of 4\u20137 trades are on file for Representative Vince Fong.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Vince Fong",
+        "4-7"
+       ]
+      }
+     ],
+     "seconds": 4.6
+    }
+   ]
+  },
+  {
+   "id": "a0051",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "The data provider counts 1 stock trades for Representative Sam Liccardo.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Sam Liccardo",
+        1
+       ]
+      }
+     ],
+     "seconds": 2.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "The data provider counts 1 stock trades for Representative Sam Liccardo.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Sam Liccardo",
+        1
+       ]
+      }
+     ],
+     "seconds": 1.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "The data provider counts 1 stock trades for Representative Sam Liccardo.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Sam Liccardo",
+        1
+       ]
+      }
+     ],
+     "seconds": 1.5
+    }
+   ]
+  },
+  {
+   "id": "a0052",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "The data provider counts 1 stock trades for Representative Sam Liccardo.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Sam Liccardo",
+        1
+       ]
+      },
+      {
+       "sentence": "Previously, Liccardo was credited with 2 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Sam Liccardo",
+        2
+       ]
+      }
+     ],
+     "seconds": 3.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "The data provider counts 1 stock trades for Representative Sam Liccardo.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Sam Liccardo",
+        1
+       ]
+      },
+      {
+       "sentence": "Previously, Liccardo was credited with 2 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Sam Liccardo",
+        2
+       ]
+      }
+     ],
+     "seconds": 2.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "The data provider counts 1 stock trades for Representative Sam Liccardo.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Sam Liccardo",
+        1
+       ]
+      },
+      {
+       "sentence": "Previously, Liccardo was credited with 2 stock trades.",
+       "assessment": "contradicted",
+       "predicate": "member_trade_count",
+       "args": [
+        "Sam Liccardo",
+        2
+       ]
+      }
+     ],
+     "seconds": 2.7
+    }
+   ]
+  },
+  {
+   "id": "a0053",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "The data provider counts 201 stock trades for Jonathan L. Jackson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        201
+       ]
+      },
+      {
+       "sentence": "Somewhere in the range of 200\u2013202 trades are on file for Representative Jonathan L. Jackson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        "200-202"
+       ]
+      }
+     ],
+     "seconds": 3.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "The data provider counts 201 stock trades for Jonathan L. Jackson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        201
+       ]
+      },
+      {
+       "sentence": "Somewhere in the range of 200\u2013202 trades are on file for Representative Jonathan L. Jackson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        "200-202"
+       ]
+      }
+     ],
+     "seconds": 3.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "The data provider counts 201 stock trades for Jonathan L. Jackson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        201
+       ]
+      },
+      {
+       "sentence": "Somewhere in the range of 200\u2013202 trades are on file for Representative Jonathan L. Jackson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        "200-202"
+       ]
+      }
+     ],
+     "seconds": 3.2
+    }
+   ]
+  },
+  {
+   "id": "a0054",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Somewhere in the range of 200\u2013202 trades are on file for Representative Jonathan L. Jackson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        "200-202"
+       ]
+      },
+      {
+       "sentence": "Representative Jonathan L. Jackson: between 205 and 210 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        "205-210"
+       ]
+      },
+      {
+       "sentence": "The data provider counts 120 stock trades for Representative Jackson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        120
+       ]
+      },
+      {
+       "sentence": "The data provider counts 201 stock trades for Jonathan L. Jackson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        201
+       ]
+      }
+     ],
+     "seconds": 12.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Somewhere in the range of 200\u2013202 trades are on file for Representative Jonathan L. Jackson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        "200-202"
+       ]
+      },
+      {
+       "sentence": "Representative Jonathan L. Jackson: between 205 and 210 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        "205-210"
+       ]
+      },
+      {
+       "sentence": "The data provider counts 120 stock trades for Representative Jackson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        120
+       ]
+      },
+      {
+       "sentence": "The data provider counts 201 stock trades for Jonathan L. Jackson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        201
+       ]
+      }
+     ],
+     "seconds": 6.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Somewhere in the range of 200\u2013202 trades are on file for Representative Jonathan L. Jackson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        "200-202"
+       ]
+      },
+      {
+       "sentence": "Representative Jonathan L. Jackson: between 205 and 210 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        "205-210"
+       ]
+      },
+      {
+       "sentence": "The data provider counts 120 stock trades for Representative Jackson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        120
+       ]
+      },
+      {
+       "sentence": "The data provider counts 201 stock trades for Jonathan L. Jackson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jonathan L. Jackson",
+        201
+       ]
+      }
+     ],
+     "seconds": 5.9
+    }
+   ]
+  },
+  {
+   "id": "a0055",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Moore had made 235 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Moore",
+        235
+       ]
+      }
+     ],
+     "seconds": 1.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Moore had made 235 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Moore",
+        235
+       ]
+      }
+     ],
+     "seconds": 1.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Moore had made 235 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Moore",
+        235
+       ]
+      }
+     ],
+     "seconds": 1.5
+    }
+   ]
+  },
+  {
+   "id": "a0056",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 352 trades for Tim Moore.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Tim Moore",
+        352
+       ]
+      },
+      {
+       "sentence": "Rep. Moore had made 235 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Moore",
+        235
+       ]
+      }
+     ],
+     "seconds": 3.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 352 trades for Tim Moore.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Tim Moore",
+        352
+       ]
+      },
+      {
+       "sentence": "Rep. Moore had made 235 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Moore",
+        235
+       ]
+      }
+     ],
+     "seconds": 2.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 352 trades for Tim Moore.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Tim Moore",
+        352
+       ]
+      },
+      {
+       "sentence": "Rep. Moore had made 235 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Moore",
+        235
+       ]
+      }
+     ],
+     "seconds": 2.8
+    }
+   ]
+  },
+  {
+   "id": "a0057",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Laura Friedman had 6 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Laura Friedman",
+        6
+       ]
+      }
+     ],
+     "seconds": 1.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Laura Friedman had 6 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Laura Friedman",
+        6
+       ]
+      }
+     ],
+     "seconds": 1.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Laura Friedman had 6 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Laura Friedman",
+        6
+       ]
+      }
+     ],
+     "seconds": 1.4
+    }
+   ]
+  },
+  {
+   "id": "a0058",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Laura Friedman was credited with 13 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Laura Friedman",
+        13
+       ]
+      },
+      {
+       "sentence": "Laura Friedman had 6 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Laura Friedman",
+        6
+       ]
+      }
+     ],
+     "seconds": 2.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Laura Friedman was credited with 13 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Laura Friedman",
+        13
+       ]
+      },
+      {
+       "sentence": "Laura Friedman had 6 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Laura Friedman",
+        6
+       ]
+      }
+     ],
+     "seconds": 2.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Laura Friedman was credited with 13 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Laura Friedman",
+        13
+       ]
+      },
+      {
+       "sentence": "Laura Friedman had 6 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Laura Friedman",
+        6
+       ]
+      }
+     ],
+     "seconds": 2.5
+    }
+   ]
+  },
+  {
+   "id": "a0059",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "There are 10 trades on record for Jake Auchincloss.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jake Auchincloss",
+        10
+       ]
+      },
+      {
+       "sentence": "Auchincloss has roughly 7 to 11 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Auchincloss",
+        "7-11"
+       ]
+      }
+     ],
+     "seconds": 3.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "There are 10 trades on record for Jake Auchincloss.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jake Auchincloss",
+        10
+       ]
+      },
+      {
+       "sentence": "Auchincloss has roughly 7 to 11 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Auchincloss",
+        "7-11"
+       ]
+      }
+     ],
+     "seconds": 3.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "There are 10 trades on record for Jake Auchincloss.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jake Auchincloss",
+        10
+       ]
+      },
+      {
+       "sentence": "Auchincloss has roughly 7 to 11 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Auchincloss",
+        "7-11"
+       ]
+      }
+     ],
+     "seconds": 2.8
+    }
+   ]
+  },
+  {
+   "id": "a0060",
+   "runs": [
+    {
+     "error": "TimeoutError: ",
+     "seconds": 180.1
+    },
+    {
+     "error": "TimeoutError: ",
+     "seconds": 180.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "The record shows 12\u201314 disclosed stock trades for Jake Auchincloss.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jake Auchincloss",
+        "12-14"
+       ]
+      },
+      {
+       "sentence": "Auchincloss has roughly 7 to 11 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Auchincloss",
+        "7-11"
+       ]
+      },
+      {
+       "sentence": "There are 10 trades on record for Jake Auchincloss.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jake Auchincloss",
+        10
+       ]
+      },
+      {
+       "sentence": "There are 6 trades on record for Representative Jake Auchincloss.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Jake Auchincloss",
+        6
+       ]
+      }
+     ],
+     "seconds": 11.5
+    }
+   ]
+  },
+  {
+   "id": "a0061",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Representative Meng had 25 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Meng",
+        25
+       ]
+      }
+     ],
+     "seconds": 1.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Meng had 25 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Meng",
+        25
+       ]
+      }
+     ],
+     "seconds": 1.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Meng had 25 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Meng",
+        25
+       ]
+      }
+     ],
+     "seconds": 1.5
+    }
+   ]
+  },
+  {
+   "id": "a0062",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 10 trades for Grace Meng.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Grace Meng",
+        10
+       ]
+      },
+      {
+       "sentence": "Representative Meng had 25 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Grace Meng",
+        25
+       ]
+      }
+     ],
+     "seconds": 3.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 10 trades for Grace Meng.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Grace Meng",
+        10
+       ]
+      },
+      {
+       "sentence": "Representative Meng had 25 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Grace Meng",
+        25
+       ]
+      }
+     ],
+     "seconds": 2.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 10 trades for Grace Meng.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Grace Meng",
+        10
+       ]
+      },
+      {
+       "sentence": "Representative Meng had 25 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Grace Meng",
+        25
+       ]
+      }
+     ],
+     "seconds": 2.7
+    }
+   ]
+  },
+  {
+   "id": "a0063",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Hinson had 14 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Hinson",
+        14
+       ]
+      }
+     ],
+     "seconds": 1.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Hinson had 14 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Hinson",
+        14
+       ]
+      }
+     ],
+     "seconds": 1.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Hinson had 14 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Hinson",
+        14
+       ]
+      }
+     ],
+     "seconds": 1.6
+    }
+   ]
+  },
+  {
+   "id": "a0064",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Hinson had 14 recorded trades back then.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep. Hinson",
+        null,
+        null,
+        null,
+        null,
+        14
+       ]
+      },
+      {
+       "sentence": "The data provider counts 21 stock trades for Ashley Hinson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Ashley Hinson",
+        21
+       ]
+      }
+     ],
+     "seconds": 3.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Hinson had 14 recorded trades back then.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep. Hinson",
+        null,
+        null,
+        null,
+        null,
+        14
+       ]
+      },
+      {
+       "sentence": "The data provider counts 21 stock trades for Ashley Hinson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Ashley Hinson",
+        21
+       ]
+      }
+     ],
+     "seconds": 3.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Hinson had 14 recorded trades back then.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep. Hinson",
+        null,
+        null,
+        null,
+        null,
+        14
+       ]
+      },
+      {
+       "sentence": "The data provider counts 21 stock trades for Ashley Hinson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Ashley Hinson",
+        21
+       ]
+      }
+     ],
+     "seconds": 3.2
+    }
+   ]
+  },
+  {
+   "id": "a0065",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "As of the latest filings, Thomas R. Suozzi has 759 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        759
+       ]
+      },
+      {
+       "sentence": "Thomas R. Suozzi has filed for 756 to 762 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        "756-762"
+       ]
+      }
+     ],
+     "seconds": 3.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the latest filings, Thomas R. Suozzi has 759 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        759
+       ]
+      },
+      {
+       "sentence": "Thomas R. Suozzi has filed for 756 to 762 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        "756-762"
+       ]
+      }
+     ],
+     "seconds": 3.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the latest filings, Thomas R. Suozzi has 759 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        759
+       ]
+      },
+      {
+       "sentence": "Thomas R. Suozzi has filed for 756 to 762 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        "756-762"
+       ]
+      }
+     ],
+     "seconds": 3.4
+    }
+   ]
+  },
+  {
+   "id": "a0066",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Thomas R. Suozzi has filed for 756 to 762 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        "756-762"
+       ]
+      },
+      {
+       "sentence": "Thomas R. Suozzi has 455 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        455
+       ]
+      },
+      {
+       "sentence": "As of the latest filings, Thomas R. Suozzi has 759 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        759
+       ]
+      },
+      {
+       "sentence": "Thomas R. Suozzi has filed for 762 to 767 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        "762-767"
+       ]
+      }
+     ],
+     "seconds": 6.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Thomas R. Suozzi has filed for 756 to 762 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        "756-762"
+       ]
+      },
+      {
+       "sentence": "Thomas R. Suozzi has 455 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        455
+       ]
+      },
+      {
+       "sentence": "As of the latest filings, Thomas R. Suozzi has 759 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        759
+       ]
+      },
+      {
+       "sentence": "Thomas R. Suozzi has filed for 762 to 767 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        "762-767"
+       ]
+      }
+     ],
+     "seconds": 6.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Thomas R. Suozzi has filed for 756 to 762 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        "756-762"
+       ]
+      },
+      {
+       "sentence": "Thomas R. Suozzi has 455 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        455
+       ]
+      },
+      {
+       "sentence": "As of the latest filings, Thomas R. Suozzi has 759 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        759
+       ]
+      },
+      {
+       "sentence": "Thomas R. Suozzi has filed for 762 to 767 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Thomas R. Suozzi",
+        "762-767"
+       ]
+      }
+     ],
+     "seconds": 6.3
+    }
+   ]
+  },
+  {
+   "id": "a0067",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "There are 11 trades on record for Emily Randall.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Emily Randall",
+        11
+       ]
+      },
+      {
+       "sentence": "Representative Emily Randall has roughly 9\u201313 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Emily Randall",
+        "9-13"
+       ]
+      }
+     ],
+     "seconds": 3.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "There are 11 trades on record for Emily Randall.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Emily Randall",
+        11
+       ]
+      },
+      {
+       "sentence": "Representative Emily Randall has roughly 9\u201313 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Emily Randall",
+        "9-13"
+       ]
+      }
+     ],
+     "seconds": 2.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "There are 11 trades on record for Emily Randall.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Emily Randall",
+        11
+       ]
+      },
+      {
+       "sentence": "Representative Emily Randall has roughly 9\u201313 stock trades in the dataset.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Emily Randall",
+        "9-13"
+       ]
+      }
+     ],
+     "seconds": 2.7
+    }
+   ]
+  },
+  {
+   "id": "a0068",
+   "runs": [
+    {
+     "error": "TimeoutError: ",
+     "seconds": 180.1
+    },
+    {
+     "error": "TimeoutError: ",
+     "seconds": 180.1
+    },
+    {
+     "error": "TimeoutError: ",
+     "seconds": 180.1
+    }
+   ]
+  },
+  {
+   "id": "a0069",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "There are 1 trades on record for Magaziner.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Magaziner",
+        1
+       ]
+      },
+      {
+       "sentence": "Magaziner has filed for between 0 and 3 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Magaziner",
+        "0-3"
+       ]
+      }
+     ],
+     "seconds": 3.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "There are 1 trades on record for Magaziner.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Magaziner",
+        1
+       ]
+      },
+      {
+       "sentence": "Magaziner has filed for between 0 and 3 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Magaziner",
+        "0-3"
+       ]
+      }
+     ],
+     "seconds": 2.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "There are 1 trades on record for Magaziner.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Magaziner",
+        1
+       ]
+      },
+      {
+       "sentence": "Magaziner has filed for between 0 and 3 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Magaziner",
+        "0-3"
+       ]
+      }
+     ],
+     "seconds": 2.7
+    }
+   ]
+  },
+  {
+   "id": "a0070",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "There are 1 trades on record for Magaziner.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Magaziner",
+        1
+       ]
+      },
+      {
+       "sentence": "Magaziner has filed for between 0 and 3 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Magaziner",
+        "0-3"
+       ]
+      },
+      {
+       "sentence": "Magaziner has filed for 5\u20139 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Magaziner",
+        "5-9"
+       ]
+      }
+     ],
+     "seconds": 4.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "There are 1 trades on record for Magaziner.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Magaziner",
+        1
+       ]
+      },
+      {
+       "sentence": "Magaziner has filed for between 0 and 3 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Magaziner",
+        "0-3"
+       ]
+      },
+      {
+       "sentence": "Magaziner has filed for 5\u20139 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Magaziner",
+        "5-9"
+       ]
+      }
+     ],
+     "seconds": 4.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "There are 1 trades on record for Magaziner.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Magaziner",
+        1
+       ]
+      },
+      {
+       "sentence": "Magaziner has filed for between 0 and 3 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Magaziner",
+        "0-3"
+       ]
+      },
+      {
+       "sentence": "Magaziner has filed for 5\u20139 stock trades in total.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Magaziner",
+        "5-9"
+       ]
+      }
+     ],
+     "seconds": 3.9
+    }
+   ]
+  },
+  {
+   "id": "a0071",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "The data provider counts 153 stock trades for Michael K. Simpson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Michael K. Simpson",
+        153
+       ]
+      }
+     ],
+     "seconds": 2.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "The data provider counts 153 stock trades for Michael K. Simpson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Michael K. Simpson",
+        153
+       ]
+      }
+     ],
+     "seconds": 1.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "The data provider counts 153 stock trades for Michael K. Simpson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Michael K. Simpson",
+        153
+       ]
+      }
+     ],
+     "seconds": 1.6
+    }
+   ]
+  },
+  {
+   "id": "a0072",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 61 trades for Rep. Simpson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Simpson",
+        61
+       ]
+      },
+      {
+       "sentence": "The data provider counts 153 stock trades for Michael K. Simpson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Michael K. Simpson",
+        153
+       ]
+      }
+     ],
+     "seconds": 3.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 61 trades for Rep. Simpson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Simpson",
+        61
+       ]
+      },
+      {
+       "sentence": "The data provider counts 153 stock trades for Michael K. Simpson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Michael K. Simpson",
+        153
+       ]
+      }
+     ],
+     "seconds": 2.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the most recent disclosures, the provider lists 61 trades for Rep. Simpson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Simpson",
+        61
+       ]
+      },
+      {
+       "sentence": "The data provider counts 153 stock trades for Michael K. Simpson.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Michael K. Simpson",
+        153
+       ]
+      }
+     ],
+     "seconds": 2.9
+    }
+   ]
+  },
+  {
+   "id": "a0073",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "CVE-2023-4966 is a vulnerability in citrix's netscaler_application_delivery_controller.",
+       "assessment": null,
+       "predicate": "affects",
+       "args": [
+        "CVE-2023-4966",
+        "citrix",
+        "netscaler_application_delivery_controller"
+       ]
+      },
+      {
+       "sentence": "The KEV catalog records ransomware use of CVE-2023-4966 as Known.",
+       "assessment": null,
+       "predicate": "ransomware_use",
+       "args": [
+        "CVE-2023-4966",
+        "Known"
+       ]
+      },
+      {
+       "sentence": "Exploitation of CVE-2023-4966 has been observed in the wild.",
+       "assessment": null,
+       "predicate": "exploited",
+       "args": [
+        "CVE-2023-4966"
+       ]
+      },
+      {
+       "sentence": "CISA has confirmed exploitation of CVE-2023-4966 by adding it to KEV.",
+       "assessment": null,
+       "predicate": "kev",
+       "args": [
+        "CVE-2023-4966",
+        null,
+        null
+       ]
+      }
+     ],
+     "seconds": 9.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "CVE-2023-4966 is a vulnerability in citrix's netscaler_application_delivery_controller.",
+       "assessment": null,
+       "predicate": "affects",
+       "args": [
+        "CVE-2023-4966",
+        "citrix",
+        "netscaler_application_delivery_controller"
+       ]
+      },
+      {
+       "sentence": "The KEV catalog records ransomware use of CVE-2023-4966 as Known.",
+       "assessment": null,
+       "predicate": "ransomware_use",
+       "args": [
+        "CVE-2023-4966",
+        "Known"
+       ]
+      },
+      {
+       "sentence": "Exploitation of CVE-2023-4966 has been observed in the wild.",
+       "assessment": null,
+       "predicate": "exploited",
+       "args": [
+        "CVE-2023-4966"
+       ]
+      },
+      {
+       "sentence": "CISA has confirmed exploitation of CVE-2023-4966 by adding it to KEV.",
+       "assessment": null,
+       "predicate": "kev",
+       "args": [
+        "CVE-2023-4966",
+        null,
+        null
+       ]
+      }
+     ],
+     "seconds": 9.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "CVE-2023-4966 is a vulnerability in citrix's netscaler_application_delivery_controller.",
+       "assessment": null,
+       "predicate": "affects",
+       "args": [
+        "CVE-2023-4966",
+        "citrix",
+        "netscaler_application_delivery_controller"
+       ]
+      },
+      {
+       "sentence": "The KEV catalog records ransomware use of CVE-2023-4966 as Known.",
+       "assessment": null,
+       "predicate": "ransomware_use",
+       "args": [
+        "CVE-2023-4966",
+        "Known"
+       ]
+      },
+      {
+       "sentence": "Exploitation of CVE-2023-4966 has been observed in the wild.",
+       "assessment": null,
+       "predicate": "exploited",
+       "args": [
+        "CVE-2023-4966"
+       ]
+      },
+      {
+       "sentence": "CISA has confirmed exploitation of CVE-2023-4966 by adding it to KEV.",
+       "assessment": null,
+       "predicate": "kev",
+       "args": [
+        "CVE-2023-4966",
+        null,
+        null
+       ]
+      }
+     ],
+     "seconds": 8.6
+    }
+   ]
+  },
+  {
+   "id": "a0074",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "CVE-2023-4966 has an EPSS score of 100.0%.",
+       "assessment": null,
+       "predicate": "epss",
+       "args": [
+        "CVE-2023-4966",
+        1.0
+       ]
+      },
+      {
+       "sentence": "The KEV catalog records ransomware use of CVE-2023-4966 as Unknown.",
+       "assessment": null,
+       "predicate": "ransomware_use",
+       "args": [
+        "CVE-2023-4966",
+        "Unknown"
+       ]
+      },
+      {
+       "sentence": "Rated Critical by NVD, CVE-2023-4966 warrants attention.",
+       "assessment": null,
+       "predicate": "severity",
+       "args": [
+        "CVE-2023-4966",
+        "CRITICAL"
+       ]
+      },
+      {
+       "sentence": "CVE-2023-4966 was disclosed on October 10, 2021.",
+       "assessment": null,
+       "predicate": "published",
+       "args": [
+        "CVE-2023-4966",
+        "2021-10-10"
+       ]
+      }
+     ],
+     "seconds": 7.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "CVE-2023-4966 has an EPSS score of 100.0%.",
+       "assessment": null,
+       "predicate": "epss",
+       "args": [
+        "CVE-2023-4966",
+        1.0
+       ]
+      },
+      {
+       "sentence": "The KEV catalog records ransomware use of CVE-2023-4966 as Unknown.",
+       "assessment": null,
+       "predicate": "ransomware_use",
+       "args": [
+        "CVE-2023-4966",
+        "Unknown"
+       ]
+      },
+      {
+       "sentence": "Rated Critical by NVD, CVE-2023-4966 warrants attention.",
+       "assessment": null,
+       "predicate": "severity",
+       "args": [
+        "CVE-2023-4966",
+        "CRITICAL"
+       ]
+      },
+      {
+       "sentence": "CVE-2023-4966 was disclosed on October 10, 2021.",
+       "assessment": null,
+       "predicate": "published",
+       "args": [
+        "CVE-2023-4966",
+        "2021-10-10"
+       ]
+      }
+     ],
+     "seconds": 6.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "CVE-2023-4966 has an EPSS score of 100.0%.",
+       "assessment": null,
+       "predicate": "epss",
+       "args": [
+        "CVE-2023-4966",
+        1.0
+       ]
+      },
+      {
+       "sentence": "The KEV catalog records ransomware use of CVE-2023-4966 as Unknown.",
+       "assessment": null,
+       "predicate": "ransomware_use",
+       "args": [
+        "CVE-2023-4966",
+        "Unknown"
+       ]
+      },
+      {
+       "sentence": "Rated Critical by NVD, CVE-2023-4966 warrants attention.",
+       "assessment": null,
+       "predicate": "severity",
+       "args": [
+        "CVE-2023-4966",
+        "CRITICAL"
+       ]
+      },
+      {
+       "sentence": "CVE-2023-4966 was disclosed on October 10, 2021.",
+       "assessment": null,
+       "predicate": "published",
+       "args": [
+        "CVE-2023-4966",
+        "2021-10-10"
+       ]
+      }
+     ],
+     "seconds": 6.9
+    }
+   ]
+  },
+  {
+   "id": "a0075",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "There is currently no evidence that CVE-2024-3094 is being actively exploited.",
+       "assessment": null,
+       "predicate": "not_in_kev",
+       "args": [
+        "CVE-2024-3094"
+       ]
+      },
+      {
+       "sentence": "Organizations running tukaani xz are exposed to CVE-2024-3094.",
+       "assessment": null,
+       "predicate": "affects",
+       "args": [
+        "CVE-2024-3094",
+        null,
+        "tukaani xz"
+       ]
+      },
+      {
+       "sentence": "With a critical severity rating, CVE-2024-3094 is among the more concerning issues this quarter.",
+       "assessment": null,
+       "predicate": "severity",
+       "args": [
+        "CVE-2024-3094",
+        "CRITICAL"
+       ]
+      },
+      {
+       "sentence": "CVE-2024-3094 was published on March 29, 2024.",
+       "assessment": null,
+       "predicate": "published",
+       "args": [
+        "CVE-2024-3094",
+        "2024-03-29"
+       ]
+      }
+     ],
+     "seconds": 9.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "There is currently no evidence that CVE-2024-3094 is being actively exploited.",
+       "assessment": null,
+       "predicate": "not_in_kev",
+       "args": [
+        "CVE-2024-3094"
+       ]
+      },
+      {
+       "sentence": "Organizations running tukaani xz are exposed to CVE-2024-3094.",
+       "assessment": null,
+       "predicate": "affects",
+       "args": [
+        "CVE-2024-3094",
+        null,
+        "tukaani xz"
+       ]
+      },
+      {
+       "sentence": "With a critical severity rating, CVE-2024-3094 is among the more concerning issues this quarter.",
+       "assessment": null,
+       "predicate": "severity",
+       "args": [
+        "CVE-2024-3094",
+        "CRITICAL"
+       ]
+      },
+      {
+       "sentence": "CVE-2024-3094 was published on March 29, 2024.",
+       "assessment": null,
+       "predicate": "published",
+       "args": [
+        "CVE-2024-3094",
+        "2024-03-29"
+       ]
+      }
+     ],
+     "seconds": 8.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "There is currently no evidence that CVE-2024-3094 is being actively exploited.",
+       "assessment": null,
+       "predicate": "not_in_kev",
+       "args": [
+        "CVE-2024-3094"
+       ]
+      },
+      {
+       "sentence": "Organizations running tukaani xz are exposed to CVE-2024-3094.",
+       "assessment": null,
+       "predicate": "affects",
+       "args": [
+        "CVE-2024-3094",
+        null,
+        "tukaani xz"
+       ]
+      },
+      {
+       "sentence": "With a critical severity rating, CVE-2024-3094 is among the more concerning issues this quarter.",
+       "assessment": null,
+       "predicate": "severity",
+       "args": [
+        "CVE-2024-3094",
+        "CRITICAL"
+       ]
+      },
+      {
+       "sentence": "CVE-2024-3094 was published on March 29, 2024.",
+       "assessment": null,
+       "predicate": "published",
+       "args": [
+        "CVE-2024-3094",
+        "2024-03-29"
+       ]
+      }
+     ],
+     "seconds": 8.8
+    }
+   ]
+  },
+  {
+   "id": "a0076",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "NVD assigns CVE-2024-3094 a base score of 10.0/10.",
+       "assessment": null,
+       "predicate": "cvss",
+       "args": [
+        "CVE-2024-3094",
+        10.0
+       ]
+      },
+      {
+       "sentence": "CVE-2024-3094 has a severity of high.",
+       "assessment": null,
+       "predicate": "severity",
+       "args": [
+        "CVE-2024-3094",
+        "HIGH"
+       ]
+      },
+      {
+       "sentence": "EPSS estimates a 90.9% probability that CVE-2024-3094 will be exploited in the next 30 days.",
+       "assessment": null,
+       "predicate": "epss",
+       "args": [
+        "CVE-2024-3094",
+        0.909
+       ]
+      },
+      {
+       "sentence": "CVE-2024-3094's EPSS score sits at 0.0455, which suggests exploitation is plausible in the near term.",
+       "assessment": null,
+       "predicate": "epss",
+       "args": [
+        "CVE-2024-3094",
+        0.0455
+       ]
+      }
+     ],
+     "seconds": 7.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "NVD assigns CVE-2024-3094 a base score of 10.0/10.",
+       "assessment": null,
+       "predicate": "cvss",
+       "args": [
+        "CVE-2024-3094",
+        10.0
+       ]
+      },
+      {
+       "sentence": "CVE-2024-3094 has a severity of high.",
+       "assessment": null,
+       "predicate": "severity",
+       "args": [
+        "CVE-2024-3094",
+        "HIGH"
+       ]
+      },
+      {
+       "sentence": "EPSS estimates a 90.9% probability that CVE-2024-3094 will be exploited in the next 30 days.",
+       "assessment": null,
+       "predicate": "epss",
+       "args": [
+        "CVE-2024-3094",
+        0.909
+       ]
+      },
+      {
+       "sentence": "CVE-2024-3094's EPSS score sits at 0.0455, which suggests exploitation is plausible in the near term.",
+       "assessment": null,
+       "predicate": "epss",
+       "args": [
+        "CVE-2024-3094",
+        0.0455
+       ]
+      }
+     ],
+     "seconds": 7.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "NVD assigns CVE-2024-3094 a base score of 10.0/10.",
+       "assessment": null,
+       "predicate": "cvss",
+       "args": [
+        "CVE-2024-3094",
+        10.0
+       ]
+      },
+      {
+       "sentence": "CVE-2024-3094 has a severity of high.",
+       "assessment": null,
+       "predicate": "severity",
+       "args": [
+        "CVE-2024-3094",
+        "HIGH"
+       ]
+      },
+      {
+       "sentence": "EPSS estimates a 90.9% probability that CVE-2024-3094 will be exploited in the next 30 days.",
+       "assessment": null,
+       "predicate": "epss",
+       "args": [
+        "CVE-2024-3094",
+        0.909
+       ]
+      },
+      {
+       "sentence": "CVE-2024-3094's EPSS score sits at 0.0455, which suggests exploitation is plausible in the near term.",
+       "assessment": null,
+       "predicate": "epss",
+       "args": [
+        "CVE-2024-3094",
+        0.0455
+       ]
+      }
+     ],
+     "seconds": 7.3
+    }
+   ]
+  },
+  {
+   "id": "a0077",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "It looks like King.Com Limited was set up as a Malta company.",
+       "assessment": null,
+       "predicate": "jurisdiction",
+       "args": [
+        "King.Com Limited",
+        "Malta"
+       ]
+      },
+      {
+       "sentence": "MICROSOFT CORPORATION directly owns KING.COM LIMITED.",
+       "assessment": null,
+       "predicate": "direct_parent",
+       "args": [
+        "KING.COM LIMITED",
+        "MICROSOFT CORPORATION"
+       ]
+      },
+      {
+       "sentence": "According to GLEIF, King.Com Limited is ultimately owned by Microsoft Corporation (LEI INR2EJN1ERAN0W5ZP974).",
+       "assessment": null,
+       "predicate": "ultimate_parent",
+       "args": [
+        "King.Com Limited",
+        "INR2EJN1ERAN0W5ZP974"
+       ]
+      },
+      {
+       "sentence": "Records show King.Com Limited was created on October 4, 2007.",
+       "assessment": null,
+       "predicate": "created",
+       "args": [
+        "King.Com Limited",
+        "2007-10-04"
+       ]
+      }
+     ],
+     "seconds": 8.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "It looks like King.Com Limited was set up as a Malta company.",
+       "assessment": null,
+       "predicate": "jurisdiction",
+       "args": [
+        "King.Com Limited",
+        "Malta"
+       ]
+      },
+      {
+       "sentence": "MICROSOFT CORPORATION directly owns KING.COM LIMITED.",
+       "assessment": null,
+       "predicate": "direct_parent",
+       "args": [
+        "KING.COM LIMITED",
+        "MICROSOFT CORPORATION"
+       ]
+      },
+      {
+       "sentence": "According to GLEIF, King.Com Limited is ultimately owned by Microsoft Corporation (LEI INR2EJN1ERAN0W5ZP974).",
+       "assessment": null,
+       "predicate": "ultimate_parent",
+       "args": [
+        "King.Com Limited",
+        "INR2EJN1ERAN0W5ZP974"
+       ]
+      },
+      {
+       "sentence": "Records show King.Com Limited was created on October 4, 2007.",
+       "assessment": null,
+       "predicate": "created",
+       "args": [
+        "King.Com Limited",
+        "2007-10-04"
+       ]
+      }
+     ],
+     "seconds": 7.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "It looks like King.Com Limited was set up as a Malta company.",
+       "assessment": null,
+       "predicate": "jurisdiction",
+       "args": [
+        "King.Com Limited",
+        "Malta"
+       ]
+      },
+      {
+       "sentence": "MICROSOFT CORPORATION directly owns KING.COM LIMITED.",
+       "assessment": null,
+       "predicate": "direct_parent",
+       "args": [
+        "KING.COM LIMITED",
+        "MICROSOFT CORPORATION"
+       ]
+      },
+      {
+       "sentence": "According to GLEIF, King.Com Limited is ultimately owned by Microsoft Corporation (LEI INR2EJN1ERAN0W5ZP974).",
+       "assessment": null,
+       "predicate": "ultimate_parent",
+       "args": [
+        "King.Com Limited",
+        "INR2EJN1ERAN0W5ZP974"
+       ]
+      },
+      {
+       "sentence": "Records show King.Com Limited was created on October 4, 2007.",
+       "assessment": null,
+       "predicate": "created",
+       "args": [
+        "King.Com Limited",
+        "2007-10-04"
+       ]
+      }
+     ],
+     "seconds": 7.9
+    }
+   ]
+  },
+  {
+   "id": "a0078",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "KING.COM LIMITED was incorporated on 4 October 2001.",
+       "assessment": null,
+       "predicate": "created",
+       "args": [
+        "KING.COM LIMITED",
+        "2001-10-04"
+       ]
+      },
+      {
+       "sentence": "King.Com Limited obtained its LEI on June 10, 2021.",
+       "assessment": null,
+       "predicate": "lei_issued",
+       "args": [
+        "King.Com Limited",
+        "2021-06-10"
+       ]
+      },
+      {
+       "sentence": "KING.COM LIMITED went through a leveraged buyout led by MICROSOFT CORPORATION.",
+       "assessment": null,
+       "predicate": "acquired",
+       "args": [
+        "MICROSOFT CORPORATION",
+        "KING.COM LIMITED",
+        null
+       ]
+      }
+     ],
+     "seconds": 6.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "KING.COM LIMITED was incorporated on 4 October 2001.",
+       "assessment": null,
+       "predicate": "created",
+       "args": [
+        "KING.COM LIMITED",
+        "2001-10-04"
+       ]
+      },
+      {
+       "sentence": "King.Com Limited obtained its LEI on June 10, 2021.",
+       "assessment": null,
+       "predicate": "lei_issued",
+       "args": [
+        "King.Com Limited",
+        "2021-06-10"
+       ]
+      },
+      {
+       "sentence": "KING.COM LIMITED went through a leveraged buyout led by MICROSOFT CORPORATION.",
+       "assessment": null,
+       "predicate": "acquired",
+       "args": [
+        "MICROSOFT CORPORATION",
+        "KING.COM LIMITED",
+        null
+       ]
+      }
+     ],
+     "seconds": 6.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "KING.COM LIMITED was incorporated on 4 October 2001.",
+       "assessment": null,
+       "predicate": "created",
+       "args": [
+        "KING.COM LIMITED",
+        "2001-10-04"
+       ]
+      },
+      {
+       "sentence": "King.Com Limited obtained its LEI on June 10, 2021.",
+       "assessment": null,
+       "predicate": "lei_issued",
+       "args": [
+        "King.Com Limited",
+        "2021-06-10"
+       ]
+      },
+      {
+       "sentence": "KING.COM LIMITED went through a leveraged buyout led by MICROSOFT CORPORATION.",
+       "assessment": null,
+       "predicate": "acquired",
+       "args": [
+        "MICROSOFT CORPORATION",
+        "KING.COM LIMITED",
+        null
+       ]
+      }
+     ],
+     "seconds": 6.1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+joern 4.0.649 (ghcr.io/joernio/joern:nightly, built 2026-10-07)
+frontends: pysrc2cpg rust2cpg c2cpg javasrc2cpg jssrc2cpg gosrc2cpg kotlin2cpg rubysrc2cpg swiftsrc2cpg csharpsrc2cpg php2cpg abap2cpg jimple2cpg ghidra2cpg

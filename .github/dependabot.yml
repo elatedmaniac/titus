@@ -1,0 +1,134 @@
+# Dependabot for this repository.
+#
+# Application dependencies (pip, cargo, npm, gomod) get SECURITY updates only:
+# `open-pull-requests-limit: 0` turns off routine version bumps and leaves security updates
+# on. Nothing in CI builds or boots the images, so every bump has to be rebuilt and
+# boot-tested by hand (scripts/test.sh); a weekly stream of version PRs would not get that.
+# Semgrep Supply Chain reports the same advisories with reachability (docs/linting.md).
+#
+# Base images and the CI action do get version updates: they are pinned by digest or
+# commit, so without this they never move, and nothing else here scans what is inside them.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directories:
+      - /congress/sync
+      - /discord-bot
+      - /docling
+      - /ds-kernel
+      - /guardrails
+      - /monitoring/docker-exporter
+      - /rag-mcp
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: deps
+    groups:
+      python-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: cargo
+    directories:
+      - /control-plane
+      - /llama-cpp/launch
+      - /nginx/runtime
+      - /nginx/ws-guard
+      - /sandbox-broker
+      - /security/browser-egress
+      - /security/capability-broker-poc/authn-rust
+      - /security/docker-read-api
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: deps
+    groups:
+      rust-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directories:
+      - /settings-ui
+      - /vscode-extension
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: deps
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: gomod
+    directory: /discord-bot/reasoner
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: deps
+    groups:
+      go-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+
+  # Base images in Dockerfiles. One grouped PR a month; each image it touches must be
+  # rebuilt and boot-tested before merging.
+  - package-ecosystem: docker
+    directories:
+      - /binary-analysis
+      - /congress/sync
+      - /control-plane
+      - /discord-bot
+      - /docling
+      - /ds-kernel
+      - /file-vault
+      - /guardrails
+      - /llama-cpp
+      - /monitoring/alloy
+      - /monitoring/docker-exporter
+      - /monitoring/loki
+      - /nginx
+      - /qdrant
+      - /rag-mcp
+      - /sandbox-broker
+      - /security/browser-egress
+      - /security/docker-read-api
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: deps
+    groups:
+      base-images:
+        patterns: ["*"]
+    ignore:
+      # onnxruntime-gpu and PyYAML publish no Python 3.15 wheels, so docling, guardrails and
+      # congress-sync cannot build on it. Remove this when `uv pip compile --python-version
+      # 3.15 --only-binary :all:` resolves every service's requirements.txt.
+      - dependency-name: python
+        versions: [">=3.15"]
+
+  # Images named in the compose file. The pinned postgres and neo4j images are also launched
+  # on demand by the control plane: never merge a bump of those without pulling the new
+  # image first.
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: deps
+    groups:
+      compose-images:
+        patterns: ["*"]

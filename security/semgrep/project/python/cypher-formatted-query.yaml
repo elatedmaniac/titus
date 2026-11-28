@@ -1,0 +1,25 @@
+rules:
+- id: cypher-formatted-query
+  message: >-
+    A Cypher or DuckDB query built by formatting a string. Pass values as parameters
+    (`session.run(query, name=value)`); a label or property name that must be interpolated
+    comes from a fixed list, said on the line above. The community rule and ruff's S608
+    look for SQL passed to `.execute`; this covers `.run`, `.execute_query` and `.sql`.
+  severity: WARNING
+  languages: [python]
+  metadata:
+    category: security
+    cwe: "CWE-943: Improper Neutralization of Special Elements in Data Query Logic"
+    confidence: LOW
+  patterns:
+  - pattern-either:
+    - pattern: $S.$RUN(f"...{$X}...", ...)
+    - pattern: $S.$RUN("..." % ..., ...)
+    - pattern: $S.$RUN("...".format(...), ...)
+    - pattern: $S.$RUN($A + $B, ...)
+  - metavariable-regex:
+      metavariable: $RUN
+      regex: ^(run|execute_query|execute_read|execute_write|sql)$
+  - metavariable-regex:
+      metavariable: $S
+      regex: (?i)^(s|session|sess|tx|driver|graph|neo|neo4j|db|con|conn|duck|duckdb|self\.\w+)$

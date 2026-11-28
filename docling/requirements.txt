@@ -1,0 +1,28 @@
+# ── Docling: document parsing ──────────────────────────────────────────────── The `docling`
+# meta-package is a thin shim over `docling-slim[standard]` plus `docling-slim[format-audio]`.
+docling-slim[convert-core,format-pdf,format-docx,format-html,format-markdown,format-xml-jats,format-latex,feat-chunking,models-local,feat-ocr-rapidocr-onnx,cli]==2.132.0
+# rapidocr 3.10.0 (2026-10-08) removed COMMON_LANG_ALIASES that docling-slim 2.120.3 imports; pin the last working release.
+rapidocr==3.9.2
+
+# ── Embeddings ─────────────────────────────────────────────────────────────── FastEmbed runs
+# ONNX Runtime on CPU.
+fastembed==0.8.0
+
+# ── Vector store ─────────────────────────────────────────────────────────────
+qdrant-client==1.19.0
+
+# ── Service ──────────────────────────────────────────────────────────────────
+fastapi==0.141.1
+uvicorn[standard]==0.52.3
+python-multipart==0.0.32     # multipart/form-data uploads
+pydantic-settings==2.15.0
+httpx==0.28.1                # URL ingestion (SSRF-guarded, see app/fetch.py)
+
+# ── Authorization ────────────────────────────────────────────────────────────
+# Cedar policy engine; policies in policies/rag.cedar, evaluated by app/authz.py.
+cedarpy==4.8.7
+# Cloudflare Access JWT verification -- app/cf_access.py.
+PyJWT[crypto]==2.15.1
+
+# Web article extraction -- app/extract.py.
+trafilatura==2.0.0

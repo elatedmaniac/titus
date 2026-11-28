@@ -1,0 +1,72 @@
+// Ship container logs to Loki.
+
+logging {
+	// Limit the collector's own log verbosity.
+	level  = "warn"
+	format = "logfmt"
+}
+
+discovery.docker "containers" {
+	host = "http://docker-read-api:2375"
+
+	// Discover short-lived containers every five seconds.
+	refresh_interval = "5s"
+}
+
+discovery.relabel "containers" {
+	// Export per-stream relabeling rules.
+	targets = []
+
+	// /docling-ingest -> docling-ingest
+	rule {
+		source_labels = ["__meta_docker_container_name"]
+		regex         = "/(.*)"
+		target_label  = "container"
+	}
+
+	rule {
+		source_labels = ["__meta_docker_container_log_stream"]
+		target_label  = "stream"
+	}
+
+	rule {
+		source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+		target_label  = "service"
+	}
+
+	// Label evaluation traffic separately.
+	rule {
+		source_labels = ["__meta_docker_container_label_strands_role"]
+		target_label  = "role"
+	}
+}
+
+loki.source.docker "containers" {
+	host             = "http://docker-read-api:2375"
+	targets          = discovery.docker.containers.targets
+	relabel_rules    = discovery.relabel.containers.rules
+	forward_to       = [loki.process.rid.receiver]
+	refresh_interval = "5s"
+}
+
+loki.process "rid" {
+	forward_to = [loki.write.loki.receiver]
+
+	// Extract request IDs as structured metadata.
+	stage.regex {
+		expression = "rid=(?P<rid>[0-9a-f]{6,32})"
+	}
+
+	// Use extracted values under their existing keys.
+	stage.structured_metadata {
+		values = {
+			rid = null,
+		}
+	}
+}
+
+loki.write "loki" {
+	endpoint {
+		url = "http://loki:3100/loki/api/v1/push"
+	}
+}

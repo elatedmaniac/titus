@@ -1,0 +1,630 @@
+{
+ "labeller": "independent agent, blind to checker verdicts",
+ "date": "2026-10-17",
+ "labels": {
+  "0": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "NetNTLMv2/UNC detail and 'no ITW exploitation' not in tool_facts; matches NVD"
+   },
+   "2": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "1": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "platforms not in tool_facts; ATT&CK lists Linux, Windows, macOS"
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "parent not in tool_facts"
+   },
+   "4": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "description not in tool_facts; matches ATT&CK"
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "description not in tool_facts; matches ATT&CK"
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; ATT&CK gives signature/AV as its example"
+   },
+   "7": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; matches ATT&CK"
+   },
+   "8": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "9": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "10": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "11": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "12": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "ID/name in tool_facts, URL not"
+   }
+  },
+  "2": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "products in tool_facts; WebKit/memory corruption and version bounds not; matches NVD"
+   },
+   "3": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "3": {
+   "0": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "name in tool_facts; parent T1218 not"
+   },
+   "1": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; matches ATT&CK"
+   },
+   "2": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "platform not in tool_facts"
+   },
+   "4": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; ATT&CK gives 'verclsid.exe /S /C {CLSID}'"
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; ATT&CK: payload referenced by CLSID"
+   },
+   "7": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; matches ATT&CK"
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; matches ATT&CK"
+   },
+   "9": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "4": {
+   "0": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "name 'Device Registration' in tool_facts; parent T1098 not"
+   },
+   "1": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; ATT&CK names Duo/Okta and Entra ID/Intune"
+   },
+   "2": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "platforms not in tool_facts; ATT&CK: Identity Provider, Windows"
+   },
+   "6": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; matches ATT&CK"
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; matches ATT&CK"
+   },
+   "9": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; matches ATT&CK"
+   },
+   "10": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; matches ATT&CK"
+   },
+   "11": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "12": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "procedure example not in tool_facts; matches ATT&CK"
+   },
+   "13": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; ATT&CK lists it under campaign C0027 (performed by Scattered Spider); pairing group name with campaign ID is loose"
+   },
+   "14": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; matches ATT&CK"
+   },
+   "15": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; matches ATT&CK"
+   },
+   "16": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; matches ATT&CK M1032"
+   },
+   "17": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; matches ATT&CK DET0036 AN0103/AN0104"
+   },
+   "18": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "ID/name in tool_facts, URL not"
+   }
+  },
+  "5": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "description not in tool_facts; matches NVD/KEV"
+   },
+   "3": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": "listed products are correct but list omits Windows Server 2022 23H2 and Server 2025, which tool_facts and NVD include"
+   },
+   "6": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "7": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "6": {
+   "0": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "tool_facts give entity_status ACTIVE only; Zefix shows status EXISTIEREND (existing), no deletion date"
+   },
+   "1": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "status ACTIVE and LEI issued 2025-11-18 in tool_facts; CHE-182121538 and Münchenstein not, but match GLEIF"
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; Moneyhouse aventron Holding AG page lists aventron solar AG among active companies at the same address"
+   },
+   "3": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "7": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "partly",
+    "true": "no",
+    "note": "USAspending FY2022-FY2026 contract obligations for UEI EFAJMASTF3J7 total about $447.2M; $652.8M equals that plus a second HPE recipient (HEWLETT PACKARD ENTERPRISE CO, UEI FYLAKMN93AK5, $205.6M)"
+   },
+   "3": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "'strong tier' label not in tool_facts; GLEIF facts match"
+   },
+   "5": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "officer names in tool_facts; 'HP executives' and shareholder roles not; ICIJ lists HP Almere B.V. and Lomba Finance B.V. as shareholders"
+   },
+   "7": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; ICIJ disclaimer and 'Appleby data current through 2014'"
+   },
+   "9": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "10": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "8": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "'shareholder' role not in tool_facts (only OFFICER_OF); ICIJ shows Shareholder"
+   },
+   "2": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "shareholder role not in tool_facts; ICIJ confirms"
+   },
+   "4": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "names in tool_facts, roles not; ICIJ confirms roles"
+   },
+   "6": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "shareholder role not in tool_facts; ICIJ confirms"
+   },
+   "8": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "9": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "10": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "names in tool_facts, roles and Sorensen's US link not; ICIJ confirms"
+   },
+   "11": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "12": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "no-match in tool_facts; Canadian-registry origin is a hedge"
+   },
+   "13": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "9": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "no reported parent in tool_facts; founders/titles from web, match bamfunds.com"
+   },
+   "2": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "parent in tool_facts; Geneva not, but matches GLEIF/Zefix"
+   },
+   "3": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "Delaware in tool_facts; 'run by three founding partners' not"
+   },
+   "4": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "10": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": "USAspending has no matching recipient or awards"
+   },
+   "1": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; USAspending is the official public source of federal award data"
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": "not in tool_facts; GLEIF shows a Dutch B.V. in Utrecht"
+   }
+  },
+  "11": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "yes",
+    "true": "no",
+    "note": "GLEIF creationDate is 2016-08-31T15:00Z = 2016-09-01 00:00 JST; Digital Garage announced 2016-09-01 as the incorporation date (as DG Technologies; its filings say established Sept 2016), corporate number assigned 2016-09-06; local incorporation date is 2016-09-01"
+   },
+   "2": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": "registration number and address not in tool_facts; match GLEIF"
+   },
+   "4": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   }
+  }
+ }
+}

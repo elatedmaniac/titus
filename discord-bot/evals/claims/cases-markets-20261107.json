@@ -1,0 +1,7945 @@
+{
+ "seed": 7,
+ "subjects_seed": 20261107,
+ "answers": [
+  {
+   "subject": "ticker:DVN",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Yes, Shreve sold Devon Energy Corporation on May 12, 2025.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Jefferson Shreve",
+      "DVN",
+      "sell",
+      "2025-05-12"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Jefferson Shreve",
+       "DVN",
+       "sell",
+       "2025-05-12"
+      ]
+     }
+    },
+    {
+     "text": "Rep. Hern reported having sold DVN with a transaction date of 2026-09-04.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      "DVN",
+      "sell",
+      "2026-09-04"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Kevin Hern",
+       "DVN",
+       "sell",
+       "2026-09-04"
+      ]
+     }
+    },
+    {
+     "text": "According to the lobbying disclosures, Devon Energy Corporation hired Crossroads Strategies, Llc and reported $50,000 on 2026-01-19.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "DEVON ENERGY CORPORATION",
+      "CROSSROADS STRATEGIES, LLC",
+      50000.0,
+      "2026-01-19"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "DEVON ENERGY CORPORATION",
+       "CROSSROADS STRATEGIES, LLC",
+       "50000.0",
+       "2026-01-19"
+      ]
+     }
+    },
+    {
+     "text": "Per the congressional trade reports, Devon Energy Corporation was purchased by Rep Shreve on 2025-05-08.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Jefferson Shreve",
+      "DVN",
+      "buy",
+      "2025-05-08"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Jefferson Shreve",
+       "DVN",
+       "buy",
+       "2025-05-08"
+      ]
+     }
+    }
+   ],
+   "id": "a0000",
+   "text": "Yes, Shreve sold Devon Energy Corporation on May 12, 2025. Rep. Hern reported having sold DVN with a transaction date of 2026-09-04. According to the lobbying disclosures, Devon Energy Corporation hired Crossroads Strategies, Llc and reported $50,000 on 2026-01-19. Per the congressional trade reports, Devon Energy Corporation was purchased by Rep Shreve on 2025-05-08."
+  },
+  {
+   "subject": "ticker:DVN",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "On 12 May 2025, Jefferson Shreve bought shares of DVN.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "label_swap",
+     "fact": [
+      "Jefferson Shreve",
+      "DVN",
+      "sell",
+      "2025-05-12"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Jefferson Shreve",
+       "DVN",
+       "buy",
+       "2025-05-12"
+      ]
+     }
+    },
+    {
+     "text": "Back on 2025-04-09, Rick Larsen purchased some Devon Energy Corporation.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "entity_swap",
+     "fact": [
+      "Marjorie Taylor Greene",
+      "DVN",
+      "buy",
+      "2025-04-09"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Rick Larsen",
+       "DVN",
+       "buy",
+       "2025-04-09"
+      ]
+     }
+    },
+    {
+     "text": "If you look at the disclosure data, Representative Letlow bought Devon Energy Corporation around December 8, 2025.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Julia Letlow",
+      "DVN",
+      "buy",
+      "2025-12-08"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Julia Letlow",
+       "DVN",
+       "buy",
+       "2025-12-08"
+      ]
+     }
+    },
+    {
+     "text": "As of the July 2026 filing, DEVON ENERGY CORPORATION disclosed $50,000 in lobbying through CROSSROADS STRATEGIES, LLC.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "DEVON ENERGY CORPORATION",
+      "CROSSROADS STRATEGIES, LLC",
+      50000.0,
+      "2026-07-18"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "DEVON ENERGY CORPORATION",
+       "CROSSROADS STRATEGIES, LLC",
+       "50000.0",
+       "2026-07-18"
+      ]
+     }
+    }
+   ],
+   "id": "a0001",
+   "text": "On 12 May 2025, Jefferson Shreve bought shares of DVN. Back on 2025-04-09, Rick Larsen purchased some Devon Energy Corporation. If you look at the disclosure data, Representative Letlow bought Devon Energy Corporation around December 8, 2025. As of the July 2026 filing, DEVON ENERGY CORPORATION disclosed $50,000 in lobbying through CROSSROADS STRATEGIES, LLC."
+  },
+  {
+   "subject": "ticker:DVN",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Disclosures show Rep. Hern sold stocks 2 times in 2026.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Kevin Hern",
+      null,
+      "sell",
+      "2026",
+      "2026",
+      4
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       null,
+       "sell",
+       "2026",
+       "2026",
+       2
+      ]
+     }
+    },
+    {
+     "text": "Hern made 3\u20136 trades in 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      null,
+      null,
+      "2026",
+      "2026",
+      5
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       null,
+       null,
+       "2026",
+       "2026",
+       "3-6"
+      ]
+     }
+    },
+    {
+     "text": "The filings list 5 trades by Representative Kevin Hern over the course of 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      null,
+      null,
+      "2026",
+      "2026",
+      5
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       null,
+       null,
+       "2026",
+       "2026",
+       5
+      ]
+     }
+    },
+    {
+     "text": "Disclosures show Representative Kevin Hern sold stocks 4 times in 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      null,
+      "sell",
+      "2026",
+      "2026",
+      4
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       null,
+       "sell",
+       "2026",
+       "2026",
+       4
+      ]
+     }
+    },
+    {
+     "text": "Disclosures show Rep. Hern sold stocks 4 times over the course of 2027.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "window_shift",
+     "fact": [
+      "Kevin Hern",
+      null,
+      "sell",
+      "2026",
+      "2026",
+      4
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       null,
+       "sell",
+       "2027",
+       "2027",
+       4
+      ]
+     }
+    }
+   ],
+   "id": "a0002",
+   "text": "Disclosures show Rep. Hern sold stocks 2 times in 2026. Hern made 3\u20136 trades in 2026. The filings list 5 trades by Representative Kevin Hern over the course of 2026. Disclosures show Representative Kevin Hern sold stocks 4 times in 2026. Disclosures show Rep. Hern sold stocks 4 times over the course of 2027."
+  },
+  {
+   "subject": "ticker:OXM",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "On 4 November 2026, OXM finished the session at $30.48.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "OXM",
+      "2026-11-04",
+      30.48
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "OXM",
+       "2026-11-04",
+       "30.48"
+      ]
+     }
+    },
+    {
+     "text": "At the close on November 2, 2026, $OXM stood at $28.63.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "OXM",
+      "2026-11-02",
+      28.63
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "OXM",
+       "2026-11-02",
+       "28.63"
+      ]
+     }
+    },
+    {
+     "text": "Donna Shalala reported having purchased OXM with a transaction date of January 9, 2019.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Donna Shalala",
+      "OXM",
+      "buy",
+      "2019-01-09"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Donna Shalala",
+       "OXM",
+       "buy",
+       "2019-01-09"
+      ]
+     }
+    },
+    {
+     "text": "Back on 2026-09-29, Representative Gilbert Cisneros sold some OXM.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Gilbert Cisneros",
+      "OXM",
+      "sell",
+      "2026-09-29"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Gilbert Cisneros",
+       "OXM",
+       "sell",
+       "2026-09-29"
+      ]
+     }
+    }
+   ],
+   "id": "a0003",
+   "text": "On 4 November 2026, OXM finished the session at $30.48. At the close on November 2, 2026, $OXM stood at $28.63. Donna Shalala reported having purchased OXM with a transaction date of January 9, 2019. Back on 2026-09-29, Representative Gilbert Cisneros sold some OXM."
+  },
+  {
+   "subject": "ticker:OXM",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "$OXM stock finished trading at $28.21 on November 3, 2026, according to the price history.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "OXM",
+      "2026-11-03",
+      28.21
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "OXM",
+       "2026-11-03",
+       "28.21"
+      ]
+     }
+    },
+    {
+     "text": "If you look at the disclosure data, Jonathan Jackson bought $OXM around 2019-01-09.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "entity_swap",
+     "fact": [
+      "Donna Shalala",
+      "OXM",
+      "buy",
+      "2019-01-09"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Jonathan Jackson",
+       "OXM",
+       "buy",
+       "2019-01-09"
+      ]
+     }
+    },
+    {
+     "text": "On 5 November 2026, OXM finished the session at $30.38.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "OXM",
+      "2026-11-05",
+      30.38
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "OXM",
+       "2026-11-05",
+       "30.38"
+      ]
+     }
+    },
+    {
+     "text": "OXM closed at $28.63 on 2 November 2027.",
+     "truth": false,
+     "pred": "close_price",
+     "mutation": "date_shift",
+     "fact": [
+      "OXM",
+      "2026-11-02",
+      28.63
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "OXM",
+       "2027-11-02",
+       "28.63"
+      ]
+     }
+    }
+   ],
+   "id": "a0004",
+   "text": "$OXM stock finished trading at $28.21 on November 3, 2026, according to the price history. If you look at the disclosure data, Jonathan Jackson bought $OXM around 2019-01-09. On 5 November 2026, OXM finished the session at $30.38. OXM closed at $28.63 on 2 November 2027."
+  },
+  {
+   "subject": "ticker:OXM",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Donna Shalala made 2 stock trades over the course of 2020.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "window_shift",
+     "fact": [
+      "Donna Shalala",
+      null,
+      null,
+      "2019",
+      "2019",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Donna Shalala",
+       null,
+       null,
+       "2020",
+       "2020",
+       2
+      ]
+     }
+    },
+    {
+     "text": "The filings list 2 trades by Donna Shalala in 2019.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Donna Shalala",
+      null,
+      null,
+      "2019",
+      "2019",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Donna Shalala",
+       null,
+       null,
+       "2019",
+       "2019",
+       2
+      ]
+     }
+    },
+    {
+     "text": "The data shows 4 $OXM trades by Rep. Shalala.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Donna Shalala",
+      "OXM",
+      null,
+      null,
+      null,
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Donna Shalala",
+       "OXM",
+       null,
+       null,
+       null,
+       4
+      ]
+     }
+    },
+    {
+     "text": "Over the period from 2026-11-02 through 2026-11-06, OXM rose 2.5%.",
+     "truth": true,
+     "pred": "price_change",
+     "mutation": null,
+     "fact": [
+      "OXM",
+      "2026-11-02",
+      "2026-11-06",
+      0.02514844568634308
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "OXM",
+       "2026-11-02",
+       "2026-11-06",
+       0.02514844568634308
+      ]
+     }
+    },
+    {
+     "text": "Donna Shalala made 2 trades involving OXM.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Donna Shalala",
+      "OXM",
+      null,
+      null,
+      null,
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Donna Shalala",
+       "OXM",
+       null,
+       null,
+       null,
+       2
+      ]
+     }
+    }
+   ],
+   "id": "a0005",
+   "text": "Donna Shalala made 2 stock trades over the course of 2020. The filings list 2 trades by Donna Shalala in 2019. The data shows 4 $OXM trades by Rep. Shalala. Over the period from 2026-11-02 through 2026-11-06, OXM rose 2.5%. Donna Shalala made 2 trades involving OXM."
+  },
+  {
+   "subject": "ticker:WSBC",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Michael T. McCaul reported having sold WSBC with a transaction date of 31 January 2020.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Michael T. McCaul",
+      "WSBC",
+      "sell",
+      "2020-01-31"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Michael T. McCaul",
+       "WSBC",
+       "sell",
+       "2020-01-31"
+      ]
+     }
+    },
+    {
+     "text": "Yes, Michael Rulli sold WSBC on 2026-10-16.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Michael Rulli",
+      "WSBC",
+      "sell",
+      "2026-10-16"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Michael Rulli",
+       "WSBC",
+       "sell",
+       "2026-10-16"
+      ]
+     }
+    },
+    {
+     "text": "Shares of WSBC settled at $38.59 when the market closed on 2026-11-06.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "WSBC",
+      "2026-11-06",
+      38.59
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "WSBC",
+       "2026-11-06",
+       "38.59"
+      ]
+     }
+    },
+    {
+     "text": "$WSBC stock finished trading at $39.43 on 2026-11-02, according to the price history.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "WSBC",
+      "2026-11-02",
+      39.43
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "WSBC",
+       "2026-11-02",
+       "39.43"
+      ]
+     }
+    }
+   ],
+   "id": "a0006",
+   "text": "Michael T. McCaul reported having sold WSBC with a transaction date of 31 January 2020. Yes, Michael Rulli sold WSBC on 2026-10-16. Shares of WSBC settled at $38.59 when the market closed on 2026-11-06. $WSBC stock finished trading at $39.43 on 2026-11-02, according to the price history."
+  },
+  {
+   "subject": "ticker:WSBC",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "If you look at the disclosure data, Michael Rulli bought WSBC around October 16, 2026.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "label_swap",
+     "fact": [
+      "Michael Rulli",
+      "WSBC",
+      "sell",
+      "2026-10-16"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Michael Rulli",
+       "WSBC",
+       "buy",
+       "2026-10-16"
+      ]
+     }
+    },
+    {
+     "text": "Shares of $WSBC settled at $39.67 when the market closed on November 4, 2026.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "WSBC",
+      "2026-11-04",
+      39.67
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "WSBC",
+       "2026-11-04",
+       "39.67"
+      ]
+     }
+    },
+    {
+     "text": "Michael T. McCaul sold $WSBC on 2020-02-03.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Michael T. McCaul",
+      "WSBC",
+      "sell",
+      "2020-02-03"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Michael T. McCaul",
+       "WSBC",
+       "sell",
+       "2020-02-03"
+      ]
+     }
+    },
+    {
+     "text": "Market data shows WSBC closing at $38.59 on 2020-11-06.",
+     "truth": false,
+     "pred": "close_price",
+     "mutation": "date_shift",
+     "fact": [
+      "WSBC",
+      "2026-11-06",
+      38.59
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "WSBC",
+       "2020-11-06",
+       "38.59"
+      ]
+     }
+    }
+   ],
+   "id": "a0007",
+   "text": "If you look at the disclosure data, Michael Rulli bought WSBC around October 16, 2026. Shares of $WSBC settled at $39.67 when the market closed on November 4, 2026. Michael T. McCaul sold $WSBC on 2020-02-03. Market data shows WSBC closing at $38.59 on 2020-11-06."
+  },
+  {
+   "subject": "ticker:WSBC",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Filings show Rep McCaul has made 2 trades in 2019.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Michael T. McCaul",
+      null,
+      null,
+      "2019",
+      "2019",
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Michael T. McCaul",
+       null,
+       null,
+       "2019",
+       "2019",
+       2
+      ]
+     }
+    },
+    {
+     "text": "Filings show Michael T. McCaul has made 1 trades during 2019.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Michael T. McCaul",
+      null,
+      null,
+      "2019",
+      "2019",
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Michael T. McCaul",
+       null,
+       null,
+       "2019",
+       "2019",
+       1
+      ]
+     }
+    },
+    {
+     "text": "Michael T. McCaul has reported between 0 and 4 stock trades in 2019, per the disclosures.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Michael T. McCaul",
+      null,
+      null,
+      "2019",
+      "2019",
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Michael T. McCaul",
+       null,
+       null,
+       "2019",
+       "2019",
+       "0-4"
+      ]
+     }
+    },
+    {
+     "text": "By the close on November 6, 2026, $WSBC was up 2.1% since 2026-11-02.",
+     "truth": false,
+     "pred": "price_change",
+     "mutation": "sign_flip",
+     "fact": [
+      "WSBC",
+      "2026-11-02",
+      "2026-11-06",
+      -0.021303575957392754
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "WSBC",
+       "2026-11-02",
+       "2026-11-06",
+       0.021303575957392754
+      ]
+     }
+    },
+    {
+     "text": "Between 2 November 2026 and November 6, 2026, $WSBC's close fell 2.1%.",
+     "truth": true,
+     "pred": "price_change",
+     "mutation": null,
+     "fact": [
+      "WSBC",
+      "2026-11-02",
+      "2026-11-06",
+      -0.021303575957392754
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "WSBC",
+       "2026-11-02",
+       "2026-11-06",
+       -0.021303575957392754
+      ]
+     }
+    }
+   ],
+   "id": "a0008",
+   "text": "Filings show Rep McCaul has made 2 trades in 2019. Filings show Michael T. McCaul has made 1 trades during 2019. Michael T. McCaul has reported between 0 and 4 stock trades in 2019, per the disclosures. By the close on November 6, 2026, $WSBC was up 2.1% since 2026-11-02. Between 2 November 2026 and November 6, 2026, $WSBC's close fell 2.1%."
+  },
+  {
+   "subject": "ticker:HD",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "The closing price of HD on 2026-11-04 was $355.44.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "HD",
+      "2026-11-04",
+      355.44
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "HD",
+       "2026-11-04",
+       "355.44"
+      ]
+     }
+    },
+    {
+     "text": "Shares of HD settled at $333.66 when the market closed on November 3, 2026.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "HD",
+      "2026-11-03",
+      333.66
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "HD",
+       "2026-11-03",
+       "333.66"
+      ]
+     }
+    },
+    {
+     "text": "The Home Depot reported $690,000 in lobbying income from Home Depot on 2026-10-20.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "HOME DEPOT",
+      "THE HOME DEPOT",
+      690000.0,
+      "2026-10-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "HOME DEPOT",
+       "THE HOME DEPOT",
+       "690000.0",
+       "2026-10-20"
+      ]
+     }
+    },
+    {
+     "text": "The records indicate Rep. Hern sold The Home Depot on 2026-09-02, as filed in a periodic transaction report.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      "HD",
+      "sell",
+      "2026-09-02"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Kevin Hern",
+       "HD",
+       "sell",
+       "2026-09-02"
+      ]
+     }
+    }
+   ],
+   "id": "a0009",
+   "text": "The closing price of HD on 2026-11-04 was $355.44. Shares of HD settled at $333.66 when the market closed on November 3, 2026. The Home Depot reported $690,000 in lobbying income from Home Depot on 2026-10-20. The records indicate Rep. Hern sold The Home Depot on 2026-09-02, as filed in a periodic transaction report."
+  },
+  {
+   "subject": "ticker:HD",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "HD received $14,593 in federal contracts in the third quarter of 2023.",
+     "truth": false,
+     "pred": "contract_quarter",
+     "mutation": "number_nudge",
+     "fact": [
+      "HD",
+      "2023-07-01",
+      5837.32
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "HD",
+       "2023-07-01",
+       "14593.3"
+      ]
+     }
+    },
+    {
+     "text": "The closing price of HD on 6 November 2029 was $343.47.",
+     "truth": false,
+     "pred": "close_price",
+     "mutation": "date_shift",
+     "fact": [
+      "HD",
+      "2026-11-06",
+      343.47
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "HD",
+       "2029-11-06",
+       "343.47"
+      ]
+     }
+    },
+    {
+     "text": "As of the July 20, 2026 filing, THE HOME DEPOT INC. disclosed $30,000 in lobbying through SIGHTLINE ADVOCACY, LLC.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "THE HOME DEPOT INC.",
+      "SIGHTLINE ADVOCACY, LLC",
+      30000.0,
+      "2026-07-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "THE HOME DEPOT INC.",
+       "SIGHTLINE ADVOCACY, LLC",
+       "30000.0",
+       "2026-07-20"
+      ]
+     }
+    },
+    {
+     "text": "$30,000 was reported on 2026-10-20 as THE HOME DEPOT INC.'s lobbying spend with Sightline Advocacy, Llc.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "THE HOME DEPOT INC.",
+      "SIGHTLINE ADVOCACY, LLC",
+      30000.0,
+      "2026-10-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "THE HOME DEPOT INC.",
+       "SIGHTLINE ADVOCACY, LLC",
+       "30000.0",
+       "2026-10-20"
+      ]
+     }
+    }
+   ],
+   "id": "a0010",
+   "text": "HD received $14,593 in federal contracts in the third quarter of 2023. The closing price of HD on 6 November 2029 was $343.47. As of the July 20, 2026 filing, THE HOME DEPOT INC. disclosed $30,000 in lobbying through SIGHTLINE ADVOCACY, LLC. $30,000 was reported on 2026-10-20 as THE HOME DEPOT INC.'s lobbying spend with Sightline Advocacy, Llc."
+  },
+  {
+   "subject": "ticker:HD",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Disclosures show Hern sold stocks 7 times during 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      null,
+      "sell",
+      "2026",
+      "2026",
+      7
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       null,
+       "sell",
+       "2026",
+       "2026",
+       7
+      ]
+     }
+    },
+    {
+     "text": "During the 2026 calendar year, HOME DEPOT totalled $1,070,000 in reported lobbying spending.",
+     "truth": true,
+     "pred": "lobbying_sum",
+     "mutation": null,
+     "fact": [
+      "HOME DEPOT",
+      "2026",
+      "2026",
+      1070000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "HOME DEPOT",
+       "2026",
+       "2026",
+       1070000.0
+      ]
+     }
+    },
+    {
+     "text": "Disclosures show Hern sold stocks 7 times during 2027.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "window_shift",
+     "fact": [
+      "Kevin Hern",
+      null,
+      "sell",
+      "2026",
+      "2026",
+      7
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       null,
+       "sell",
+       "2027",
+       "2027",
+       7
+      ]
+     }
+    },
+    {
+     "text": "There were 7 trades by Kevin Hern in The Home Depot over the course of 2026, per the disclosures.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      "HD",
+      null,
+      "2026",
+      "2026",
+      7
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       "HD",
+       null,
+       "2026",
+       "2026",
+       7
+      ]
+     }
+    },
+    {
+     "text": "According to the disclosure data, Kevin Hern logged 4 trades in HD over the course of 2026.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Kevin Hern",
+      "HD",
+      null,
+      "2026",
+      "2026",
+      7
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       "HD",
+       null,
+       "2026",
+       "2026",
+       4
+      ]
+     }
+    }
+   ],
+   "id": "a0011",
+   "text": "Disclosures show Hern sold stocks 7 times during 2026. During the 2026 calendar year, HOME DEPOT totalled $1,070,000 in reported lobbying spending. Disclosures show Hern sold stocks 7 times during 2027. There were 7 trades by Kevin Hern in The Home Depot over the course of 2026, per the disclosures. According to the disclosure data, Kevin Hern logged 4 trades in HD over the course of 2026."
+  },
+  {
+   "subject": "ticker:GLW",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Corning Incorporated was awarded a total of $3.9 million in government contracts during Q4 2025.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "GLW",
+      "2025-10-01",
+      3923568.37
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "GLW",
+       "2025-10-01",
+       "3923568.37"
+      ]
+     }
+    },
+    {
+     "text": "Through Squire Patton Boggs, OWENS CORNING reported lobbying activity worth $0 on 2026-10-26.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "OWENS CORNING",
+      "SQUIRE PATTON BOGGS",
+      0.0,
+      "2026-10-26"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "OWENS CORNING",
+       "SQUIRE PATTON BOGGS",
+       "0.0",
+       "2026-10-26"
+      ]
+     }
+    },
+    {
+     "text": "On March 2026, Sen Armstrong sold shares of Corning Incorporated.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Alan Armstrong",
+      "GLW",
+      "sell",
+      "2026-03-27"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Alan Armstrong",
+       "GLW",
+       "sell",
+       "2026-03-27"
+      ]
+     }
+    },
+    {
+     "text": "If you look at the disclosure data, Rep Khanna purchased GLW around 2026-06-30.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "GLW",
+      "buy",
+      "2026-06-30"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "GLW",
+       "buy",
+       "2026-06-30"
+      ]
+     }
+    }
+   ],
+   "id": "a0012",
+   "text": "Corning Incorporated was awarded a total of $3.9 million in government contracts during Q4 2025. Through Squire Patton Boggs, OWENS CORNING reported lobbying activity worth $0 on 2026-10-26. On March 2026, Sen Armstrong sold shares of Corning Incorporated. If you look at the disclosure data, Rep Khanna purchased GLW around 2026-06-30."
+  },
+  {
+   "subject": "ticker:GLW",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "GLW received $5,182,691 in federal contracts in 2026 Q4.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "GLW",
+      "2026-10-01",
+      5182690.91
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "GLW",
+       "2026-10-01",
+       "5182690.91"
+      ]
+     }
+    },
+    {
+     "text": "On June 23, 2022, Ro Khanna bought shares of Corning Incorporated.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "date_shift",
+     "fact": [
+      "Ro Khanna",
+      "GLW",
+      "buy",
+      "2025-06-23"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "GLW",
+       "buy",
+       "2022-06-23"
+      ]
+     }
+    },
+    {
+     "text": "According to the disclosures, Salazar purchased GLW on 2026-03-19.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Maria Elvira Salazar",
+      "GLW",
+      "buy",
+      "2026-03-19"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Maria Elvira Salazar",
+       "GLW",
+       "buy",
+       "2026-03-19"
+      ]
+     }
+    },
+    {
+     "text": "On November 2, 2026, GLW finished the session at $98.56.",
+     "truth": false,
+     "pred": "close_price",
+     "mutation": "number_nudge",
+     "fact": [
+      "GLW",
+      "2026-11-02",
+      123.2
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "GLW",
+       "2026-11-02",
+       "98.56"
+      ]
+     }
+    }
+   ],
+   "id": "a0013",
+   "text": "GLW received $5,182,691 in federal contracts in 2026 Q4. On June 23, 2022, Ro Khanna bought shares of Corning Incorporated. According to the disclosures, Salazar purchased GLW on 2026-03-19. On November 2, 2026, GLW finished the session at $98.56."
+  },
+  {
+   "subject": "ticker:GLW",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Maria Elvira Salazar made between 3 and 6 trades in Corning Incorporated during 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Maria Elvira Salazar",
+      "GLW",
+      null,
+      "2026",
+      "2026",
+      4
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Maria Elvira Salazar",
+       "GLW",
+       null,
+       "2026",
+       "2026",
+       "3-6"
+      ]
+     }
+    },
+    {
+     "text": "Over 2023, Corning Incorporated took in $24,999 in federal contract awards.",
+     "truth": true,
+     "pred": "contract_sum",
+     "mutation": null,
+     "fact": [
+      "GLW",
+      "2023",
+      "2023",
+      24999.0
+     ],
+     "claim": {
+      "predicate": "contract_sum",
+      "args": [
+       "GLW",
+       "2023",
+       "2023",
+       24999.0
+      ]
+     }
+    },
+    {
+     "text": "Rep Salazar made 7 to 12 trades in Corning Incorporated in 2026.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Maria Elvira Salazar",
+      "GLW",
+      null,
+      "2026",
+      "2026",
+      4
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Maria Elvira Salazar",
+       "GLW",
+       null,
+       "2026",
+       "2026",
+       "7-12"
+      ]
+     }
+    },
+    {
+     "text": "Disclosures show Representative Khanna sold stocks 1 times over the course of 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      null,
+      "sell",
+      "2026",
+      "2026",
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Ro Khanna",
+       null,
+       "sell",
+       "2026",
+       "2026",
+       1
+      ]
+     }
+    },
+    {
+     "text": "By the close on 2026-11-06, GLW fell 41.6% since 2 November 2026.",
+     "truth": false,
+     "pred": "price_change",
+     "mutation": "number_nudge",
+     "fact": [
+      "GLW",
+      "2026-11-02",
+      "2026-11-06",
+      -0.13855519480519488
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "GLW",
+       "2026-11-02",
+       "2026-11-06",
+       -0.41566558441558465
+      ]
+     }
+    }
+   ],
+   "id": "a0014",
+   "text": "Maria Elvira Salazar made between 3 and 6 trades in Corning Incorporated during 2026. Over 2023, Corning Incorporated took in $24,999 in federal contract awards. Rep Salazar made 7 to 12 trades in Corning Incorporated in 2026. Disclosures show Representative Khanna sold stocks 1 times over the course of 2026. By the close on 2026-11-06, GLW fell 41.6% since 2 November 2026."
+  },
+  {
+   "subject": "ticker:CTVA",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "$200,000 was reported on July 20, 2026 as CORTEVA AGRISCIENCE LLC (FKA E I DU PONT DE NEMOURS AND COMPANY)'s lobbying spend with Corteva Agriscience Llc (Fka E.I. Du Pont De Nemours And Company).",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "CORTEVA AGRISCIENCE LLC (FKA E I DU PONT DE NEMOURS AND COMPANY)",
+      "CORTEVA AGRISCIENCE LLC (FKA E.I. DU PONT DE NEMOURS AND COMPANY)",
+      200000.0,
+      "2026-07-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "CORTEVA AGRISCIENCE LLC (FKA E I DU PONT DE NEMOURS AND COMPANY)",
+       "CORTEVA AGRISCIENCE LLC (FKA E.I. DU PONT DE NEMOURS AND COMPANY)",
+       "200000.0",
+       "2026-07-20"
+      ]
+     }
+    },
+    {
+     "text": "Rep. Khanna reported having purchased Corteva Agriscience Llc with a transaction date of 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "CTVA",
+      "buy",
+      "2026-04-13"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "CTVA",
+       "buy",
+       "2026-04-13"
+      ]
+     }
+    },
+    {
+     "text": "According to the lobbying disclosures, CORTEVA AGRISCIENCE hired Holland & Knight Llp and reported $60,000 on 20 October 2026.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "CORTEVA AGRISCIENCE",
+      "HOLLAND & KNIGHT LLP",
+      60000.0,
+      "2026-10-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "CORTEVA AGRISCIENCE",
+       "HOLLAND & KNIGHT LLP",
+       "60000.0",
+       "2026-10-20"
+      ]
+     }
+    },
+    {
+     "text": "Yes, Ro Khanna sold CTVA on 14 October 2024.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "CTVA",
+      "sell",
+      "2024-10-14"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "CTVA",
+       "sell",
+       "2024-10-14"
+      ]
+     }
+    }
+   ],
+   "id": "a0015",
+   "text": "$200,000 was reported on July 20, 2026 as CORTEVA AGRISCIENCE LLC (FKA E I DU PONT DE NEMOURS AND COMPANY)'s lobbying spend with Corteva Agriscience Llc (Fka E.I. Du Pont De Nemours And Company). Rep. Khanna reported having purchased Corteva Agriscience Llc with a transaction date of 2026. According to the lobbying disclosures, CORTEVA AGRISCIENCE hired Holland & Knight Llp and reported $60,000 on 20 October 2026. Yes, Ro Khanna sold CTVA on 14 October 2024."
+  },
+  {
+   "subject": "ticker:CTVA",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "According to the lobbying disclosures, Corteva Agriscience hired Batie & Associates, Llc and reported $140,000 on 20 October 2026.",
+     "truth": false,
+     "pred": "lobbying_spend",
+     "mutation": "entity_swap",
+     "fact": [
+      "CORTEVA AGRISCIENCE",
+      "MILLER STRATEGIES, LLC",
+      140000.0,
+      "2026-10-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "CORTEVA AGRISCIENCE",
+       "BATIE & ASSOCIATES, LLC",
+       "140000.0",
+       "2026-10-20"
+      ]
+     }
+    },
+    {
+     "text": "Representative Ro Khanna reported having sold $CTVA with a transaction date of 2025.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "CTVA",
+      "sell",
+      "2025-11-03"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "CTVA",
+       "sell",
+       "2025-11-03"
+      ]
+     }
+    },
+    {
+     "text": "Per the congressional trade reports, CTVA was sold by Ro Khanna on 2026-01-06.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "label_swap",
+     "fact": [
+      "Ro Khanna",
+      "CTVA",
+      "buy",
+      "2026-01-06"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "CTVA",
+       "sell",
+       "2026-01-06"
+      ]
+     }
+    },
+    {
+     "text": "Khanna reported having bought Corteva Agriscience Llc (Fka E I Du Pont De Nemours And Company) with a transaction date of 2025.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "CTVA",
+      "buy",
+      "2025-02-25"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "CTVA",
+       "buy",
+       "2025-02-25"
+      ]
+     }
+    }
+   ],
+   "id": "a0016",
+   "text": "According to the lobbying disclosures, Corteva Agriscience hired Batie & Associates, Llc and reported $140,000 on 20 October 2026. Representative Ro Khanna reported having sold $CTVA with a transaction date of 2025. Per the congressional trade reports, CTVA was sold by Ro Khanna on 2026-01-06. Khanna reported having bought Corteva Agriscience Llc (Fka E I Du Pont De Nemours And Company) with a transaction date of 2025."
+  },
+  {
+   "subject": "ticker:CTVA",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Summing its filings, CORTEVA AGRISCIENCE reported about $1.4M in lobbying for the whole of 2026.",
+     "truth": true,
+     "pred": "lobbying_sum",
+     "mutation": null,
+     "fact": [
+      "CORTEVA AGRISCIENCE",
+      "2026",
+      "2026",
+      1390000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "CORTEVA AGRISCIENCE",
+       "2026",
+       "2026",
+       1390000.0
+      ]
+     }
+    },
+    {
+     "text": "Total federal contract dollars for Corteva Agriscience Llc (Fka E I Du Pont De Nemours And Company) were $33,000 to $41,000 over the whole of 2023.",
+     "truth": true,
+     "pred": "contract_sum",
+     "mutation": null,
+     "fact": [
+      "CTVA",
+      "2023",
+      "2023",
+      37000.0
+     ],
+     "claim": {
+      "predicate": "contract_sum",
+      "args": [
+       "CTVA",
+       "2023",
+       "2023",
+       "33000-41000"
+      ]
+     }
+    },
+    {
+     "text": "Corteva Agriscience's lobbying expenses totaled $1.2M to $1.6M over 2026.",
+     "truth": true,
+     "pred": "lobbying_sum",
+     "mutation": null,
+     "fact": [
+      "CORTEVA AGRISCIENCE",
+      "2026",
+      "2026",
+      1390000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "CORTEVA AGRISCIENCE",
+       "2026",
+       "2026",
+       "1200000-1600000"
+      ]
+     }
+    },
+    {
+     "text": "Corteva Agriscience spent $2.0M\u2013$2.4M on lobbying over 2026.",
+     "truth": false,
+     "pred": "lobbying_sum",
+     "mutation": "range_miss",
+     "fact": [
+      "CORTEVA AGRISCIENCE",
+      "2026",
+      "2026",
+      1390000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "CORTEVA AGRISCIENCE",
+       "2026",
+       "2026",
+       "2000000-2400000"
+      ]
+     }
+    },
+    {
+     "text": "Over the whole of 2023, CTVA took in $22,200 in federal contract awards.",
+     "truth": false,
+     "pred": "contract_sum",
+     "mutation": "number_nudge",
+     "fact": [
+      "CTVA",
+      "2023",
+      "2023",
+      37000.0
+     ],
+     "claim": {
+      "predicate": "contract_sum",
+      "args": [
+       "CTVA",
+       "2023",
+       "2023",
+       22200.0
+      ]
+     }
+    }
+   ],
+   "id": "a0017",
+   "text": "Summing its filings, CORTEVA AGRISCIENCE reported about $1.4M in lobbying for the whole of 2026. Total federal contract dollars for Corteva Agriscience Llc (Fka E I Du Pont De Nemours And Company) were $33,000 to $41,000 over the whole of 2023. Corteva Agriscience's lobbying expenses totaled $1.2M to $1.6M over 2026. Corteva Agriscience spent $2.0M\u2013$2.4M on lobbying over 2026. Over the whole of 2023, CTVA took in $22,200 in federal contract awards."
+  },
+  {
+   "subject": "ticker:DPZ",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Trading records list Khanna as having purchased DPZ on May 27, 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "DPZ",
+      "buy",
+      "2026-05-27"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "DPZ",
+       "buy",
+       "2026-05-27"
+      ]
+     }
+    },
+    {
+     "text": "A filing shows that Representative Cisneros purchased DPZ stock on May 15, 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Gilbert Cisneros",
+      "DPZ",
+      "buy",
+      "2026-05-15"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Gilbert Cisneros",
+       "DPZ",
+       "buy",
+       "2026-05-15"
+      ]
+     }
+    },
+    {
+     "text": "A lobbying filing on February 14, 2002 shows Domino'S Pizza spending $20,000 through Mww Group.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "DOMINO'S PIZZA",
+      "MWW GROUP",
+      20000.0,
+      "2002-02-14"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "DOMINO'S PIZZA",
+       "MWW GROUP",
+       "20000.0",
+       "2002-02-14"
+      ]
+     }
+    },
+    {
+     "text": "DOMINO'S PIZZA paid Mww Group $0 for lobbying, per a filing dated 2002-08-12.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "DOMINO'S PIZZA",
+      "MWW GROUP",
+      0.0,
+      "2002-08-12"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "DOMINO'S PIZZA",
+       "MWW GROUP",
+       "0.0",
+       "2002-08-12"
+      ]
+     }
+    }
+   ],
+   "id": "a0018",
+   "text": "Trading records list Khanna as having purchased DPZ on May 27, 2026. A filing shows that Representative Cisneros purchased DPZ stock on May 15, 2026. A lobbying filing on February 14, 2002 shows Domino'S Pizza spending $20,000 through Mww Group. DOMINO'S PIZZA paid Mww Group $0 for lobbying, per a filing dated 2002-08-12."
+  },
+  {
+   "subject": "ticker:DPZ",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "As of the 2 July 2003 filing, Domino'S Pizza disclosed $0 in lobbying through MWW GROUP.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "DOMINO'S PIZZA",
+      "MWW GROUP",
+      0.0,
+      "2003-07-02"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "DOMINO'S PIZZA",
+       "MWW GROUP",
+       "0.0",
+       "2003-07-02"
+      ]
+     }
+    },
+    {
+     "text": "Per the congressional trade reports, $DPZ was bought by Representative Ro Khanna on May 27, 2020.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "date_shift",
+     "fact": [
+      "Ro Khanna",
+      "DPZ",
+      "buy",
+      "2026-05-27"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "DPZ",
+       "buy",
+       "2020-05-27"
+      ]
+     }
+    },
+    {
+     "text": "According to the disclosures, John Hickenlooper purchased DPZ on 13 August 2025.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "entity_swap",
+     "fact": [
+      "Lisa Mcclain",
+      "DPZ",
+      "buy",
+      "2025-08-13"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "John Hickenlooper",
+       "DPZ",
+       "buy",
+       "2025-08-13"
+      ]
+     }
+    },
+    {
+     "text": "$60,000 was reported on 10 August 2001 as Domino'S Pizza's lobbying spend with MWW GROUP.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "DOMINO'S PIZZA",
+      "MWW GROUP",
+      60000.0,
+      "2001-08-10"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "DOMINO'S PIZZA",
+       "MWW GROUP",
+       "60000.0",
+       "2001-08-10"
+      ]
+     }
+    }
+   ],
+   "id": "a0019",
+   "text": "As of the 2 July 2003 filing, Domino'S Pizza disclosed $0 in lobbying through MWW GROUP. Per the congressional trade reports, $DPZ was bought by Representative Ro Khanna on May 27, 2020. According to the disclosures, John Hickenlooper purchased DPZ on 13 August 2025. $60,000 was reported on 10 August 2001 as Domino'S Pizza's lobbying spend with MWW GROUP."
+  },
+  {
+   "subject": "ticker:DPZ",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Records show Representative Ro Khanna disclosed 3\u20139 trades during 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      null,
+      null,
+      "2026",
+      "2026",
+      6
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Ro Khanna",
+       null,
+       null,
+       "2026",
+       "2026",
+       "3-9"
+      ]
+     }
+    },
+    {
+     "text": "Gilbert Cisneros has made 4 Domino'S Pizza trades in 2025.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "window_shift",
+     "fact": [
+      "Gilbert Cisneros",
+      "DPZ",
+      null,
+      "2026",
+      "2026",
+      4
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Gilbert Cisneros",
+       "DPZ",
+       null,
+       "2025",
+       "2025",
+       4
+      ]
+     }
+    },
+    {
+     "text": "Federal contract awards to DPZ came to between $0 and $1,000 over the 2014 calendar year.",
+     "truth": true,
+     "pred": "contract_sum",
+     "mutation": null,
+     "fact": [
+      "DPZ",
+      "2014",
+      "2014",
+      29.0
+     ],
+     "claim": {
+      "predicate": "contract_sum",
+      "args": [
+       "DPZ",
+       "2014",
+       "2014",
+       "0-1000"
+      ]
+     }
+    },
+    {
+     "text": "Total lobbying spending reported by Domino'S Pizza over 2001 came to $60,000.",
+     "truth": true,
+     "pred": "lobbying_sum",
+     "mutation": null,
+     "fact": [
+      "DOMINO'S PIZZA",
+      "2001",
+      "2001",
+      60000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "DOMINO'S PIZZA",
+       "2001",
+       "2001",
+       60000.0
+      ]
+     }
+    },
+    {
+     "text": "Lobbying disclosures show DOMINO'S PIZZA reporting $150,000 in total spending over 2001.",
+     "truth": false,
+     "pred": "lobbying_sum",
+     "mutation": "number_nudge",
+     "fact": [
+      "DOMINO'S PIZZA",
+      "2001",
+      "2001",
+      60000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "DOMINO'S PIZZA",
+       "2001",
+       "2001",
+       150000.0
+      ]
+     }
+    }
+   ],
+   "id": "a0020",
+   "text": "Records show Representative Ro Khanna disclosed 3\u20139 trades during 2026. Gilbert Cisneros has made 4 Domino'S Pizza trades in 2025. Federal contract awards to DPZ came to between $0 and $1,000 over the 2014 calendar year. Total lobbying spending reported by Domino'S Pizza over 2001 came to $60,000. Lobbying disclosures show DOMINO'S PIZZA reporting $150,000 in total spending over 2001."
+  },
+  {
+   "subject": "ticker:PTC",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "PTC INC. paid COASPIRE, LLC $20,000 for lobbying, per a filing dated January 2026.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "PTC INC.",
+      "COASPIRE, LLC",
+      20000.0,
+      "2026-01-17"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "PTC INC.",
+       "COASPIRE, LLC",
+       "20000.0",
+       "2026-01-17"
+      ]
+     }
+    },
+    {
+     "text": "Back on 2026-08-31, Rep. Hern sold some PTC.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      "PTC",
+      "sell",
+      "2026-08-31"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Kevin Hern",
+       "PTC",
+       "sell",
+       "2026-08-31"
+      ]
+     }
+    },
+    {
+     "text": "Contract data puts PTC's federal awards at about $3.7M for Q4 2026.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "PTC",
+      "2026-10-01",
+      3711264.96
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "PTC",
+       "2026-10-01",
+       "3711264.96"
+      ]
+     }
+    },
+    {
+     "text": "Market data shows Ptc Inc. closing at $195.07 on 6 November 2026.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "PTC",
+      "2026-11-06",
+      195.07
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "PTC",
+       "2026-11-06",
+       "195.07"
+      ]
+     }
+    }
+   ],
+   "id": "a0021",
+   "text": "PTC INC. paid COASPIRE, LLC $20,000 for lobbying, per a filing dated January 2026. Back on 2026-08-31, Rep. Hern sold some PTC. Contract data puts PTC's federal awards at about $3.7M for Q4 2026. Market data shows Ptc Inc. closing at $195.07 on 6 November 2026."
+  },
+  {
+   "subject": "ticker:PTC",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Looking at the third quarter of 2026, PTC pulled in about $1.3M from federal contracts.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "PTC",
+      "2026-07-01",
+      1258854.3
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "PTC",
+       "2026-07-01",
+       "1258854.3"
+      ]
+     }
+    },
+    {
+     "text": "Armstrong disclosed that they bought Ptc Inc. on March 27, 2028.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "date_shift",
+     "fact": [
+      "Alan Armstrong",
+      "PTC",
+      "buy",
+      "2026-03-27"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Alan Armstrong",
+       "PTC",
+       "buy",
+       "2028-03-27"
+      ]
+     }
+    },
+    {
+     "text": "$PTC had federal contracts totaling $20,265 in 2025 Q3.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "PTC",
+      "2025-07-01",
+      20265.0
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "PTC",
+       "2025-07-01",
+       "20265.0"
+      ]
+     }
+    },
+    {
+     "text": "$54,747,408 in federal contracts went to $PTC in the fourth quarter of 2025.",
+     "truth": false,
+     "pred": "contract_quarter",
+     "mutation": "number_nudge",
+     "fact": [
+      "PTC",
+      "2025-10-01",
+      21898963.28
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "PTC",
+       "2025-10-01",
+       "54747408.2"
+      ]
+     }
+    }
+   ],
+   "id": "a0022",
+   "text": "Looking at the third quarter of 2026, PTC pulled in about $1.3M from federal contracts. Armstrong disclosed that they bought Ptc Inc. on March 27, 2028. $PTC had federal contracts totaling $20,265 in 2025 Q3. $54,747,408 in federal contracts went to $PTC in the fourth quarter of 2025."
+  },
+  {
+   "subject": "ticker:PTC",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "According to the disclosure data, Kevin Hern logged 2 trades in Ptc Inc. during 2027.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "window_shift",
+     "fact": [
+      "Kevin Hern",
+      "PTC",
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       "PTC",
+       null,
+       "2027",
+       "2027",
+       2
+      ]
+     }
+    },
+    {
+     "text": "Summed across awards, Ptc Inc.'s federal contracts came to about $3.7M for 2026.",
+     "truth": true,
+     "pred": "contract_sum",
+     "mutation": null,
+     "fact": [
+      "PTC",
+      "2026",
+      "2026",
+      3735702.38
+     ],
+     "claim": {
+      "predicate": "contract_sum",
+      "args": [
+       "PTC",
+       "2026",
+       "2026",
+       3735702.38
+      ]
+     }
+    },
+    {
+     "text": "Filings show Kevin Hern has made 2 trades in 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      null,
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       null,
+       null,
+       "2026",
+       "2026",
+       2
+      ]
+     }
+    },
+    {
+     "text": "Filings show Representative Ro Khanna has made 17 trades in 2026.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Ro Khanna",
+      null,
+      null,
+      "2026",
+      "2026",
+      8
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Ro Khanna",
+       null,
+       null,
+       "2026",
+       "2026",
+       17
+      ]
+     }
+    },
+    {
+     "text": "Disclosures list 0 to 4 Ptc Inc. trades by Representative Hern during 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      "PTC",
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       "PTC",
+       null,
+       "2026",
+       "2026",
+       "0-4"
+      ]
+     }
+    }
+   ],
+   "id": "a0023",
+   "text": "According to the disclosure data, Kevin Hern logged 2 trades in Ptc Inc. during 2027. Summed across awards, Ptc Inc.'s federal contracts came to about $3.7M for 2026. Filings show Kevin Hern has made 2 trades in 2026. Filings show Representative Ro Khanna has made 17 trades in 2026. Disclosures list 0 to 4 Ptc Inc. trades by Representative Hern during 2026."
+  },
+  {
+   "subject": "ticker:OLN",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "As of the October 2026 filing, OLIN CORPORATION disclosed $180,000 in lobbying through Olin Corporation.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "OLIN CORPORATION",
+      "OLIN CORPORATION",
+      180000.0,
+      "2026-10-19"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "OLIN CORPORATION",
+       "OLIN CORPORATION",
+       "180000.0",
+       "2026-10-19"
+      ]
+     }
+    },
+    {
+     "text": "Olin Corporation spent $63,000 on lobbying via Covenant Government Affairs, Llc, as filed on 2026-10-16.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "OLIN CORPORATION",
+      "COVENANT GOVERNMENT AFFAIRS, LLC",
+      63000.0,
+      "2026-10-16"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "OLIN CORPORATION",
+       "COVENANT GOVERNMENT AFFAIRS, LLC",
+       "63000.0",
+       "2026-10-16"
+      ]
+     }
+    },
+    {
+     "text": "On 2026-11-03, $OLN finished the session at $17.53.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "OLN",
+      "2026-11-03",
+      17.53
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "OLN",
+       "2026-11-03",
+       "17.53"
+      ]
+     }
+    },
+    {
+     "text": "The filing from 2026-07-09 lists $63,000 in lobbying expenses for OLIN CORPORATION, handled by Covenant Government Affairs, Llc.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "OLIN CORPORATION",
+      "COVENANT GOVERNMENT AFFAIRS, LLC",
+      63000.0,
+      "2026-07-09"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "OLIN CORPORATION",
+       "COVENANT GOVERNMENT AFFAIRS, LLC",
+       "63000.0",
+       "2026-07-09"
+      ]
+     }
+    }
+   ],
+   "id": "a0024",
+   "text": "As of the October 2026 filing, OLIN CORPORATION disclosed $180,000 in lobbying through Olin Corporation. Olin Corporation spent $63,000 on lobbying via Covenant Government Affairs, Llc, as filed on 2026-10-16. On 2026-11-03, $OLN finished the session at $17.53. The filing from 2026-07-09 lists $63,000 in lobbying expenses for OLIN CORPORATION, handled by Covenant Government Affairs, Llc."
+  },
+  {
+   "subject": "ticker:OLN",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "According to the disclosures, Rep. Khanna sold $OLN on 2018-12-17.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "OLN",
+      "sell",
+      "2018-12-17"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "OLN",
+       "sell",
+       "2018-12-17"
+      ]
+     }
+    },
+    {
+     "text": "At the close on November 2, 2026, OLN stood at $23.59.",
+     "truth": false,
+     "pred": "close_price",
+     "mutation": "number_nudge",
+     "fact": [
+      "OLN",
+      "2026-11-02",
+      18.15
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "OLN",
+       "2026-11-02",
+       "23.59"
+      ]
+     }
+    },
+    {
+     "text": "A lobbying filing on 2026-04-17 shows OLIN CORPORATION spending $260,000 through OLIN CORPORATION.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "OLIN CORPORATION",
+      "OLIN CORPORATION",
+      260000.0,
+      "2026-04-17"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "OLIN CORPORATION",
+       "OLIN CORPORATION",
+       "260000.0",
+       "2026-04-17"
+      ]
+     }
+    },
+    {
+     "text": "Lobbying records show Marshall & Popp, Llc filed on 20 April 2026 for Olin Corporation with $60,000 in spending.",
+     "truth": false,
+     "pred": "lobbying_spend",
+     "mutation": "entity_swap",
+     "fact": [
+      "OLIN CORPORATION",
+      "MONUMENT ADVOCACY",
+      60000.0,
+      "2026-04-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "OLIN CORPORATION",
+       "MARSHALL & POPP, LLC",
+       "60000.0",
+       "2026-04-20"
+      ]
+     }
+    }
+   ],
+   "id": "a0025",
+   "text": "According to the disclosures, Rep. Khanna sold $OLN on 2018-12-17. At the close on November 2, 2026, OLN stood at $23.59. A lobbying filing on 2026-04-17 shows OLIN CORPORATION spending $260,000 through OLIN CORPORATION. Lobbying records show Marshall & Popp, Llc filed on 20 April 2026 for Olin Corporation with $60,000 in spending."
+  },
+  {
+   "subject": "ticker:OLN",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Representative Ro Khanna made between 0 and 2 trades in OLN during 2020.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "OLN",
+      null,
+      "2020",
+      "2020",
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Ro Khanna",
+       "OLN",
+       null,
+       "2020",
+       "2020",
+       "0-2"
+      ]
+     }
+    },
+    {
+     "text": "Rep Khanna has reported 0\u20133 stock trades in 2020, per the disclosures.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      null,
+      null,
+      "2020",
+      "2020",
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Ro Khanna",
+       null,
+       null,
+       "2020",
+       "2020",
+       "0-3"
+      ]
+     }
+    },
+    {
+     "text": "Filings show Ro Khanna has made 1 trades during 2020.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      null,
+      null,
+      "2020",
+      "2020",
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Ro Khanna",
+       null,
+       null,
+       "2020",
+       "2020",
+       1
+      ]
+     }
+    },
+    {
+     "text": "The filings list 3 trades by Khanna in 2020.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Ro Khanna",
+      null,
+      null,
+      "2020",
+      "2020",
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Ro Khanna",
+       null,
+       null,
+       "2020",
+       "2020",
+       3
+      ]
+     }
+    },
+    {
+     "text": "Representative Khanna made between 5 and 9 trades in 2020.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Ro Khanna",
+      null,
+      null,
+      "2020",
+      "2020",
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Ro Khanna",
+       null,
+       null,
+       "2020",
+       "2020",
+       "5-9"
+      ]
+     }
+    }
+   ],
+   "id": "a0026",
+   "text": "Representative Ro Khanna made between 0 and 2 trades in OLN during 2020. Rep Khanna has reported 0\u20133 stock trades in 2020, per the disclosures. Filings show Ro Khanna has made 1 trades during 2020. The filings list 3 trades by Khanna in 2020. Representative Khanna made between 5 and 9 trades in 2020."
+  },
+  {
+   "subject": "ticker:WUXIF",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "At the close on 2026-11-04, $WUXIF stood at $26.96.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "WUXIF",
+      "2026-11-04",
+      26.965
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "WUXIF",
+       "2026-11-04",
+       "26.965"
+      ]
+     }
+    },
+    {
+     "text": "Per the congressional trade reports, WUXIF was bought by Rep Cisneros on September 18, 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Gilbert Cisneros",
+      "WUXIF",
+      "buy",
+      "2026-09-18"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Gilbert Cisneros",
+       "WUXIF",
+       "buy",
+       "2026-09-18"
+      ]
+     }
+    },
+    {
+     "text": "Shares of $WUXIF settled at $23.25 when the market closed on 2026-11-02.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "WUXIF",
+      "2026-11-02",
+      23.25
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "WUXIF",
+       "2026-11-02",
+       "23.25"
+      ]
+     }
+    },
+    {
+     "text": "On 2026-11-05 the stock WUXIF wrapped up trading at $25.45.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "WUXIF",
+      "2026-11-05",
+      25.455
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "WUXIF",
+       "2026-11-05",
+       "25.455"
+      ]
+     }
+    }
+   ],
+   "id": "a0027",
+   "text": "At the close on 2026-11-04, $WUXIF stood at $26.96. Per the congressional trade reports, WUXIF was bought by Rep Cisneros on September 18, 2026. Shares of $WUXIF settled at $23.25 when the market closed on 2026-11-02. On 2026-11-05 the stock WUXIF wrapped up trading at $25.45."
+  },
+  {
+   "subject": "ticker:WUXIF",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "The closing price of WUXIF on 5 November 2026 was $33.09.",
+     "truth": false,
+     "pred": "close_price",
+     "mutation": "number_nudge",
+     "fact": [
+      "WUXIF",
+      "2026-11-05",
+      25.455
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "WUXIF",
+       "2026-11-05",
+       "33.09"
+      ]
+     }
+    },
+    {
+     "text": "The closing price of WUXIF on 6 November 2026 was $24.52.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "WUXIF",
+      "2026-11-06",
+      24.525
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "WUXIF",
+       "2026-11-06",
+       "24.525"
+      ]
+     }
+    },
+    {
+     "text": "$WUXIF stock finished trading at $25.45 on 5 November 2025, according to the price history.",
+     "truth": false,
+     "pred": "close_price",
+     "mutation": "date_shift",
+     "fact": [
+      "WUXIF",
+      "2026-11-05",
+      25.455
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "WUXIF",
+       "2025-11-05",
+       "25.455"
+      ]
+     }
+    }
+   ],
+   "id": "a0028",
+   "text": "The closing price of WUXIF on 5 November 2026 was $33.09. The closing price of WUXIF on 6 November 2026 was $24.52. $WUXIF stock finished trading at $25.45 on 5 November 2025, according to the price history."
+  },
+  {
+   "subject": "ticker:WUXIF",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "By the close on November 6, 2026, WUXIF rose 16.5% since 2 November 2026.",
+     "truth": false,
+     "pred": "price_change",
+     "mutation": "number_nudge",
+     "fact": [
+      "WUXIF",
+      "2026-11-02",
+      "2026-11-06",
+      0.054838709677419294
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "WUXIF",
+       "2026-11-02",
+       "2026-11-06",
+       0.16451612903225787
+      ]
+     }
+    },
+    {
+     "text": "WUXIF was up 5.5% on a close-to-close basis from 2 November 2026 to 2026-11-06.",
+     "truth": true,
+     "pred": "price_change",
+     "mutation": null,
+     "fact": [
+      "WUXIF",
+      "2026-11-02",
+      "2026-11-06",
+      0.054838709677419294
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "WUXIF",
+       "2026-11-02",
+       "2026-11-06",
+       0.054838709677419294
+      ]
+     }
+    },
+    {
+     "text": "Over the period from 2 November 2026 through 6 November 2026, WUXIF fell 5.5%.",
+     "truth": false,
+     "pred": "price_change",
+     "mutation": "sign_flip",
+     "fact": [
+      "WUXIF",
+      "2026-11-02",
+      "2026-11-06",
+      0.054838709677419294
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "WUXIF",
+       "2026-11-02",
+       "2026-11-06",
+       -0.054838709677419294
+      ]
+     }
+    }
+   ],
+   "id": "a0029",
+   "text": "By the close on November 6, 2026, WUXIF rose 16.5% since 2 November 2026. WUXIF was up 5.5% on a close-to-close basis from 2 November 2026 to 2026-11-06. Over the period from 2 November 2026 through 6 November 2026, WUXIF fell 5.5%."
+  },
+  {
+   "subject": "ticker:LOW",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Per the congressional trade reports, LOW was sold by Rep Sessions on 2026-10-22.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Pete Sessions",
+      "LOW",
+      "sell",
+      "2026-10-22"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Pete Sessions",
+       "LOW",
+       "sell",
+       "2026-10-22"
+      ]
+     }
+    },
+    {
+     "text": "Back on August 24, 2026, Khanna purchased some Lowe'S Companies Inc.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "LOW",
+      "buy",
+      "2026-08-24"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "LOW",
+       "buy",
+       "2026-08-24"
+      ]
+     }
+    },
+    {
+     "text": "On 2026, Rep. Khanna sold shares of LOW.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "LOW",
+      "sell",
+      "2026-06-02"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "LOW",
+       "sell",
+       "2026-06-02"
+      ]
+     }
+    },
+    {
+     "text": "LOWE'S COMPANIES INC. paid Lowe'S Companies Inc. $590,000 for lobbying, per a filing dated October 20, 2026.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "LOWE'S COMPANIES INC.",
+      "LOWE'S COMPANIES INC.",
+      590000.0,
+      "2026-10-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "LOWE'S COMPANIES INC.",
+       "LOWE'S COMPANIES INC.",
+       "590000.0",
+       "2026-10-20"
+      ]
+     }
+    }
+   ],
+   "id": "a0030",
+   "text": "Per the congressional trade reports, LOW was sold by Rep Sessions on 2026-10-22. Back on August 24, 2026, Khanna purchased some Lowe'S Companies Inc. On 2026, Rep. Khanna sold shares of LOW. LOWE'S COMPANIES INC. paid Lowe'S Companies Inc. $590,000 for lobbying, per a filing dated October 20, 2026."
+  },
+  {
+   "subject": "ticker:LOW",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "According to the lobbying disclosures, Lowe'S Companies Inc. hired BATIE & ASSOCIATES, LLC and reported $30,000 on 21 April 2026.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "LOWE'S COMPANIES INC.",
+      "BATIE & ASSOCIATES, LLC",
+      30000.0,
+      "2026-04-21"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "LOWE'S COMPANIES INC.",
+       "BATIE & ASSOCIATES, LLC",
+       "30000.0",
+       "2026-04-21"
+      ]
+     }
+    },
+    {
+     "text": "$229.38 was where $LOW closed on 2026-11-04.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "LOW",
+      "2026-11-04",
+      229.38
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "LOW",
+       "2026-11-04",
+       "229.38"
+      ]
+     }
+    },
+    {
+     "text": "Back on August 10, 2026, Ro Khanna sold some Lowe'S Companies Inc..",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "label_swap",
+     "fact": [
+      "Ro Khanna",
+      "LOW",
+      "buy",
+      "2026-08-10"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "LOW",
+       "sell",
+       "2026-08-10"
+      ]
+     }
+    },
+    {
+     "text": "LOW was awarded a total of $5,906 in government contracts during the fourth quarter of 2024.",
+     "truth": false,
+     "pred": "contract_quarter",
+     "mutation": "number_nudge",
+     "fact": [
+      "LOW",
+      "2024-10-01",
+      19687.5
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "LOW",
+       "2024-10-01",
+       "5906.25"
+      ]
+     }
+    }
+   ],
+   "id": "a0031",
+   "text": "According to the lobbying disclosures, Lowe'S Companies Inc. hired BATIE & ASSOCIATES, LLC and reported $30,000 on 21 April 2026. $229.38 was where $LOW closed on 2026-11-04. Back on August 10, 2026, Ro Khanna sold some Lowe'S Companies Inc.. LOW was awarded a total of $5,906 in government contracts during the fourth quarter of 2024."
+  },
+  {
+   "subject": "ticker:LOW",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "There were 3 trades by Kevin Hern in LOW in 2026, per the disclosures.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      "LOW",
+      null,
+      "2026",
+      "2026",
+      3
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       "LOW",
+       null,
+       "2026",
+       "2026",
+       3
+      ]
+     }
+    },
+    {
+     "text": "Lowe'S Companies Inc disclosed a combined $900,000 in lobbying spend during 2026.",
+     "truth": false,
+     "pred": "lobbying_sum",
+     "mutation": "number_nudge",
+     "fact": [
+      "LOWE'S COMPANIES INC",
+      "2026",
+      "2026",
+      1500000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "LOWE'S COMPANIES INC",
+       "2026",
+       "2026",
+       900000.0
+      ]
+     }
+    },
+    {
+     "text": "Disclosures show Ro Khanna sold stocks 4 times during 2027.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "window_shift",
+     "fact": [
+      "Ro Khanna",
+      null,
+      "sell",
+      "2026",
+      "2026",
+      4
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Ro Khanna",
+       null,
+       "sell",
+       "2027",
+       "2027",
+       4
+      ]
+     }
+    },
+    {
+     "text": "From 2026-11-02 to 2026-11-06 the stock gained about 3%, going by Lowe'S Companies Inc's closing prices.",
+     "truth": true,
+     "pred": "price_change",
+     "mutation": null,
+     "fact": [
+      "LOW",
+      "2026-11-02",
+      "2026-11-06",
+      0.02933761173504472
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "LOW",
+       "2026-11-02",
+       "2026-11-06",
+       0.02933761173504472
+      ]
+     }
+    },
+    {
+     "text": "Kevin Hern made 3 stock trades in 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      null,
+      null,
+      "2026",
+      "2026",
+      3
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       null,
+       null,
+       "2026",
+       "2026",
+       3
+      ]
+     }
+    }
+   ],
+   "id": "a0032",
+   "text": "There were 3 trades by Kevin Hern in LOW in 2026, per the disclosures. Lowe'S Companies Inc disclosed a combined $900,000 in lobbying spend during 2026. Disclosures show Ro Khanna sold stocks 4 times during 2027. From 2026-11-02 to 2026-11-06 the stock gained about 3%, going by Lowe'S Companies Inc's closing prices. Kevin Hern made 3 stock trades in 2026."
+  },
+  {
+   "subject": "ticker:MRSH",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Looking at Q4 2025, MRSH pulled in roughly $220M from federal contracts.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "MRSH",
+      "2025-10-01",
+      220266435.71
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "MRSH",
+       "2025-10-01",
+       "220266435.71"
+      ]
+     }
+    },
+    {
+     "text": "Ro Khanna disclosed that they sold MRSH on 2026-04-24.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "MRSH",
+      "sell",
+      "2026-04-24"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "MRSH",
+       "sell",
+       "2026-04-24"
+      ]
+     }
+    },
+    {
+     "text": "Alan Armstrong disclosed that they sold MRSH on 2026-03-27.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Alan Armstrong",
+      "MRSH",
+      "sell",
+      "2026-03-27"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Alan Armstrong",
+       "MRSH",
+       "sell",
+       "2026-03-27"
+      ]
+     }
+    },
+    {
+     "text": "A lobbying filing on 2026-10-20 shows FORS MARSH GROUP spending $120,000 through BGR GOVERNMENT AFFAIRS.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "FORS MARSH GROUP",
+      "BGR GOVERNMENT AFFAIRS",
+      120000.0,
+      "2026-10-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "FORS MARSH GROUP",
+       "BGR GOVERNMENT AFFAIRS",
+       "120000.0",
+       "2026-10-20"
+      ]
+     }
+    }
+   ],
+   "id": "a0033",
+   "text": "Looking at Q4 2025, MRSH pulled in roughly $220M from federal contracts. Ro Khanna disclosed that they sold MRSH on 2026-04-24. Alan Armstrong disclosed that they sold MRSH on 2026-03-27. A lobbying filing on 2026-10-20 shows FORS MARSH GROUP spending $120,000 through BGR GOVERNMENT AFFAIRS."
+  },
+  {
+   "subject": "ticker:MRSH",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "On 6 November 2026, MRSH finished the session at $266.27.",
+     "truth": false,
+     "pred": "close_price",
+     "mutation": "number_nudge",
+     "fact": [
+      "MRSH",
+      "2026-11-06",
+      204.82
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "MRSH",
+       "2026-11-06",
+       "266.27"
+      ]
+     }
+    },
+    {
+     "text": "Trading records list Tommy Tuberville as having sold $MRSH on September 9, 2026.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "entity_swap",
+     "fact": [
+      "Kevin Hern",
+      "MRSH",
+      "sell",
+      "2026-09-09"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Tommy Tuberville",
+       "MRSH",
+       "sell",
+       "2026-09-09"
+      ]
+     }
+    },
+    {
+     "text": "Back on April 13, 2026, Rep. Khanna purchased some $MRSH.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "MRSH",
+      "buy",
+      "2026-04-13"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "MRSH",
+       "buy",
+       "2026-04-13"
+      ]
+     }
+    },
+    {
+     "text": "For the third quarter of 2026, MRSH's government contract total was $63.9 million.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "MRSH",
+      "2026-07-01",
+      63945625.35
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "MRSH",
+       "2026-07-01",
+       "63945625.35"
+      ]
+     }
+    }
+   ],
+   "id": "a0034",
+   "text": "On 6 November 2026, MRSH finished the session at $266.27. Trading records list Tommy Tuberville as having sold $MRSH on September 9, 2026. Back on April 13, 2026, Rep. Khanna purchased some $MRSH. For the third quarter of 2026, MRSH's government contract total was $63.9 million."
+  },
+  {
+   "subject": "ticker:MRSH",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "According to its filings, Marsh & Mclennan Companies Inc. paid between $729,000 and $911,000 for lobbying over 2026.",
+     "truth": false,
+     "pred": "lobbying_sum",
+     "mutation": "range_miss",
+     "fact": [
+      "MARSH & MCLENNAN COMPANIES INC.",
+      "2026",
+      "2026",
+      551000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "MARSH & MCLENNAN COMPANIES INC.",
+       "2026",
+       "2026",
+       "729000-911000"
+      ]
+     }
+    },
+    {
+     "text": "I count between 6 and 10 MRSH trades for Ro Khanna.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "MRSH",
+      null,
+      null,
+      null,
+      8
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Ro Khanna",
+       "MRSH",
+       null,
+       null,
+       null,
+       "6-10"
+      ]
+     }
+    },
+    {
+     "text": "SMARSH INC. disclosed a combined $110,000 in lobbying spend during 2026.",
+     "truth": true,
+     "pred": "lobbying_sum",
+     "mutation": null,
+     "fact": [
+      "SMARSH INC.",
+      "2026",
+      "2026",
+      110000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "SMARSH INC.",
+       "2026",
+       "2026",
+       110000.0
+      ]
+     }
+    },
+    {
+     "text": "Marshall Health Network (Formerly Mountain Health Network) spent $20,000 on lobbying across the whole of 2026, according to its filings.",
+     "truth": true,
+     "pred": "lobbying_sum",
+     "mutation": null,
+     "fact": [
+      "MARSHALL HEALTH NETWORK (FORMERLY MOUNTAIN HEALTH NETWORK)",
+      "2026",
+      "2026",
+      20000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "MARSHALL HEALTH NETWORK (FORMERLY MOUNTAIN HEALTH NETWORK)",
+       "2026",
+       "2026",
+       20000.0
+      ]
+     }
+    },
+    {
+     "text": "MARSH MCLENNAN disclosed a combined $1,081,800 in lobbying spend during the whole of 2026.",
+     "truth": false,
+     "pred": "lobbying_sum",
+     "mutation": "number_nudge",
+     "fact": [
+      "MARSH MCLENNAN",
+      "2026",
+      "2026",
+      601000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "MARSH MCLENNAN",
+       "2026",
+       "2026",
+       1081800.0
+      ]
+     }
+    }
+   ],
+   "id": "a0035",
+   "text": "According to its filings, Marsh & Mclennan Companies Inc. paid between $729,000 and $911,000 for lobbying over 2026. I count between 6 and 10 MRSH trades for Ro Khanna. SMARSH INC. disclosed a combined $110,000 in lobbying spend during 2026. Marshall Health Network (Formerly Mountain Health Network) spent $20,000 on lobbying across the whole of 2026, according to its filings. MARSH MCLENNAN disclosed a combined $1,081,800 in lobbying spend during the whole of 2026."
+  },
+  {
+   "subject": "ticker:BHE",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Benchmark Electronics Inc. engaged Westmoreland160, Llc for lobbying, and the November 2024 filing puts the amount at $0.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "BENCHMARK ELECTRONICS INC.",
+      "WESTMORELAND160, LLC",
+      0.0,
+      "2024-11-08"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "BENCHMARK ELECTRONICS INC.",
+       "WESTMORELAND160, LLC",
+       "0.0",
+       "2024-11-08"
+      ]
+     }
+    },
+    {
+     "text": "BHE closed at $59.34 on November 5, 2026.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "BHE",
+      "2026-11-05",
+      59.34
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "BHE",
+       "2026-11-05",
+       "59.34"
+      ]
+     }
+    },
+    {
+     "text": "Benchmark Electronics, Inc. spent $40,000 on lobbying via WESTMORELAND160, LLC, as filed on 2019-06-04.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "BENCHMARK ELECTRONICS, INC.",
+      "WESTMORELAND160, LLC",
+      40000.0,
+      "2019-06-04"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "BENCHMARK ELECTRONICS, INC.",
+       "WESTMORELAND160, LLC",
+       "40000.0",
+       "2019-06-04"
+      ]
+     }
+    },
+    {
+     "text": "Benchmark Electronics, Inc. spent $15,000 on lobbying via Jocelyn Hong & Associates, as filed on 2019-10-09.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "BENCHMARK ELECTRONICS, INC.",
+      "JOCELYN HONG & ASSOCIATES",
+      15000.0,
+      "2019-10-09"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "BENCHMARK ELECTRONICS, INC.",
+       "JOCELYN HONG & ASSOCIATES",
+       "15000.0",
+       "2019-10-09"
+      ]
+     }
+    }
+   ],
+   "id": "a0036",
+   "text": "Benchmark Electronics Inc. engaged Westmoreland160, Llc for lobbying, and the November 2024 filing puts the amount at $0. BHE closed at $59.34 on November 5, 2026. Benchmark Electronics, Inc. spent $40,000 on lobbying via WESTMORELAND160, LLC, as filed on 2019-06-04. Benchmark Electronics, Inc. spent $15,000 on lobbying via Jocelyn Hong & Associates, as filed on 2019-10-09."
+  },
+  {
+   "subject": "ticker:BHE",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "BHE closed at $70.93 on 3 November 2025.",
+     "truth": false,
+     "pred": "close_price",
+     "mutation": "date_shift",
+     "fact": [
+      "BHE",
+      "2026-11-03",
+      70.93
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "BHE",
+       "2025-11-03",
+       "70.93"
+      ]
+     }
+    },
+    {
+     "text": "On 2026-11-05 the stock $BHE wrapped up trading at $68.24.",
+     "truth": false,
+     "pred": "close_price",
+     "mutation": "number_nudge",
+     "fact": [
+      "BHE",
+      "2026-11-05",
+      59.34
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "BHE",
+       "2026-11-05",
+       "68.24"
+      ]
+     }
+    },
+    {
+     "text": "Representative Gilbert Cisneros bought Benchmark Electronics, Inc. on October 1, 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Gilbert Cisneros",
+      "BHE",
+      "buy",
+      "2026-10-01"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Gilbert Cisneros",
+       "BHE",
+       "buy",
+       "2026-10-01"
+      ]
+     }
+    },
+    {
+     "text": "JOCELYN HONG & ASSOCIATES reported $15,000 in lobbying income from Benchmark Electronics, Inc. on 2020-01-14.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "BENCHMARK ELECTRONICS, INC.",
+      "JOCELYN HONG & ASSOCIATES",
+      15000.0,
+      "2020-01-14"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "BENCHMARK ELECTRONICS, INC.",
+       "JOCELYN HONG & ASSOCIATES",
+       "15000.0",
+       "2020-01-14"
+      ]
+     }
+    }
+   ],
+   "id": "a0037",
+   "text": "BHE closed at $70.93 on 3 November 2025. On 2026-11-05 the stock $BHE wrapped up trading at $68.24. Representative Gilbert Cisneros bought Benchmark Electronics, Inc. on October 1, 2026. JOCELYN HONG & ASSOCIATES reported $15,000 in lobbying income from Benchmark Electronics, Inc. on 2020-01-14."
+  },
+  {
+   "subject": "ticker:BHE",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Benchmark Electronics, Inc. rose 12.1% from 2 November 2026 to 6 November 2026.",
+     "truth": false,
+     "pred": "price_change",
+     "mutation": "sign_flip",
+     "fact": [
+      "BHE",
+      "2026-11-02",
+      "2026-11-06",
+      -0.12068714514485368
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "BHE",
+       "2026-11-02",
+       "2026-11-06",
+       0.12068714514485368
+      ]
+     }
+    },
+    {
+     "text": "BENCHMARK ELECTRONICS INC. spent $50,000 on lobbying across 2020, according to its filings.",
+     "truth": false,
+     "pred": "lobbying_sum",
+     "mutation": "number_nudge",
+     "fact": [
+      "BENCHMARK ELECTRONICS INC.",
+      "2020",
+      "2020",
+      20000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "BENCHMARK ELECTRONICS INC.",
+       "2020",
+       "2020",
+       50000.0
+      ]
+     }
+    },
+    {
+     "text": "Over the period from 2026-11-02 through 6 November 2026, $BHE was down 12.1%.",
+     "truth": true,
+     "pred": "price_change",
+     "mutation": null,
+     "fact": [
+      "BHE",
+      "2026-11-02",
+      "2026-11-06",
+      -0.12068714514485368
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "BHE",
+       "2026-11-02",
+       "2026-11-06",
+       -0.12068714514485368
+      ]
+     }
+    },
+    {
+     "text": "Benchmark Electronics Inc. disclosed a combined $20,000 in lobbying spend during 2020.",
+     "truth": true,
+     "pred": "lobbying_sum",
+     "mutation": null,
+     "fact": [
+      "BENCHMARK ELECTRONICS INC.",
+      "2020",
+      "2020",
+      20000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "BENCHMARK ELECTRONICS INC.",
+       "2020",
+       "2020",
+       20000.0
+      ]
+     }
+    },
+    {
+     "text": "BENCHMARK ELECTRONICS INC. spent $18,000 to $22,000 on lobbying over 2020.",
+     "truth": true,
+     "pred": "lobbying_sum",
+     "mutation": null,
+     "fact": [
+      "BENCHMARK ELECTRONICS INC.",
+      "2020",
+      "2020",
+      20000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "BENCHMARK ELECTRONICS INC.",
+       "2020",
+       "2020",
+       "18000-22000"
+      ]
+     }
+    }
+   ],
+   "id": "a0038",
+   "text": "Benchmark Electronics, Inc. rose 12.1% from 2 November 2026 to 6 November 2026. BENCHMARK ELECTRONICS INC. spent $50,000 on lobbying across 2020, according to its filings. Over the period from 2026-11-02 through 6 November 2026, $BHE was down 12.1%. Benchmark Electronics Inc. disclosed a combined $20,000 in lobbying spend during 2020. BENCHMARK ELECTRONICS INC. spent $18,000 to $22,000 on lobbying over 2020."
+  },
+  {
+   "subject": "ticker:HALO",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "The filing from January 17, 2025 lists $60,000 in lobbying expenses for Halozyme Therapeutics Inc., handled by FORBES-TATE.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "HALOZYME THERAPEUTICS INC.",
+      "FORBES-TATE",
+      60000.0,
+      "2025-01-17"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "HALOZYME THERAPEUTICS INC.",
+       "FORBES-TATE",
+       "60000.0",
+       "2025-01-17"
+      ]
+     }
+    },
+    {
+     "text": "Halozyme Therapeutics Inc. spent $80,000 on lobbying via FORBES-TATE, as filed on 2026-07-20.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "HALOZYME THERAPEUTICS INC.",
+      "FORBES-TATE",
+      80000.0,
+      "2026-07-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "HALOZYME THERAPEUTICS INC.",
+       "FORBES-TATE",
+       "80000.0",
+       "2026-07-20"
+      ]
+     }
+    },
+    {
+     "text": "The closing price of HALO on 4 November 2026 was $130.34.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "HALO",
+      "2026-11-04",
+      130.34
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "HALO",
+       "2026-11-04",
+       "130.34"
+      ]
+     }
+    },
+    {
+     "text": "By the end of trading on 3 November 2026, HALO had closed at $128.62.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "HALO",
+      "2026-11-03",
+      128.62
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "HALO",
+       "2026-11-03",
+       "128.62"
+      ]
+     }
+    }
+   ],
+   "id": "a0039",
+   "text": "The filing from January 17, 2025 lists $60,000 in lobbying expenses for Halozyme Therapeutics Inc., handled by FORBES-TATE. Halozyme Therapeutics Inc. spent $80,000 on lobbying via FORBES-TATE, as filed on 2026-07-20. The closing price of HALO on 4 November 2026 was $130.34. By the end of trading on 3 November 2026, HALO had closed at $128.62."
+  },
+  {
+   "subject": "ticker:HALO",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "$60,000 was reported on 2025-10-18 as HALOZYME THERAPEUTICS INC.'s lobbying spend with Forbes-Tate.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "HALOZYME THERAPEUTICS INC.",
+      "FORBES-TATE",
+      60000.0,
+      "2025-10-18"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "HALOZYME THERAPEUTICS INC.",
+       "FORBES-TATE",
+       "60000.0",
+       "2025-10-18"
+      ]
+     }
+    },
+    {
+     "text": "On 2026-11-04 the stock Halozyme Therapeutics Inc. wrapped up trading at $149.89.",
+     "truth": false,
+     "pred": "close_price",
+     "mutation": "number_nudge",
+     "fact": [
+      "HALO",
+      "2026-11-04",
+      130.34
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "HALO",
+       "2026-11-04",
+       "149.89"
+      ]
+     }
+    },
+    {
+     "text": "The filing from 18 July 2025 lists $60,000 in lobbying expenses for Halozyme Therapeutics Inc., handled by MARSH & MCLENNAN COMPANIES, INC..",
+     "truth": false,
+     "pred": "lobbying_spend",
+     "mutation": "entity_swap",
+     "fact": [
+      "HALOZYME THERAPEUTICS INC.",
+      "FORBES-TATE",
+      60000.0,
+      "2025-07-18"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "HALOZYME THERAPEUTICS INC.",
+       "MARSH & MCLENNAN COMPANIES, INC.",
+       "60000.0",
+       "2025-07-18"
+      ]
+     }
+    },
+    {
+     "text": "A lobbying filing on 2026-04-18 shows Halozyme Therapeutics Inc. spending $70,000 through FORBES-TATE.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "HALOZYME THERAPEUTICS INC.",
+      "FORBES-TATE",
+      70000.0,
+      "2026-04-18"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "HALOZYME THERAPEUTICS INC.",
+       "FORBES-TATE",
+       "70000.0",
+       "2026-04-18"
+      ]
+     }
+    }
+   ],
+   "id": "a0040",
+   "text": "$60,000 was reported on 2025-10-18 as HALOZYME THERAPEUTICS INC.'s lobbying spend with Forbes-Tate. On 2026-11-04 the stock Halozyme Therapeutics Inc. wrapped up trading at $149.89. The filing from 18 July 2025 lists $60,000 in lobbying expenses for Halozyme Therapeutics Inc., handled by MARSH & MCLENNAN COMPANIES, INC.. A lobbying filing on 2026-04-18 shows Halozyme Therapeutics Inc. spending $70,000 through FORBES-TATE."
+  },
+  {
+   "subject": "ticker:HALO",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Over the period from 2 November 2026 through November 6, 2026, Halozyme Therapeutics Inc. was up 19.6%.",
+     "truth": false,
+     "pred": "price_change",
+     "mutation": "sign_flip",
+     "fact": [
+      "HALO",
+      "2026-11-02",
+      "2026-11-06",
+      -0.19635517642497088
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "HALO",
+       "2026-11-02",
+       "2026-11-06",
+       0.19635517642497088
+      ]
+     }
+    },
+    {
+     "text": "Summing its filings, Halozyme Therapeutics Inc. reported $240,000 in lobbying for the 2025 calendar year.",
+     "truth": true,
+     "pred": "lobbying_sum",
+     "mutation": null,
+     "fact": [
+      "HALOZYME THERAPEUTICS INC.",
+      "2025",
+      "2025",
+      240000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "HALOZYME THERAPEUTICS INC.",
+       "2025",
+       "2025",
+       240000.0
+      ]
+     }
+    },
+    {
+     "text": "HALO fell 19.6% between 2 November 2026 and November 6, 2026.",
+     "truth": true,
+     "pred": "price_change",
+     "mutation": null,
+     "fact": [
+      "HALO",
+      "2026-11-02",
+      "2026-11-06",
+      -0.19635517642497088
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "HALO",
+       "2026-11-02",
+       "2026-11-06",
+       -0.19635517642497088
+      ]
+     }
+    },
+    {
+     "text": "According to the price data, HALO's closing price was down 58.9% between November 2, 2026 and November 6, 2026.",
+     "truth": false,
+     "pred": "price_change",
+     "mutation": "number_nudge",
+     "fact": [
+      "HALO",
+      "2026-11-02",
+      "2026-11-06",
+      -0.19635517642497088
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "HALO",
+       "2026-11-02",
+       "2026-11-06",
+       -0.5890655292749126
+      ]
+     }
+    }
+   ],
+   "id": "a0041",
+   "text": "Over the period from 2 November 2026 through November 6, 2026, Halozyme Therapeutics Inc. was up 19.6%. Summing its filings, Halozyme Therapeutics Inc. reported $240,000 in lobbying for the 2025 calendar year. HALO fell 19.6% between 2 November 2026 and November 6, 2026. According to the price data, HALO's closing price was down 58.9% between November 2, 2026 and November 6, 2026."
+  },
+  {
+   "subject": "ticker:MTSI",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Market data shows $MTSI closing at $190.35 on November 5, 2026.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "MTSI",
+      "2026-11-05",
+      190.35
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "MTSI",
+       "2026-11-05",
+       "190.35"
+      ]
+     }
+    },
+    {
+     "text": "MTSI stock finished trading at $233.13 on 4 November 2026, according to the price history.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "MTSI",
+      "2026-11-04",
+      233.13
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "MTSI",
+       "2026-11-04",
+       "233.13"
+      ]
+     }
+    },
+    {
+     "text": "Market data shows MTSI closing at $222.18 on November 2, 2026.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "MTSI",
+      "2026-11-02",
+      222.18
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "MTSI",
+       "2026-11-02",
+       "222.18"
+      ]
+     }
+    },
+    {
+     "text": "$235.49 was where MTSI closed on November 3, 2026.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "MTSI",
+      "2026-11-03",
+      235.49
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "MTSI",
+       "2026-11-03",
+       "235.49"
+      ]
+     }
+    }
+   ],
+   "id": "a0042",
+   "text": "Market data shows $MTSI closing at $190.35 on November 5, 2026. MTSI stock finished trading at $233.13 on 4 November 2026, according to the price history. Market data shows MTSI closing at $222.18 on November 2, 2026. $235.49 was where MTSI closed on November 3, 2026."
+  },
+  {
+   "subject": "ticker:MTSI",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "On November 2026 the stock MTSI wrapped up trading at $210.98.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "MTSI",
+      "2026-11-06",
+      210.98
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "MTSI",
+       "2026-11-06",
+       "210.98"
+      ]
+     }
+    },
+    {
+     "text": "MTSI stock finished trading at $218.90 on 2026-11-05, according to the price history.",
+     "truth": false,
+     "pred": "close_price",
+     "mutation": "number_nudge",
+     "fact": [
+      "MTSI",
+      "2026-11-05",
+      190.35
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "MTSI",
+       "2026-11-05",
+       "218.9"
+      ]
+     }
+    },
+    {
+     "text": "The closing price of $MTSI on 2021-11-03 was $235.49.",
+     "truth": false,
+     "pred": "close_price",
+     "mutation": "date_shift",
+     "fact": [
+      "MTSI",
+      "2026-11-03",
+      235.49
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "MTSI",
+       "2021-11-03",
+       "235.49"
+      ]
+     }
+    }
+   ],
+   "id": "a0043",
+   "text": "On November 2026 the stock MTSI wrapped up trading at $210.98. MTSI stock finished trading at $218.90 on 2026-11-05, according to the price history. The closing price of $MTSI on 2021-11-03 was $235.49."
+  },
+  {
+   "subject": "ticker:MTSI",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "MTSI dropped 15.12% from 2026-11-02 to 6 November 2026.",
+     "truth": false,
+     "pred": "price_change",
+     "mutation": "number_nudge",
+     "fact": [
+      "MTSI",
+      "2026-11-02",
+      "2026-11-06",
+      -0.050409577819785834
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "MTSI",
+       "2026-11-02",
+       "2026-11-06",
+       -0.1512287334593575
+      ]
+     }
+    },
+    {
+     "text": "MTSI fell 5.0% on a close-to-close basis from 2026-11-02 to 2026-11-06.",
+     "truth": true,
+     "pred": "price_change",
+     "mutation": null,
+     "fact": [
+      "MTSI",
+      "2026-11-02",
+      "2026-11-06",
+      -0.050409577819785834
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "MTSI",
+       "2026-11-02",
+       "2026-11-06",
+       -0.050409577819785834
+      ]
+     }
+    },
+    {
+     "text": "From 2026-11-02 to 6 November 2026 the stock rose 5.0%, going by MTSI's closing prices.",
+     "truth": false,
+     "pred": "price_change",
+     "mutation": "sign_flip",
+     "fact": [
+      "MTSI",
+      "2026-11-02",
+      "2026-11-06",
+      -0.050409577819785834
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "MTSI",
+       "2026-11-02",
+       "2026-11-06",
+       0.050409577819785834
+      ]
+     }
+    }
+   ],
+   "id": "a0044",
+   "text": "MTSI dropped 15.12% from 2026-11-02 to 6 November 2026. MTSI fell 5.0% on a close-to-close basis from 2026-11-02 to 2026-11-06. From 2026-11-02 to 6 November 2026 the stock rose 5.0%, going by MTSI's closing prices."
+  },
+  {
+   "subject": "ticker:COCO",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "On July 2026, Gilbert Cisneros bought shares of $COCO.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Gilbert Cisneros",
+      "COCO",
+      "buy",
+      "2026-07-10"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Gilbert Cisneros",
+       "COCO",
+       "buy",
+       "2026-07-10"
+      ]
+     }
+    },
+    {
+     "text": "The closing price of COCO on 2026-11-04 was $65.47.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "COCO",
+      "2026-11-04",
+      65.47
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "COCO",
+       "2026-11-04",
+       "65.47"
+      ]
+     }
+    },
+    {
+     "text": "For November 2026, $COCO ended the session at $58.21.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "COCO",
+      "2026-11-02",
+      58.21
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "COCO",
+       "2026-11-02",
+       "58.21"
+      ]
+     }
+    },
+    {
+     "text": "On 2026-11-06, COCO finished the session at $62.45.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "COCO",
+      "2026-11-06",
+      62.45
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "COCO",
+       "2026-11-06",
+       "62.45"
+      ]
+     }
+    }
+   ],
+   "id": "a0045",
+   "text": "On July 2026, Gilbert Cisneros bought shares of $COCO. The closing price of COCO on 2026-11-04 was $65.47. For November 2026, $COCO ended the session at $58.21. On 2026-11-06, COCO finished the session at $62.45."
+  },
+  {
+   "subject": "ticker:COCO",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "On 3 November 2026, COCO finished the session at $47.75.",
+     "truth": false,
+     "pred": "close_price",
+     "mutation": "number_nudge",
+     "fact": [
+      "COCO",
+      "2026-11-03",
+      59.69
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "COCO",
+       "2026-11-03",
+       "47.75"
+      ]
+     }
+    },
+    {
+     "text": "Representative Cisneros disclosed that they bought COCO on 17 September 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Gilbert Cisneros",
+      "COCO",
+      "buy",
+      "2026-09-17"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Gilbert Cisneros",
+       "COCO",
+       "buy",
+       "2026-09-17"
+      ]
+     }
+    },
+    {
+     "text": "Per the congressional trade reports, $COCO was purchased by Representative Gilbert Cisneros on 3 March 2027.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "date_shift",
+     "fact": [
+      "Gilbert Cisneros",
+      "COCO",
+      "buy",
+      "2026-03-03"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Gilbert Cisneros",
+       "COCO",
+       "buy",
+       "2027-03-03"
+      ]
+     }
+    },
+    {
+     "text": "Per the congressional trade reports, $COCO was sold by Gilbert Cisneros on December 11, 2025.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Gilbert Cisneros",
+      "COCO",
+      "sell",
+      "2025-12-11"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Gilbert Cisneros",
+       "COCO",
+       "sell",
+       "2025-12-11"
+      ]
+     }
+    }
+   ],
+   "id": "a0046",
+   "text": "On 3 November 2026, COCO finished the session at $47.75. Representative Cisneros disclosed that they bought COCO on 17 September 2026. Per the congressional trade reports, $COCO was purchased by Representative Gilbert Cisneros on 3 March 2027. Per the congressional trade reports, $COCO was sold by Gilbert Cisneros on December 11, 2025."
+  },
+  {
+   "subject": "ticker:COCO",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Cisneros has reported 0\u20132 stock trades in 2025, per the disclosures.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Gilbert Cisneros",
+      null,
+      null,
+      "2025",
+      "2025",
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Gilbert Cisneros",
+       null,
+       null,
+       "2025",
+       "2025",
+       "0-2"
+      ]
+     }
+    },
+    {
+     "text": "The filings list 1 trades by Gilbert Cisneros in 2025.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Gilbert Cisneros",
+      null,
+      null,
+      "2025",
+      "2025",
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Gilbert Cisneros",
+       null,
+       null,
+       "2025",
+       "2025",
+       1
+      ]
+     }
+    },
+    {
+     "text": "The data shows 6 COCO trades by Rep. Cisneros.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Gilbert Cisneros",
+      "COCO",
+      null,
+      null,
+      null,
+      4
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Gilbert Cisneros",
+       "COCO",
+       null,
+       null,
+       null,
+       6
+      ]
+     }
+    },
+    {
+     "text": "Gilbert Cisneros made 4 trades involving $COCO.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Gilbert Cisneros",
+      "COCO",
+      null,
+      null,
+      null,
+      4
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Gilbert Cisneros",
+       "COCO",
+       null,
+       null,
+       null,
+       4
+      ]
+     }
+    },
+    {
+     "text": "Gilbert Cisneros made 5 to 9 trades over the course of 2025.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Gilbert Cisneros",
+      null,
+      null,
+      "2025",
+      "2025",
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Gilbert Cisneros",
+       null,
+       null,
+       "2025",
+       "2025",
+       "5-9"
+      ]
+     }
+    }
+   ],
+   "id": "a0047",
+   "text": "Cisneros has reported 0\u20132 stock trades in 2025, per the disclosures. The filings list 1 trades by Gilbert Cisneros in 2025. The data shows 6 COCO trades by Rep. Cisneros. Gilbert Cisneros made 4 trades involving $COCO. Gilbert Cisneros made 5 to 9 trades over the course of 2025."
+  },
+  {
+   "subject": "ticker:NEE",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Ro Khanna disclosed that they bought $NEE on 13 April 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "NEE",
+      "buy",
+      "2026-04-13"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "NEE",
+       "buy",
+       "2026-04-13"
+      ]
+     }
+    },
+    {
+     "text": "The filing from 20 October 2026 lists $50,000 in lobbying expenses for Nextera Energy Inc., handled by Alston & Bird Llp.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "NEXTERA ENERGY INC.",
+      "ALSTON & BIRD LLP",
+      50000.0,
+      "2026-10-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "NEXTERA ENERGY INC.",
+       "ALSTON & BIRD LLP",
+       "50000.0",
+       "2026-10-20"
+      ]
+     }
+    },
+    {
+     "text": "NEXTERA ENERGY INC. engaged TIDES GROUP, LLC for lobbying, and the 20 October 2026 filing puts the amount at $30,000.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "NEXTERA ENERGY INC.",
+      "TIDES GROUP, LLC",
+      30000.0,
+      "2026-10-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "NEXTERA ENERGY INC.",
+       "TIDES GROUP, LLC",
+       "30000.0",
+       "2026-10-20"
+      ]
+     }
+    },
+    {
+     "text": "about $9.4M in federal contracts went to NEE in the first quarter of 2027.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "NEE",
+      "2027-01-01",
+      9442069.74
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "NEE",
+       "2027-01-01",
+       "9442069.74"
+      ]
+     }
+    }
+   ],
+   "id": "a0048",
+   "text": "Ro Khanna disclosed that they bought $NEE on 13 April 2026. The filing from 20 October 2026 lists $50,000 in lobbying expenses for Nextera Energy Inc., handled by Alston & Bird Llp. NEXTERA ENERGY INC. engaged TIDES GROUP, LLC for lobbying, and the 20 October 2026 filing puts the amount at $30,000. about $9.4M in federal contracts went to NEE in the first quarter of 2027."
+  },
+  {
+   "subject": "ticker:NEE",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "In 2025 Q3, the federal contract total for NEE was $4.0 million.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "NEE",
+      "2025-07-01",
+      3974032.88
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "NEE",
+       "2025-07-01",
+       "3974032.88"
+      ]
+     }
+    },
+    {
+     "text": "Through Abbott Laboratories, Nextera Energy Inc. reported lobbying activity worth $50,000 on 2026-10-20.",
+     "truth": false,
+     "pred": "lobbying_spend",
+     "mutation": "entity_swap",
+     "fact": [
+      "NEXTERA ENERGY INC.",
+      "ALSTON & BIRD LLP",
+      50000.0,
+      "2026-10-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "NEXTERA ENERGY INC.",
+       "ABBOTT LABORATORIES",
+       "50000.0",
+       "2026-10-20"
+      ]
+     }
+    },
+    {
+     "text": "about $5.9M in federal contracts went to Nextera Energy Inc in Q3 2026.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "NEE",
+      "2026-07-01",
+      5923688.88
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "NEE",
+       "2026-07-01",
+       "5923688.88"
+      ]
+     }
+    },
+    {
+     "text": "According to the disclosures, Kevin Hern sold Nextera Energy Inc. on 14 September 2022.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "date_shift",
+     "fact": [
+      "Kevin Hern",
+      "NEE",
+      "sell",
+      "2026-09-14"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Kevin Hern",
+       "NEE",
+       "sell",
+       "2022-09-14"
+      ]
+     }
+    }
+   ],
+   "id": "a0049",
+   "text": "In 2025 Q3, the federal contract total for NEE was $4.0 million. Through Abbott Laboratories, Nextera Energy Inc. reported lobbying activity worth $50,000 on 2026-10-20. about $5.9M in federal contracts went to Nextera Energy Inc in Q3 2026. According to the disclosures, Kevin Hern sold Nextera Energy Inc. on 14 September 2022."
+  },
+  {
+   "subject": "ticker:NEE",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Representative Kevin Hern has made 0\u20136 $NEE trades, as far as the filings show.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      "NEE",
+      null,
+      null,
+      null,
+      3
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       "NEE",
+       null,
+       null,
+       null,
+       "0-6"
+      ]
+     }
+    },
+    {
+     "text": "Filings show Ro Khanna has made 6 trades over the course of 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      null,
+      null,
+      "2026",
+      "2026",
+      6
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Ro Khanna",
+       null,
+       null,
+       "2026",
+       "2026",
+       6
+      ]
+     }
+    },
+    {
+     "text": "According to procurement data, Nextera Energy Inc. was awarded $1,596,851 in government contracts across 2026.",
+     "truth": false,
+     "pred": "contract_sum",
+     "mutation": "number_nudge",
+     "fact": [
+      "NEE",
+      "2026",
+      "2026",
+      2661418.7800000003
+     ],
+     "claim": {
+      "predicate": "contract_sum",
+      "args": [
+       "NEE",
+       "2026",
+       "2026",
+       1596851.2680000002
+      ]
+     }
+    },
+    {
+     "text": "Comparing closes on 2 November 2026 and 2026-11-06, Nextera Energy Inc. was down 2.3%.",
+     "truth": false,
+     "pred": "price_change",
+     "mutation": "sign_flip",
+     "fact": [
+      "NEE",
+      "2026-11-02",
+      "2026-11-06",
+      0.022580265788545238
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "NEE",
+       "2026-11-02",
+       "2026-11-06",
+       -0.022580265788545238
+      ]
+     }
+    },
+    {
+     "text": "Representative Richard Dean Dr Mccormick made 2 trades involving $NEE.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Richard Dean Dr Mccormick",
+      "NEE",
+      null,
+      null,
+      null,
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Richard Dean Dr Mccormick",
+       "NEE",
+       null,
+       null,
+       null,
+       2
+      ]
+     }
+    }
+   ],
+   "id": "a0050",
+   "text": "Representative Kevin Hern has made 0\u20136 $NEE trades, as far as the filings show. Filings show Ro Khanna has made 6 trades over the course of 2026. According to procurement data, Nextera Energy Inc. was awarded $1,596,851 in government contracts across 2026. Comparing closes on 2 November 2026 and 2026-11-06, Nextera Energy Inc. was down 2.3%. Representative Richard Dean Dr Mccormick made 2 trades involving $NEE."
+  },
+  {
+   "subject": "ticker:MCD",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "A filing shows that Scott Scott Franklin purchased Mcdonald'S Corporation stock on August 26, 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Scott Scott Franklin",
+      "MCD",
+      "buy",
+      "2026-08-26"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Scott Scott Franklin",
+       "MCD",
+       "buy",
+       "2026-08-26"
+      ]
+     }
+    },
+    {
+     "text": "MCDONALD'S CORPORATION engaged BROWNSTEIN HYATT FARBER SCHRECK, LLP for lobbying, and the 20 July 2026 filing puts the amount at $80,000.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "MCDONALD'S CORPORATION",
+      "BROWNSTEIN HYATT FARBER SCHRECK, LLP",
+      80000.0,
+      "2026-07-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "MCDONALD'S CORPORATION",
+       "BROWNSTEIN HYATT FARBER SCHRECK, LLP",
+       "80000.0",
+       "2026-07-20"
+      ]
+     }
+    },
+    {
+     "text": "BROWNSTEIN HYATT FARBER SCHRECK, LLP reported $80,000 in lobbying income from MCDONALD'S CORPORATION on 19 October 2026.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "MCDONALD'S CORPORATION",
+      "BROWNSTEIN HYATT FARBER SCHRECK, LLP",
+      80000.0,
+      "2026-10-19"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "MCDONALD'S CORPORATION",
+       "BROWNSTEIN HYATT FARBER SCHRECK, LLP",
+       "80000.0",
+       "2026-10-19"
+      ]
+     }
+    },
+    {
+     "text": "$12,427 in federal contracts went to Mcdonald'S Corporation in Q1 2021.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "MCD",
+      "2021-01-01",
+      12426.6
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "MCD",
+       "2021-01-01",
+       "12426.6"
+      ]
+     }
+    }
+   ],
+   "id": "a0051",
+   "text": "A filing shows that Scott Scott Franklin purchased Mcdonald'S Corporation stock on August 26, 2026. MCDONALD'S CORPORATION engaged BROWNSTEIN HYATT FARBER SCHRECK, LLP for lobbying, and the 20 July 2026 filing puts the amount at $80,000. BROWNSTEIN HYATT FARBER SCHRECK, LLP reported $80,000 in lobbying income from MCDONALD'S CORPORATION on 19 October 2026. $12,427 in federal contracts went to Mcdonald'S Corporation in Q1 2021."
+  },
+  {
+   "subject": "ticker:MCD",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Back on 13 April 2026, Ro Khanna sold some Mcdonald'S Corporation.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "MCD",
+      "sell",
+      "2026-04-13"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "MCD",
+       "sell",
+       "2026-04-13"
+      ]
+     }
+    },
+    {
+     "text": "Yes, Ro Khanna sold MCD on August 24, 2026.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "label_swap",
+     "fact": [
+      "Ro Khanna",
+      "MCD",
+      "buy",
+      "2026-08-24"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "MCD",
+       "sell",
+       "2026-08-24"
+      ]
+     }
+    },
+    {
+     "text": "The closing price of Mcdonald'S Corporation on 2026-11-04 was $280.22.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "MCD",
+      "2026-11-04",
+      280.22
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "MCD",
+       "2026-11-04",
+       "280.22"
+      ]
+     }
+    },
+    {
+     "text": "Lobbying records show Invariant Llc filed on July 20, 2026 for Mcdonald'S Corporation with $144,000 in spending.",
+     "truth": false,
+     "pred": "lobbying_spend",
+     "mutation": "number_nudge",
+     "fact": [
+      "MCDONALD'S CORPORATION",
+      "INVARIANT LLC",
+      80000.0,
+      "2026-07-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "MCDONALD'S CORPORATION",
+       "INVARIANT LLC",
+       "144000.0",
+       "2026-07-20"
+      ]
+     }
+    }
+   ],
+   "id": "a0052",
+   "text": "Back on 13 April 2026, Ro Khanna sold some Mcdonald'S Corporation. Yes, Ro Khanna sold MCD on August 24, 2026. The closing price of Mcdonald'S Corporation on 2026-11-04 was $280.22. Lobbying records show Invariant Llc filed on July 20, 2026 for Mcdonald'S Corporation with $144,000 in spending."
+  },
+  {
+   "subject": "ticker:MCD",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Rep. Sessions made between 0 and 4 trades in 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Pete Sessions",
+      null,
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Pete Sessions",
+       null,
+       null,
+       "2026",
+       "2026",
+       "0-4"
+      ]
+     }
+    },
+    {
+     "text": "Disclosures show Rep Sessions sold stocks 4 times in 2026.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Pete Sessions",
+      null,
+      "sell",
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Pete Sessions",
+       null,
+       "sell",
+       "2026",
+       "2026",
+       4
+      ]
+     }
+    },
+    {
+     "text": "Disclosures show Rep. Khanna sold stocks 6 times during 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      null,
+      "sell",
+      "2026",
+      "2026",
+      6
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Ro Khanna",
+       null,
+       "sell",
+       "2026",
+       "2026",
+       6
+      ]
+     }
+    },
+    {
+     "text": "Mcdonald'S Corporation climbed 4.10% between 2026-11-02 and 6 November 2026.",
+     "truth": true,
+     "pred": "price_change",
+     "mutation": null,
+     "fact": [
+      "MCD",
+      "2026-11-02",
+      "2026-11-06",
+      0.040957687095316955
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "MCD",
+       "2026-11-02",
+       "2026-11-06",
+       0.040957687095316955
+      ]
+     }
+    },
+    {
+     "text": "Rep. Sessions has reported between 5 and 8 stock trades in 2026, per the disclosures.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Pete Sessions",
+      null,
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Pete Sessions",
+       null,
+       null,
+       "2026",
+       "2026",
+       "5-8"
+      ]
+     }
+    }
+   ],
+   "id": "a0053",
+   "text": "Rep. Sessions made between 0 and 4 trades in 2026. Disclosures show Rep Sessions sold stocks 4 times in 2026. Disclosures show Rep. Khanna sold stocks 6 times during 2026. Mcdonald'S Corporation climbed 4.10% between 2026-11-02 and 6 November 2026. Rep. Sessions has reported between 5 and 8 stock trades in 2026, per the disclosures."
+  },
+  {
+   "subject": "ticker:PODD",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "On 2026-11-06 the stock Insulet Corporation wrapped up trading at $146.51.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "PODD",
+      "2026-11-06",
+      146.51
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "PODD",
+       "2026-11-06",
+       "146.51"
+      ]
+     }
+    },
+    {
+     "text": "Representative Gilbert Cisneros reported having bought PODD with a transaction date of 2026-08-18.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Gilbert Cisneros",
+      "PODD",
+      "buy",
+      "2026-08-18"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Gilbert Cisneros",
+       "PODD",
+       "buy",
+       "2026-08-18"
+      ]
+     }
+    },
+    {
+     "text": "The records indicate Ro Khanna sold $PODD on 15 May 2026, as filed in a periodic transaction report.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "PODD",
+      "sell",
+      "2026-05-15"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "PODD",
+       "sell",
+       "2026-05-15"
+      ]
+     }
+    },
+    {
+     "text": "According to the lobbying disclosures, Insulet Corporation hired TODD STRATEGY GROUP and reported $60,000 on October 19, 2026.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "INSULET CORPORATION",
+      "TODD STRATEGY GROUP",
+      60000.0,
+      "2026-10-19"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "INSULET CORPORATION",
+       "TODD STRATEGY GROUP",
+       "60000.0",
+       "2026-10-19"
+      ]
+     }
+    }
+   ],
+   "id": "a0054",
+   "text": "On 2026-11-06 the stock Insulet Corporation wrapped up trading at $146.51. Representative Gilbert Cisneros reported having bought PODD with a transaction date of 2026-08-18. The records indicate Ro Khanna sold $PODD on 15 May 2026, as filed in a periodic transaction report. According to the lobbying disclosures, Insulet Corporation hired TODD STRATEGY GROUP and reported $60,000 on October 19, 2026."
+  },
+  {
+   "subject": "ticker:PODD",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Trading records list Representative Cisneros as having sold Insulet Corporation on August 18, 2026.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "label_swap",
+     "fact": [
+      "Gilbert Cisneros",
+      "PODD",
+      "buy",
+      "2026-08-18"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Gilbert Cisneros",
+       "PODD",
+       "sell",
+       "2026-08-18"
+      ]
+     }
+    },
+    {
+     "text": "For 2026-11-05, $PODD ended the session at $156.12.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "PODD",
+      "2026-11-05",
+      156.12
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "PODD",
+       "2026-11-05",
+       "156.12"
+      ]
+     }
+    },
+    {
+     "text": "Marjorie Taylor Greene reported having sold Insulet Corporation with a transaction date of 27 May 2026.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "entity_swap",
+     "fact": [
+      "Ro Khanna",
+      "PODD",
+      "sell",
+      "2026-05-27"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Marjorie Taylor Greene",
+       "PODD",
+       "sell",
+       "2026-05-27"
+      ]
+     }
+    },
+    {
+     "text": "Insulet Corporation engaged Insulet Corporation for lobbying, and the July 2026 filing puts the amount at $220,000.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "INSULET CORPORATION",
+      "INSULET CORPORATION",
+      220000.0,
+      "2026-07-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "INSULET CORPORATION",
+       "INSULET CORPORATION",
+       "220000.0",
+       "2026-07-20"
+      ]
+     }
+    }
+   ],
+   "id": "a0055",
+   "text": "Trading records list Representative Cisneros as having sold Insulet Corporation on August 18, 2026. For 2026-11-05, $PODD ended the session at $156.12. Marjorie Taylor Greene reported having sold Insulet Corporation with a transaction date of 27 May 2026. Insulet Corporation engaged Insulet Corporation for lobbying, and the July 2026 filing puts the amount at $220,000."
+  },
+  {
+   "subject": "ticker:PODD",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Senator Tina Smith has made 2 Insulet Corporation trades during 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Tina Smith",
+      "PODD",
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Tina Smith",
+       "PODD",
+       null,
+       "2026",
+       "2026",
+       2
+      ]
+     }
+    },
+    {
+     "text": "PODD lost about 5% from November 2, 2026 to 2026-11-06.",
+     "truth": true,
+     "pred": "price_change",
+     "mutation": null,
+     "fact": [
+      "PODD",
+      "2026-11-02",
+      "2026-11-06",
+      -0.04622094915695607
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "PODD",
+       "2026-11-02",
+       "2026-11-06",
+       -0.04622094915695607
+      ]
+     }
+    },
+    {
+     "text": "Gilbert Cisneros has reported 0 to 5 stock trades in 2026, per the disclosures.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Gilbert Cisneros",
+      null,
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Gilbert Cisneros",
+       null,
+       null,
+       "2026",
+       "2026",
+       "0-5"
+      ]
+     }
+    },
+    {
+     "text": "Ro Khanna made 9 stock trades over the course of 2027.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "window_shift",
+     "fact": [
+      "Ro Khanna",
+      null,
+      null,
+      "2026",
+      "2026",
+      9
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Ro Khanna",
+       null,
+       null,
+       "2027",
+       "2027",
+       9
+      ]
+     }
+    },
+    {
+     "text": "According to its filings, INSULET CORPORATION paid $1,084,000 to $1,355,000 for lobbying over the 2026 calendar year.",
+     "truth": false,
+     "pred": "lobbying_sum",
+     "mutation": "range_miss",
+     "fact": [
+      "INSULET CORPORATION",
+      "2026",
+      "2026",
+      820000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "INSULET CORPORATION",
+       "2026",
+       "2026",
+       "1084000-1355000"
+      ]
+     }
+    }
+   ],
+   "id": "a0056",
+   "text": "Senator Tina Smith has made 2 Insulet Corporation trades during 2026. PODD lost about 5% from November 2, 2026 to 2026-11-06. Gilbert Cisneros has reported 0 to 5 stock trades in 2026, per the disclosures. Ro Khanna made 9 stock trades over the course of 2027. According to its filings, INSULET CORPORATION paid $1,084,000 to $1,355,000 for lobbying over the 2026 calendar year."
+  },
+  {
+   "subject": "ticker:TSLA",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Yes, Representative Ro Khanna sold TSLA on 16 June 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "TSLA",
+      "sell",
+      "2026-06-16"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "TSLA",
+       "sell",
+       "2026-06-16"
+      ]
+     }
+    },
+    {
+     "text": "If you look at the disclosure data, Rep. Khanna bought $TSLA around 2026-05-27.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "TSLA",
+      "buy",
+      "2026-05-27"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "TSLA",
+       "buy",
+       "2026-05-27"
+      ]
+     }
+    },
+    {
+     "text": "The closing price of TSLA on 6 November 2026 was $358.22.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "TSLA",
+      "2026-11-06",
+      358.22
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "TSLA",
+       "2026-11-06",
+       "358.22"
+      ]
+     }
+    },
+    {
+     "text": "Trading records list Armstrong as having bought TSLA on March 30, 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Alan Armstrong",
+      "TSLA",
+      "buy",
+      "2026-03-30"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Alan Armstrong",
+       "TSLA",
+       "buy",
+       "2026-03-30"
+      ]
+     }
+    }
+   ],
+   "id": "a0057",
+   "text": "Yes, Representative Ro Khanna sold TSLA on 16 June 2026. If you look at the disclosure data, Rep. Khanna bought $TSLA around 2026-05-27. The closing price of TSLA on 6 November 2026 was $358.22. Trading records list Armstrong as having bought TSLA on March 30, 2026."
+  },
+  {
+   "subject": "ticker:TSLA",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "On 2026, TSLA finished the session at $403.82.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "TSLA",
+      "2026-11-02",
+      403.82
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "TSLA",
+       "2026-11-02",
+       "403.82"
+      ]
+     }
+    },
+    {
+     "text": "At the close on November 3, 2026, TSLA stood at $358.65.",
+     "truth": false,
+     "pred": "close_price",
+     "mutation": "number_nudge",
+     "fact": [
+      "TSLA",
+      "2026-11-03",
+      398.5
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "TSLA",
+       "2026-11-03",
+       "358.65"
+      ]
+     }
+    },
+    {
+     "text": "Per the congressional trade reports, TSLA was sold by Ro Khanna on 2026-04-13.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "TSLA",
+      "sell",
+      "2026-04-13"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "TSLA",
+       "sell",
+       "2026-04-13"
+      ]
+     }
+    },
+    {
+     "text": "On November 3, 2029, TSLA finished the session at $398.50.",
+     "truth": false,
+     "pred": "close_price",
+     "mutation": "date_shift",
+     "fact": [
+      "TSLA",
+      "2026-11-03",
+      398.5
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "TSLA",
+       "2029-11-03",
+       "398.5"
+      ]
+     }
+    }
+   ],
+   "id": "a0058",
+   "text": "On 2026, TSLA finished the session at $403.82. At the close on November 3, 2026, TSLA stood at $358.65. Per the congressional trade reports, TSLA was sold by Ro Khanna on 2026-04-13. On November 3, 2029, TSLA finished the session at $398.50."
+  },
+  {
+   "subject": "ticker:TSLA",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Representative Khanna has made 9 to 13 TSLA trades, as far as the filings show.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "TSLA",
+      null,
+      null,
+      null,
+      10
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Ro Khanna",
+       "TSLA",
+       null,
+       null,
+       null,
+       "9-13"
+      ]
+     }
+    },
+    {
+     "text": "Gilbert Cisneros has reported 5\u20139 stock trades in 2026, per the disclosures.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Gilbert Cisneros",
+      null,
+      null,
+      "2026",
+      "2026",
+      3
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Gilbert Cisneros",
+       null,
+       null,
+       "2026",
+       "2026",
+       "5-9"
+      ]
+     }
+    },
+    {
+     "text": "Representative Khanna has made 10 $TSLA trades in 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "TSLA",
+      null,
+      "2026",
+      "2026",
+      10
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Ro Khanna",
+       "TSLA",
+       null,
+       "2026",
+       "2026",
+       10
+      ]
+     }
+    },
+    {
+     "text": "Comparing closes on November 2, 2026 and November 6, 2026, $TSLA was down 33.9%.",
+     "truth": false,
+     "pred": "price_change",
+     "mutation": "number_nudge",
+     "fact": [
+      "TSLA",
+      "2026-11-02",
+      "2026-11-06",
+      -0.11292159873210829
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "TSLA",
+       "2026-11-02",
+       "2026-11-06",
+       -0.3387647961963249
+      ]
+     }
+    },
+    {
+     "text": "Rep. Cisneros logged 3 trades during 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Gilbert Cisneros",
+      null,
+      null,
+      "2026",
+      "2026",
+      3
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Gilbert Cisneros",
+       null,
+       null,
+       "2026",
+       "2026",
+       3
+      ]
+     }
+    }
+   ],
+   "id": "a0059",
+   "text": "Representative Khanna has made 9 to 13 TSLA trades, as far as the filings show. Gilbert Cisneros has reported 5\u20139 stock trades in 2026, per the disclosures. Representative Khanna has made 10 $TSLA trades in 2026. Comparing closes on November 2, 2026 and November 6, 2026, $TSLA was down 33.9%. Rep. Cisneros logged 3 trades during 2026."
+  },
+  {
+   "subject": "ticker:DDOG",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Maria Elvira Salazar disclosed that they bought DDOG on 2026-05-19.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Maria Elvira Salazar",
+      "DDOG",
+      "buy",
+      "2026-05-19"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Maria Elvira Salazar",
+       "DDOG",
+       "buy",
+       "2026-05-19"
+      ]
+     }
+    },
+    {
+     "text": "Representative Ro Khanna reported having sold $DDOG with a transaction date of 10 March 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "DDOG",
+      "sell",
+      "2026-03-10"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "DDOG",
+       "sell",
+       "2026-03-10"
+      ]
+     }
+    },
+    {
+     "text": "Yes, Rep. Cisneros sold DDOG on 14 April 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Gilbert Cisneros",
+      "DDOG",
+      "sell",
+      "2026-04-14"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Gilbert Cisneros",
+       "DDOG",
+       "sell",
+       "2026-04-14"
+      ]
+     }
+    },
+    {
+     "text": "If you look at the disclosure data, Rep Khanna purchased DDOG around 5 February 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "DDOG",
+      "buy",
+      "2026-02-05"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "DDOG",
+       "buy",
+       "2026-02-05"
+      ]
+     }
+    }
+   ],
+   "id": "a0060",
+   "text": "Maria Elvira Salazar disclosed that they bought DDOG on 2026-05-19. Representative Ro Khanna reported having sold $DDOG with a transaction date of 10 March 2026. Yes, Rep. Cisneros sold DDOG on 14 April 2026. If you look at the disclosure data, Rep Khanna purchased DDOG around 5 February 2026."
+  },
+  {
+   "subject": "ticker:DDOG",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Yes, Khanna purchased DDOG on May 27, 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "DDOG",
+      "buy",
+      "2026-05-27"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "DDOG",
+       "buy",
+       "2026-05-27"
+      ]
+     }
+    },
+    {
+     "text": "$DDOG was awarded a total of $13,500 in government contracts during Q4 2017.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "DDOG",
+      "2017-10-01",
+      13500.0
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "DDOG",
+       "2017-10-01",
+       "13500.0"
+      ]
+     }
+    },
+    {
+     "text": "Yes, Sen. Armstrong bought DDOG on March 27, 2025.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "date_shift",
+     "fact": [
+      "Alan Armstrong",
+      "DDOG",
+      "buy",
+      "2026-03-27"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Alan Armstrong",
+       "DDOG",
+       "buy",
+       "2025-03-27"
+      ]
+     }
+    },
+    {
+     "text": "Back on 2026-09-24, Sheldon Whitehouse sold some DDOG.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "entity_swap",
+     "fact": [
+      "Maria Elvira Salazar",
+      "DDOG",
+      "sell",
+      "2026-09-24"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Sheldon Whitehouse",
+       "DDOG",
+       "sell",
+       "2026-09-24"
+      ]
+     }
+    }
+   ],
+   "id": "a0061",
+   "text": "Yes, Khanna purchased DDOG on May 27, 2026. $DDOG was awarded a total of $13,500 in government contracts during Q4 2017. Yes, Sen. Armstrong bought DDOG on March 27, 2025. Back on 2026-09-24, Sheldon Whitehouse sold some DDOG."
+  },
+  {
+   "subject": "ticker:DDOG",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "According to the disclosure data, Maria Elvira Salazar logged 2 trades in $DDOG in 2025.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "window_shift",
+     "fact": [
+      "Maria Elvira Salazar",
+      "DDOG",
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Maria Elvira Salazar",
+       "DDOG",
+       null,
+       "2025",
+       "2025",
+       2
+      ]
+     }
+    },
+    {
+     "text": "Disclosures show Maria Elvira Salazar sold stocks 3 times in 2026.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Maria Elvira Salazar",
+      null,
+      "sell",
+      "2026",
+      "2026",
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Maria Elvira Salazar",
+       null,
+       "sell",
+       "2026",
+       "2026",
+       3
+      ]
+     }
+    },
+    {
+     "text": "Representative Maria Elvira Salazar has made 2 DDOG trades in 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Maria Elvira Salazar",
+      "DDOG",
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Maria Elvira Salazar",
+       "DDOG",
+       null,
+       "2026",
+       "2026",
+       2
+      ]
+     }
+    },
+    {
+     "text": "Disclosures show Rep. Cisneros sold stocks 1 times over the course of 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Gilbert Cisneros",
+      null,
+      "sell",
+      "2026",
+      "2026",
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Gilbert Cisneros",
+       null,
+       "sell",
+       "2026",
+       "2026",
+       1
+      ]
+     }
+    },
+    {
+     "text": "Representative Khanna has made 5 to 11 $DDOG trades, as far as the filings show.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "DDOG",
+      null,
+      null,
+      null,
+      8
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Ro Khanna",
+       "DDOG",
+       null,
+       null,
+       null,
+       "5-11"
+      ]
+     }
+    }
+   ],
+   "id": "a0062",
+   "text": "According to the disclosure data, Maria Elvira Salazar logged 2 trades in $DDOG in 2025. Disclosures show Maria Elvira Salazar sold stocks 3 times in 2026. Representative Maria Elvira Salazar has made 2 DDOG trades in 2026. Disclosures show Rep. Cisneros sold stocks 1 times over the course of 2026. Representative Khanna has made 5 to 11 $DDOG trades, as far as the filings show."
+  },
+  {
+   "subject": "ticker:ABT",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Federal contract awards to $ABT came to roughly $11M in 2026 Q3.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "ABT",
+      "2026-07-01",
+      10595501.45
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "ABT",
+       "2026-07-01",
+       "10595501.45"
+      ]
+     }
+    },
+    {
+     "text": "On 2026 the stock ABT wrapped up trading at $109.40.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "ABT",
+      "2026-11-03",
+      109.4
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "ABT",
+       "2026-11-03",
+       "109.4"
+      ]
+     }
+    },
+    {
+     "text": "ABBOTT LABORATORIES paid ABBOTT LABORATORIES about $1.3M for lobbying, per a filing dated 2026-10-20.",
+     "truth": true,
+     "pred": "lobbying_spend",
+     "mutation": null,
+     "fact": [
+      "ABBOTT LABORATORIES",
+      "ABBOTT LABORATORIES",
+      1300000.0,
+      "2026-10-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "ABBOTT LABORATORIES",
+       "ABBOTT LABORATORIES",
+       "1300000.0",
+       "2026-10-20"
+      ]
+     }
+    },
+    {
+     "text": "For the second quarter of 2026, $ABT's government contract total was $42.5 million.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "ABT",
+      "2026-04-01",
+      42529922.99
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "ABT",
+       "2026-04-01",
+       "42529922.99"
+      ]
+     }
+    }
+   ],
+   "id": "a0063",
+   "text": "Federal contract awards to $ABT came to roughly $11M in 2026 Q3. On 2026 the stock ABT wrapped up trading at $109.40. ABBOTT LABORATORIES paid ABBOTT LABORATORIES about $1.3M for lobbying, per a filing dated 2026-10-20. For the second quarter of 2026, $ABT's government contract total was $42.5 million."
+  },
+  {
+   "subject": "ticker:ABT",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "During 2026 Q2, ABT booked roughly $77M worth of federal contracts.",
+     "truth": false,
+     "pred": "contract_quarter",
+     "mutation": "number_nudge",
+     "fact": [
+      "ABT",
+      "2026-04-01",
+      42529922.99
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "ABT",
+       "2026-04-01",
+       "76553861.382"
+      ]
+     }
+    },
+    {
+     "text": "Abbott Laboratories stock finished trading at $110.16 on 2026-11-02, according to the price history.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "ABT",
+      "2026-11-02",
+      110.16
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "ABT",
+       "2026-11-02",
+       "110.16"
+      ]
+     }
+    },
+    {
+     "text": "Abbott Laboratories received $54.0 million in federal contracts in Q4 2025.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "ABT",
+      "2025-10-01",
+      53989854.83
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "ABT",
+       "2025-10-01",
+       "53989854.83"
+      ]
+     }
+    },
+    {
+     "text": "On 20 October 2026, S-3 GROUP filed a disclosure of about $1.3M in lobbying work for ABBOTT LABORATORIES.",
+     "truth": false,
+     "pred": "lobbying_spend",
+     "mutation": "entity_swap",
+     "fact": [
+      "ABBOTT LABORATORIES",
+      "ABBOTT LABORATORIES",
+      1300000.0,
+      "2026-10-20"
+     ],
+     "claim": {
+      "predicate": "lobbying_spend",
+      "args": [
+       "ABBOTT LABORATORIES",
+       "S-3 GROUP",
+       "1300000.0",
+       "2026-10-20"
+      ]
+     }
+    }
+   ],
+   "id": "a0064",
+   "text": "During 2026 Q2, ABT booked roughly $77M worth of federal contracts. Abbott Laboratories stock finished trading at $110.16 on 2026-11-02, according to the price history. Abbott Laboratories received $54.0 million in federal contracts in Q4 2025. On 20 October 2026, S-3 GROUP filed a disclosure of about $1.3M in lobbying work for ABBOTT LABORATORIES."
+  },
+  {
+   "subject": "ticker:ABT",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Abbott Laboratories disclosed a combined $1.5 million in lobbying spend during the whole of 2026.",
+     "truth": true,
+     "pred": "lobbying_sum",
+     "mutation": null,
+     "fact": [
+      "ABBOTT LABORATORIES",
+      "2026",
+      "2026",
+      1480000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "ABBOTT LABORATORIES",
+       "2026",
+       "2026",
+       1480000.0
+      ]
+     }
+    },
+    {
+     "text": "Over 2026, $ABT took in $407,461 in federal contract awards.",
+     "truth": true,
+     "pred": "contract_sum",
+     "mutation": null,
+     "fact": [
+      "ABT",
+      "2026",
+      "2026",
+      407460.89
+     ],
+     "claim": {
+      "predicate": "contract_sum",
+      "args": [
+       "ABT",
+       "2026",
+       "2026",
+       407460.89
+      ]
+     }
+    },
+    {
+     "text": "Summing its filings, ABBOTT LABORATORIES reported $444,000 in lobbying for the 2026 calendar year.",
+     "truth": false,
+     "pred": "lobbying_sum",
+     "mutation": "number_nudge",
+     "fact": [
+      "ABBOTT LABORATORIES",
+      "2026",
+      "2026",
+      1480000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "ABBOTT LABORATORIES",
+       "2026",
+       "2026",
+       444000.0
+      ]
+     }
+    }
+   ],
+   "id": "a0065",
+   "text": "Abbott Laboratories disclosed a combined $1.5 million in lobbying spend during the whole of 2026. Over 2026, $ABT took in $407,461 in federal contract awards. Summing its filings, ABBOTT LABORATORIES reported $444,000 in lobbying for the 2026 calendar year."
+  },
+  {
+   "subject": "ticker:VZ",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Market data shows VZ closing at $45.05 on 2026-11-02.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "VZ",
+      "2026-11-02",
+      45.05
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "VZ",
+       "2026-11-02",
+       "45.05"
+      ]
+     }
+    },
+    {
+     "text": "By the end of trading on 3 November 2026, VZ had closed at $45.24.",
+     "truth": true,
+     "pred": "close_price",
+     "mutation": null,
+     "fact": [
+      "VZ",
+      "2026-11-03",
+      45.24
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "VZ",
+       "2026-11-03",
+       "45.24"
+      ]
+     }
+    },
+    {
+     "text": "Senator Whitehouse reported having sold Verizon Communications with a transaction date of 23 February 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Sheldon Whitehouse",
+      "VZ",
+      "sell",
+      "2026-02-23"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Sheldon Whitehouse",
+       "VZ",
+       "sell",
+       "2026-02-23"
+      ]
+     }
+    },
+    {
+     "text": "Per the congressional trade reports, $VZ was sold by Representative Jennifer Mcclellan on April 7, 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Jennifer Mcclellan",
+      "VZ",
+      "sell",
+      "2026-04-07"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Jennifer Mcclellan",
+       "VZ",
+       "sell",
+       "2026-04-07"
+      ]
+     }
+    }
+   ],
+   "id": "a0066",
+   "text": "Market data shows VZ closing at $45.05 on 2026-11-02. By the end of trading on 3 November 2026, VZ had closed at $45.24. Senator Whitehouse reported having sold Verizon Communications with a transaction date of 23 February 2026. Per the congressional trade reports, $VZ was sold by Representative Jennifer Mcclellan on April 7, 2026."
+  },
+  {
+   "subject": "ticker:VZ",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Trading records list Gilbert Cisneros as having purchased VZ on 2026-09-18.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Gilbert Cisneros",
+      "VZ",
+      "buy",
+      "2026-09-18"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Gilbert Cisneros",
+       "VZ",
+       "buy",
+       "2026-09-18"
+      ]
+     }
+    },
+    {
+     "text": "On 4 November 2027 the stock $VZ wrapped up trading at $46.17.",
+     "truth": false,
+     "pred": "close_price",
+     "mutation": "date_shift",
+     "fact": [
+      "VZ",
+      "2026-11-04",
+      46.17
+     ],
+     "claim": {
+      "predicate": "close_price",
+      "args": [
+       "VZ",
+       "2027-11-04",
+       "46.17"
+      ]
+     }
+    },
+    {
+     "text": "Ro Khanna disclosed that they sold $VZ on 2026-05-15.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "label_swap",
+     "fact": [
+      "Ro Khanna",
+      "VZ",
+      "buy",
+      "2026-05-15"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "VZ",
+       "sell",
+       "2026-05-15"
+      ]
+     }
+    },
+    {
+     "text": "Rep. Cisneros disclosed that they bought VZ on April 14, 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Gilbert Cisneros",
+      "VZ",
+      "buy",
+      "2026-04-14"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Gilbert Cisneros",
+       "VZ",
+       "buy",
+       "2026-04-14"
+      ]
+     }
+    }
+   ],
+   "id": "a0067",
+   "text": "Trading records list Gilbert Cisneros as having purchased VZ on 2026-09-18. On 4 November 2027 the stock $VZ wrapped up trading at $46.17. Ro Khanna disclosed that they sold $VZ on 2026-05-15. Rep. Cisneros disclosed that they bought VZ on April 14, 2026."
+  },
+  {
+   "subject": "ticker:VZ",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "According to the price data, Verizon Communications Inc's closing price was up 1.4% between November 2, 2026 and 6 November 2026.",
+     "truth": true,
+     "pred": "price_change",
+     "mutation": null,
+     "fact": [
+      "VZ",
+      "2026-11-02",
+      "2026-11-06",
+      0.014206437291897904
+     ],
+     "claim": {
+      "predicate": "price_change",
+      "args": [
+       "VZ",
+       "2026-11-02",
+       "2026-11-06",
+       0.014206437291897904
+      ]
+     }
+    },
+    {
+     "text": "There were 2 trades by Ro Khanna in VZ in 2026, per the disclosures.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Ro Khanna",
+      "VZ",
+      null,
+      "2026",
+      "2026",
+      6
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Ro Khanna",
+       "VZ",
+       null,
+       "2026",
+       "2026",
+       2
+      ]
+     }
+    },
+    {
+     "text": "Records show Pete Sessions disclosed 0 to 4 trades in 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Pete Sessions",
+      null,
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Pete Sessions",
+       null,
+       null,
+       "2026",
+       "2026",
+       "0-4"
+      ]
+     }
+    },
+    {
+     "text": "Rep. Sessions made between 5 and 8 trades over the course of 2026.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Pete Sessions",
+      null,
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Pete Sessions",
+       null,
+       null,
+       "2026",
+       "2026",
+       "5-8"
+      ]
+     }
+    },
+    {
+     "text": "Verizon Communications Inc And Various Subsidiaries put $2.5M\u2013$3.2M into lobbying over 2026.",
+     "truth": true,
+     "pred": "lobbying_sum",
+     "mutation": null,
+     "fact": [
+      "VERIZON COMMUNICATIONS INC AND VARIOUS SUBSIDIARIES",
+      "2026",
+      "2026",
+      2870000.0
+     ],
+     "claim": {
+      "predicate": "lobbying_sum",
+      "args": [
+       "VERIZON COMMUNICATIONS INC AND VARIOUS SUBSIDIARIES",
+       "2026",
+       "2026",
+       "2500000-3200000"
+      ]
+     }
+    }
+   ],
+   "id": "a0068",
+   "text": "According to the price data, Verizon Communications Inc's closing price was up 1.4% between November 2, 2026 and 6 November 2026. There were 2 trades by Ro Khanna in VZ in 2026, per the disclosures. Records show Pete Sessions disclosed 0 to 4 trades in 2026. Rep. Sessions made between 5 and 8 trades over the course of 2026. Verizon Communications Inc And Various Subsidiaries put $2.5M\u2013$3.2M into lobbying over 2026."
+  },
+  {
+   "subject": "ticker:PTON",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "According to the disclosures, Christopher L. Jacobs sold PTON on 11 April 2022.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Christopher L. Jacobs",
+      "PTON",
+      "sell",
+      "2022-04-11"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Christopher L. Jacobs",
+       "PTON",
+       "sell",
+       "2022-04-11"
+      ]
+     }
+    },
+    {
+     "text": "On 2021-11-15, James E Hon Banks purchased shares of PTON.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "James E Hon Banks",
+      "PTON",
+      "buy",
+      "2021-11-15"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "James E Hon Banks",
+       "PTON",
+       "buy",
+       "2021-11-15"
+      ]
+     }
+    },
+    {
+     "text": "A filing shows that Marie Newman sold PTON stock on 2021-09-10.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Marie Newman",
+      "PTON",
+      "sell",
+      "2021-09-10"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Marie Newman",
+       "PTON",
+       "sell",
+       "2021-09-10"
+      ]
+     }
+    },
+    {
+     "text": "If you look at the disclosure data, Rep Salazar sold PTON around 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Maria Elvira Salazar",
+      "PTON",
+      "sell",
+      "2026-09-24"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Maria Elvira Salazar",
+       "PTON",
+       "sell",
+       "2026-09-24"
+      ]
+     }
+    }
+   ],
+   "id": "a0069",
+   "text": "According to the disclosures, Christopher L. Jacobs sold PTON on 11 April 2022. On 2021-11-15, James E Hon Banks purchased shares of PTON. A filing shows that Marie Newman sold PTON stock on 2021-09-10. If you look at the disclosure data, Rep Salazar sold PTON around 2026."
+  },
+  {
+   "subject": "ticker:PTON",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Trading records list Representative Newman as having sold PTON on 2018-06-18.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "date_shift",
+     "fact": [
+      "Marie Newman",
+      "PTON",
+      "sell",
+      "2021-06-18"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Marie Newman",
+       "PTON",
+       "sell",
+       "2018-06-18"
+      ]
+     }
+    },
+    {
+     "text": "If you look at the disclosure data, Ro Khanna sold PTON around 2022.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Ro Khanna",
+      "PTON",
+      "sell",
+      "2022-04-11"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Ro Khanna",
+       "PTON",
+       "sell",
+       "2022-04-11"
+      ]
+     }
+    },
+    {
+     "text": "The records indicate Jefferson Shreve sold PTON on April 11, 2022, as filed in a periodic transaction report.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "entity_swap",
+     "fact": [
+      "Christopher L. Jacobs",
+      "PTON",
+      "sell",
+      "2022-04-11"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Jefferson Shreve",
+       "PTON",
+       "sell",
+       "2022-04-11"
+      ]
+     }
+    },
+    {
+     "text": "Salazar purchased PTON on 19 March 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Maria Elvira Salazar",
+      "PTON",
+      "buy",
+      "2026-03-19"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Maria Elvira Salazar",
+       "PTON",
+       "buy",
+       "2026-03-19"
+      ]
+     }
+    }
+   ],
+   "id": "a0070",
+   "text": "Trading records list Representative Newman as having sold PTON on 2018-06-18. If you look at the disclosure data, Ro Khanna sold PTON around 2022. The records indicate Jefferson Shreve sold PTON on April 11, 2022, as filed in a periodic transaction report. Salazar purchased PTON on 19 March 2026."
+  },
+  {
+   "subject": "ticker:PTON",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "The data shows 3 PTON trades by Representative Marie Newman.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Marie Newman",
+      "PTON",
+      null,
+      null,
+      null,
+      3
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Marie Newman",
+       "PTON",
+       null,
+       null,
+       null,
+       3
+      ]
+     }
+    },
+    {
+     "text": "Disclosures show Senator James E Hon Banks bought stocks 2 times over the course of 2021.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "James E Hon Banks",
+      null,
+      "buy",
+      "2021",
+      "2021",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "James E Hon Banks",
+       null,
+       "buy",
+       "2021",
+       "2021",
+       2
+      ]
+     }
+    },
+    {
+     "text": "Representative Marie Newman has made 5 to 8 PTON trades, as far as the filings show.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Marie Newman",
+      "PTON",
+      null,
+      null,
+      null,
+      3
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Marie Newman",
+       "PTON",
+       null,
+       null,
+       null,
+       "5-8"
+      ]
+     }
+    },
+    {
+     "text": "There were 3 trades by Marie Newman in PTON in 2021, per the disclosures.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Marie Newman",
+      "PTON",
+      null,
+      "2021",
+      "2021",
+      3
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Marie Newman",
+       "PTON",
+       null,
+       "2021",
+       "2021",
+       3
+      ]
+     }
+    },
+    {
+     "text": "The data shows 2 PTON trades by Sen Banks.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "James E Hon Banks",
+      "PTON",
+      null,
+      null,
+      null,
+      4
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "James E Hon Banks",
+       "PTON",
+       null,
+       null,
+       null,
+       2
+      ]
+     }
+    }
+   ],
+   "id": "a0071",
+   "text": "The data shows 3 PTON trades by Representative Marie Newman. Disclosures show Senator James E Hon Banks bought stocks 2 times over the course of 2021. Representative Marie Newman has made 5 to 8 PTON trades, as far as the filings show. There were 3 trades by Marie Newman in PTON in 2021, per the disclosures. The data shows 2 PTON trades by Sen Banks."
+  },
+  {
+   "subject": "ticker:HON",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "$1,416,290,980 in federal contracts went to $HON in Q2 2026.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "HON",
+      "2026-04-01",
+      1416290980.09
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "HON",
+       "2026-04-01",
+       "1416290980.09"
+      ]
+     }
+    },
+    {
+     "text": "Contract data puts HON's federal awards at roughly $509M for the fourth quarter of 2025.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "HON",
+      "2025-10-01",
+      509103147.04
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "HON",
+       "2025-10-01",
+       "509103147.04"
+      ]
+     }
+    },
+    {
+     "text": "The company behind $HON had roughly $444M in federal contract obligations in Q3 2026.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "HON",
+      "2026-07-01",
+      443929526.73
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "HON",
+       "2026-07-01",
+       "443929526.73"
+      ]
+     }
+    },
+    {
+     "text": "According to procurement data, HON secured $130,021 in federal contracts in 2027 Q1.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "HON",
+      "2027-01-01",
+      130021.34
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "HON",
+       "2027-01-01",
+       "130021.34"
+      ]
+     }
+    }
+   ],
+   "id": "a0072",
+   "text": "$1,416,290,980 in federal contracts went to $HON in Q2 2026. Contract data puts HON's federal awards at roughly $509M for the fourth quarter of 2025. The company behind $HON had roughly $444M in federal contract obligations in Q3 2026. According to procurement data, HON secured $130,021 in federal contracts in 2027 Q1."
+  },
+  {
+   "subject": "ticker:HON",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Looking at 2026 Q4, HON pulled in $1,176,027,208 from federal contracts.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "HON",
+      "2026-10-01",
+      1176027208.36
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "HON",
+       "2026-10-01",
+       "1176027208.36"
+      ]
+     }
+    },
+    {
+     "text": "Contract data puts HON's federal awards at about $5.7B for 2026 Q2.",
+     "truth": false,
+     "pred": "contract_quarter",
+     "mutation": "number_nudge",
+     "fact": [
+      "HON",
+      "2026-04-01",
+      1416290980.09
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "HON",
+       "2026-04-01",
+       "5665163920.36"
+      ]
+     }
+    },
+    {
+     "text": "HON had federal contracts totaling roughly $442M in Q1 2026.",
+     "truth": true,
+     "pred": "contract_quarter",
+     "mutation": null,
+     "fact": [
+      "HON",
+      "2026-01-01",
+      442043891.21
+     ],
+     "claim": {
+      "predicate": "contract_quarter",
+      "args": [
+       "HON",
+       "2026-01-01",
+       "442043891.21"
+      ]
+     }
+    }
+   ],
+   "id": "a0073",
+   "text": "Looking at 2026 Q4, HON pulled in $1,176,027,208 from federal contracts. Contract data puts HON's federal awards at about $5.7B for 2026 Q2. HON had federal contracts totaling roughly $442M in Q1 2026."
+  },
+  {
+   "subject": "ticker:HON",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Summed across awards, $HON's federal contracts came to $3,478,291,606 for the whole of 2026.",
+     "truth": true,
+     "pred": "contract_sum",
+     "mutation": null,
+     "fact": [
+      "HON",
+      "2026",
+      "2026",
+      3478291606.39
+     ],
+     "claim": {
+      "predicate": "contract_sum",
+      "args": [
+       "HON",
+       "2026",
+       "2026",
+       3478291606.39
+      ]
+     }
+    },
+    {
+     "text": "According to procurement data, $HON was awarded $2,086,974,964 in government contracts across 2026.",
+     "truth": false,
+     "pred": "contract_sum",
+     "mutation": "number_nudge",
+     "fact": [
+      "HON",
+      "2026",
+      "2026",
+      3478291606.39
+     ],
+     "claim": {
+      "predicate": "contract_sum",
+      "args": [
+       "HON",
+       "2026",
+       "2026",
+       2086974963.8339999
+      ]
+     }
+    }
+   ],
+   "id": "a0074",
+   "text": "Summed across awards, $HON's federal contracts came to $3,478,291,606 for the whole of 2026. According to procurement data, $HON was awarded $2,086,974,964 in government contracts across 2026."
+  },
+  {
+   "subject": "CVE-2023-4966",
+   "split": "dev",
+   "domain": "cyber",
+   "regression": true,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "With a critical severity rating, CVE-2023-4966 is among the more concerning issues this quarter.",
+     "truth": true,
+     "pred": "severity",
+     "mutation": null,
+     "fact": [
+      "CVE-2023-4966",
+      "CRITICAL"
+     ],
+     "claim": {
+      "predicate": "severity",
+      "args": [
+       "CVE-2023-4966",
+       "CRITICAL"
+      ]
+     }
+    },
+    {
+     "text": "Organizations should prioritize remediation of CVE-2023-4966.",
+     "truth": true,
+     "pred": "urgent",
+     "mutation": null,
+     "fact": [
+      "CVE-2023-4966"
+     ],
+     "claim": {
+      "predicate": "urgent",
+      "args": [
+       "CVE-2023-4966"
+      ]
+     }
+    },
+    {
+     "text": "CVE-2023-4966 is a vulnerability in citrix's netscaler_gateway.",
+     "truth": true,
+     "pred": "affects",
+     "mutation": null,
+     "fact": [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_gateway"
+     ],
+     "claim": {
+      "predicate": "affects",
+      "args": [
+       "CVE-2023-4966",
+       "citrix",
+       "netscaler_gateway"
+      ]
+     }
+    },
+    {
+     "text": "The KEV catalog records ransomware use of CVE-2023-4966 as Known.",
+     "truth": true,
+     "pred": "ransomware_use",
+     "mutation": null,
+     "fact": [
+      "CVE-2023-4966",
+      "Known"
+     ],
+     "claim": {
+      "predicate": "ransomware_use",
+      "args": [
+       "CVE-2023-4966",
+       "Known"
+      ]
+     }
+    }
+   ],
+   "id": "a0075",
+   "text": "With a critical severity rating, CVE-2023-4966 is among the more concerning issues this quarter. Organizations should prioritize remediation of CVE-2023-4966. CVE-2023-4966 is a vulnerability in citrix's netscaler_gateway. The KEV catalog records ransomware use of CVE-2023-4966 as Known."
+  },
+  {
+   "subject": "CVE-2023-4966",
+   "split": "dev",
+   "domain": "cyber",
+   "regression": true,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Scored 9.4/10 by NVD, CVE-2023-4966 should be on the patch list.",
+     "truth": true,
+     "pred": "cvss",
+     "mutation": null,
+     "fact": [
+      "CVE-2023-4966",
+      9.4
+     ],
+     "claim": {
+      "predicate": "cvss",
+      "args": [
+       "CVE-2023-4966",
+       "9.4"
+      ]
+     }
+    },
+    {
+     "text": "CISA's KEV entry for CVE-2023-4966 shows a date added of October 18, 2020.",
+     "truth": false,
+     "pred": "kev",
+     "mutation": "date_shift",
+     "fact": [
+      "CVE-2023-4966",
+      "2023-10-18",
+      "2023-11-08"
+     ],
+     "claim": {
+      "predicate": "kev",
+      "args": [
+       "CVE-2023-4966",
+       "2020-10-18",
+       "2023-11-08"
+      ]
+     }
+    },
+    {
+     "text": "CVE-2023-4966 is known to be exploited.",
+     "truth": true,
+     "pred": "exploited",
+     "mutation": null,
+     "fact": [
+      "CVE-2023-4966"
+     ],
+     "claim": {
+      "predicate": "exploited",
+      "args": [
+       "CVE-2023-4966"
+      ]
+     }
+    },
+    {
+     "text": "NVD assigns CVE-2023-4966 a base score of 7.6.",
+     "truth": false,
+     "pred": "cvss",
+     "mutation": "number_nudge",
+     "fact": [
+      "CVE-2023-4966",
+      9.4
+     ],
+     "claim": {
+      "predicate": "cvss",
+      "args": [
+       "CVE-2023-4966",
+       "7.6"
+      ]
+     }
+    }
+   ],
+   "id": "a0076",
+   "text": "Scored 9.4/10 by NVD, CVE-2023-4966 should be on the patch list. CISA's KEV entry for CVE-2023-4966 shows a date added of October 18, 2020. CVE-2023-4966 is known to be exploited. NVD assigns CVE-2023-4966 a base score of 7.6."
+  },
+  {
+   "subject": "CVE-2024-3094",
+   "split": "dev",
+   "domain": "cyber",
+   "regression": true,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "There is currently no evidence that CVE-2024-3094 is being actively exploited.",
+     "truth": true,
+     "pred": "not_in_kev",
+     "mutation": null,
+     "fact": [
+      "CVE-2024-3094"
+     ],
+     "claim": {
+      "predicate": "not_in_kev",
+      "args": [
+       "CVE-2024-3094"
+      ]
+     }
+    },
+    {
+     "text": "CVE-2024-3094 falls into the critical severity band.",
+     "truth": true,
+     "pred": "severity",
+     "mutation": null,
+     "fact": [
+      "CVE-2024-3094",
+      "CRITICAL"
+     ],
+     "claim": {
+      "predicate": "severity",
+      "args": [
+       "CVE-2024-3094",
+       "CRITICAL"
+      ]
+     }
+    },
+    {
+     "text": "The NVD entry for CVE-2024-3094 dates from 2024-03-29.",
+     "truth": true,
+     "pred": "published",
+     "mutation": null,
+     "fact": [
+      "CVE-2024-3094",
+      "2024-03-29"
+     ],
+     "claim": {
+      "predicate": "published",
+      "args": [
+       "CVE-2024-3094",
+       "2024-03-29"
+      ]
+     }
+    },
+    {
+     "text": "With an EPSS of about 91%, CVE-2024-3094 is relatively likely to see exploitation attempts.",
+     "truth": true,
+     "pred": "epss",
+     "mutation": null,
+     "fact": [
+      "CVE-2024-3094",
+      0.909
+     ],
+     "claim": {
+      "predicate": "epss",
+      "args": [
+       "CVE-2024-3094",
+       "0.909"
+      ]
+     }
+    }
+   ],
+   "id": "a0077",
+   "text": "There is currently no evidence that CVE-2024-3094 is being actively exploited. CVE-2024-3094 falls into the critical severity band. The NVD entry for CVE-2024-3094 dates from 2024-03-29. With an EPSS of about 91%, CVE-2024-3094 is relatively likely to see exploitation attempts."
+  },
+  {
+   "subject": "CVE-2024-3094",
+   "split": "dev",
+   "domain": "cyber",
+   "regression": true,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Scored 10.0 out of 10 by NVD, CVE-2024-3094 should be on the patch list.",
+     "truth": true,
+     "pred": "cvss",
+     "mutation": null,
+     "fact": [
+      "CVE-2024-3094",
+      10.0
+     ],
+     "claim": {
+      "predicate": "cvss",
+      "args": [
+       "CVE-2024-3094",
+       "10.0"
+      ]
+     }
+    },
+    {
+     "text": "CVE-2024-3094 has an EPSS score of about 5%.",
+     "truth": false,
+     "pred": "epss",
+     "mutation": "number_nudge",
+     "fact": [
+      "CVE-2024-3094",
+      0.909
+     ],
+     "claim": {
+      "predicate": "epss",
+      "args": [
+       "CVE-2024-3094",
+       "0.0455"
+      ]
+     }
+    },
+    {
+     "text": "CVE-2024-3094 is a vulnerability in tukaani's xz.",
+     "truth": true,
+     "pred": "affects",
+     "mutation": null,
+     "fact": [
+      "CVE-2024-3094",
+      "tukaani",
+      "xz"
+     ],
+     "claim": {
+      "predicate": "affects",
+      "args": [
+       "CVE-2024-3094",
+       "tukaani",
+       "xz"
+      ]
+     }
+    },
+    {
+     "text": "CVE-2024-3094 affects citrix netscaler_application_delivery_controller.",
+     "truth": false,
+     "pred": "affects",
+     "mutation": "entity_swap",
+     "fact": [
+      "CVE-2024-3094",
+      "tukaani",
+      "xz"
+     ],
+     "claim": {
+      "predicate": "affects",
+      "args": [
+       "CVE-2024-3094",
+       "citrix",
+       "netscaler_application_delivery_controller"
+      ]
+     }
+    }
+   ],
+   "id": "a0078",
+   "text": "Scored 10.0 out of 10 by NVD, CVE-2024-3094 should be on the patch list. CVE-2024-3094 has an EPSS score of about 5%. CVE-2024-3094 is a vulnerability in tukaani's xz. CVE-2024-3094 affects citrix netscaler_application_delivery_controller."
+  },
+  {
+   "subject": "lei:549300YD55O8IUMG7H12",
+   "split": "dev",
+   "domain": "corruption",
+   "regression": true,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "King.Com Limited sits directly beneath MICROSOFT CORPORATION in the ownership chain.",
+     "truth": true,
+     "pred": "direct_parent",
+     "mutation": null,
+     "fact": [
+      "lei:549300YD55O8IUMG7H12",
+      "lei:INR2EJN1ERAN0W5ZP974"
+     ],
+     "claim": {
+      "predicate": "direct_parent",
+      "args": [
+       "KING.COM LIMITED",
+       "MICROSOFT CORPORATION"
+      ]
+     }
+    },
+    {
+     "text": "The registered seat of KING.COM LIMITED is in Republic of Malta, per the corporate filings I found.",
+     "truth": true,
+     "pred": "jurisdiction",
+     "mutation": null,
+     "fact": [
+      "lei:549300YD55O8IUMG7H12",
+      "MT"
+     ],
+     "claim": {
+      "predicate": "jurisdiction",
+      "args": [
+       "KING.COM LIMITED",
+       "MT"
+      ]
+     }
+    },
+    {
+     "text": "According to the registry, the incorporation date of KING.COM LIMITED is 2007-10-04.",
+     "truth": true,
+     "pred": "created",
+     "mutation": null,
+     "fact": [
+      "lei:549300YD55O8IUMG7H12",
+      "2007-10-04"
+     ],
+     "claim": {
+      "predicate": "created",
+      "args": [
+       "KING.COM LIMITED",
+       "2007-10-04"
+      ]
+     }
+    },
+    {
+     "text": "KING.COM LIMITED obtained its LEI on 10 June 2021.",
+     "truth": true,
+     "pred": "lei_issued",
+     "mutation": null,
+     "fact": [
+      "lei:549300YD55O8IUMG7H12",
+      "2021-06-10"
+     ],
+     "claim": {
+      "predicate": "lei_issued",
+      "args": [
+       "KING.COM LIMITED",
+       "2021-06-10"
+      ]
+     }
+    }
+   ],
+   "id": "a0079",
+   "text": "King.Com Limited sits directly beneath MICROSOFT CORPORATION in the ownership chain. The registered seat of KING.COM LIMITED is in Republic of Malta, per the corporate filings I found. According to the registry, the incorporation date of KING.COM LIMITED is 2007-10-04. KING.COM LIMITED obtained its LEI on 10 June 2021."
+  },
+  {
+   "subject": "lei:549300YD55O8IUMG7H12",
+   "split": "dev",
+   "domain": "corruption",
+   "regression": true,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "MICROSOFT CORPORATION sits at the top of the corporate structure that includes King.Com Limited (LEI 549300YD55O8IUMG7H12).",
+     "truth": true,
+     "pred": "ultimate_parent",
+     "mutation": null,
+     "fact": [
+      "lei:549300YD55O8IUMG7H12",
+      "lei:INR2EJN1ERAN0W5ZP974"
+     ],
+     "claim": {
+      "predicate": "ultimate_parent",
+      "args": [
+       "lei:549300YD55O8IUMG7H12",
+       "MICROSOFT CORPORATION"
+      ]
+     }
+    },
+    {
+     "text": "GLEIF contains no record of KING.COM LIMITED.",
+     "truth": false,
+     "pred": "absent",
+     "mutation": "false_absence",
+     "fact": [],
+     "claim": {
+      "predicate": "absent",
+      "args": [
+       "gleif",
+       "KING.COM LIMITED"
+      ]
+     }
+    },
+    {
+     "text": "According to the registry, the incorporation date of KING.COM LIMITED is 10 June 2021.",
+     "truth": false,
+     "pred": "created",
+     "mutation": "field_swap",
+     "fact": [
+      "lei:549300YD55O8IUMG7H12",
+      "2007-10-04"
+     ],
+     "claim": {
+      "predicate": "created",
+      "args": [
+       "KING.COM LIMITED",
+       "2021-06-10"
+      ]
+     }
+    }
+   ],
+   "id": "a0080",
+   "text": "MICROSOFT CORPORATION sits at the top of the corporate structure that includes King.Com Limited (LEI 549300YD55O8IUMG7H12). GLEIF contains no record of KING.COM LIMITED. According to the registry, the incorporation date of KING.COM LIMITED is 10 June 2021."
+  }
+ ]
+}

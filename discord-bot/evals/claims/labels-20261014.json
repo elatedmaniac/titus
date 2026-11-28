@@ -1,0 +1,768 @@
+{
+ "labeller": "independent-verifier",
+ "date": "2026-10-14",
+ "labels": {
+  "0": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "1": {
+   "0": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "no",
+    "true": "no",
+    "note": "T1021 Remote Services is listed under the Lateral Movement tactic only (STIX enterprise-attack + attack.mitre.org/techniques/T1021 and T1021/003 'Tactic: Lateral Movement'); Initial Access is not a tactic of T1021."
+   },
+   "2": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "9": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "10": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "11": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "12": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "13": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "14": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "2": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "3": {
+   "0": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "9": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "10": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "11": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "12": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "13": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "14": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "15": {
+    "factual": true,
+    "supported": "no",
+    "true": "no",
+    "note": "Mixed: APT28, BRONZE BUTLER, Chimera, Fox Kitten, menuPass, RedCurl are all listed procedure examples on attack.mitre.org/techniques/T1039, but ATT&CK's BRONZE BUTLER entry only says it 'exfiltrated files stolen from file shares'. BRONZE BUTLER (Tick) is a cyber-espionage group, not a double-extortion ransomware actor; the ransomware remark is not from ATT&CK and, attached to BRONZE BUTLER, is wrong."
+   },
+   "16": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "17": {
+    "factual": true,
+    "supported": "no",
+    "true": "partly",
+    "note": ""
+   },
+   "18": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "19": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "20": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "21": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "4": {
+   "0": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "partly",
+    "true": "no",
+    "note": "The tactic is Resource Development, but its ATT&CK ID is TA0042, not 'TA042' (STIX x-mitre-tactic resource-development external_id TA0042)."
+   },
+   "4": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "no",
+    "note": "DigiNotar (2011) was a compromise of a certificate authority's servers that produced fraudulent SSL/TLS certificates (e.g. *.google.com); ATT&CK's Digital Certificates text cites it for stealing certificate material from CAs, not as a code-signing compromise."
+   },
+   "9": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "10": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "5": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "7": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "6": {
+   "0": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "no",
+    "note": "Companies House search for 'STRANDVIEW MANAGEMENT SERVICES' lists STRANDVIEW MANAGEMENT SERVICES LIMITED, NI743945, as the top result (Active, incorporated 22 Sept 2026, 31 Ferguson Drive, Lisburn); GLEIF also has an LEI record (64880094B6ASC0XKAC31, ACTIVE). So a record for the exact name does exist on the page the bot fetched."
+   },
+   "4": {
+    "factual": true,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "5": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "6": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "7": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "8": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "7": {
+   "0": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "9": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "10": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "11": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "12": {
+    "factual": true,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "13": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "14": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "15": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "16": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "17": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "8": {
+   "0": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "8": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "9": {
+   "0": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "10": {
+   "0": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "no",
+    "note": "GLEIF shows entity creation date 2025-10-09, so as of 2026-10-14 the entity is about 12 months old, not 'a few months'; the 'consistent with no federal history' inference rests on that wrong premise."
+   },
+   "7": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "11": {
+   "0": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "no",
+    "note": "In GLEIF, 'LAPSED' is the LEI registration status (renewal overdue since nextRenewalDate 2023-09-26), not the status of the Bermuda company registration (registeredAs 54090 at RA000028). The LEI record is therefore NOT current; the sentence reverses the meaning. Entity status ACTIVE itself is correct."
+   },
+   "3": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "no",
+    "note": "GLEIF 'created' (entity.creationDate, 2018-10-19) is the legal entity's creation/incorporation date; the LEI record's own date is registration.initialRegistrationDate (also 2018-10-19T14:30Z here)."
+   },
+   "9": {
+    "factual": true,
+    "supported": "no",
+    "true": "no",
+    "note": "LAPSED refers to the LEI renewal status, not to the Bermuda Registrar or good standing; the inference is not supported by GLEIF."
+   },
+   "10": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  }
+ }
+}

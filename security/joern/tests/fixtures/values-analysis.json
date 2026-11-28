@@ -1,0 +1,7 @@
+{
+  "flows": [{
+    "source_method": "values.py:<module>.unchanged", "source_parameter": "resource",
+    "sink_method": "values.py:<module>.unchanged", "sink_call": "emit", "sink_argument_index": 1
+  }],
+  "path_limit": 8
+}

@@ -1,0 +1,32 @@
+[package]
+name = "llama-launch"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+# Above the defaults: what turns a malformed input into a panic or a wrong number. The build
+# runs clippy with -D warnings, so each is an error. Test code is exempt (clippy.toml and the
+# allow at the top of each tests/*.rs). Why indexing_slicing is not here: docs/linting.md.
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+unimplemented = "warn"
+dbg_macro = "warn"
+get_unwrap = "warn"
+mem_forget = "warn"
+string_slice = "warn"
+cast_possible_truncation = "warn"
+cast_possible_wrap = "warn"
+cast_sign_loss = "warn"
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+strip = true

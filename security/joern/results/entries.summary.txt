@@ -1,0 +1,130 @@
+CONSTS: {'_WRITE': '[Depends(_work_writable)]', 'DISPATCH': 'tmp254 = {} tmp255 = tmp256 = DISPATCH.items() tmp256.__iter__() while ... : ... tmp254', '_METERED': 'frozenset({"web_search"})', 'TOOL_TIER': 'tmp247 = {} tmp247["rag_search"] = "reader" tmp247["feed_status"] = "reader" tmp247["rag_list"] = "reader" tmp247["rag_read_document"] = "reader" tmp247["arxiv_search"] = "reader" tmp247["threat_looku'}
+DOCLING_ROUTES 37
+  GET    /metrics                           metrics                  L320   deps=- params=registry
+  GET    /healthz                           healthz                  L369   deps=- params=
+  GET    /readyz                            readyz                   L392   deps=- params=store
+  POST   /documents                         ingest_upload            L542   deps=- params=acting,pipeline,registry,store,file,options,force
+  POST   /documents/url                     ingest_url               L627   deps=[Depends(authz.bound_json("url"))] params=acting,pipeline,registry,store,request,force
+  POST   /work                              work_open                L812   deps=_WRITE params=acting,request
+  POST   /work/{item_id}/notes              work_note                L836   deps=_WRITE params=item_id,acting,request
+  PUT    /work/{item_id}/checkpoint         work_checkpoint          L850   deps=_WRITE params=item_id,acting,request
+  POST   /work/{item_id}/close-proposal     work_close_proposal      L872   deps=_WRITE params=item_id,acting,request
+  POST   /work/{item_id}/close              work_close               L888   deps=_WRITE params=item_id,acting,request
+  POST   /work/{item_id}/reopen             work_reopen              L908   deps=_WRITE params=item_id,acting,request
+  GET    /work/{item_id}                    work_read                L924   deps=- params=item_id,acting
+  GET    /work                              work_list                L935   deps=- params=response,acting,thread,open_only,status_filter,limit,offset
+  POST   /feeds/preview                     preview_feed             L964   deps=- params=acting,request
+  POST   /extract                           extract_url              L989   deps=- params=acting,request
+  PUT    /documents/{doc_id}                reingest                 L1032  deps=[Depends(authz.require("reingest"))] params=doc_id,pipeline,registry,options
+  GET    /documents                         list_documents           L1088  deps=[Depends(authz.require("read"))] params=registry,limit,offset
+  GET    /documents/{doc_id}                get_document             L1107  deps=[Depends(authz.require("read"))] params=doc_id,registry,store
+  GET    /documents/{doc_id}/chunks         get_document_chunks      L1122  deps=[Depends(authz.require("read"))] params=doc_id,store,limit
+  GET    /documents/{doc_id}/markdown       get_document_markdown    L1138  deps=[Depends(authz.require("read"))] params=doc_id,registry
+  DELETE /documents/{doc_id}                delete_document          L1158  deps=[Depends(authz.bound_path("doc_id")), Depends(authz.require("delete"))] params=doc_id,registry,store
+  POST   /search                            search                   L1188  deps=[Depends(authz.require("read"))] params=request,store,embedder,actor
+  POST   /tickets/search                    ticket_search            L1257  deps=[Depends(authz.require("read"))] params=request,actor
+  DELETE /jobs/{job_id}                     cancel_job               L1288  deps=- params=job_id,actor,registry
+  GET    /jobs/{job_id}                     get_job                  L1309  deps=[Depends(authz.require("read"))] params=job_id,registry
+  GET    /jobs                              list_jobs                L1317  deps=[Depends(authz.require("read"))] params=registry,limit
+  GET    /scan/status                       scan_status              L1385  deps=- params=acting
+  GET    /quarantine                        list_quarantine          L1390  deps=- params=acting,status_filter,limit,offset
+  GET    /quarantine/{sha256}               show_quarantine          L1414  deps=- params=sha256,acting
+  POST   /quarantine/{sha256}/release       release_quarantine       L1438  deps=- params=sha256,body,acting
+  POST   /quarantine/{sha256}/deny          deny_quarantine          L1500  deps=- params=sha256,body,acting
+  POST   /admin/scan-backfill               scan_backfill            L1537  deps=- params=acting
+  POST   /admin/reconcile                   reconcile                L1604  deps=[Depends(authz.require("admin"))] params=request,row,action,recovery
+  GET    /healthz                           health                   L95    deps=- params=
+  POST   /lease                             lease                    L100   deps=- params=body,authorization
+  POST   /dashboard-lease                   dashboard_lease          L174   deps=- params=authorization
+  GET    /metrics                           metrics                  L223   deps=- params=registry
+DOCLING_OTHER_DECORATED [('vt_allowed_unknown', 'property'), ('_team_domain_must_be_cloudflare', 'field_validator("cf_access_team_domain")(classmeth'), ('authorized', 'property'), ('admins', 'property'), ('resolve_device', 'lru_cache(maxsize = 1)'), ('sha256', 'property'), ('create', 'router.post("")'), ('listing', 'router.get("")'), ('status', 'router.get("/{graph_id}")'), ('recover', 'router.post("/{graph_id}/recover")'), ('resolve', 'internal_router.get("/{graph_id}/{operation}")'), ('labels', 'staticmethod'), ('_scan', 'property'), ('queue_depth', 'property'), ('lifespan', 'asynccontextmanager'), ('private_workspace', 'app.middleware("http")'), ('scan_refused', 'app.exception_handler(ScanRefused)'), ('bounded_validation_error', 'app.exception_handler(RequestValidationError)'), ('lifespan', 'asynccontextmanager'), ('_write_evidence', 'staticmethod'), ('engines', 'property'), ('mode', 'property'), ('ok', 'property'), ('lag', 'property'), ('_locked', 'contextlib.contextmanager')]
+DISPATCH 0 []
+TOOL_TIER 0
+BOT_DECORATED 87
+  agent.py:261 suspended <- property params=self
+  approval_commands.py:58 list_cmd <- approvals_group.command(name = "list", description = "Your pending and recent approvals") params=interaction
+  approval_commands.py:105 approve_cmd <- approvals_group.command(name = "approve", description = "Approve a pending action")(app_co params=interaction,approval
+  approval_commands.py:111 decline_cmd <- approvals_group.command(name = "decline", description = "Decline a pending action")(app_co params=interaction,approval
+  bot.py:584 approve <- tmp0 = discord.ui discord.ui.button(label = "Approve", style = discord.ButtonStyle.success params=self,interaction,_
+  bot.py:588 reject <- tmp1 = discord.ui discord.ui.button(label = "No", style = discord.ButtonStyle.secondary, e params=self,interaction,_
+  bot.py:871 on_ready <- bot.event params=
+  bot.py:881 on_message <- bot.event params=message
+  bot.py:1020 tier_cmd <- access_group.command(name = "tier", description = "Set a person's access tier (admins only params=interaction,user,tier
+  bot.py:1143 ban_cmd <- access_group.command(name = "ban", description = "Revoke application access and prevent re params=interaction,user,reason
+  bot.py:1150 unban_cmd <- access_group.command(name = "unban", description = "Lift an application ban without restor params=interaction,user,reason
+  bot.py:1278 onboard_cmd <- access_group.command(name = "onboard", description = "Invite someone: grant the role and l params=interaction,user,tier
+  bot.py:1386 onboard_status_cmd <- access_group.command(name = "status", description = "Where someone's invitation stands (ad params=interaction,user
+  bot.py:1485 offboard_cmd <- access_group.command(name = "offboard", description = "Remove someone's access, binding an params=interaction,user,remove_identity,mfa_devices
+  bot.py:1567 restore_cmd <- access_group.command(name = "restore", description = "Owner: release a completed offboardi params=interaction,user
+  bot.py:1652 feed_list_cmd <- feeds_group.command(name = "list", description = "List approved feeds, state, and polling  params=interaction,source
+  bot.py:1709 feed_remove_cmd <- feeds_group.command(name = "remove", description = "Stop a feed; retain history and existi params=interaction,source
+  bot.py:1715 feed_enable_cmd <- feeds_group.command(name = "enable", description = "Restore polling for a previously appro params=interaction,source
+  bot.py:1728 feed_summary_cmd <- feeds_group.command(name = "summary", description = "Daily security digest from cached fee params=interaction,day,timezone,source,limit
+  bot.py:1762 feed_add_cmd <- feeds_group.command(name = "add", description = "Validate and admit a public corpus feed") params=interaction,key,name,url,kind,auto_ingest,revisit_hours
+  bot.py:1854 link_cmd <- tmp12 = bot.tree bot.tree.command(name = "login", description = "Connect your Discord acco params=interaction
+  bot.py:1870 finish_setup <- tmp0 = discord.ui discord.ui.button(label = "Get started", style = discord.ButtonStyle.pri params=self,interaction,button
+  bot.py:1969 deauth_cmd <- tmp13 = bot.tree bot.tree.command(name = "logout", description = "Sign out of Vulkan and C params=interaction
+  bot.py:2012 ingest_cancel_cmd <- tmp14 = bot.tree bot.tree.command(name = "ingest_cancel", description = "Cancel an accepte params=interaction,job_id
+  bot.py:2038 status_cmd <- tmp15 = bot.tree bot.tree.command(name = "status", description = "Show your link status an params=interaction
+  bot.py:2060 session_member_cmd <- tmp16 = bot.tree bot.tree.command(name = "session_member", description = "Invite or remove params=interaction,user,remove
+  bot.py:2116 help_cmd <- tmp17 = bot.tree bot.tree.command(name = "help", description = "Show commands available fo params=interaction
+  config.py:151 allowed <- property params=name,tier,owner
+  config.py:155 exec_allowed <- property params=self
+  config.py:159 authorized <- property params=self
+  context.py:25 subject <- property params=self
+  context.py:31 sha <- property params=self
+  context.py:133 bind <- contextmanager params=ctx
+  corpus_commands.py:92 upload_cmd <- corpus_group.command(name = "upload", description = "Add an attached document to your corp params=interaction,attachment,title,scope
+  corpus_commands.py:172 status_cmd <- corpus_group.command(name = "status", description = "Show an upload's scan and indexing st params=interaction
+  corpus_commands.py:189 quarantine_list <- quarantine_group.command(name = "list", description = "List held or quarantined files")(ap params=interaction,status
+  corpus_commands.py:206 quarantine_show <- quarantine_group.command(name = "show", description = "Show one held file and its decision params=interaction,sha256
+  corpus_commands.py:240 quarantine_release <- quarantine_group.command(name = "release", description = "Release a held file for indexing params=interaction,sha256,reason,override_malicious
+  corpus_commands.py:270 quarantine_deny <- quarantine_group.command(name = "deny", description = "Reject a held file and purge its by params=interaction,sha256,reason
+  corpus_upload.py:33 attachment_chunks <- asynccontextmanager params=attachment,timeout
+  corpus_upload.py:86 scoped <- contextmanager params=public
+  data_catalog.py:34 connect <- contextmanager params=
+  data_commands.py:109 source_list <- source_group.command(name = "list", description = "Show installed adapters and current ena params=interaction
+  data_commands.py:123 source_propose <- source_group.command(name = "propose", description = "Request a new provider; this does no params=interaction,name,website,reason
+  data_commands.py:133 source_review <- provider_group.command(name = "review", description = "Owner-only queue of proposed provid params=interaction
+  data_commands.py:149 source_enable <- provider_group.command(name = "enable", description = "Owner-only enable/disable of an ins params=interaction,provider,enabled,version
+  data_commands.py:163 data_search <- data_group.command(name = "search", description = "Find data or geographic regions in an a params=interaction,provider,query
+  data_commands.py:175 data_files <- data_group.command(name = "files", description = "Inspect dataset files and the resolved p params=interaction,provider,reference,revision
+  data_commands.py:194 data_add <- data_group.command(name = "add", description = "Preview and approve a dataset or map downl params=interaction,provider,reference,file,revision
+  data_commands.py:227 data_upload <- data_group.command(name = "upload", description = "Stage an attached data file in this ses params=interaction,attachment
+  data_commands.py:277 data_list <- data_group.command(name = "list", description = "Show this session's assets and their prov params=interaction
+  data_commands.py:293 data_remove <- data_group.command(name = "remove", description = "Owner-only removal of an asset; stops t params=interaction,asset
+  data_commands.py:328 map_create <- map_group.command(name = "create", description = "Map session coordinates or GeoJSON on a  params=interaction,asset,latitude,longitude,label,category,approximate
+  data_sources.py:61 response <- asynccontextmanager params=provider,url,credential
+  data_sources.py:156 summary <- property params=self
+  dataset_sdk.py:130 kaggle <- contextmanager params=authorization
+  identity.py:187 _refusal <- staticmethod params=r
+  ingest_tracking.py:193 from_custom_id <- classmethod params=cls,interaction,item,match
+  mcp_api.py:61 identity <- server.tool() params=interaction,session,create,acknowledge
+  mcp_api.py:70 ask_discord_agent <- server.tool() params=prompt,ctx,session
+  mcp_api.py:218 capture_signals <- contextlib.contextmanager params=self
+  privacy_commands.py:43 request <- group.command(name = "request", description = "Request account, private research and owned params=interaction
+  privacy_commands.py:53 status <- group.command(name = "status", description = "View your request or, as owner, its maintena params=source,recent_limit
+  privacy_commands.py:75 approve <- admin_group.command(name = "approve", description = "Owner only: authorize this exact dele params=self,interaction,_
+  privacy_commands.py:88 complete <- admin_group.command(name = "complete", description = "Owner only: attest residual cleanup  params=interaction,request_id,discord_evidence,logs,backups,shared_content,exports
+  privacy_commands.py:118 error <- group.error(admin_group.error params=interaction,exc
+  resource_commands.py:108 list_cmd <- group.command(name = "list", description = "List resources you own or were granted") params=interaction
+  resource_commands.py:123 create_cmd <- group.command(name = "create", description = "Create an owned graph, collection or databas params=interaction,kind,name
+  resource_commands.py:136 inspect_cmd <- group.command(name = "inspect", description = "Show a resource's state, revision and opera params=interaction,resource_id
+  resource_commands.py:144 status_cmd <- group.command(name = "status", description = "Show a tracked operation") params=interaction
+  resource_commands.py:157 cancel_cmd <- group.command(name = "cancel", description = "Request cancellation of a running operation" params=interaction,resource_id,operation_id
+  resource_commands.py:169 permissions_cmd <- group.command(name = "permissions", description = "List who can use a resource you own") params=interaction,resource_id
+  resource_commands.py:186 share_cmd <- group.command(name = "share", description = "Grant a linked member reader or writer access params=interaction,resource_id,member,role
+  resource_commands.py:207 unshare_cmd <- group.command(name = "unshare", description = "Revoke a member's access to a resource") params=interaction,resource_id,member
+  resource_commands.py:221 delete_cmd <- group.command(name = "delete", description = "Purge an owned resource; re-enter the curren params=interaction,resource_id,revision
+  resource_commands.py:248 import_cmd <- group.command(name = "import", description = "Approve an import plan by its exact digest") params=interaction,resource_id,plan_id,digest
+  selftest.py:87 ok <- property params=self
+  ticket_commands.py:93 list_cmd <- ticket_group.command(name = "list", description = "List tickets")(app_commands.choices(sta params=interaction
+  ticket_commands.py:109 show_cmd <- ticket_group.command(name = "show", description = "Show a ticket's goal, state and history params=interaction,item
+  ticket_commands.py:117 close_cmd <- ticket_group.command(name = "close", description = "Close a ticket (its owner or an admin) params=interaction,item,reason
+  ticket_commands.py:142 reopen_cmd <- ticket_group.command(name = "reopen", description = "Reopen a closed ticket (its owner or  params=interaction,item,reason
+  ticket_commands.py:204 search_cmd <- ticket_group.command(name = "search", description = "Search tickets by meaning and by word params=interaction,query
+  ticket_commands.py:221 history_cmd <- ticket_group.command(name = "history", description = "Page through a ticket's full history params=interaction,item,before
+  ticket_commands.py:239 attach_cmd <- ticket_group.command(name = "attach", description = "Continue a ticket in this thread")(ap params=interaction,item
+  tools.py:734 _in_corpus <- contextlib.contextmanager params=scope
+  tools.py:4934 guarded <- wraps(handler) params=args,kwargs
+  upstream_cache.py:58 age <- property params=self

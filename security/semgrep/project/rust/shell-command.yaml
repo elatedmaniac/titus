@@ -1,0 +1,22 @@
+rules:
+- id: shell-command
+  message: >-
+    A shell is never needed: start the program itself with Command::new and pass arguments
+    with .arg(), so nothing is parsed as shell syntax.
+  severity: ERROR
+  languages: [rust]
+  metadata:
+    category: security
+    cwe: "CWE-78: Improper Neutralization of Special Elements used in an OS Command"
+    confidence: HIGH
+  patterns:
+  - pattern-either:
+    - pattern: Command::new("$SH")
+    - pattern: std::process::Command::new("$SH")
+    - pattern: tokio::process::Command::new("$SH")
+  # A unit test's stand-in child process is not a shipped command.
+  - pattern-not-inside: |
+      mod tests { ... }
+  - metavariable-regex:
+      metavariable: $SH
+      regex: ^(/usr)?(/bin/)?(sh|bash|dash|zsh|ash|busybox|cmd|cmd\.exe|powershell|pwsh)$

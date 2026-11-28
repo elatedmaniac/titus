@@ -1,0 +1,17 @@
+rules:
+- id: httpx-follow-redirects
+  message: >-
+    Following redirects sends the request wherever the first server says, including to an
+    address that was never checked. Follow by hand (check each Location with
+    shared/public_http.py) or say on the line above why every hop is trusted.
+  severity: WARNING
+  languages: [python]
+  metadata:
+    category: security
+    cwe: "CWE-918: Server-Side Request Forgery (SSRF)"
+    confidence: MEDIUM
+  paths:
+    include: ["*/app/*.py", "shared/*.py", "congress/sync/congress_sync/*.py"]
+  pattern-either:
+  - pattern: $F(..., follow_redirects=True, ...)
+  - pattern: $O.$F(..., follow_redirects=True, ...)

@@ -1,0 +1,14 @@
+METHOD tools.py:<module>.quiver_data params=List(dataset, ticker, limit, fresh) line=Some(487)
+SINK List(tools.py:<module>.quiver_data.get L514 _quiver.stream("GET", path, headers = {"Authorization":f"Bearer {settings.quiverquant_api_key}"}))
+SINK_ARGS List(0:_quiver, 1:"GET", 2:path, -1:tmp2 = {}
+FLOWS_TO_STREAM 2
+FLOW quiver_data@488:ticker -> quiver_data@503:ticker -> quiver_data@503:ticker -> quiver_data@505:ticker -> quiver_data@505:ticker.upper() if ticker else None -> quiver_data@505:ticker -> quiver_data@507:ticker -> quiver_data@507:ticker -> quiver_data@507:{ticker} -> quiver_data@507:{historical} -> quiver_data@507:f"{historical}/{ticker}" if ticker and historical  -> quiver_data@507:path -> quiver_data@526:path -> quiver_data@528:path -> quiver_data@541:path -> get@515:path -> get@514:_quiver -> get@514:_quiver.stream("GET", path, headers = {"Authorizat
+FLOW quiver_data@488:dataset -> quiver_data@497:dataset -> quiver_data@497:_QUIVER_DATASETS -> quiver_data@497:_QUIVER_DATASETS.get(dataset) -> quiver_data@497:paths -> quiver_data@498:paths -> quiver_data@506:paths -> quiver_data@506:tmp1 -> quiver_data@506:tmp1[1] -> quiver_data@506:historical -> quiver_data@507:historical -> quiver_data@507:ticker -> quiver_data@507:ticker -> quiver_data@507:{ticker} -> quiver_data@507:{historical} -> quiver_data@507:f"{historical}/{ticker}" if ticker and historical  -> quiver_data@507:path -> quiver_data@526:path -> quiver_data@528:path -> quiver_data@541:path -> get@515:path -> get@514:_quiver -> get@514:_quiver.stream("GET", path, headers = {"Authorizat
+PATH_ASSIGN List(L507 path = f"{historical}/{ticker}" if ticker and historical else live)
+FLOWS_TO_PATH 2
+FLOW quiver_data@488:ticker -> quiver_data@503:ticker -> quiver_data@503:ticker -> quiver_data@505:ticker -> quiver_data@505:ticker.upper() if ticker else None -> quiver_data@505:ticker -> quiver_data@507:ticker -> quiver_data@507:ticker -> quiver_data@507:{ticker} -> quiver_data@507:{historical} -> quiver_data@507:f"{historical}/{ticker}" if ticker and historical  -> quiver_data@507:path -> quiver_data@507:path = f"{historical}/{ticker}" if ticker and hist
+FLOW quiver_data@488:dataset -> quiver_data@497:dataset -> quiver_data@497:_QUIVER_DATASETS -> quiver_data@497:_QUIVER_DATASETS.get(dataset) -> quiver_data@497:paths -> quiver_data@498:paths -> quiver_data@506:paths -> quiver_data@506:tmp1 -> quiver_data@506:tmp1[1] -> quiver_data@506:historical -> quiver_data@507:historical -> quiver_data@507:ticker -> quiver_data@507:ticker -> quiver_data@507:{ticker} -> quiver_data@507:{historical} -> quiver_data@507:f"{historical}/{ticker}" if ticker and historical  -> quiver_data@507:path -> quiver_data@507:path = f"{historical}/{ticker}" if ticker and hist
+METHODS_NAMED_QUIVER List(tools.py:<module>.quiver_data L487, tools.py:<module>.quiver_data.get L513, tools.py:<module>.quiver_data.<lambda>0 L530)
+PATH_IDS_IN_GET List(L515 path)
+FLOWS_PATH_TO_STREAM 2
+WROTE dot

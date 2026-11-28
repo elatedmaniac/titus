@@ -1,0 +1,47 @@
+[package]
+name = "docker-read-api"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+publish = false
+
+[dependencies]
+async-stream = "=0.3.6"
+bytes = "=1.12.1"
+form_urlencoded = "=1.2.2"
+http-body-util = "=0.1.5"
+hyper = { version = "=1.11.1", features = ["http1", "server", "client"] }
+hyper-util = { version = "=0.1.20", features = ["client-legacy", "http1", "tokio"] }
+hyperlocal = "=0.9.1"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.151"
+tokio = { version = "=1.53.1", features = ["macros", "rt-multi-thread", "net", "io-util", "time", "sync", "signal"] }
+
+[profile.release]
+strip = true
+lto = "thin"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+# Explicit baseline groups; the lint runner promotes warnings to errors.
+[lints.clippy]
+suspicious = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+style = { level = "warn", priority = -1 }
+complexity = { level = "warn", priority = -1 }
+# Above the defaults: what turns a malformed input into a panic or a wrong number. The build
+# runs clippy with -D warnings, so each is an error. Test code is exempt (clippy.toml and the
+# allow at the top of each tests/*.rs). Why indexing_slicing is not here: docs/linting.md.
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+unimplemented = "warn"
+dbg_macro = "warn"
+get_unwrap = "warn"
+mem_forget = "warn"
+string_slice = "warn"
+cast_possible_truncation = "warn"
+cast_possible_wrap = "warn"
+cast_sign_loss = "warn"

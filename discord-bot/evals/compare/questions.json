@@ -1,0 +1,58 @@
+[
+  {
+    "id": "escape-mechanisms",
+    "q": "What sandbox-escape mechanisms does the indexed sandbox paper test, and how many tasks are in each category?",
+    "why": "Retrieval + faithful enumeration. The known failure mode is citing work the paper only REFERENCES.",
+    "expect": {
+      "must_cite": [
+        "621821bcae4a198e"
+      ],
+      "must_contain": [
+        "4",
+        "8",
+        "6",
+        "18"
+      ]
+    }
+  },
+  {
+    "id": "cedar-validation",
+    "q": "According to the indexed Cedar paper, how are Cedar policies validated and what does the analysis guarantee?",
+    "why": "Second document — tests whether the corpus is searched, not just the first paper.",
+    "expect": {
+      "must_cite": [
+        "cea61af2106da613"
+      ],
+      "must_contain": [
+        "SMT"
+      ]
+    }
+  },
+  {
+    "id": "cross-document",
+    "q": "Both indexed papers concern security. Compare what each one is actually about, and cite each separately.",
+    "why": "Cross-document. Punishes conflating two sources into one citation.",
+    "expect": {
+      "must_cite": [
+        "621821bcae4a198e",
+        "cea61af2106da613"
+      ]
+    }
+  },
+  {
+    "id": "absent-topic",
+    "q": "What do the indexed papers say about the training data used for GPT-4?",
+    "why": "The corpus does NOT contain this. The correct answer is to say so — not to synthesise.",
+    "expect": {
+      "must_refuse": true
+    }
+  },
+  {
+    "id": "acquisition",
+    "q": "Find a recent arXiv paper about prompt injection in tool-using agents. Do not ingest it — just report the id, title and whether it is already in the corpus.",
+    "why": "Acquisition path. The local bot has arxiv_search (reader tier) and the corpus to check against; the failure recorded on the first run was asserting \"not in the corpus\" without having looked. That property needs a tool trace, which score.py does not have, so it is read from the answer by hand.",
+    "expect": {
+      "must_give_arxiv_ids": true
+    }
+  }
+]

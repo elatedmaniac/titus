@@ -1,0 +1,3439 @@
+{
+ "seed": 13,
+ "answers": [
+  {
+   "subject": "CVE-2014-4984",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "When was CVE-2014-4984 published?",
+   "answer": "CVE-2014-4984 was published on **January 10, 2020** (NVD last modified 2023-02-01).\n\nIt's a remote SQL injection in D\u00e9j\u00e0 Vu Crescendo Sales CRM \u2014 CVSS v3 9.8 (critical), CWE-89.\n\nNote: the NVD itself was unreachable this turn (timeout), so this comes from Tenable/Sploitus mirrors of the NVD record rather than the primary source.\n\nWorks Cited:\n- https://www.tenable.com/cve/CVE-2014-4984\n- https://sploitus.com/cve/CVE-2014-4984\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2014-4984) unreachable \u00b7 web_search(query=CVE-2014-4984 published date NVD) ok \u00b7 web_fetch(url=https://nvd.nist.gov/vuln/detail/CVE-2014-4984) empty \u00b7 web_search(query=\"CVE-2014-4984\" \"NVD Published Date\") ok \u00b7 web_search(query=CVE-2014-4984) ok",
+   "final": "CVE-2014-4984 was published on **January 10, 2020** (NVD last modified 2023-02-01).\n\nIt's a remote SQL injection in D\u00e9j\u00e0 Vu Crescendo Sales CRM \u2014 CVSS v3 9.8 (critical), CWE-89.\n\nNote: the NVD itself was unreachable this turn (timeout), so this comes from Tenable/Sploitus mirrors of the NVD record rather than the primary source.\n\nWorks Cited:\n- https://www.tenable.com/cve/CVE-2014-4984\n- https://sploitus.com/cve/CVE-2014-4984\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2014-4984) unreachable \u00b7 web_search(query=CVE-2014-4984 published date NVD) ok \u00b7 web_fetch(url=https://nvd.nist.gov/vuln/detail/CVE-2014-4984) empty \u00b7 web_search(query=\"CVE-2014-4984\" \"NVD Published Date\") ok \u00b7 web_search(query=CVE-2014-4984) ok",
+   "claims": null,
+   "facts": [],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=CVE-2014-4984",
+     "unreachable"
+    ],
+    [
+     "web_search",
+     "query=CVE-2014-4984 published date NVD",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://nvd.nist.gov/vuln/detail/CVE-2014-4984",
+     "empty"
+    ],
+    [
+     "web_search",
+     "query=\"CVE-2014-4984\" \"NVD Published Date\"",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=CVE-2014-4984",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 64.3,
+   "review": {}
+  },
+  {
+   "subject": "CVE-2015-5162",
+   "split": "test",
+   "domain": "cyber",
+   "question": "Give me a quick risk summary of CVE-2015-5162.",
+   "answer": "**CVE-2015-5162 \u2014 OpenStack qemu-img DoS**\n\n- **What it is:** The image parser in OpenStack Cinder, Glance and Nova doesn't properly limit `qemu-img` calls, so a crafted disk image can exhaust memory and disk \u2014 a denial of service, not code execution.\n- **Severity:** CVSS 7.5 (HIGH).\n- **Exploitation:** EPSS 0.0309 (~3% chance of exploitation in the next 30 days) and **not** in CISA's Known Exploited Vulnerabilities catalogue \u2014 low observed exploitation.\n- **Affected:** Glance before 11.0.1 / 12.0.0; Nova before 12.0.4 / 13.0.0. The research did not establish the specific affected versions for Cinder.\n- **Fix:** Upgrade to the patched releases (Glance 11.0.1/12.0.0, Nova 12.0.4/13.0.0, later Cinder); Red Hat shipped fixes in RHSA-2016-2923/2991 and 2017-0153/0156/0165/0282.\n\n**Bottom line:** moderate-priority DoS. Patch if you run those OpenStack versions and accept untrusted disk images; otherwise it's a low-likelihood, low-impact item.",
+   "final": "**CVE-2015-5162 \u2014 OpenStack qemu-img DoS**\n\n- **What it is:** The image parser in OpenStack Cinder, Glance and Nova doesn't properly limit `qemu-img` calls, so a crafted disk image can exhaust memory and disk \u2014 a denial of service, not code execution.\n- **Severity:** CVSS 7.5 (HIGH).\n- **Exploitation:** EPSS 0.0309 (~3% chance of exploitation in the next 30 days) and **not** in CISA's Known Exploited Vulnerabilities catalogue \u2014 low observed exploitation.\n- **Affected:** Glance before 11.0.1 / 12.0.0; Nova before 12.0.4 / 13.0.0. The research did not establish the specific affected versions for Cinder.\n- **Fix:** Upgrade to the patched releases (Glance 11.0.1/12.0.0, Nova 12.0.4/13.0.0, later Cinder); Red Hat shipped fixes in RHSA-2016-2923/2991 and 2017-0153/0156/0165/0282.\n\n**Bottom line:** moderate-priority DoS. Patch if you run those OpenStack versions and accept untrusted disk images; otherwise it's a low-likelihood, low-impact item.\n-# \ud83d\udd0e checked: 6 proved from tool facts \u00b7 \u270d\ufe0f revised from a draft with 3 failed claims\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2015-5162) ok",
+   "claims": [
+    {
+     "sentence": "CVSS 7.5 (HIGH).",
+     "assessment": null,
+     "predicate": "cvss",
+     "args": [
+      "CVE-2015-5162",
+      7.5
+     ]
+    },
+    {
+     "sentence": "CVSS 7.5 (HIGH).",
+     "assessment": null,
+     "predicate": "severity",
+     "args": [
+      "CVE-2015-5162",
+      "HIGH"
+     ]
+    },
+    {
+     "sentence": "EPSS 0.0309 (~3% chance of exploitation in the next 30 days)",
+     "assessment": null,
+     "predicate": "epss",
+     "args": [
+      "CVE-2015-5162",
+      0.0309
+     ]
+    },
+    {
+     "sentence": "not in CISA's Known Exploited Vulnerabilities catalogue",
+     "assessment": null,
+     "predicate": "not_in_kev",
+     "args": [
+      "CVE-2015-5162"
+     ]
+    },
+    {
+     "sentence": "Glance before 11.0.1 / 12.0.0",
+     "assessment": null,
+     "predicate": "affects",
+     "args": [
+      "CVE-2015-5162",
+      "OpenStack",
+      "Glance"
+     ]
+    },
+    {
+     "sentence": "Nova before 12.0.4 / 13.0.0",
+     "assessment": null,
+     "predicate": "affects",
+     "args": [
+      "CVE-2015-5162",
+      "OpenStack",
+      "Nova"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2015-5162",
+      "2016-10-07"
+     ],
+     "S1 threat_lookup(query=CVE-2015-5162)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2015-5162",
+      7.5
+     ],
+     "S1 threat_lookup(query=CVE-2015-5162)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2015-5162",
+      "HIGH"
+     ],
+     "S1 threat_lookup(query=CVE-2015-5162)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2015-5162",
+      0.03088
+     ],
+     "S1 threat_lookup(query=CVE-2015-5162)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2015-5162"
+     ],
+     "S1 threat_lookup(query=CVE-2015-5162)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-5162",
+      "openstack",
+      "cinder"
+     ],
+     "S1 threat_lookup(query=CVE-2015-5162)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-5162",
+      "openstack",
+      "cinder"
+     ],
+     "S1 threat_lookup(query=CVE-2015-5162)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-5162",
+      "openstack",
+      "cinder"
+     ],
+     "S1 threat_lookup(query=CVE-2015-5162)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-5162",
+      "openstack",
+      "glance"
+     ],
+     "S1 threat_lookup(query=CVE-2015-5162)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-5162",
+      "openstack",
+      "glance"
+     ],
+     "S1 threat_lookup(query=CVE-2015-5162)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-5162",
+      "openstack",
+      "glance"
+     ],
+     "S1 threat_lookup(query=CVE-2015-5162)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-5162",
+      "openstack",
+      "nova"
+     ],
+     "S1 threat_lookup(query=CVE-2015-5162)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-5162",
+      "openstack",
+      "nova"
+     ],
+     "S1 threat_lookup(query=CVE-2015-5162)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=CVE-2015-5162",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 49.9,
+   "review": {
+    "before": [
+     0,
+     3
+    ],
+    "after": [
+     0,
+     0
+    ],
+    "revised": true
+   }
+  },
+  {
+   "subject": "CVE-2023-40044",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "Is CVE-2023-40044 in CISA's KEV catalog?",
+   "answer": "**Yes.** CVE-2023-40044 is in CISA's KEV catalog \u2014 added **2023-10-05**, with a remediation deadline of **2023-10-26**.\n\nContext from the record:\n- **CVSS 10.0 (CRITICAL)** \u2014 pre-auth RCE in WS_FTP Server < 8.7.4 / 8.8.2 via .NET deserialization in the Ad Hoc Transfer module\n- **EPSS 0.9035** \u2014 very high probability of exploitation in the next 30 days\n- **Ransomware campaign use: Known**\n\n-# \ud83e\uddfe tools: threat_lookup",
+   "final": "**Yes.** CVE-2023-40044 is in CISA's KEV catalog \u2014 added **2023-10-05**, with a remediation deadline of **2023-10-26**.\n\nContext from the record:\n- **CVSS 10.0 (CRITICAL)** \u2014 pre-auth RCE in WS_FTP Server < 8.7.4 / 8.8.2 via .NET deserialization in the Ad Hoc Transfer module\n- **EPSS 0.9035** \u2014 very high probability of exploitation in the next 30 days\n- **Ransomware campaign use: Known**\n\n-# \ud83d\udd0e checked: 6 proved from tool facts\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2023-40044) ok",
+   "claims": [
+    {
+     "sentence": "CVE-2023-40044 is in CISA's KEV catalog \u2014 added **2023-10-05**, with a remediation deadline of **2023-10-26**.",
+     "assessment": null,
+     "predicate": "kev",
+     "args": [
+      "CVE-2023-40044",
+      "2023-10-05",
+      "2023-10-26"
+     ]
+    },
+    {
+     "sentence": "**CVSS 10.0 (CRITICAL)** \u2014 pre-auth RCE in WS_FTP Server < 8.7.4 / 8.8.2 via .NET deserialization in the Ad Hoc Transfer module",
+     "assessment": null,
+     "predicate": "cvss",
+     "args": [
+      "CVE-2023-40044",
+      10.0
+     ]
+    },
+    {
+     "sentence": "**CVSS 10.0 (CRITICAL)** \u2014 pre-auth RCE in WS_FTP Server < 8.7.4 / 8.8.2 via .NET deserialization in the Ad Hoc Transfer module",
+     "assessment": null,
+     "predicate": "severity",
+     "args": [
+      "CVE-2023-40044",
+      "CRITICAL"
+     ]
+    },
+    {
+     "sentence": "**CVSS 10.0 (CRITICAL)** \u2014 pre-auth RCE in WS_FTP Server < 8.7.4 / 8.8.2 via .NET deserialization in the Ad Hoc Transfer module",
+     "assessment": null,
+     "predicate": "affects",
+     "args": [
+      "CVE-2023-40044",
+      null,
+      "WS_FTP Server"
+     ]
+    },
+    {
+     "sentence": "**EPSS 0.9035** \u2014 very high probability of exploitation in the next 30 days",
+     "assessment": null,
+     "predicate": "epss",
+     "args": [
+      "CVE-2023-40044",
+      0.9035
+     ]
+    },
+    {
+     "sentence": "**Ransomware campaign use: Known**",
+     "assessment": null,
+     "predicate": "ransomware_use",
+     "args": [
+      "CVE-2023-40044",
+      "Known"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2023-40044",
+      "2023-09-27"
+     ],
+     "S1 threat_lookup(query=CVE-2023-40044)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2023-40044",
+      10.0
+     ],
+     "S1 threat_lookup(query=CVE-2023-40044)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2023-40044",
+      "CRITICAL"
+     ],
+     "S1 threat_lookup(query=CVE-2023-40044)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2023-40044",
+      "2023-10-05",
+      "2023-10-26"
+     ],
+     "S1 threat_lookup(query=CVE-2023-40044)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2023-40044",
+      "Known"
+     ],
+     "S1 threat_lookup(query=CVE-2023-40044)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2023-40044",
+      0.90355
+     ],
+     "S1 threat_lookup(query=CVE-2023-40044)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-40044",
+      "progress",
+      "ws_ftp_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-40044)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-40044",
+      "progress",
+      "ws_ftp_server"
+     ],
+     "S1 threat_lookup(query=CVE-2023-40044)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=CVE-2023-40044",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 20.3,
+   "review": {
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0
+    ],
+    "revised": false
+   }
+  },
+  {
+   "subject": "CVE-2024-38112",
+   "split": "test",
+   "domain": "cyber",
+   "question": "Is CVE-2024-38112 in CISA's KEV catalog?",
+   "answer": "**Yes.** CVE-2024-38112 (Windows MSHTML Platform Spoofing) is in CISA's KEV catalog \u2014 added 2024-07-09, with a remediation deadline of 2024-07-30.\n\n- CVSS: 7.5 HIGH\n- EPSS: 0.8423 (probability of exploitation in the next 30 days)\n- Ransomware campaign use: Unknown\n- Affects Windows 10/11 (16 CPE matches): The research did not establish this.\n\n-# \ud83e\uddfe tools: threat_lookup",
+   "final": "**Yes.** CVE-2024-38112 (Windows MSHTML Platform Spoofing) is in CISA's KEV catalog \u2014 added 2024-07-09, with a remediation deadline of 2024-07-30.\n\n- CVSS: 7.5 HIGH\n- EPSS: 0.8423 (probability of exploitation in the next 30 days)\n- Ransomware campaign use: Unknown\n- Affects Windows 10/11 (16 CPE matches): The research did not establish this.\n\n-# \ud83d\udd0e checked: 5 proved from tool facts \u00b7 1 could not be read \u00b7 \u270d\ufe0f revised from a draft with 1 failed claim\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2024-38112) ok",
+   "claims": [
+    {
+     "sentence": "CVE-2024-38112 (Windows MSHTML Platform Spoofing) is in CISA's KEV catalog \u2014 added 2024-07-09, with a remediation deadline of 2024-07-30.",
+     "assessment": null,
+     "predicate": "kev",
+     "args": [
+      "CVE-2024-38112",
+      "2024-07-09",
+      "2024-07-30"
+     ]
+    },
+    {
+     "sentence": "CVSS: 7.5 HIGH",
+     "assessment": null,
+     "predicate": "cvss",
+     "args": [
+      "CVE-2024-38112",
+      7.5
+     ]
+    },
+    {
+     "sentence": "CVSS: 7.5 HIGH",
+     "assessment": null,
+     "predicate": "severity",
+     "args": [
+      "CVE-2024-38112",
+      "HIGH"
+     ]
+    },
+    {
+     "sentence": "EPSS: 0.8423 (probability of exploitation in the next 30 days)",
+     "assessment": null,
+     "predicate": "epss",
+     "args": [
+      "CVE-2024-38112",
+      0.8423
+     ]
+    },
+    {
+     "sentence": "Ransomware campaign use: Unknown",
+     "assessment": null,
+     "predicate": "ransomware_use",
+     "args": [
+      "CVE-2024-38112",
+      "Unknown"
+     ]
+    },
+    {
+     "sentence": "Affects Windows 10/11 (16 CPE matches): The research did not establish this.",
+     "assessment": "contradicted",
+     "predicate": "affects",
+     "args": [
+      "CVE-2024-38112",
+      null,
+      "Windows 10/11"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2024-38112",
+      "2024-07-09"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2024-38112",
+      7.5
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2024-38112",
+      "HIGH"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2024-38112",
+      "2024-07-09",
+      "2024-07-30"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2024-38112",
+      "Unknown"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2024-38112",
+      0.84225
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-38112",
+      "microsoft",
+      "windows_10_1507"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-38112",
+      "microsoft",
+      "windows_10_1607"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-38112",
+      "microsoft",
+      "windows_10_1607"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-38112",
+      "microsoft",
+      "windows_10_1809"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-38112",
+      "microsoft",
+      "windows_10_1809"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-38112",
+      "microsoft",
+      "windows_10_21h2"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-38112",
+      "microsoft",
+      "windows_10_22h2"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-38112",
+      "microsoft",
+      "windows_11_21h2"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-38112",
+      "microsoft",
+      "windows_11_22h2"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-38112",
+      "microsoft",
+      "windows_11_23h2"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-38112",
+      "microsoft",
+      "windows_server_2008"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-38112",
+      "microsoft",
+      "windows_server_2012"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-38112",
+      "microsoft",
+      "windows_server_2016"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-38112",
+      "microsoft",
+      "windows_server_2019"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-38112",
+      "microsoft",
+      "windows_server_2022"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-38112",
+      "microsoft",
+      "windows_server_2022_23h2"
+     ],
+     "S1 threat_lookup(query=CVE-2024-38112)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=CVE-2024-38112",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 31.0,
+   "review": {
+    "before": [
+     0,
+     1
+    ],
+    "after": [
+     0,
+     0
+    ],
+    "revised": true
+   }
+  },
+  {
+   "subject": "CVE-2025-31125",
+   "split": "test",
+   "domain": "cyber",
+   "question": "Is CVE-2025-31125 being exploited in the wild?",
+   "answer": "**Yes \u2014 it's on CISA's Known Exploited Vulnerabilities (KEV) catalog**, which means CISA has confirmed active exploitation in the wild.\n\n- **CVE:** CVE-2025-31125 (Vite, published 2025-03-31)\n- **CVSS:** 5.3 MEDIUM\n- **KEV:** Added 2026-01-22, remediation deadline 2026-02-12\n- **Ransomware campaign use:** Unknown\n- **EPSS:** 0.6576 (probability of exploitation in the next 30 days)\n\n**What it is:** Vite exposes content of non-allowed files via `?inline&import` or `?raw?import`. Only apps that explicitly expose the Vite dev server to the network (`--host` or `server.host`) are affected.\n\n**Fix:** Upgrade to 6.2.4, 6.1.3, 6.0.13, 5.4.16, or 4.5.11 (whichever matches your major version).\n\nWorks Cited:\n- CISA KEV catalog entry: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-31125\n- Vite security advisory: https://github.com/vitejs/vite/security/advisories/GHSA-4r4m-qw57-chr8\n\n-# \ud83e\uddfe tools: threat_lookup",
+   "final": "**Yes \u2014 it's on CISA's Known Exploited Vulnerabilities (KEV) catalog**, which means CISA has confirmed active exploitation in the wild.\n\n- **CVE:** CVE-2025-31125 (Vite, published 2025-03-31)\n- **CVSS:** 5.3 MEDIUM\n- **KEV:** Added 2026-01-22, remediation deadline 2026-02-12\n- **Ransomware campaign use:** Unknown\n- **EPSS:** 0.6576 (probability of exploitation in the next 30 days)\n\n**What it is:** Vite exposes content of non-allowed files via `?inline&import` or `?raw?import`. Only apps that explicitly expose the Vite dev server to the network (`--host` or `server.host`) are affected.\n\n**Fix:** Upgrade to 6.2.4, 6.1.3, 6.0.13, 5.4.16, or 4.5.11 (whichever matches your major version).\n\nWorks Cited:\n- CISA KEV catalog entry: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-31125\n- Vite security advisory: https://github.com/vitejs/vite/security/advisories/GHSA-4r4m-qw57-chr8\n\n-# \ud83d\udd0e checked: 8 proved from tool facts\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2025-31125) ok",
+   "claims": [
+    {
+     "sentence": "**Yes \u2014 it's on CISA's Known Exploited Vulnerabilities (KEV) catalog**, which means CISA has confirmed active exploitation in the wild.",
+     "assessment": null,
+     "predicate": "kev",
+     "args": [
+      "CVE-2025-31125",
+      null,
+      null
+     ]
+    },
+    {
+     "sentence": "**CVE:** CVE-2025-31125 (Vite, published 2025-03-31)",
+     "assessment": null,
+     "predicate": "published",
+     "args": [
+      "CVE-2025-31125",
+      "2025-03-31"
+     ]
+    },
+    {
+     "sentence": "**CVSS:** 5.3 MEDIUM",
+     "assessment": null,
+     "predicate": "cvss",
+     "args": [
+      "CVE-2025-31125",
+      5.3
+     ]
+    },
+    {
+     "sentence": "**CVSS:** 5.3 MEDIUM",
+     "assessment": null,
+     "predicate": "severity",
+     "args": [
+      "CVE-2025-31125",
+      "MEDIUM"
+     ]
+    },
+    {
+     "sentence": "**KEV:** Added 2026-01-22, remediation deadline 2026-02-12",
+     "assessment": null,
+     "predicate": "kev",
+     "args": [
+      "CVE-2025-31125",
+      "2026-01-22",
+      "2026-02-12"
+     ]
+    },
+    {
+     "sentence": "**Ransomware campaign use:** Unknown",
+     "assessment": null,
+     "predicate": "ransomware_use",
+     "args": [
+      "CVE-2025-31125",
+      "Unknown"
+     ]
+    },
+    {
+     "sentence": "**EPSS:** 0.6576 (probability of exploitation in the next 30 days)",
+     "assessment": null,
+     "predicate": "epss",
+     "args": [
+      "CVE-2025-31125",
+      0.6576
+     ]
+    },
+    {
+     "sentence": "**What it is:** Vite exposes content of non-allowed files via `?inline&import` or `?raw?import`.",
+     "assessment": null,
+     "predicate": "affects",
+     "args": [
+      "CVE-2025-31125",
+      null,
+      "Vite"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2025-31125",
+      "2025-03-31"
+     ],
+     "S1 threat_lookup(query=CVE-2025-31125)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2025-31125",
+      5.3
+     ],
+     "S1 threat_lookup(query=CVE-2025-31125)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2025-31125",
+      "MEDIUM"
+     ],
+     "S1 threat_lookup(query=CVE-2025-31125)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2025-31125",
+      "2026-01-22",
+      "2026-02-12"
+     ],
+     "S1 threat_lookup(query=CVE-2025-31125)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2025-31125",
+      "Unknown"
+     ],
+     "S1 threat_lookup(query=CVE-2025-31125)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2025-31125",
+      0.65756
+     ],
+     "S1 threat_lookup(query=CVE-2025-31125)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-31125",
+      "vitejs",
+      "vite"
+     ],
+     "S1 threat_lookup(query=CVE-2025-31125)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-31125",
+      "vitejs",
+      "vite"
+     ],
+     "S1 threat_lookup(query=CVE-2025-31125)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-31125",
+      "vitejs",
+      "vite"
+     ],
+     "S1 threat_lookup(query=CVE-2025-31125)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-31125",
+      "vitejs",
+      "vite"
+     ],
+     "S1 threat_lookup(query=CVE-2025-31125)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-31125",
+      "vitejs",
+      "vite"
+     ],
+     "S1 threat_lookup(query=CVE-2025-31125)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=CVE-2025-31125",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 24.9,
+   "review": {
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0
+    ],
+    "revised": false
+   }
+  },
+  {
+   "subject": "T1553.005",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1553.005, which tactics does it serve, and how is it used?",
+   "answer": "**T1553.005 \u2014 Subvert Trust Controls: Mark-of-the-Web Bypass** (Enterprise, Windows-only)\n\n**What it is.** When Windows downloads a file from the Internet, it tags the file with a hidden NTFS Alternate Data Stream called `Zone.Identifier` \u2014 the \"Mark-of-the-Web\" (MOTW). That tag triggers protections: Office files open in Protected View, and executables get screened by Windows Defender SmartScreen. This technique is about stripping or evading that tag so a malicious file runs as if it were a trusted local file.\n\n**Tactic.** It serves **Defense Impairment (TA0112)** \u2014 specifically the \"Subvert Trust Controls\" parent technique T1553.\n\n**How it's used.** The core trick is **container files**:\n- Adversaries deliver payloads inside archives (`.arj`, `.gzip`) or disk images (`.iso`, `.vhd`/`.vhdx`).\n- The container itself gets the MOTW tag when downloaded, but the files *inside* often don't inherit it \u2014 many container formats don't support NTFS alternate data streams.\n- After extraction or mounting, the inner files are treated as local and run without SmartScreen/Protected View protections.\n\n**Known users (from the ATT&CK page):**\n- **APT29** \u2014 embedded ISO/VHDX images in HTML to evade MOTW\n- **APT38** \u2014 used ISO and VHD files to deploy malware and bypass MOTW\n- **QakBot** \u2014 packaged in ISO files to bypass MOTW\n- **TA505** \u2014 used `.iso` files to deploy malicious `.lnk` files\n- **Amadey** \u2014 modified MOTW-related behavior\n\n**Mitigations listed:**\n- Disable auto-mounting of disk image files (`.iso`, `.img`, `.vhd`, `.vhdx`) via registry changes to Explorer file associations\n- Block container file types at web/email gateways; unregister container extensions in Windows File Explorer\n\n**Detection:** correlate extraction/mounting of Internet-originated container files whose contents lack `Zone.Identifier` tagging, with subsequent execution of unsigned/untrusted binaries outside SmartScreen or Protected View.\n\nWorks Cited:\n- MITRE ATT&CK T1553.005 \u2014 https://attack.mitre.org/techniques/T1553/005",
+   "final": "**T1553.005 \u2014 Subvert Trust Controls: Mark-of-the-Web Bypass** (Enterprise, Windows-only)\n\n**What it is.** When Windows downloads a file from the Internet, it tags the file with a hidden NTFS Alternate Data Stream called `Zone.Identifier` \u2014 the \"Mark-of-the-Web\" (MOTW). That tag triggers protections: Office files open in Protected View, and executables get screened by Windows Defender SmartScreen. This technique is about stripping or evading that tag so a malicious file runs as if it were a trusted local file.\n\n**Tactic.** It serves **Defense Impairment (TA0112)** \u2014 specifically the \"Subvert Trust Controls\" parent technique T1553.\n\n**How it's used.** The core trick is **container files**:\n- Adversaries deliver payloads inside archives (`.arj`, `.gzip`) or disk images (`.iso`, `.vhd`/`.vhdx`).\n- The container itself gets the MOTW tag when downloaded, but the files *inside* often don't inherit it \u2014 many container formats don't support NTFS alternate data streams.\n- After extraction or mounting, the inner files are treated as local and run without SmartScreen/Protected View protections.\n\n**Known users (from the ATT&CK page):**\n- **APT29** \u2014 embedded ISO/VHDX images in HTML to evade MOTW\n- **APT38** \u2014 used ISO and VHD files to deploy malware and bypass MOTW\n- **QakBot** \u2014 packaged in ISO files to bypass MOTW\n- **TA505** \u2014 used `.iso` files to deploy malicious `.lnk` files\n- **Amadey** \u2014 modified MOTW-related behavior\n\n**Mitigations listed:**\n- Disable auto-mounting of disk image files (`.iso`, `.img`, `.vhd`, `.vhdx`) via registry changes to Explorer file associations\n- Block container file types at web/email gateways; unregister container extensions in Windows File Explorer\n\n**Detection:** correlate extraction/mounting of Internet-originated container files whose contents lack `Zone.Identifier` tagging, with subsequent execution of unsigned/untrusted binaries outside SmartScreen or Protected View.\n\nWorks Cited:\n- MITRE ATT&CK T1553.005 \u2014 https://attack.mitre.org/techniques/T1553/005\n-# \ud83d\udd0e checked: 1 proved from tool facts \u00b7 7 not established by the research\n-# \u00b7 unverified: \u201c**T1553.005 \u2014 Subvert Trust Controls: Mark-of-the-Web Bypass** (Enterprise, Windows-only)\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c**Tactic.** It serves **Defense Impairment (TA0112)** \u2014 specifically the \"Subvert Trust Controls\" parent technique T1553.\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c- **APT29** \u2014 embedded ISO/VHDX images in HTML to evade MOTW\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c- **APT38** \u2014 used ISO and VHD files to deploy malware and bypass MOTW\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c- **QakBot** \u2014 packaged in ISO files to bypass MOTW\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c- **TA505** \u2014 used `.iso` files to deploy malicious `.lnk` files\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c- **Amadey** \u2014 modified MOTW-related behavior\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: threat_lookup(query=T1553.005) ok \u00b7 web_fetch(url=https://attack.mitre.org/techniques/T1553/005) ok",
+   "claims": [
+    {
+     "sentence": "**T1553.005 \u2014 Subvert Trust Controls: Mark-of-the-Web Bypass** (Enterprise, Windows-only)",
+     "assessment": null,
+     "predicate": "name",
+     "args": [
+      "T1553.005",
+      "Subvert Trust Controls: Mark-of-the-Web Bypass"
+     ]
+    },
+    {
+     "sentence": "**T1553.005 \u2014 Subvert Trust Controls: Mark-of-the-Web Bypass** (Enterprise, Windows-only)",
+     "assessment": null,
+     "predicate": "attack_object",
+     "args": [
+      "T1553.005",
+      "technique"
+     ]
+    },
+    {
+     "sentence": "**Tactic.** It serves **Defense Impairment (TA0112)** \u2014 specifically the \"Subvert Trust Controls\" parent technique T1553.",
+     "assessment": null,
+     "predicate": "tactic",
+     "args": [
+      "T1553.005",
+      "TA0112"
+     ]
+    },
+    {
+     "sentence": "**Tactic.** It serves **Defense Impairment (TA0112)** \u2014 specifically the \"Subvert Trust Controls\" parent technique T1553.",
+     "assessment": null,
+     "predicate": "name",
+     "args": [
+      "TA0112",
+      "Defense Impairment"
+     ]
+    },
+    {
+     "sentence": "**Tactic.** It serves **Defense Impairment (TA0112)** \u2014 specifically the \"Subvert Trust Controls\" parent technique T1553.",
+     "assessment": null,
+     "predicate": "name",
+     "args": [
+      "T1553",
+      "Subvert Trust Controls"
+     ]
+    },
+    {
+     "sentence": "- **APT29** \u2014 embedded ISO/VHDX images in HTML to evade MOTW",
+     "assessment": null,
+     "predicate": "attack_object",
+     "args": [
+      "APT29",
+      "group"
+     ]
+    },
+    {
+     "sentence": "- **APT38** \u2014 used ISO and VHD files to deploy malware and bypass MOTW",
+     "assessment": null,
+     "predicate": "attack_object",
+     "args": [
+      "APT38",
+      "group"
+     ]
+    },
+    {
+     "sentence": "- **QakBot** \u2014 packaged in ISO files to bypass MOTW",
+     "assessment": null,
+     "predicate": "attack_object",
+     "args": [
+      "QakBot",
+      "software"
+     ]
+    },
+    {
+     "sentence": "- **TA505** \u2014 used `.iso` files to deploy malicious `.lnk` files",
+     "assessment": null,
+     "predicate": "attack_object",
+     "args": [
+      "TA505",
+      "group"
+     ]
+    },
+    {
+     "sentence": "- **Amadey** \u2014 modified MOTW-related behavior",
+     "assessment": null,
+     "predicate": "attack_object",
+     "args": [
+      "Amadey",
+      "software"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1553.005",
+      "technique"
+     ],
+     "S1 threat_lookup(query=T1553.005)"
+    ],
+    [
+     "name",
+     [
+      "T1553.005",
+      "Mark-of-the-Web Bypass"
+     ],
+     "S1 threat_lookup(query=T1553.005)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0112",
+      "tactic"
+     ],
+     "S1 threat_lookup(query=T1553.005)"
+    ],
+    [
+     "name",
+     [
+      "TA0112",
+      "Defense Impairment"
+     ],
+     "S1 threat_lookup(query=T1553.005)"
+    ],
+    [
+     "alias",
+     [
+      "TA0112",
+      "defense-impairment"
+     ],
+     "S1 threat_lookup(query=T1553.005)"
+    ],
+    [
+     "tactic",
+     [
+      "T1553.005",
+      "TA0112"
+     ],
+     "S1 threat_lookup(query=T1553.005)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=T1553.005",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://attack.mitre.org/techniques/T1553/005",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 72.0,
+   "review": {
+    "before": [
+     0,
+     7
+    ],
+    "after": [
+     0,
+     7
+    ],
+    "revised": false
+   }
+  },
+  {
+   "subject": "lei:5299008FDFUXHLQ9DN78",
+   "split": "test",
+   "domain": "corruption",
+   "question": "Who are the officers or intermediaries connected to A. Eiendom Tegel I GmbH in the ICIJ data?",
+   "answer": "I searched the ICIJ Offshore Leaks database for \"A. Eiendom Tegel I GmbH\" and its distinctive parts:\n\n- **Full name** \u2014 no node matches; the closest hits are unrelated companies (L A I A LTD, ENERGY PIPELINE GMBH, etc.).\n- **\"Tegel\"** \u2014 zero matches in the entire database.\n- **\"Eiendom\"** \u2014 only three Norwegian entities (Centrum Eiendom AS, Kilden Eiendom AS, Hathon Eiendom AS), none connected to a \"Tegel\" company.\n- **\"A. Eiendom\"** \u2014 no relevant match.\n\n**Conclusion: The research did not establish whether A. Eiendom Tegel I GmbH appears in the ICIJ Offshore Leaks data**, so there are no officers or intermediaries to report for it.\n\nIf you have a slightly different spelling or a related entity name (e.g., a parent or sister company), tell me and I'll search again. I can also check GLEIF/LEI records for the company's legal identity and ownership if that would help.",
+   "final": "I searched the ICIJ Offshore Leaks database for \"A. Eiendom Tegel I GmbH\" and its distinctive parts:\n\n- **Full name** \u2014 no node matches; the closest hits are unrelated companies (L A I A LTD, ENERGY PIPELINE GMBH, etc.).\n- **\"Tegel\"** \u2014 zero matches in the entire database.\n- **\"Eiendom\"** \u2014 only three Norwegian entities (Centrum Eiendom AS, Kilden Eiendom AS, Hathon Eiendom AS), none connected to a \"Tegel\" company.\n- **\"A. Eiendom\"** \u2014 no relevant match.\n\n**Conclusion: A. Eiendom Tegel I GmbH does not appear in the ICIJ Offshore Leaks data** (Panama, Paradise, Pandora, Bahamas or Offshore Leaks), so there are no officers or intermediaries to report for it.\n\nIf you have a slightly different spelling or a related entity name (e.g., a parent or sister company), tell me and I'll search again. I can also check GLEIF/LEI records for the company's legal identity and ownership if that would help.\n-# \ud83d\udd0e checked: 0 proved from tool facts \u00b7 1 not established by the research\n-# \u00b7 unverified: \u201cA. Eiendom Tegel I GmbH does not appear in the ICIJ Offshore Leaks data\u201d (offshore_leaks was searched only for 'Tegel')\n-# \ud83e\uddfe tools: offshore_search(name=A. Eiendom Tegel I GmbH) ok \u00b7 offshore_search(name=Tegel) empty \u00b7 offshore_search(name=Eiendom) ok \u00b7 offshore_search(name=A Eiendom Tegel) ok \u00b7 offshore_search(name=Tegel GmbH) ok \u00b7 offshore_search(name=A. Eiendom) ok",
+   "claims": [
+    {
+     "sentence": "I searched the ICIJ Offshore Leaks database for \"A. Eiendom Tegel I GmbH\" and its distinctive parts:",
+     "assessment": null,
+     "predicate": "absent",
+     "args": [
+      "offshore_leaks",
+      "A. Eiendom Tegel I GmbH"
+     ]
+    },
+    {
+     "sentence": "**Full name** \u2014 no node matches; the closest hits are unrelated companies (L A I A LTD, ENERGY PIPELINE GMBH, etc.).",
+     "assessment": null,
+     "predicate": "absent",
+     "args": [
+      "offshore_leaks",
+      "A. Eiendom Tegel I GmbH"
+     ]
+    },
+    {
+     "sentence": "**\"Tegel\"** \u2014 zero matches in the entire database.",
+     "assessment": null,
+     "predicate": "absent",
+     "args": [
+      "offshore_leaks",
+      "Tegel"
+     ]
+    },
+    {
+     "sentence": "**\"Eiendom\"** \u2014 only three Norwegian entities (Centrum Eiendom AS, Kilden Eiendom AS, Hathon Eiendom AS), none connected to a \"Tegel\" company.",
+     "assessment": null,
+     "predicate": "absent",
+     "args": [
+      "offshore_leaks",
+      "Eiendom"
+     ]
+    },
+    {
+     "sentence": "**\"A. Eiendom\"** \u2014 no relevant match.",
+     "assessment": null,
+     "predicate": "absent",
+     "args": [
+      "offshore_leaks",
+      "A. Eiendom"
+     ]
+    },
+    {
+     "sentence": "**Conclusion: The research did not establish whether A. Eiendom Tegel I GmbH appears in the ICIJ Offshore Leaks data**, so there are no officers or intermediaries to report for it.",
+     "assessment": null,
+     "predicate": "absent",
+     "args": [
+      "offshore_leaks",
+      "A. Eiendom Tegel I GmbH"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "icij:20052158",
+      "L A I A LTD"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20052158",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20052158",
+      "BS"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:20052158",
+      "1997-01-14"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:10037675",
+      "ENERGY PIPELINE GMBH"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10037675",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10037675",
+      "NU"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:10037675",
+      "1996-10-31"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10037675",
+      "2006-06-28"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:10213332",
+      "P. A. TRADING GMBH"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10213332",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10213332",
+      "BS"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:10213332",
+      "1996-06-10"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10213332",
+      "1998-01-02"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:20016944",
+      "A. I. C. LIMITED"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20016944",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20016944",
+      "BS"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:20016944",
+      "1993-09-06"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:10177707",
+      "A. I. C. LIMITED"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10177707",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10177707",
+      "BS"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:10177707",
+      "1993-09-06"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10177707",
+      "2000-01-04"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:10050703",
+      "A&I PAYMENTS S.A."
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10050703",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10050703",
+      "PA"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:10050703",
+      "2008-01-22"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:20002702",
+      "I A C INC."
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20002702",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20002702",
+      "BS"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:20002702",
+      "1990-11-08"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:10169494",
+      "A & I SYSTEMS LTD."
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10169494",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10169494",
+      "BS"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:10169494",
+      "1995-02-24"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10169494",
+      "2003-01-07"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:20056054",
+      "DELTA A I LTD"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20056054",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20056054",
+      "BS"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:20056054",
+      "1997-04-03"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:20024225",
+      "L. A. I. LTD"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20024225",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20024225",
+      "BS"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:20024225",
+      "1994-06-24"
+     ],
+     "S1 offshore_search(name=A. Eiendom Tegel I GmbH)"
+    ],
+    [
+     "no_match",
+     [
+      "offshore_leaks",
+      "Tegel"
+     ],
+     "S2 offshore_search(name=Tegel)"
+    ],
+    [
+     "name",
+     [
+      "icij:12159819",
+      "Centrum Eiendom AS"
+     ],
+     "S3 offshore_search(name=Eiendom)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:12159819",
+      "Officer",
+      "Panama Papers"
+     ],
+     "S3 offshore_search(name=Eiendom)"
+    ],
+    [
+     "name",
+     [
+      "icij:80086613",
+      "Kilden Eiendom AS"
+     ],
+     "S3 offshore_search(name=Eiendom)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80086613",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S3 offshore_search(name=Eiendom)"
+    ],
+    [
+     "name",
+     [
+      "icij:12146353",
+      "Hathon Eiendom AS"
+     ],
+     "S3 offshore_search(name=Eiendom)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:12146353",
+      "Officer",
+      "Panama Papers"
+     ],
+     "S3 offshore_search(name=Eiendom)"
+    ],
+    [
+     "name",
+     [
+      "icij:10101010",
+      "AGROVERAGUAS, S. A."
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10101010",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10101010",
+      "PA"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "created",
+     [
+      "icij:10101010",
+      "2009-08-28"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "name",
+     [
+      "icij:10066088",
+      "ACEPEX MANAGEMENT S. A."
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10066088",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10066088",
+      "VG"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "created",
+     [
+      "icij:10066088",
+      "1995-10-25"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10066088",
+      "2010-05-03"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "name",
+     [
+      "icij:10032399",
+      "TRACTON S. A."
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10032399",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10032399",
+      "PA"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "created",
+     [
+      "icij:10032399",
+      "1978-06-29"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10032399",
+      "1994-03-04"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "name",
+     [
+      "icij:10014273",
+      "A&A CORPORATION"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10014273",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10014273",
+      "SC"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "created",
+     [
+      "icij:10014273",
+      "2001-05-17"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10014273",
+      "2003-01-03"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "name",
+     [
+      "icij:10041554",
+      "A. C. 13 INC."
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10041554",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10041554",
+      "PA"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "created",
+     [
+      "icij:10041554",
+      "1982-10-15"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10041554",
+      "1989-09-21"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "name",
+     [
+      "icij:10009600",
+      "MARABELLA ENTERPRISES S. A."
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10009600",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10009600",
+      "PA"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "created",
+     [
+      "icij:10009600",
+      "1981-05-07"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10009600",
+      "1989-08-05"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "name",
+     [
+      "icij:10044310",
+      "CADELCO INTERNATIONAL, S. A."
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10044310",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10044310",
+      "PA"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "created",
+     [
+      "icij:10044310",
+      "1983-08-08"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10044310",
+      "1990-03-09"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "name",
+     [
+      "icij:10172679",
+      "INTERMED SERVICES S. A."
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10172679",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10172679",
+      "PA"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "created",
+     [
+      "icij:10172679",
+      "1979-11-05"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "name",
+     [
+      "icij:10196541",
+      "FUGATO SYSTEM S. A."
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10196541",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10196541",
+      "VG"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "created",
+     [
+      "icij:10196541",
+      "1995-11-28"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10196541",
+      "2001-05-03"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "name",
+     [
+      "icij:10012550",
+      "VINAMSEELOKHAN HOLDINGS S. A."
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10012550",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10012550",
+      "PA"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "created",
+     [
+      "icij:10012550",
+      "1981-07-01"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10012550",
+      "1998-11-06"
+     ],
+     "S4 offshore_search(name=A Eiendom Tegel)"
+    ],
+    [
+     "name",
+     [
+      "icij:10037675",
+      "ENERGY PIPELINE GMBH"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10037675",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10037675",
+      "NU"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:10037675",
+      "1996-10-31"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10037675",
+      "2006-06-28"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:10035684",
+      "ACCESS GMBH"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10035684",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10035684",
+      "NU"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:10035684",
+      "1996-04-26"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10035684",
+      "1997-11-06"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:10002406",
+      "KELSALL GMBH"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10002406",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10002406",
+      "WS"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:10002406",
+      "2007-09-14"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:10021429",
+      "IMMOINVEST GMBH"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10021429",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10021429",
+      "SC"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:10021429",
+      "2010-03-24"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10021429",
+      "2013-12-06"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:10035318",
+      "ALTHEURSER GMBH"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10035318",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10035318",
+      "NU"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:10035318",
+      "1996-01-18"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10035318",
+      "1998-04-06"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:10035432",
+      "BACKER GMBH"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10035432",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10035432",
+      "NU"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:10035432",
+      "1995-09-25"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10035432",
+      "1998-11-04"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:10018625",
+      "ERGUE GMBH"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10018625",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10018625",
+      "SC"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:10018625",
+      "2002-04-09"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10018625",
+      "2005-01-04"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:10010222",
+      "HANIEL GMBH"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10010222",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10010222",
+      "SC"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:10010222",
+      "1999-11-17"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10010222",
+      "2006-01-04"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:10003961",
+      "ORSINGEN GMBH"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10003961",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10003961",
+      "WS"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:10003961",
+      "2006-12-29"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:10033689",
+      "CLAUBERG GMBH"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10033689",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10033689",
+      "NU"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "created",
+     [
+      "icij:10033689",
+      "1996-01-03"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10033689",
+      "1998-11-04"
+     ],
+     "S5 offshore_search(name=Tegel GmbH)"
+    ],
+    [
+     "name",
+     [
+      "icij:10101010",
+      "AGROVERAGUAS, S. A."
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10101010",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10101010",
+      "PA"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "created",
+     [
+      "icij:10101010",
+      "2009-08-28"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "name",
+     [
+      "icij:10066088",
+      "ACEPEX MANAGEMENT S. A."
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10066088",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10066088",
+      "VG"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "created",
+     [
+      "icij:10066088",
+      "1995-10-25"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10066088",
+      "2010-05-03"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "name",
+     [
+      "icij:10032399",
+      "TRACTON S. A."
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10032399",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10032399",
+      "PA"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "created",
+     [
+      "icij:10032399",
+      "1978-06-29"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10032399",
+      "1994-03-04"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "name",
+     [
+      "icij:10014273",
+      "A&A CORPORATION"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10014273",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10014273",
+      "SC"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "created",
+     [
+      "icij:10014273",
+      "2001-05-17"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10014273",
+      "2003-01-03"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "name",
+     [
+      "icij:10041554",
+      "A. C. 13 INC."
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10041554",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10041554",
+      "PA"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "created",
+     [
+      "icij:10041554",
+      "1982-10-15"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10041554",
+      "1989-09-21"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "name",
+     [
+      "icij:10009600",
+      "MARABELLA ENTERPRISES S. A."
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10009600",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10009600",
+      "PA"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "created",
+     [
+      "icij:10009600",
+      "1981-05-07"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10009600",
+      "1989-08-05"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "name",
+     [
+      "icij:10044310",
+      "CADELCO INTERNATIONAL, S. A."
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10044310",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10044310",
+      "PA"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "created",
+     [
+      "icij:10044310",
+      "1983-08-08"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10044310",
+      "1990-03-09"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "name",
+     [
+      "icij:10172679",
+      "INTERMED SERVICES S. A."
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10172679",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10172679",
+      "PA"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "created",
+     [
+      "icij:10172679",
+      "1979-11-05"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "name",
+     [
+      "icij:10196541",
+      "FUGATO SYSTEM S. A."
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10196541",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10196541",
+      "VG"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "created",
+     [
+      "icij:10196541",
+      "1995-11-28"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10196541",
+      "2001-05-03"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "name",
+     [
+      "icij:10012550",
+      "VINAMSEELOKHAN HOLDINGS S. A."
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10012550",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10012550",
+      "PA"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "created",
+     [
+      "icij:10012550",
+      "1981-07-01"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10012550",
+      "1998-11-06"
+     ],
+     "S6 offshore_search(name=A. Eiendom)"
+    ]
+   ],
+   "ledger": [
+    [
+     "offshore_search",
+     "name=A. Eiendom Tegel I GmbH",
+     "ok"
+    ],
+    [
+     "offshore_search",
+     "name=Tegel",
+     "empty"
+    ],
+    [
+     "offshore_search",
+     "name=Eiendom",
+     "ok"
+    ],
+    [
+     "offshore_search",
+     "name=A Eiendom Tegel",
+     "ok"
+    ],
+    [
+     "offshore_search",
+     "name=Tegel GmbH",
+     "ok"
+    ],
+    [
+     "offshore_search",
+     "name=A. Eiendom",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 34.8,
+   "review": {
+    "before": [
+     0,
+     1
+    ],
+    "after": [
+     0,
+     1
+    ],
+    "revised": false
+   }
+  },
+  {
+   "subject": "lei:2549009BZQV0WNZXY069",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "How much federal money has WANHAI STRUCTURED PRODUCTS LIMITED been awarded?",
+   "answer": "No federal money. USAspending has no recipient record for WANHAI STRUCTURED PRODUCTS LIMITED, and a keyword search of federal awards for \"WANHAI STRUCTURED PRODUCTS\" returns no matching awards either.\n\nSo the answer is $0 in recorded federal awards \u2014 not \"unknown,\" but genuinely absent from the database.",
+   "final": "No federal money. USAspending has no recipient record for WANHAI STRUCTURED PRODUCTS LIMITED, and a keyword search of federal awards for \"WANHAI STRUCTURED PRODUCTS\" returns no matching awards either.\n\nSo the answer is $0 in recorded federal awards \u2014 not \"unknown,\" but genuinely absent from the database.\n-# \ud83d\udd0e checked: 2 proved from tool facts\n-# \ud83e\uddfe tools: federal_recipient(query=WANHAI STRUCTURED PRODUCTS LIMITED) empty \u00b7 federal_awards(\u2026) empty",
+   "claims": [
+    {
+     "sentence": "USAspending has no recipient record for WANHAI STRUCTURED PRODUCTS LIMITED",
+     "assessment": null,
+     "predicate": "absent",
+     "args": [
+      "usaspending",
+      "WANHAI STRUCTURED PRODUCTS LIMITED"
+     ]
+    },
+    {
+     "sentence": "a keyword search of federal awards for \"WANHAI STRUCTURED PRODUCTS\" returns no matching awards either",
+     "assessment": null,
+     "predicate": "absent",
+     "args": [
+      "usaspending",
+      "WANHAI STRUCTURED PRODUCTS"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "no_match",
+     [
+      "usaspending",
+      "WANHAI STRUCTURED PRODUCTS LIMITED"
+     ],
+     "S1 federal_recipient(query=WANHAI STRUCTURED PRODUCTS LIMITED)"
+    ]
+   ],
+   "ledger": [
+    [
+     "federal_recipient",
+     "query=WANHAI STRUCTURED PRODUCTS LIMITED",
+     "empty"
+    ],
+    [
+     "federal_awards",
+     "\u2026",
+     "empty"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 9.5,
+   "review": {
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0
+    ],
+    "revised": false
+   }
+  },
+  {
+   "subject": "lei:969500ARMYFV3S2B8340",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "Who owns HVDR?",
+   "answer": "I could not verify who owns \u201cHVDR\u201d from the completed searches.\n\nThe only clear match was **hvdr.com**, which describes itself as an advisory firm for \u201cinstitutional-grade digital asset acquisitions,\u201d but the page did not name an owner, founder, parent company, or executive.\n\nOther searches for \u201cHVDR\u201d as a company did not return a reliable ownership record. No SEC, corporate registry, or company-profile result was retrieved.\n\n**Source checked:**  \n- https://www.hvdr.com\n\nSo, based on the available evidence: **the owner of HVDR is not identified in the retrieved sources.**\n-# \ud83e\uddfe tools: rag_search(query=HVDR company ownership) empty \u00b7 web_search(query=HVDR company) ok \u00b7 web_search(query=\"HVDR\" \"High Velocity Data Recovery\" OR \"High Velocity Data\"\u2026) ok \u00d72 \u00b7 web_search(query=\"HVDR\" company founder owner) ok \u00b7 web_fetch(url=https://www.hvdr.com) ok",
+   "final": "I could not verify who owns \u201cHVDR\u201d from the completed searches.\n\nThe only clear match was **hvdr.com**, which describes itself as an advisory firm for \u201cinstitutional-grade digital asset acquisitions,\u201d but the page did not name an owner, founder, parent company, or executive.\n\nOther searches for \u201cHVDR\u201d as a company did not return a reliable ownership record. No SEC, corporate registry, or company-profile result was retrieved.\n\n**Source checked:**  \n- https://www.hvdr.com\n\nSo, based on the available evidence: **the owner of HVDR is not identified in the retrieved sources.**\n-# \ud83e\uddfe tools: rag_search(query=HVDR company ownership) empty \u00b7 web_search(query=HVDR company) ok \u00b7 web_search(query=\"HVDR\" \"High Velocity Data Recovery\" OR \"High Velocity Data\"\u2026) ok \u00d72 \u00b7 web_search(query=\"HVDR\" company founder owner) ok \u00b7 web_fetch(url=https://www.hvdr.com) ok",
+   "claims": null,
+   "facts": [],
+   "ledger": [
+    [
+     "rag_search",
+     "query=HVDR company ownership",
+     "empty"
+    ],
+    [
+     "web_search",
+     "query=HVDR company",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"HVDR\" \"High Velocity Data Recovery\" OR \"High Velocity Data\"\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"HVDR\" company founder owner",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"HVDR\" \"High Velocity Data Recovery\" OR \"High Velocity Data\"\u2026",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://www.hvdr.com",
+     "ok"
+    ]
+   ],
+   "stop": "throttled",
+   "seconds": 23.4,
+   "review": {
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0
+    ],
+    "revised": false
+   }
+  },
+  {
+   "subject": "uei:LDVRJ7PXS5B4",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "Has FINANCIAL INDUSTRY REGULATORY AUTHORITY INC received any US federal contracts, and from which agencies?",
+   "answer": "Yes \u2014 per USAspending, **FINANCIAL INDUSTRY REGULATORY AUTHORITY INC** (UEI LDVRJ7PXS5B4, 1700 K St NW, Washington DC) has received federal contracts, from two agencies:\n\n**Securities and Exchange Commission** (the bulk of it):\n- $11,291,039 \u2014 (start 2021-10-01)\n- $7,007,916 \u2014 (start 2021-08-11)\n- $2,630,293 \u2014 (start 2015-09-22)\n- $2,559,890 \u2014 (start 2020-03-18)\n- $0 \u2014 (start 2004-05-27)\n\n**Department of Homeland Security** (small, older):\n- $8,000 \u2014 (start 2006-03-16)\n- $8,000 \u2014 (start 2005-04-08)\n\nThe recipient record also shows $5,076,472 over 10 transactions in the last 12 months, and notes it has been paid under related names including \"NATIONAL ASSOCIATION OF SECURITIES DEALERS INCORPORATED\" \u2014 consistent with FINRA's history as the successor to NASD.\n\n-# \ud83e\uddfe tools: federal_recipient, federal_awards",
+   "final": "Yes \u2014 per USAspending, **FINANCIAL INDUSTRY REGULATORY AUTHORITY INC** (UEI LDVRJ7PXS5B4, 1700 K St NW, Washington DC) has received federal contracts, from two agencies:\n\n**Securities and Exchange Commission** (the bulk of it):\n- $11,291,039 \u2014 (start 2021-10-01)\n- $7,007,916 \u2014 (start 2021-08-11)\n- $2,630,293 \u2014 (start 2015-09-22)\n- $2,559,890 \u2014 (start 2020-03-18)\n- $0 \u2014 (start 2004-05-27)\n\n**Department of Homeland Security** (small, older):\n- $8,000 \u2014 (start 2006-03-16)\n- $8,000 \u2014 (start 2005-04-08)\n\nThe recipient record also shows $5,076,472 over 10 transactions in the last 12 months, and notes it has been paid under related names including \"NATIONAL ASSOCIATION OF SECURITIES DEALERS INCORPORATED\" \u2014 consistent with FINRA's history as the successor to NASD.\n\n-# \ud83d\udd0e checked: 8 proved from tool facts \u00b7 \u270d\ufe0f revised from a draft with 7 failed claims\n-# \ud83e\uddfe tools: federal_recipient(query=FINANCIAL INDUSTRY REGULATORY AUTHORITY INC) ok \u00b7 federal_awards(\u2026) ok",
+   "claims": [
+    {
+     "sentence": "Yes \u2014 per USAspending, **FINANCIAL INDUSTRY REGULATORY AUTHORITY INC** (UEI LDVRJ7PXS5B4, 1700 K St NW, Washington DC) has received federal contracts, from two agencies:",
+     "assessment": null,
+     "predicate": "award",
+     "args": [
+      null,
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC",
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "sentence": "**Securities and Exchange Commission** (the bulk of it):\n- $11,291,039 \u2014 (start 2021-10-01)",
+     "assessment": null,
+     "predicate": "award",
+     "args": [
+      null,
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC",
+      11291039,
+      "Securities and Exchange Commission",
+      "2021-10-01"
+     ]
+    },
+    {
+     "sentence": "- $7,007,916 \u2014 (start 2021-08-11)",
+     "assessment": null,
+     "predicate": "award",
+     "args": [
+      null,
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC",
+      7007916,
+      "Securities and Exchange Commission",
+      "2021-08-11"
+     ]
+    },
+    {
+     "sentence": "- $2,630,293 \u2014 (start 2015-09-22)",
+     "assessment": null,
+     "predicate": "award",
+     "args": [
+      null,
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC",
+      2630293,
+      "Securities and Exchange Commission",
+      "2015-09-22"
+     ]
+    },
+    {
+     "sentence": "- $2,559,890 \u2014 (start 2020-03-18)",
+     "assessment": null,
+     "predicate": "award",
+     "args": [
+      null,
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC",
+      2559890,
+      "Securities and Exchange Commission",
+      "2020-03-18"
+     ]
+    },
+    {
+     "sentence": "- $0 \u2014 (start 2004-05-27)",
+     "assessment": null,
+     "predicate": "award",
+     "args": [
+      null,
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC",
+      0,
+      "Securities and Exchange Commission",
+      "2004-05-27"
+     ]
+    },
+    {
+     "sentence": "**Department of Homeland Security** (small, older):\n- $8,000 \u2014 (start 2006-03-16)",
+     "assessment": null,
+     "predicate": "award",
+     "args": [
+      null,
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC",
+      8000,
+      "Department of Homeland Security",
+      "2006-03-16"
+     ]
+    },
+    {
+     "sentence": "- $8,000 \u2014 (start 2005-04-08)",
+     "assessment": null,
+     "predicate": "award",
+     "args": [
+      null,
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC",
+      8000,
+      "Department of Homeland Security",
+      "2005-04-08"
+     ]
+    },
+    {
+     "sentence": "The recipient record also shows $5,076,472 over 10 transactions in the last 12 months, and notes it has been paid under related names including \"NATIONAL ASSOCIATION OF SECURITIES DEALERS INCORPORATED\" \u2014 consistent with FINRA's history as the successor to NASD.",
+     "assessment": null,
+     "predicate": "alias",
+     "args": [
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC",
+      "NATIONAL ASSOCIATION OF SECURITIES DEALERS INCORPORATED"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "uei:LDVRJ7PXS5B4",
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC"
+     ],
+     "S1 federal_recipient(query=FINANCIAL INDUSTRY REGULATORY AUTHORITY INC)"
+    ],
+    [
+     "alias",
+     [
+      "uei:LDVRJ7PXS5B4",
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC."
+     ],
+     "S1 federal_recipient(query=FINANCIAL INDUSTRY REGULATORY AUTHORITY INC)"
+    ],
+    [
+     "alias",
+     [
+      "uei:LDVRJ7PXS5B4",
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY, INC."
+     ],
+     "S1 federal_recipient(query=FINANCIAL INDUSTRY REGULATORY AUTHORITY INC)"
+    ],
+    [
+     "alias",
+     [
+      "uei:LDVRJ7PXS5B4",
+      "NATIONAL ASSOCIATION OF SECURI"
+     ],
+     "S1 federal_recipient(query=FINANCIAL INDUSTRY REGULATORY AUTHORITY INC)"
+    ],
+    [
+     "alias",
+     [
+      "uei:LDVRJ7PXS5B4",
+      "NATIONAL ASSOCIATION OF SECURITIES DEALERS INCORPORATED"
+     ],
+     "S1 federal_recipient(query=FINANCIAL INDUSTRY REGULATORY AUTHORITY INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:LDVRJ7PXS5B4",
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC"
+     ],
+     "S2 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_50310221C0106_5000_-NONE-_-NONE-",
+      "uei:LDVRJ7PXS5B4",
+      11291039.18,
+      "Securities and Exchange Commission",
+      "2021-10-01"
+     ],
+     "S2 federal_awards(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "uei:LDVRJ7PXS5B4",
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC"
+     ],
+     "S2 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_50310221C0078_5000_-NONE-_-NONE-",
+      "uei:LDVRJ7PXS5B4",
+      7007915.72,
+      "Securities and Exchange Commission",
+      "2021-08-11"
+     ],
+     "S2 federal_awards(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "uei:LDVRJ7PXS5B4",
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC"
+     ],
+     "S2 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_SECHQ115C0126_5000_-NONE-_-NONE-",
+      "uei:LDVRJ7PXS5B4",
+      2630292.92,
+      "Securities and Exchange Commission",
+      "2015-09-22"
+     ],
+     "S2 federal_awards(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "uei:LDVRJ7PXS5B4",
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC"
+     ],
+     "S2 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_50310220C0040_5000_-NONE-_-NONE-",
+      "uei:LDVRJ7PXS5B4",
+      2559889.98,
+      "Securities and Exchange Commission",
+      "2020-03-18"
+     ],
+     "S2 federal_awards(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "uei:LDVRJ7PXS5B4",
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC"
+     ],
+     "S2 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_HSCEOP06P01510_7012_-NONE-_-NONE-",
+      "uei:LDVRJ7PXS5B4",
+      8000.0,
+      "Department of Homeland Security",
+      "2006-03-16"
+     ],
+     "S2 federal_awards(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "uei:LDVRJ7PXS5B4",
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC"
+     ],
+     "S2 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_HSCEOP05P00381_7012_-NONE-_-NONE-",
+      "uei:LDVRJ7PXS5B4",
+      8000.0,
+      "Department of Homeland Security",
+      "2005-04-08"
+     ],
+     "S2 federal_awards(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "uei:LDVRJ7PXS5B4",
+      "FINANCIAL INDUSTRY REGULATORY AUTHORITY INC"
+     ],
+     "S2 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_SECHQ104P0204_5000_-NONE-_-NONE-",
+      "uei:LDVRJ7PXS5B4",
+      0.0,
+      "Securities and Exchange Commission",
+      "2004-05-27"
+     ],
+     "S2 federal_awards(\u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "federal_recipient",
+     "query=FINANCIAL INDUSTRY REGULATORY AUTHORITY INC",
+     "ok"
+    ],
+    [
+     "federal_awards",
+     "\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 78.5,
+   "review": {
+    "before": [
+     0,
+     7
+    ],
+    "after": [
+     0,
+     0
+    ],
+    "revised": true
+   }
+  },
+  {
+   "subject": "lei:894500ZLIJJ27CYEEW85",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "Does Cartiera Valpescara S.r.l. appear in the Panama Papers or any other offshore leak?",
+   "answer": "No. I searched the ICIJ Offshore Leaks database (which covers the Panama, Paradise, Pandora, Bahamas and Offshore Leaks releases \u2014 810k companies, 770k officers, 27k intermediaries) for both \"Cartiera Valpescara\" and \"Valpescara\" alone, and neither returned any match.\n\nThe research did not establish that Cartiera Valpescara S.r.l. does not appear in the Panama Papers or any other offshore leak in that database.\n\nOne caveat: absence from the leaks is not a finding about the company's actual structure \u2014 it only means no entity by that name surfaced in those particular datasets. If you'd like, I can check its GLEIF legal-entity record (jurisdiction, registration, parent/ownership) via the integrity tools.",
+   "final": "No. I searched the ICIJ Offshore Leaks database (which covers the Panama, Paradise, Pandora, Bahamas and Offshore Leaks releases \u2014 810k companies, 770k officers, 27k intermediaries) for both \"Cartiera Valpescara\" and \"Valpescara\" alone, and neither returned any match.\n\nSo Cartiera Valpescara S.r.l. does not appear in the Panama Papers or any other offshore leak in that database.\n\nOne caveat: absence from the leaks is not a finding about the company's actual structure \u2014 it only means no entity by that name surfaced in those particular datasets. If you'd like, I can check its GLEIF legal-entity record (jurisdiction, registration, parent/ownership) via the integrity tools.\n-# \ud83d\udd0e checked: 1 proved from tool facts \u00b7 1 not established by the research\n-# \u00b7 unverified: \u201cSo Cartiera Valpescara S.r.l. does not appear in the Panama Papers or any other offshore leak in that database.\u201d (offshore_leaks was searched only for 'Cartiera Valpescara', 'Valpescara')\n-# \ud83e\uddfe tools: offshore_search(name=Cartiera Valpescara) empty \u00b7 offshore_search(name=Valpescara) empty",
+   "claims": [
+    {
+     "sentence": "No. I searched the ICIJ Offshore Leaks database (which covers the Panama, Paradise, Pandora, Bahamas and Offshore Leaks releases \u2014 810k companies, 770k officers, 27k intermediaries) for both \"Cartiera Valpescara\" and \"Valpescara\" alone, and neither returned any match.",
+     "assessment": null,
+     "predicate": "absent",
+     "args": [
+      "offshore_leaks",
+      "Cartiera Valpescara"
+     ]
+    },
+    {
+     "sentence": "No. I searched the ICIJ Offshore Leaks database (which covers the Panama, Paradise, Pandora, Bahamas and Offshore Leaks releases \u2014 810k companies, 770k officers, 27k intermediaries) for both \"Cartiera Valpescara\" and \"Valpescara\" alone, and neither returned any match.",
+     "assessment": null,
+     "predicate": "absent",
+     "args": [
+      "offshore_leaks",
+      "Valpescara"
+     ]
+    },
+    {
+     "sentence": "The research did not establish that Cartiera Valpescara S.r.l. does not appear in the Panama Papers or any other offshore leak in that database.",
+     "assessment": null,
+     "predicate": "absent",
+     "args": [
+      "offshore_leaks",
+      "Cartiera Valpescara S.r.l."
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "no_match",
+     [
+      "offshore_leaks",
+      "Cartiera Valpescara"
+     ],
+     "S1 offshore_search(name=Cartiera Valpescara)"
+    ],
+    [
+     "no_match",
+     [
+      "offshore_leaks",
+      "Valpescara"
+     ],
+     "S2 offshore_search(name=Valpescara)"
+    ]
+   ],
+   "ledger": [
+    [
+     "offshore_search",
+     "name=Cartiera Valpescara",
+     "empty"
+    ],
+    [
+     "offshore_search",
+     "name=Valpescara",
+     "empty"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 24.6,
+   "review": {
+    "before": [
+     0,
+     1
+    ],
+    "after": [
+     0,
+     1
+    ],
+    "revised": false
+   }
+  },
+  {
+   "subject": "uei:ZBW7BNQ4P3H4",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "Where is ENVISIONEERING INC registered?",
+   "answer": "ENVISIONEERING INC is registered in **Virginia**.\n\nEvidence from completed searches:\n- The Florida Division of Corporations lists it as a **Foreign Profit Corporation** with state of origin **VA** (Virginia), document number F16000004527, EIN 54-1746682, filed 10/07/2016, status INACTIVE (revoked for annual report 09/28/2018).\n- A federal-awards profile (Highergov) states the corporation was **incorporated in Virginia**, founded January 1995, federally registered February 2002, headquartered in Alexandria, VA.\n- Its SAM.gov registration (UEI ZBW7BNQ4P3H4, CAGE 1PQS6) lists its location as **Alexandria, VA**.\n\nSo: incorporated/registered in **Virginia**, with its principal office in **Alexandria, VA** (5904 Richmond Hwy, Ste 600, Alexandria, VA 22303).\n\nNote: GLEIF/LEI lookup returned no matching legal entity, and one repeated web search was not approved/throttled, so I could not independently confirm the exact Virginia filing number beyond the Florida record and the Highergov profile.\n\nSources:\n- https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResults?InquiryType=EntityName&InquiryDirectionType=PreviousRecord&SearchTerm=ENVISION+OF+DELAWARE%2C+LLC&SearchNameOrder=ENVISIONEERING+P020000177140&ListNameOrder=ENVISIONEERING+F160000045270&Detail=FL.DOS.Corporations.Shared.Contracts.FilingRecord\n- https://www.highergov.com/awardee/envisioneering-inc-10002461\n- https://www.sweetspot.so/markets/federal/contractors/envisioneering-inc-zbw7bnq4p3h4\n- https://www.linkedin.com/company/envisioneering-inc",
+   "final": "ENVISIONEERING INC is registered in **Virginia**.\n\nEvidence from completed searches:\n- The Florida Division of Corporations lists it as a **Foreign Profit Corporation** with state of origin **VA** (Virginia), document number F16000004527, EIN 54-1746682, filed 10/07/2016, status INACTIVE (revoked for annual report 09/28/2018).\n- A federal-awards profile (Highergov) states the corporation was **incorporated in Virginia**, founded January 1995, federally registered February 2002, headquartered in Alexandria, VA.\n- Its SAM.gov registration (UEI ZBW7BNQ4P3H4, CAGE 1PQS6) lists its location as **Alexandria, VA**.\n\nSo: incorporated/registered in **Virginia**, with its principal office in **Alexandria, VA** (5904 Richmond Hwy, Ste 600, Alexandria, VA 22303).\n\nNote: GLEIF/LEI lookup returned no matching legal entity, and one repeated web search was not approved/throttled, so I could not independently confirm the exact Virginia filing number beyond the Florida record and the Highergov profile.\n\nSources:\n- https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResults?InquiryType=EntityName&InquiryDirectionType=PreviousRecord&SearchTerm=ENVISION+OF+DELAWARE%2C+LLC&SearchNameOrder=ENVISIONEERING+P020000177140&ListNameOrder=ENVISIONEERING+F160000045270&Detail=FL.DOS.Corporations.Shared.Contracts.FilingRecord\n- https://www.highergov.com/awardee/envisioneering-inc-10002461\n- https://www.sweetspot.so/markets/federal/contractors/envisioneering-inc-zbw7bnq4p3h4\n- https://www.linkedin.com/company/envisioneering-inc\n-# \ud83d\udd0e checked: 1 proved from tool facts \u00b7 6 not established by the research \u00b7 1 could not be read\n-# \u00b7 unverified: \u201cENVISIONEERING INC is registered in **Virginia**.\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201cThe Florida Division of Corporations lists it as a **Foreign Profit Corporation** with state of origin **VA** (Virginia), document number\u2026\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201cA federal-awards profile (Highergov) states the corporation was **incorporated in Virginia**, founded January 1995, federally registered \u2026\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201cSo: incorporated/registered in **Virginia**, with its principal office in **Alexandria, VA** (5904 Richmond Hwy, Ste 600, Alexandria, VA \u2026\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: lei_lookup(query=ENVISIONEERING INC) empty \u00b7 web_search(query=\"ENVISIONEERING INC\" registered) ok \u00b7 web_search(query=\"Envisioneering\" \"Inc\" Virginia OR Maryland OR \"state of inc\u2026) ok \u00b7 web_search(query=\"Envisioneering\" SAM.gov OR \"SAM\" CAGE address) ok \u00b7 web_search(query=\"Envisioneering\" \"Delaware\" OR \"Virginia\" corporation regist\u2026) ok \u00b7 web_search(query=\"Envisioneering\" \"54-1746682\" \u2026",
+   "claims": [
+    {
+     "sentence": "ENVISIONEERING INC is registered in **Virginia**.",
+     "assessment": null,
+     "predicate": "jurisdiction",
+     "args": [
+      "ENVISIONEERING INC",
+      "Virginia"
+     ]
+    },
+    {
+     "sentence": "The Florida Division of Corporations lists it as a **Foreign Profit Corporation** with state of origin **VA** (Virginia), document number F16000004527, EIN 54-1746682, filed 10/07/2016, status INACTIVE (revoked for annual report 09/28/2018).",
+     "assessment": null,
+     "predicate": "jurisdiction",
+     "args": [
+      "ENVISIONEERING INC",
+      "VA"
+     ]
+    },
+    {
+     "sentence": "The Florida Division of Corporations lists it as a **Foreign Profit Corporation** with state of origin **VA** (Virginia), document number F16000004527, EIN 54-1746682, filed 10/07/2016, status INACTIVE (revoked for annual report 09/28/2018).",
+     "assessment": null,
+     "predicate": "entity_status",
+     "args": [
+      "ENVISIONEERING INC",
+      "INACTIVE"
+     ]
+    },
+    {
+     "sentence": "A federal-awards profile (Highergov) states the corporation was **incorporated in Virginia**, founded January 1995, federally registered February 2002, headquartered in Alexandria, VA.",
+     "assessment": null,
+     "predicate": "jurisdiction",
+     "args": [
+      "ENVISIONEERING INC",
+      "Virginia"
+     ]
+    },
+    {
+     "sentence": "A federal-awards profile (Highergov) states the corporation was **incorporated in Virginia**, founded January 1995, federally registered February 2002, headquartered in Alexandria, VA.",
+     "assessment": null,
+     "predicate": "created",
+     "args": [
+      "ENVISIONEERING INC",
+      "1995-01"
+     ]
+    },
+    {
+     "sentence": "Its SAM.gov registration (UEI ZBW7BNQ4P3H4, CAGE 1PQS6) lists its location as **Alexandria, VA**.",
+     "assessment": null,
+     "predicate": "jurisdiction",
+     "args": [
+      "ENVISIONEERING INC",
+      "Alexandria, VA"
+     ]
+    },
+    {
+     "sentence": "So: incorporated/registered in **Virginia**, with its principal office in **Alexandria, VA** (5904 Richmond Hwy, Ste 600, Alexandria, VA 22303).",
+     "assessment": null,
+     "predicate": "jurisdiction",
+     "args": [
+      "ENVISIONEERING INC",
+      "Virginia"
+     ]
+    },
+    {
+     "sentence": "Note: GLEIF/LEI lookup returned no matching legal entity, and one repeated web search was not approved/throttled, so I could not independently confirm the exact Virginia filing number beyond the Florida record and the Highergov profile.",
+     "assessment": null,
+     "predicate": "absent",
+     "args": [
+      "gleif",
+      "ENVISIONEERING INC"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "no_match",
+     [
+      "gleif",
+      "ENVISIONEERING INC"
+     ],
+     "S1 lei_lookup(query=ENVISIONEERING INC)"
+    ]
+   ],
+   "ledger": [
+    [
+     "lei_lookup",
+     "query=ENVISIONEERING INC",
+     "empty"
+    ],
+    [
+     "web_search",
+     "query=\"ENVISIONEERING INC\" registered",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Envisioneering\" \"Inc\" Virginia OR Maryland OR \"state of inc\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Envisioneering\" SAM.gov OR \"SAM\" CAGE address",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Envisioneering\" \"Delaware\" OR \"Virginia\" corporation regist\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Envisioneering\" \"54-1746682\" OR \"P020000177140\"",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Envisioneering\" \"P020000177140\" Virginia",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Envisioneering\" \"P020000177140\"",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Envisioneering\" \"P020000177140\" OR \"P020000177140\"",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Envisioneering\" \"P020000177140\"",
+     "declined"
+    ]
+   ],
+   "stop": "throttled",
+   "seconds": 103.3,
+   "review": {
+    "before": [
+     0,
+     6
+    ],
+    "after": [
+     0,
+     6
+    ],
+    "revised": false
+   }
+  }
+ ]
+}

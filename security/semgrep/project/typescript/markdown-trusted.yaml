@@ -1,0 +1,23 @@
+rules:
+- id: markdown-trusted
+  message: >-
+    A trusted MarkdownString runs command: links, and supportHtml renders raw HTML. Hover and
+    completion text here comes from the bot and from the file being edited, so it stays
+    untrusted markdown.
+  severity: ERROR
+  languages: [typescript]
+  metadata:
+    category: security
+    cwe: "CWE-94: Improper Control of Generation of Code"
+    confidence: HIGH
+  paths:
+    include: ["vscode-extension/src/"]
+  pattern-either:
+  - pattern: $M.isTrusted = $V
+  - pattern: $M.supportHtml = $V
+  - pattern: new vscode.MarkdownString($X, $Y, ...)
+  - pattern: new MarkdownString($X, $Y, ...)
+  - pattern: |
+      { ..., isTrusted: $V, ... }
+  - pattern: |
+      { ..., supportHtml: $V, ... }

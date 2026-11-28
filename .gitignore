@@ -1,0 +1,104 @@
+*.env
+*.crt
+*.key
+*.pem
+*.p12
+*.jks
+*.der
+*.pfx
+*.ovpn
+*.log
+google-auth.json
+
+*.ipynb_checkpoints
+.DS_Store
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+.Trash-*
+node_modules/
+dist/
+build/
+*.egg-info/
+.coverage
+
+/certs
+/cloudflared/config.yml
+.hf_cache
+target/
+.claude/
+.playwright-mcp/
+*.db
+skillscan/benchmarks/downloaded
+*.npz
+
+.venv/
+# Local source documents are excluded from version control.
+docs/*.pdf
+
+# Exclude local tunnel configuration.
+/discord-bot/cloudflared/
+pdfs/
+
+# Local file-mounted service credentials.
+/.secrets/
+/.privacy-maintenance/
+.ruff_cache
+.identity-maintenance/
+/research
+docs/tickets/
+
+# Local operator/research documentation stays out; the system reference
+# (docs/*.md, generated docs/SYSTEM.md) and the development guidance are tracked.
+/docs/*
+!/docs/*.md
+!/docs/legacy-data-broker/
+/legal-site/
+# .agents holds private tickets, notes, backups and the local development guidance/skills
+# (the vulkan-development skill asks to stay unpublished).
+/.agents/
+/.codex/
+/.local/
+*.md
+*.mdx
+*.rst
+*.adoc
+!/README.md
+!/docs/*.md
+!/docs/legacy-data-broker/*.md
+!/*/README.md
+!/security/**/README.md
+
+# Benchmark output is local agent context, never contributor source.
+/discord-bot/evals/baseline*.json
+/discord-bot/evals/compare/answers-*.json
+/docling/evals/*baseline*.json
+**/benchmark-results/
+
+# research-graph extraction output is regenerated (scripts/test.sh content-graph extract)
+/research-graph/out/
+/research-graph/targets.json
+
+# ICIJ Offshore Leaks working files (offshore-leaks/load.sh)
+/offshore-leaks/raw/
+/offshore-leaks/import/
+
+# The VS Code extension keeps its launch config; built packages stay out.
+!vscode-extension/.vscode/
+vscode-extension/*.vsix
+vscode-extension/dist/
+
+# congress store: sources downloaded by hand (congress/README.md)
+congress/data/
+
+# Semgrep community rules: fetched at the commit security/semgrep/community.lock.json names
+# (scripts/semgrep-rules.py fetch). Their licence does not allow redistributing them.
+/security/semgrep/community/
+
+# Per-developer MCP servers for Claude Code; may hold local credentials.
+/.mcp.json

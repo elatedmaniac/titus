@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "_doc": "Extractor catalogue for research-graph/extract.py. Each entity has kind, method (regex | dictionary | url-domain | metadata), id_prefix, and either `pattern` (regex with one capture group) or `terms` (canonical -> aliases). normalize: upper | lower. Adding a feature is an edit here, not in code.",
+  "entities": [
+    {"kind": "cve", "method": "regex", "id_prefix": "cve", "pattern": "\\b(CVE-\\d{4}-\\d{4,7})\\b", "flags": "i", "normalize": "upper"},
+    {"kind": "cwe", "method": "regex", "id_prefix": "cwe", "pattern": "\\b(CWE-\\d{1,5})\\b", "flags": "i", "normalize": "upper"},
+    {"kind": "technique", "method": "regex", "id_prefix": "attack", "pattern": "(?<![A-Za-z0-9])(T1\\d{3}(?:\\.\\d{3})?)\\b", "normalize": "upper"},
+    {"kind": "paper", "method": "regex", "id_prefix": "arxiv", "pattern": "(?:arxiv\\.org/(?:abs|pdf|html)/|arXiv:\\s*)(\\d{4}\\.\\d{4,5})", "flags": "i", "normalize": "lower", "cites": true},
+    {"kind": "paper", "method": "regex", "id_prefix": "doi", "pattern": "\\b(10\\.\\d{4,9}/[A-Za-z0-9._;()/:-]*[A-Za-z0-9)])", "normalize": "lower", "cites": true},
+    {"kind": "paper", "method": "metadata", "id_prefix": "arxiv", "field": "arxiv_id", "normalize": "lower"},
+    {"kind": "person", "method": "metadata", "id_prefix": "person", "field": "authors", "normalize": "lower"},
+    {"kind": "domain", "method": "url-domain", "id_prefix": "domain", "pattern": "https?://([a-z0-9][a-z0-9.-]*\\.[a-z]{2,})", "flags": "i", "normalize": "lower",
+     "stoplist": ["specopssoft.com", "activestate.com", "hubs.li", "tokencore.com", "bleepingcomputer.com", "www.bleepingcomputer.com", "feeds.feedburner.com", "t.co", "bit.ly", "doubleclick.net", "googletagmanager.com", "google-analytics.com", "gravatar.com", "w3.org", "schema.org", "creativecommons.org"]},
+    {"kind": "vendor", "method": "dictionary", "id_prefix": "vendor", "normalize": "lower", "terms": {
+      "microsoft": ["microsoft"], "windows": ["windows", "windows 11", "windows 10", "windows server"], "github": ["github"], "apple": ["apple", "ios", "macos", "iphone"], "chrome": ["chrome", "chromium"],
+      "google": ["google", "android"], "citrix": ["citrix", "netscaler"], "cisco": ["cisco"], "fortinet": ["fortinet", "fortigate", "fortios"], "palo alto": ["palo alto", "pan-os", "globalprotect"],
+      "ivanti": ["ivanti"], "vmware": ["vmware", "vsphere", "esxi", "broadcom"], "oracle": ["oracle"], "sap": ["sap "], "adobe": ["adobe"], "mozilla": ["mozilla", "firefox"],
+      "linux kernel": ["linux kernel", "kernel.org"], "linux": ["linux", "ubuntu", "debian", "red hat", "rhel", "fedora", "suse"], "docker": ["docker"], "kubernetes": ["kubernetes", "k8s"],
+      "openssl": ["openssl"], "log4j": ["log4j", "log4shell"], "neo4j": ["neo4j"], "qdrant": ["qdrant"], "npm": ["npm", "node package"], "pypi": ["pypi", "pip install"], "rust": ["rust ", "rustc", "cargo "],
+      "aws": ["aws", "amazon web services"], "azure": ["azure", "entra"], "gcp": ["google cloud", "gcp"], "okta": ["okta"], "salesforce": ["salesforce"], "slack": ["slack"], "discord": ["discord"],
+      "wordpress": ["wordpress"], "sharepoint": ["sharepoint"], "exchange": ["exchange server", "exchange online"], "active directory": ["active directory"], "mcp": ["model context protocol", "mcp server", "mcp "]
+    }},
+    {"kind": "theme", "method": "dictionary", "id_prefix": "theme", "normalize": "lower", "terms": {
+      "malware": ["malware", "trojan", "backdoor", "infostealer", "stealer", "loader", "botnet"], "zero-day": ["zero-day", "zero day", "0-day", "in the wild", "actively exploited"],
+      "phishing": ["phishing", "smishing", "vishing", "credential harvesting"], "ransomware": ["ransomware", "extortion", "leak site"], "breach": ["data breach", "breach", "exposed records", "leaked"],
+      "supply chain": ["supply chain", "supply-chain", "typosquat", "malicious package", "dependency confusion"], "llm/agent": ["large language model", "llm", "ai agent", "agentic", "prompt injection", "jailbreak", "copilot", "chatgpt", "claude", "gemini"],
+      "mfa": ["mfa", "multi-factor", "two-factor", "2fa", "passkey"], "vpn": ["vpn", "ssl vpn"], "fuzzing": ["fuzzing", "fuzzer", "libfuzzer", "afl"], "memory safety": ["memory safety", "use-after-free", "buffer overflow", "heap overflow", "out-of-bounds"],
+      "deserialization": ["deserialization", "deserialisation"], "sql injection": ["sql injection", "sqli"], "xss": ["cross-site scripting", "xss"], "ssrf": ["ssrf", "server-side request forgery"], "rce": ["remote code execution", "rce"],
+      "privilege escalation": ["privilege escalation", "elevation of privilege", "lpe"], "cache poisoning": ["cache poisoning", "cache deception", "request smuggling", "desync"], "cryptocurrency": ["cryptocurrency", "crypto exchange", "bitcoin", "ethereum", "wallet drainer"],
+      "cisa": ["cisa", "known exploited vulnerabilities", "kev"], "patch tuesday": ["patch tuesday", "security update", "out-of-band"]
+    }},
+    {"kind": "actor", "method": "dictionary", "id_prefix": "actor", "normalize": "lower", "terms": {
+      "shinyhunters": ["shinyhunters"], "clop": ["clop", "cl0p"], "qilin": ["qilin"], "apt29": ["apt29", "cozy bear", "midnight blizzard"], "apt28": ["apt28", "fancy bear", "forest blizzard"],
+      "medusa": ["medusa ransomware", "medusa"], "lazarus": ["lazarus", "lazarus group"], "scattered spider": ["scattered spider", "octo tempest", "unc3944"], "lockbit": ["lockbit"], "akira": ["akira ransomware", "akira"],
+      "blackcat": ["blackcat", "alphv"], "ransomhub": ["ransomhub"], "play": ["play ransomware"], "salt typhoon": ["salt typhoon"], "volt typhoon": ["volt typhoon"], "apt41": ["apt41"], "kimsuky": ["kimsuky"], "mustang panda": ["mustang panda"],
+      "sandworm": ["sandworm"], "turla": ["turla"], "fin7": ["fin7"], "ta505": ["ta505"], "silent ransom": ["silent ransom", "luna moth"], "unc5221": ["unc5221"], "storm-0558": ["storm-0558"], "void blizzard": ["void blizzard"]
+    }}
+  ],
+  "related": {
+    "_doc": "RELATED_TO thresholds. Entities present in more than common_entity_max_docs documents never count toward shared_entities.",
+    "shared_cves_min": 1,
+    "shared_entities_min": 3,
+    "common_entity_max_docs": 80,
+    "entity_kinds_for_overlap": ["vendor", "theme", "actor", "paper", "technique", "cwe"]
+  },
+  "mentions": {
+    "_doc": "Per document, entities with fewer than min_count hits are dropped except ids (cve, cwe, technique, paper).",
+    "min_count": 1,
+    "max_offsets": 5
+  }
+}

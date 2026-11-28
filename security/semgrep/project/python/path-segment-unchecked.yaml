@@ -1,0 +1,91 @@
+rules:
+- id: path-segment-unchecked
+  message: >-
+    A file path is built from a value this function was given, and nothing in this function
+    checks that the value can only name a child of the directory. Semgrep here follows a
+    value inside one function only, so a check made by a caller does not count: put it where
+    the path is built. Recognised checks: a validator call (`segment(x)`, `safe_name(x)`,
+    `slug(x)`, `int(x)`, `uuid.UUID(x)`); a guard above the join that leaves when a compiled
+    pattern does not match (`if not PATTERN.fullmatch(x): raise ...`, or `re.fullmatch(...)`); a guard on a fixed set
+    (`if x not in ALLOWED: ...`). A value that cannot come from a request says why on the
+    line above, with `# nosemgrep: project.python.path-segment-unchecked`.
+  severity: ERROR
+  languages: [python]
+  metadata:
+    category: security
+    cwe: "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"
+    confidence: MEDIUM
+  paths:
+    include: ["*/app/*.py", "shared/*.py"]
+  mode: taint
+  pattern-sources:
+  # Any parameter: which functions a request reaches is a cross-file question this cannot answer.
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          def $F(..., $P, ...):
+            ...
+      - pattern-inside: |
+          async def $F(..., $P, ...):
+            ...
+      - pattern-inside: |
+          def $F(..., $P: $T, ...):
+            ...
+      - pattern-inside: |
+          async def $F(..., $P: $T, ...):
+            ...
+    - focus-metavariable: $P
+  # Starlette handlers read the request instead of taking parameters.
+  - pattern: $R.path_params[...]
+  - pattern: $R.path_params.get(...)
+  - pattern: $R.query_params[...]
+  - pattern: $R.query_params.get(...)
+  pattern-sanitizers:
+  - pattern: segment(...)
+  - pattern: $M.segment(...)
+  - pattern: safe_name(...)
+  - pattern: $M.safe_name(...)
+  - pattern: slug(...)
+  - pattern: _slug(...)
+  - pattern: int(...)
+  - pattern: uuid.UUID(...)
+  # A guard on a pattern or a fixed set, earlier in the same block: every later use of the
+  # value it tested is checked.
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          if <... not $RE.$M($X, ...) ...>:
+            ...
+          ...
+      - pattern-inside: |
+          if <... not $RE.$M($X or "", ...) ...>:
+            ...
+          ...
+      - pattern-inside: |
+          if <... not re.$M($PATTERN, $X, ...) ...>:
+            ...
+          ...
+    - metavariable-regex:
+        metavariable: $M
+        regex: ^(match|fullmatch)$
+    - pattern: $X
+  - patterns:
+    - pattern-inside: |
+        if <... $X not in $ALLOWED ...>:
+          ...
+        ...
+    - pattern: $X
+  pattern-sinks:
+  # `/` is also division: only a left side that reads as a directory counts.
+  - patterns:
+    - pattern: $BASE / $X
+    - metavariable-regex:
+        metavariable: $BASE
+        regex: (?is).*(root|vault|results|path|folder|dir|target|originals|evidence|parsed|quarantine|incoming|store|settings\.).*|^d$
+    - focus-metavariable: $X
+  - patterns:
+    - pattern: os.path.join($B, ..., $X, ...)
+    - focus-metavariable: $X
+  - patterns:
+    - pattern: $B.joinpath(..., $X, ...)
+    - focus-metavariable: $X

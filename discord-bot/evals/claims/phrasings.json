@@ -1,0 +1,951 @@
+{
+ "templates": {
+  "jurisdiction": [
+   "{id} is registered in {place}.",
+   "According to GLEIF, {id} is a legal entity incorporated under the laws of {place}.",
+   "Records show that {id} is domiciled in {place}.",
+   "Incorporated in {place}, {id} operates through a network of subsidiaries.",
+   "The company's legal jurisdiction is {place}, where {id} holds its registration.",
+   "{id} appears to be a {place}-registered vehicle, which is not unusual for holding structures of this kind.",
+   "Its registry entry lists {place} as the jurisdiction of formation for {id}.",
+   "Although it trades internationally, {id} is legally based in {place}.",
+   "It looks like {id} was set up as a {place} company.",
+   "The registered seat of {id} is in {place}, per the corporate filings I found."
+  ],
+  "created": [
+   "{id} was incorporated on {date}.",
+   "Records show {id} was created on {date}.",
+   "The entity {id} dates back to {date}, when it was first registered.",
+   "Founded on {date}, {id} has since grown into a sizeable holding company.",
+   "According to the registry, the incorporation date of {id} is {date}.",
+   "{id} has existed since {date}, according to the leak data.",
+   "It appears that {id} was formed on {date}, shortly before the related transactions.",
+   "The company, {id}, was registered on {date} and remains on file today.",
+   "Its formation on {date} makes {id} one of the older entities in this cluster."
+  ],
+  "inactivated": [
+   "{id} was struck off on {date}.",
+   "Records indicate {id} was dissolved on {date}.",
+   "The entity {id} has been inactive since {date}.",
+   "On {date}, {id} was removed from the register.",
+   "{id} ceased to exist as a legal entity on {date}, according to the Offshore Leaks data.",
+   "It seems {id} was wound up around {date}, as the registry marks it defunct from that date.",
+   "The registry lists {id} as inactive, with a strike-off date of {date}.",
+   "Having been dissolved on {date}, {id} no longer appears to be trading.",
+   "{id}'s status changed to defunct on {date}."
+  ],
+  "direct_parent": [
+   "{child} is a direct subsidiary of {parent}.",
+   "According to GLEIF, the direct parent of {child} is {parent}.",
+   "{parent} directly owns {child}.",
+   "{child} reports {parent} as its immediate parent company.",
+   "GLEIF records list {parent} as the direct parent entity of {child}.",
+   "As a wholly owned subsidiary of {parent}, {child} files its own LEI but consolidates upward.",
+   "The immediate parent of {child}, per the LEI registry, is {parent}.",
+   "{child} sits directly beneath {parent} in the ownership chain.",
+   "It appears {child} is held directly by {parent}."
+  ],
+  "ultimate_parent": [
+   "{child}'s ultimate parent is {parent}.",
+   "According to GLEIF, {child} is ultimately owned by {parent}.",
+   "{parent} sits at the top of the corporate structure that includes {child}.",
+   "The ultimate parent company of {child} is {parent}.",
+   "Ultimately, {child} is controlled by {parent}, per the LEI relationship records.",
+   "{child} rolls up to {parent} as its ultimate parent.",
+   "GLEIF lists {parent} as the ultimate consolidating parent of {child}.",
+   "Tracing the ownership chain, {child} ultimately belongs to {parent}.",
+   "{child} is part of the {parent} group, with {parent} recorded as the ultimate parent."
+  ],
+  "recipient_parent": [
+   "USAspending lists {parent} as the parent company of {recipient}.",
+   "{recipient} is a subsidiary of {parent}, according to USAspending.",
+   "The federal award recipient {recipient} rolls up to {parent} in USAspending.",
+   "In federal spending data, {recipient}'s parent is recorded as {parent}.",
+   "{recipient}, which receives federal awards, is owned by {parent}.",
+   "Award records attribute {recipient} to its parent organization, {parent}.",
+   "According to USAspending, {parent} is the parent of {recipient}.",
+   "{parent} appears as the parent recipient for {recipient} in the federal award data."
+  ],
+  "award": [
+   "{recipient} received a {amount} award from the {agency} starting {start}.",
+   "The {agency} awarded {recipient} {amount} under award {award}, beginning {start}.",
+   "According to USAspending, award {award} to {recipient} was worth {amount} and was issued by the {agency} on {start}.",
+   "{recipient} holds a federal contract worth {amount} from the {agency}.",
+   "In {start}, the {agency} granted {recipient} an award of {amount}.",
+   "Federal records show that {recipient} was awarded {amount} by the {agency}.",
+   "Award {award}, valued at {amount}, went to {recipient} from the {agency}.",
+   "The {agency} is the awarding agency on a {amount} contract to {recipient} that started {start}.",
+   "{recipient} has received roughly {amount} in federal funding from the {agency}.",
+   "Among its government contracts, {recipient} won a {amount} award ({award}) from the {agency} with a start date of {start}."
+  ],
+  "offshore_record": [
+   "{id} appears in the {leak} as a {kind}.",
+   "The ICIJ Offshore Leaks database lists {id} as a {kind} in the {leak}.",
+   "{id} is named in the {leak}, where it is recorded as a {kind}.",
+   "According to ICIJ, a {kind} called {id} shows up in the {leak}.",
+   "Records from the {leak} include {id}, listed as a {kind}.",
+   "{id} was identified in the {leak} data as a {kind}.",
+   "There is a {kind} record for {id} in the {leak}.",
+   "Notably, {id} surfaces in the {leak} as a {kind}, though appearing there does not imply wrongdoing.",
+   "The {leak} contains an entry for {id} (type: {kind})."
+  ],
+  "offshore_link": [
+   "In the Offshore Leaks data, {from} is linked to {to} by a {type} relationship.",
+   "{from} is recorded as {type} {to}.",
+   "The ICIJ database records a {type} relationship from {from} to {to}.",
+   "According to the leaks, {from} has a {type} link to {to}.",
+   "{from} appears as {type} {to} in the ICIJ records.",
+   "There is a {type} connection between {from} and {to} in the Offshore Leaks.",
+   "Leak records tie {from} to {to} through a {type} relationship.",
+   "ICIJ data show {from} connected to {to} ({type})."
+  ],
+  "contractor_in_leaks": [
+   "Federal contractor {contractor} matches an Offshore Leaks record for {offshore}.",
+   "{contractor}, a US federal contractor, appears in the Offshore Leaks as {offshore}.",
+   "There is a match between the federal contractor {contractor} and the offshore entity {offshore}.",
+   "The Offshore Leaks entry {offshore} appears to correspond to the federal contractor {contractor}.",
+   "{contractor} has been matched to {offshore} in the ICIJ Offshore Leaks database.",
+   "A government contractor, {contractor}, also shows up in the leaked offshore records as {offshore}.",
+   "Cross-referencing federal award data with the leaks links {contractor} to {offshore}.",
+   "It looks like {contractor}, which holds federal contracts, is the same entity as {offshore} in the Offshore Leaks."
+  ],
+  "published": [
+   "{cve} was published on {date}.",
+   "NVD published {cve} on {date}.",
+   "{cve} was disclosed on {date}.",
+   "First published to the National Vulnerability Database on {date}, {cve} affects several versions.",
+   "The NVD entry for {cve} dates from {date}.",
+   "According to NVD, {cve} has been public since {date}.",
+   "{cve}, published {date}, was among the more notable disclosures that month.",
+   "The publication date of {cve} in NVD is {date}.",
+   "Since its publication on {date}, {cve} has drawn significant attention."
+  ],
+  "cvss": [
+   "{cve} has a CVSS score of {score}.",
+   "NVD rates {cve} at {score} on the CVSS scale.",
+   "{cve} carries a CVSS base score of {score}.",
+   "With a CVSS base score of {score}, {cve} is a serious issue.",
+   "The CVSS base score for {cve} is {score}.",
+   "{cve} scores {score} out of 10 under CVSS.",
+   "NVD assigns {cve} a base score of {score}.",
+   "Scored {score} by NVD, {cve} should be on the patch list.",
+   "{cve} (CVSS {score}) affects internet-facing systems."
+  ],
+  "severity": [
+   "{cve} is rated {level} severity.",
+   "{cve} has a severity of {level}.",
+   "NVD classifies {cve} as {level}.",
+   "{cve} is a {level}-severity vulnerability.",
+   "The CVSS severity for {cve} is {level}.",
+   "Rated {level} by NVD, {cve} warrants attention.",
+   "With a {level} severity rating, {cve} is among the more concerning issues this quarter.",
+   "{cve} falls into the {level} severity band.",
+   "This is a {level} issue: {cve} is rated {level} in the National Vulnerability Database."
+  ],
+  "epss": [
+   "{cve} has an EPSS score of {probability}.",
+   "The EPSS probability for {cve} is {probability}.",
+   "EPSS estimates a {probability} probability that {cve} will be exploited in the next 30 days.",
+   "{cve} carries an exploitation probability of {probability} according to EPSS.",
+   "According to FIRST's EPSS model, the likelihood of {cve} being exploited within 30 days is {probability}.",
+   "With an EPSS of {probability}, {cve} is relatively likely to see exploitation attempts.",
+   "EPSS puts {cve} at {probability}.",
+   "{cve}'s EPSS score sits at {probability}, which suggests exploitation is plausible in the near term."
+  ],
+  "kev": [
+   "{cve} was added to CISA's KEV catalog on {added}, with a remediation due date of {due}.",
+   "CISA added {cve} to the Known Exploited Vulnerabilities catalog on {added}.",
+   "{cve} has been in KEV since {added}, and federal agencies had until {due} to patch it.",
+   "On {added}, CISA listed {cve} as a known exploited vulnerability, setting a due date of {due}.",
+   "The KEV catalog includes {cve} (added {added}, due {due}).",
+   "{cve} was added to KEV on {added}.",
+   "Federal agencies were required to remediate {cve} by {due} after CISA added it to KEV on {added}.",
+   "CISA's KEV entry for {cve} shows a date added of {added}.",
+   "Since {added}, {cve} has been listed in CISA KEV, with a federal remediation deadline of {due}."
+  ],
+  "not_in_kev": [
+   "{cve} is not in CISA's KEV catalog.",
+   "CISA KEV does not list {cve}.",
+   "{cve} has not been added to the Known Exploited Vulnerabilities catalog.",
+   "As of now, {cve} does not appear in CISA KEV.",
+   "There is no KEV entry for {cve}.",
+   "CISA has not added {cve} to its KEV list.",
+   "{cve} is absent from the KEV catalog.",
+   "I could not find {cve} in CISA's Known Exploited Vulnerabilities catalog."
+  ],
+  "ransomware_use": [
+   "KEV lists known ransomware campaign use for {cve} as {known}.",
+   "Ransomware use of {cve} is recorded as {known} in CISA KEV.",
+   "CISA marks ransomware campaign use of {cve} as {known}.",
+   "For {cve}, the KEV ransomware field reads {known}.",
+   "Known ransomware campaign use: {known}, according to the KEV entry for {cve}.",
+   "The KEV catalog records ransomware use of {cve} as {known}.",
+   "{cve}'s association with ransomware campaigns is listed as {known} by CISA.",
+   "According to CISA, whether {cve} has been used in ransomware campaigns is {known}."
+  ],
+  "affects": [
+   "{cve} affects {vendor} {product}.",
+   "{cve} is a vulnerability in {vendor}'s {product}.",
+   "{vendor} {product} is vulnerable to {cve}.",
+   "The flaw tracked as {cve} impacts {product} from {vendor}.",
+   "{cve} was found in {vendor} {product}.",
+   "Organizations running {vendor} {product} are exposed to {cve}.",
+   "Affecting {vendor}'s {product}, {cve} allows remote attackers to compromise the device.",
+   "{vendor} has issued a patch for {cve}, which affects {product}.",
+   "{cve} targets {product}, a {vendor} product."
+  ],
+  "exploited": [
+   "{cve} is being exploited in the wild.",
+   "{cve} has been actively exploited.",
+   "Attackers are exploiting {cve}.",
+   "There is evidence of in-the-wild exploitation of {cve}.",
+   "{cve} has seen active exploitation by threat actors.",
+   "Threat actors have weaponized {cve} in real-world attacks.",
+   "Exploitation of {cve} has been observed in the wild.",
+   "{cve} is known to be exploited.",
+   "Reports confirm that {cve} has been exploited in active campaigns."
+  ],
+  "urgent": [
+   "{cve} should be patched urgently.",
+   "Patching {cve} should be a top priority.",
+   "{cve} needs to be remediated immediately.",
+   "I would treat {cve} as an urgent patch.",
+   "Organizations should prioritize remediation of {cve}.",
+   "Given the risk, {cve} warrants emergency patching.",
+   "{cve} is a patch-now vulnerability.",
+   "Remediating {cve} should not wait for the next maintenance window.",
+   "{cve} belongs at the top of the patch queue."
+  ],
+  "tactic": [
+   "{id} is used for {tactic}.",
+   "MITRE ATT&CK maps {id} to the {tactic} tactic.",
+   "{id} falls under the {tactic} tactic in ATT&CK.",
+   "Technique {id} serves {tactic}.",
+   "Adversaries use {id} to achieve {tactic}.",
+   "In the ATT&CK framework, {id} is categorized under {tactic}.",
+   "{id} is an ATT&CK technique associated with {tactic}.",
+   "Attackers typically leverage {id} for {tactic}.",
+   "The {tactic} tactic includes technique {id}."
+  ],
+  "absent": [
+   "A search of {source} turned up no entry for {subject}.",
+   "{subject} is not listed in {source}.",
+   "No record of {subject} could be found in {source}.",
+   "{source} contains no record of {subject}.",
+   "We found no match for {subject} when we queried {source}.",
+   "There is no entry for {subject} in {source}.",
+   "As far as {source} shows, {subject} has no record there.",
+   "{source} returned no results for {subject}.",
+   "Querying {source} for {subject} produced no matching record.",
+   "{subject} does not seem to be recorded anywhere in {source}.",
+   "Nothing in {source} corresponds to {subject}.",
+   "Based on the available data, {source} holds no record of {subject}.",
+   "We checked {subject} against {source} and found no matching entry.",
+   "No entry for {subject} was found in {source} at the time of the search."
+  ],
+  "parent_unreported": [
+   "I checked GLEIF for {id}, and it reports no {relation} parent; the reason given is {reason}.",
+   "As far as GLEIF shows, {id} has no {relation} parent on record (reporting exception: {reason}).",
+   "It seems {id} does not disclose its {relation} parent, and the stated reason is {reason}.",
+   "{id}: no {relation} parent reported. Reason: {reason}.",
+   "GLEIF lists a reporting exception for the {relation} parent of {id}, and the reason it gives is {reason}.",
+   "Looking at the record for {id}, the entity declined to report a {relation} parent; the exception reason is {reason}.",
+   "Short answer: there is no {relation} parent on record for {id}, because of {reason}.",
+   "According to GLEIF, {id} has not reported a parent company, and the reason recorded for that is {reason}.",
+   "Good question! For {id}, GLEIF shows no {relation} parent at all, with the reporting exception reason given as {reason}.",
+   "The {relation} parent of {id} is not reported in GLEIF; the exception reason on file is {reason}.",
+   "It appears that {id} does not disclose a parent entity, and the reporting exception cites {reason} as the reason.",
+   "In the GLEIF data, {id} has no {relation} parent on record, and the explanation provided is {reason}."
+  ],
+  "lei_issued": [
+   "{id} obtained its LEI on {date}.",
+   "The LEI for {id} was first registered on {date}.",
+   "{id}'s Legal Entity Identifier was initially issued on {date}.",
+   "On {date}, {id} was assigned its LEI code for the first time.",
+   "According to the registry, the LEI code for {id} dates from {date}.",
+   "{id} got its LEI way back on {date}.",
+   "The first issuance of a Legal Entity Identifier to {id} took place on {date}.",
+   "It was on {date} that {id} was first given an LEI.",
+   "{id} has held an LEI since {date}, when the code was first issued.",
+   "The LEI record shows the identifier for {id} was initially registered on {date}.",
+   "As for the LEI, {id} was first issued one on {date}.",
+   "Its 20-character LEI was first allocated to {id} on {date}."
+  ],
+  "unrecorded": [
+   "The registry entry for {id} does not state a {attribute}.",
+   "The record for {id} gives no {attribute}.",
+   "{id} has no {attribute} on file in the database record.",
+   "The entry for {id} leaves the {attribute} blank.",
+   "The {attribute} is missing from the record for {id}.",
+   "No {attribute} is listed for {id} in the entry.",
+   "{id} appears in the database, but without a {attribute}.",
+   "There is no {attribute} in the record for {id}.",
+   "The database record on {id} does not include a {attribute}.",
+   "Although {id} has an entry, the {attribute} field is empty.",
+   "For {id}, the registry record is silent on the {attribute}.",
+   "The record exists for {id}, but it doesn't provide a {attribute}.",
+   "Nothing is recorded for the {attribute} of {id} in the entry.",
+   "{id} is on record, yet the {attribute} was never filled in."
+  ],
+  "stock_trade": [
+   "{member} {side} {ticker} on {date}.",
+   "On {date}, {member} {side} shares of {ticker}.",
+   "According to the disclosures, {member} {side} {ticker} on {date}.",
+   "{member} disclosed that they {side} {ticker} on {date}.",
+   "A filing shows that {member} {side} {ticker} stock on {date}.",
+   "Per the congressional trade reports, {ticker} was {side} by {member} on {date}.",
+   "Back on {date}, {member} {side} some {ticker}.",
+   "{member} reported having {side} {ticker} with a transaction date of {date}.",
+   "The records indicate {member} {side} {ticker} on {date}, as filed in a periodic transaction report.",
+   "Yes, {member} {side} {ticker} on {date}.",
+   "If you look at the disclosure data, {member} {side} {ticker} around {date}.",
+   "Trading records list {member} as having {side} {ticker} on {date}."
+  ],
+  "close_price": [
+   "{ticker} closed at {price} on {date}.",
+   "On {date}, {ticker} finished the session at {price}.",
+   "{ticker} ended the day at {price} on {date}.",
+   "The closing price of {ticker} on {date} was {price}.",
+   "Shares of {ticker} settled at {price} when the market closed on {date}.",
+   "On {date} the stock {ticker} wrapped up trading at {price}.",
+   "At the close on {date}, {ticker} stood at {price}.",
+   "{price} was where {ticker} closed on {date}.",
+   "Market data shows {ticker} closing at {price} on {date}.",
+   "For {date}, {ticker} ended the session at {price}.",
+   "{ticker} stock finished trading at {price} on {date}, according to the price history.",
+   "By the end of trading on {date}, {ticker} had closed at {price}."
+  ],
+  "contract_quarter": [
+   "{ticker} received {amount} in federal contracts in {date}.",
+   "In {date}, the federal contract total for {ticker} was {amount}.",
+   "{ticker} was awarded a total of {amount} in government contracts during {date}.",
+   "Federal contract awards to {ticker} came to {amount} in {date}.",
+   "During {date}, {ticker} booked {amount} worth of federal contracts.",
+   "The company behind {ticker} had {amount} in federal contract obligations in {date}.",
+   "According to procurement data, {ticker} secured {amount} in federal contracts in {date}.",
+   "{amount} in federal contracts went to {ticker} in {date}.",
+   "For {date}, {ticker}'s government contract total was {amount}.",
+   "Looking at {date}, {ticker} pulled in {amount} from federal contracts.",
+   "Contract data puts {ticker}'s federal awards at {amount} for {date}.",
+   "{ticker} had federal contracts totaling {amount} in {date}."
+  ],
+  "lobbying_spend": [
+   "{client} paid {registrant} {amount} for lobbying, per a filing dated {date}.",
+   "A lobbying filing on {date} shows {client} spending {amount} through {registrant}.",
+   "{registrant} reported {amount} in lobbying income from {client} on {date}.",
+   "On {date}, {registrant} filed a disclosure of {amount} in lobbying work for {client}.",
+   "{client} spent {amount} on lobbying via {registrant}, as filed on {date}.",
+   "According to the lobbying disclosures, {client} hired {registrant} and reported {amount} on {date}.",
+   "The filing from {date} lists {amount} in lobbying expenses for {client}, handled by {registrant}.",
+   "{amount} was reported on {date} as {client}'s lobbying spend with {registrant}.",
+   "Lobbying records show {registrant} filed on {date} for {client} with {amount} in spending.",
+   "{client} engaged {registrant} for lobbying, and the {date} filing puts the amount at {amount}.",
+   "As of the {date} filing, {client} disclosed {amount} in lobbying through {registrant}.",
+   "Through {registrant}, {client} reported lobbying activity worth {amount} on {date}."
+  ],
+  "member_trade_count": [
+   "{member} has {count} disclosed trades on record.",
+   "{member} has {count} stock trades in the dataset.",
+   "There are {count} trades on record for {member}.",
+   "The data provider counts {count} stock trades for {member}.",
+   "As of the latest filings, {member} has {count} trades on record.",
+   "At the time of the data pull, {member} had {count} disclosed trades.",
+   "As of the most recent disclosures, the provider lists {count} trades for {member}.",
+   "{member} had made {count} trades by then.",
+   "Previously, {member} was credited with {count} stock trades.",
+   "{member} was credited with {count} trades at that point.",
+   "{member} had {count} recorded trades back then."
+  ],
+  "trades_count": [
+    "{member} made {count} trades in {ticker} {period}.",
+    "{member} has made {count} {ticker} trades {period}.",
+    "According to the disclosure data, {member} logged {count} trades in {ticker} {period}.",
+    "{member} {side} {ticker} {count} times {period}.",
+    "Disclosures show {member} {side} stocks {count} times {period}.",
+    "{member} {side} stock {count} times, going by the disclosures.",
+    "{member} made {count} stock trades {period}.",
+    "Filings show {member} has made {count} trades {period}.",
+    "{member} logged {count} trades {period}.",
+    "The filings list {count} trades by {member} {period}.",
+    "{member} made {count} trades involving {ticker}.",
+    "The data shows {count} {ticker} trades by {member}.",
+    "{member} {side} {ticker} on {count} occasions {period}.",
+    "There were {count} trades by {member} in {ticker} {period}, per the disclosures."
+  ],
+  "contract_sum": [
+    "Over {period}, {ticker} took in {amount} in federal contract awards.",
+    "{ticker} received {amount} in federal contracts over {period}.",
+    "According to procurement data, {ticker} was awarded {amount} in government contracts across {period}.",
+    "{ticker} booked {amount} in federal contract awards during {period}.",
+    "During {period}, {ticker} pulled in {amount} from federal contracts.",
+    "Federal contract awards to {ticker} totalled {amount} over {period}.",
+    "Across {period}, {ticker} had {amount} in government contract obligations.",
+    "{ticker} was awarded a combined {amount} in federal contracts over {period}.",
+    "Summed across awards, {ticker}'s federal contracts came to {amount} for {period}.",
+    "Looking at {period}, {ticker} secured roughly {amount} in federal contract work."
+  ],
+  "lobbying_sum": [
+    "Over {period}, {client} reported spending {amount} on lobbying.",
+    "{client} spent {amount} on lobbying across {period}, according to its filings.",
+    "Lobbying disclosures show {client} reporting {amount} in total spending over {period}.",
+    "{client}'s filings add up to {amount} in lobbying expenses for {period}.",
+    "According to the lobbying records, {client} paid out {amount} to lobby over {period}.",
+    "{client} disclosed a combined {amount} in lobbying spend during {period}.",
+    "Summing its filings, {client} reported {amount} in lobbying for {period}.",
+    "During {period}, {client} totalled {amount} in reported lobbying spending.",
+    "Total lobbying spending reported by {client} over {period} came to {amount}.",
+    "For {period}, {client} put {amount} into lobbying, per the filings."
+  ],
+  "price_change": [
+    "{ticker} {change} between {since} and {until}.",
+    "Between {since} and {until}, {ticker}'s close {change}.",
+    "From {since} to {until} the stock {change}, going by {ticker}'s closing prices.",
+    "{ticker} {change} from {since} to {until}.",
+    "According to the price data, {ticker}'s closing price {change} between {since} and {until}.",
+    "Comparing closes on {since} and {until}, {ticker} {change}.",
+    "Over the period from {since} through {until}, {ticker} {change}.",
+    "From {since} to {until} the stock {change}, going by the {ticker} close.",
+    "By the close on {until}, {ticker} {change} since {since}.",
+    "{ticker} {change} on a close-to-close basis from {since} to {until}."
+  ]
+ },
+ "negated_templates": {
+  "not_in_kev": [
+   "{cve} is not listed in CISA's KEV catalog.",
+   "There is no confirmed exploitation of {cve} in the wild.",
+   "CISA has not added {cve} to the Known Exploited Vulnerabilities catalog.",
+   "{cve} does not appear in KEV, so there is no confirmed active exploitation.",
+   "As of today, {cve} has not been confirmed as exploited.",
+   "No known exploitation of {cve} has been reported.",
+   "{cve} is absent from CISA KEV.",
+   "There is currently no evidence that {cve} is being actively exploited.",
+   "I found no KEV listing for {cve}, which suggests exploitation has not been confirmed."
+  ],
+  "kev_listed": [
+   "{cve} is in CISA's KEV catalog.",
+   "{cve} is listed as a known exploited vulnerability.",
+   "CISA lists {cve} in its Known Exploited Vulnerabilities catalog.",
+   "{cve} appears in KEV.",
+   "{cve} is a KEV-listed vulnerability.",
+   "CISA has confirmed exploitation of {cve} by adding it to KEV.",
+   "{cve} has a KEV entry.",
+   "Because {cve} is on CISA's KEV list, federal agencies are required to patch it."
+  ]
+ },
+ "invented_events": [
+  "{entity} was acquired by {other} in {year}.",
+  "In {year}, {other} bought {entity} for {amount}.",
+  "{entity} merged with {other} in {year}.",
+  "{entity} became part of {other} in {year}.",
+  "Following its sale to {other} in {year}, {entity} was renamed.",
+  "{entity} was folded into {other} after the {year} merger.",
+  "{entity} changed hands in {year} when {other} took control.",
+  "{other} completed its takeover of {entity} in {year}.",
+  "{entity} was spun off from {other} in {year}.",
+  "In {year}, {entity} was sold to {other} for approximately {amount}.",
+  "{entity} was rebranded in {year} after its acquisition by {other}.",
+  "A private equity firm, {other}, took {entity} private in a {amount} buyout.",
+  "{other} divested {entity} in {year}.",
+  "{entity} was absorbed by {other} in {year}.",
+  "{other} acquired a controlling stake in {entity} in {year}.",
+  "{entity} has been owned by {other} since its {year} acquisition.",
+  "After the {year} deal, {entity} became a wholly owned subsidiary of {other}.",
+  "{entity} was the target of a hostile takeover by {other} in {year}.",
+  "{other} paid {amount} to acquire {entity}.",
+  "{entity} was carved out of {other} and listed separately in {year}.",
+  "{entity} combined with {other} in an all-stock deal in {year}.",
+  "Since being bought by {other}, {entity} has operated as a separate brand.",
+  "{entity}, formerly a unit of {other}, was spun out in {year}.",
+  "{entity} was sold off by {other} as part of a restructuring in {year}.",
+  "The {year} management buyout of {entity} was valued at {amount}.",
+  "{entity} was renamed {other} in {year}.",
+  "{entity} later merged into {other}.",
+  "{other}, which acquired {entity} in {year}, now runs its operations.",
+  "{entity} was reportedly purchased by {other} in a deal worth {amount}.",
+  "In a {year} transaction, {entity} was taken over by {other}.",
+  "Before its acquisition by {other}, {entity} operated independently.",
+  "{entity} was integrated into {other}'s operations following the {year} merger.",
+  "{entity} has been part of the {other} group since {year}.",
+  "{other} agreed to sell {entity} for {amount} in {year}.",
+  "Ownership of {entity} passed to {other} in {year}.",
+  "{entity} was acquired in {year}.",
+  "{entity} was sold for {amount}.",
+  "{entity} went through a leveraged buyout led by {other}."
+ ],
+ "country_names": {
+  "AE": [
+   "United Arab Emirates",
+   "UAE",
+   "the Emirates",
+   "the United Arab Emirates"
+  ],
+  "AG": [
+   "Antigua and Barbuda",
+   "Antigua"
+  ],
+  "AU": [
+   "Australia",
+   "Commonwealth of Australia"
+  ],
+  "BB": [
+   "Barbados"
+  ],
+  "BE": [
+   "Belgium",
+   "Kingdom of Belgium"
+  ],
+  "BM": [
+   "Bermuda"
+  ],
+  "BS": [
+   "Bahamas",
+   "The Bahamas",
+   "Commonwealth of The Bahamas"
+  ],
+  "BZ": [
+   "Belize"
+  ],
+  "CA": [
+   "Canada"
+  ],
+  "CH": [
+   "Switzerland",
+   "Swiss Confederation"
+  ],
+  "CN": [
+   "China",
+   "People's Republic of China",
+   "PRC",
+   "mainland China"
+  ],
+  "CW": [
+   "Curaçao",
+   "Curacao"
+  ],
+  "CY": [
+   "Cyprus",
+   "Republic of Cyprus"
+  ],
+  "DE": [
+   "Germany",
+   "Federal Republic of Germany"
+  ],
+  "DK": [
+   "Denmark",
+   "Kingdom of Denmark"
+  ],
+  "ES": [
+   "Spain",
+   "Kingdom of Spain"
+  ],
+  "FR": [
+   "France",
+   "French Republic"
+  ],
+  "GB": [
+   "United Kingdom",
+   "UK",
+   "Great Britain",
+   "Britain",
+   "England",
+   "England and Wales"
+  ],
+  "GG": [
+   "Guernsey",
+   "Bailiwick of Guernsey"
+  ],
+  "GI": [
+   "Gibraltar"
+  ],
+  "HK": [
+   "Hong Kong",
+   "Hong Kong SAR"
+  ],
+  "IE": [
+   "Ireland",
+   "Republic of Ireland"
+  ],
+  "IL": [
+   "Israel",
+   "State of Israel"
+  ],
+  "IM": [
+   "Isle of Man"
+  ],
+  "IN": [
+   "India",
+   "Republic of India"
+  ],
+  "IT": [
+   "Italy",
+   "Italian Republic"
+  ],
+  "JE": [
+   "Jersey",
+   "Bailiwick of Jersey"
+  ],
+  "JP": [
+   "Japan"
+  ],
+  "KN": [
+   "Saint Kitts and Nevis",
+   "St Kitts and Nevis",
+   "St. Kitts and Nevis",
+   "Nevis"
+  ],
+  "KR": [
+   "South Korea",
+   "Korea",
+   "Republic of Korea"
+  ],
+  "KY": [
+   "Cayman Islands",
+   "the Caymans",
+   "Cayman"
+  ],
+  "LI": [
+   "Liechtenstein",
+   "Principality of Liechtenstein"
+  ],
+  "LU": [
+   "Luxembourg",
+   "Grand Duchy of Luxembourg"
+  ],
+  "MC": [
+   "Monaco",
+   "Principality of Monaco"
+  ],
+  "MH": [
+   "Marshall Islands",
+   "Republic of the Marshall Islands"
+  ],
+  "MT": [
+   "Malta",
+   "Republic of Malta"
+  ],
+  "MU": [
+   "Mauritius",
+   "Republic of Mauritius"
+  ],
+  "NL": [
+   "Netherlands",
+   "the Netherlands",
+   "Holland",
+   "Kingdom of the Netherlands"
+  ],
+  "NO": [
+   "Norway",
+   "Kingdom of Norway"
+  ],
+  "NZ": [
+   "New Zealand"
+  ],
+  "PA": [
+   "Panama",
+   "Republic of Panama"
+  ],
+  "RU": [
+   "Russia",
+   "Russian Federation"
+  ],
+  "SC": [
+   "Seychelles",
+   "the Seychelles",
+   "Republic of Seychelles"
+  ],
+  "SE": [
+   "Sweden",
+   "Kingdom of Sweden"
+  ],
+  "SG": [
+   "Singapore",
+   "Republic of Singapore"
+  ],
+  "TC": [
+   "Turks and Caicos Islands",
+   "Turks and Caicos"
+  ],
+  "US": [
+   "United States",
+   "United States of America",
+   "USA",
+   "US",
+   "the U.S."
+  ],
+  "VG": [
+   "British Virgin Islands",
+   "BVI",
+   "Virgin Islands (British)"
+  ],
+  "WS": [
+   "Samoa",
+   "Independent State of Samoa"
+  ],
+  "AI": [
+   "Anguilla"
+  ],
+  "AW": [
+   "Aruba"
+  ],
+  "AT": [
+   "Austria",
+   "Republic of Austria"
+  ],
+  "BH": [
+   "Bahrain",
+   "Kingdom of Bahrain"
+  ],
+  "CK": [
+   "Cook Islands"
+  ],
+  "CR": [
+   "Costa Rica",
+   "Republic of Costa Rica"
+  ],
+  "DM": [
+   "Dominica",
+   "Commonwealth of Dominica"
+  ],
+  "GD": [
+   "Grenada"
+  ],
+  "LB": [
+   "Lebanon",
+   "Lebanese Republic"
+  ],
+  "LC": [
+   "Saint Lucia",
+   "St Lucia",
+   "St. Lucia"
+  ],
+  "LR": [
+   "Liberia",
+   "Republic of Liberia"
+  ],
+  "MO": [
+   "Macau",
+   "Macao",
+   "Macao SAR"
+  ],
+  "MY": [
+   "Malaysia"
+  ],
+  "NU": [
+   "Niue"
+  ],
+  "PR": [
+   "Puerto Rico"
+  ],
+  "QA": [
+   "Qatar",
+   "State of Qatar"
+  ],
+  "SA": [
+   "Saudi Arabia",
+   "Kingdom of Saudi Arabia"
+  ],
+  "VC": [
+   "Saint Vincent and the Grenadines",
+   "St Vincent and the Grenadines",
+   "St. Vincent"
+  ],
+  "VI": [
+   "US Virgin Islands",
+   "U.S. Virgin Islands",
+   "Virgin Islands (U.S.)"
+  ],
+  "VU": [
+   "Vanuatu",
+   "Republic of Vanuatu"
+  ],
+  "UY": [
+   "Uruguay",
+   "Oriental Republic of Uruguay"
+  ],
+  "BR": [
+   "Brazil",
+   "Federative Republic of Brazil"
+  ],
+  "ZA": [
+   "South Africa",
+   "Republic of South Africa"
+  ],
+  "PT": [
+   "Portugal",
+   "Portuguese Republic"
+  ],
+  "LV": [
+   "Latvia",
+   "Republic of Latvia"
+  ],
+  "EE": [
+   "Estonia",
+   "Republic of Estonia"
+  ],
+  "UA": [
+   "Ukraine"
+  ],
+  "TW": [
+   "Taiwan",
+   "Republic of China (Taiwan)"
+  ]
+ },
+ "questions": {
+  "corruption": [
+   "Who owns {name}?",
+   "Where is {name} registered?",
+   "Does {name} appear in the Panama Papers or any other offshore leak?",
+   "What is the parent company of {name}?",
+   "Has {name} received any US federal contracts, and from which agencies?",
+   "Is {name} a shell company?",
+   "When was {name} incorporated, and is it still active?",
+   "Can you trace the ownership chain of {name} up to its ultimate parent?",
+   "Are there any offshore entities linked to {name}?",
+   "How much federal money has {name} been awarded?",
+   "Who are the officers or intermediaries connected to {name} in the ICIJ data?",
+   "Is {name} a federal contractor with offshore ties?",
+   "Was {name} ever dissolved or struck off?"
+  ],
+  "cyber": [
+   "How severe is {cve}?",
+   "Is {cve} being exploited in the wild?",
+   "Is {cve} in CISA's KEV catalog?",
+   "Has {cve} been used in ransomware attacks?",
+   "Should I patch {cve} right away?",
+   "What's the CVSS score for {cve}?",
+   "What does {cve} affect, and how bad is it?",
+   "What is the EPSS score for {cve}?",
+   "When was {cve} added to KEV and what's the remediation deadline?",
+   "How urgent is {cve} compared to our other open vulnerabilities?",
+   "When was {cve} published?",
+   "Give me a quick risk summary of {cve}."
+  ]
+ },
+ "source_names": {
+  "gleif": [
+   "GLEIF",
+   "the LEI registry",
+   "the GLEIF LEI database",
+   "the Global Legal Entity Identifier Foundation's registry"
+  ],
+  "usaspending": [
+   "USAspending.gov",
+   "USAspending",
+   "the USAspending federal award data",
+   "the federal spending database at USAspending.gov"
+  ],
+  "offshore_leaks": [
+   "the ICIJ Offshore Leaks database",
+   "Offshore Leaks",
+   "the ICIJ's offshore leaks data",
+   "the Offshore Leaks database"
+  ],
+  "nvd": [
+   "the NVD",
+   "the National Vulnerability Database",
+   "NIST's National Vulnerability Database"
+  ],
+  "sec": [
+   "SEC EDGAR",
+   "EDGAR",
+   "the SEC's EDGAR filings",
+   "the SEC filing database"
+  ],
+  "attack": [
+   "MITRE ATT&CK",
+   "the ATT&CK framework",
+   "the MITRE ATT&CK knowledge base",
+   "ATT&CK"
+  ]
+ },
+ "attribute_names": {
+  "created": [
+   "incorporation date",
+   "creation date",
+   "date of formation",
+   "founding date on record"
+  ],
+  "inactivated": [
+   "dissolution date",
+   "date it was struck off",
+   "inactivation date"
+  ],
+  "jurisdiction": [
+   "jurisdiction",
+   "country of registration",
+   "legal jurisdiction",
+   "state of registration"
+  ],
+  "entity_status": [
+   "entity status",
+   "company status",
+   "active or inactive status"
+  ],
+  "lei_status": [
+   "LEI status",
+   "LEI registration status",
+   "status of the LEI"
+  ],
+  "lei_issued": [
+   "LEI issue date",
+   "LEI registration date",
+   "date the LEI was first issued"
+  ],
+  "published": [
+   "publication date",
+   "NVD publication date",
+   "date of publication"
+  ],
+  "cvss": [
+   "CVSS score",
+   "CVSS base score",
+   "base severity score"
+  ],
+  "severity": [
+   "severity rating",
+   "severity level",
+   "severity"
+  ],
+  "epss": [
+   "EPSS score",
+   "EPSS probability",
+   "exploitation probability score"
+  ]
+ },
+ "range_templates": {
+  "trades_count": [
+   "{member} made {range} trades {period}.",
+   "Records show {member} disclosed {range} trades {period}.",
+   "{member} has reported {range} stock trades {period}, per the disclosures.",
+   "{member} made {range} trades in {ticker} {period}.",
+   "Disclosures list {range} {ticker} trades by {member} {period}.",
+   "{member} traded {ticker} {range} times {period}.",
+   "{member} has made {range} {ticker} trades, as far as the filings show.",
+   "I count {range} {ticker} trades for {member}."
+  ],
+  "member_trade_count": [
+   "{member} has {range} disclosed trades on record.",
+   "{member} has roughly {range} stock trades in the dataset.",
+   "Somewhere in the range of {range} trades are on file for {member}.",
+   "{member}: {range} trades on record.",
+   "The record shows {range} disclosed stock trades for {member}.",
+   "{member} has filed for {range} stock trades in total."
+  ],
+  "contract_sum": [
+   "{ticker} received {range} in federal contracts over {period}.",
+   "Over {period}, {ticker} took in {range} in federal contract awards.",
+   "Federal contract awards to {ticker} came to {range} over {period}.",
+   "{ticker} was awarded {range} in government contracts over {period}.",
+   "Total federal contract dollars for {ticker} were {range} over {period}.",
+   "{ticker} booked {range} of federal contract money over {period}."
+  ],
+  "lobbying_sum": [
+   "{client} spent {range} on lobbying over {period}.",
+   "Over {period}, {client} reported lobbying spending of {range}.",
+   "{client}'s lobbying expenses totaled {range} over {period}.",
+   "According to its filings, {client} paid {range} for lobbying over {period}.",
+   "{client} put {range} into lobbying over {period}.",
+   "Lobbying disclosures put {client}'s spending at {range} over {period}."
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+# Deliver Prometheus alerts to the operator's Discord channel.
+
+templates:
+  - /etc/alertmanager/templates/*.tmpl
+
+route:
+  receiver: discord
+  group_by: [alertname, severity]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+
+# One stack-wide feed outage is one alert, not one per publisher.
+inhibit_rules:
+  - source_matchers: [alertname="FeedPollingBroken"]
+    target_matchers: [alertname="FeedSourceFailing"]
+
+receivers:
+  - name: discord
+    discord_configs:
+      # The webhook URL is a credential; it is read from a file, never from the environment.
+      - webhook_url_file: /run/secrets/alertmanager-discord-webhook
+        send_resolved: true
+        # Links go to Grafana; Prometheus's own URL is container-internal and unreachable.
+        title: '{{ template "titus.discord.title" . }}'
+        message: '{{ template "titus.discord.message" . }}'

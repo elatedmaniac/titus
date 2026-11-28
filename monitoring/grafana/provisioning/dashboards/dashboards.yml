@@ -1,0 +1,12 @@
+apiVersion: 1
+
+providers:
+  - name: strands
+    type: file
+    folder: strands-agents
+    updateIntervalSeconds: 30
+    # Load provisioned dashboards while allowing UI edits.
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: false

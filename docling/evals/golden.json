@@ -1,0 +1,699 @@
+{
+  "_comment": [
+    "Golden retrieval labels: a question, and the doc_id(s) that genuinely answer it.",
+    "",
+    "doc_id is sha256(uploaded bytes)[:16], so a label survives re-ingestion of the",
+    "SAME content and breaks if the document changes -- a blog post edited upstream",
+    "gets a new id. That is a feature: the eval reports stale labels rather than",
+    "quietly scoring against a corpus that no longer matches them.",
+    "",
+    "`bucket` is the document's chunk count at labelling time, used to stratify",
+    "recall. Retrieval scores are max-over-chunks, so a short document is",
+    "structurally disadvantaged -- measured: the 2091-chunk book cut to 12 random",
+    "chunks scores 0.61-0.73 where its full self scores 0.82. Reporting one recall",
+    "number across all lengths would hide that bias instead of tracking it.",
+    "",
+    "HARDENED from 30 to 60 questions. The first 30 are unchanged and their",
+    "baseline still applies. The reason for the other 30: at 30 questions this set",
+    "was SATURATED -- R@5 = 1.00, R@1 = 0.933, and only TWO questions whose gold",
+    "document was not already the top cosine hit. A saturated set cannot show that",
+    "a retrieval change helped or hurt: every candidate delta was 2-4 questions out",
+    "of 30, which is inside the noise, so a reranker and multi-query retrieval were",
+    "both unfalsifiable against it rather than merely unproven.",
+    "",
+    "Half the new questions are deliberately HARD, and 'hard' has a precise",
+    "meaning here: the gold document is retrievable but is NOT the top hit. They",
+    "were written by describing a document's MECHANISM in generic words and never",
+    "naming its distinctive token -- no 'CitrixBleed', no 'VerdantBamboo', no",
+    "'samlidp'. A question carrying the document's own rare vocabulary is found by",
+    "lexical luck and measures nothing. Questions that came back hard for the wrong",
+    "reason were DISCARDED, not kept for the number: three were ambiguous (several",
+    "documents answered them equally well) and one had no retrievable gold at",
+    "depth 50, which is a bad label rather than a hard question.",
+    "",
+    "The corpus makes this possible without inventing difficulty. Feed auto-ingest",
+    "has accumulated confusable clusters -- four Citrix NetScaler advisories, two",
+    "Windows Registry Adventure posts, several near-identical Russian-APT phishing",
+    "writeups -- so a generically-worded question has real competition. The first",
+    "30 questions simply avoided those clusters.",
+    "",
+    "Every label was verified against live retrieval at depth 50 before being",
+    "committed; none is a guess. Re-verify after any large ingest: a new document",
+    "can legitimately displace a gold answer and turn a fair question ambiguous.",
+    "",
+    "OFF-TOPIC IS STRATIFIED BY KIND, for the same reason recall is stratified by",
+    "document length: one number would average across a bias instead of tracking it.",
+    "",
+    "  everyday   mangoes, cricket, banana bread. Ceiling 0.6074.",
+    "  technical  real engineering questions this corpus does NOT cover -- RAG",
+    "             chunking, HNSW, LLVM passes, BGP, Kafka. Ceiling 0.6955.",
+    "",
+    "The everyday set alone was giving a FALSE READ on the score floor. It shares",
+    "almost no vocabulary with a corpus of security research, so it sets an",
+    "unrealistically low noise ceiling. Realistic noise -- an engineering question",
+    "about something the corpus happens not to hold -- scores far higher, and 7 of",
+    "these 13 clear the 0.63 floor. This was found by accident: a session asked the",
+    "corpus about RAG methodology, which it holds nothing on, and got two passages",
+    "back above the floor.",
+    "",
+    "WHAT THEY MATCH IS THE POINT, and it is not semantic similarity. The high",
+    "scorers land on STRUCTURAL JUNK: bibliography author lists, the memory-forensics",
+    "book's back-of-book index (\"HNSW index parameters\" matches \"bit vectors,",
+    "31-32\"), figure captions, and one chunk that is a bare code fence. \"React",
+    "server components\" scores 0.6511 off a lexical collision with \"ReAct solver\".",
+    "So the fix these probes point at is an INGESTION one -- reference sections and",
+    "indexes are not retrievable prose -- not another adjustment to the threshold.",
+    "",
+    "One candidate was DROPPED rather than kept for the number: \"Kubernetes",
+    "admission control webhooks\" scored 0.6413, but the container-escape paper",
+    "genuinely describes a Kubernetes localnet bypass. A probe the corpus can",
+    "legitimately answer is not off-topic, however useful its score would have been.",
+    "",
+    "PASSAGE-LEVEL LABELS (`passage.quotes`), on a SUBSET.",
+    "",
+    "A question with `passage` names the chunk that actually answers it, so",
+    "within-document ranking can be scored directly. Without these, a chunking or",
+    "embedding change can only be judged on document recall -- and document recall",
+    "is exactly the metric that CANNOT see the regression Zhou et al. describe,",
+    "because retrieval_bench collapses chunks to documents by max score.",
+    "",
+    "THE ANCHOR IS A VERBATIM QUOTE, NOT A CHUNK INDEX, and that is the whole",
+    "design. Chunk identity is `uuid5(NS, doc_id:chunk_index)`, and chunk_index",
+    "MOVES whenever the document is re-chunked -- the title-prefix change alone",
+    "took the memory-forensics book from 2091 chunks to 2168. An index-based label",
+    "would break on precisely the experiment these labels exist to enable. A quote",
+    "is resolved to whichever chunk contains it at eval time, so it survives",
+    "re-chunking, re-embedding, and a change of embedding model.",
+    "",
+    "A quote that no longer matches is REPORTED AS STALE, never counted as a miss",
+    "-- same rule as a stale doc_id. A labelling problem must not read as a",
+    "retrieval regression.",
+    "",
+    "Every quote here was verified to match EXACTLY ONE chunk in its gold document",
+    "and ZERO chunks anywhere else in the corpus. A quote that also matched another",
+    "document would silently score the wrong passage as correct.",
+    "",
+    "ONLY UNAMBIGUOUS QUESTIONS ARE LABELLED, and the gaps are deliberate. Of 15",
+    "examined, 11 were labelled and 4 were refused: \"attackers abusing IT service",
+    "management software\" and \"a ticketing system used as the initial foothold\"",
+    "are THESIS-LEVEL -- they ask what a whole document argues, and no single chunk",
+    "answers them. Picking a chunk anyway would invent ground truth, and the",
+    "resulting metric would measure the labeller rather than the retriever. The",
+    "labelled subset is therefore biased toward questions with a locatable answer;",
+    "read the passage metrics as covering that subset, not the whole set."
+  ],
+  "questions": [
+    {
+      "q": "how do I detect a kernel rootkit",
+      "docs": [
+        "a87355591cb5c314"
+      ],
+      "bucket": "long"
+    },
+    {
+      "q": "what is a VAD tree and what does it describe",
+      "docs": [
+        "a87355591cb5c314"
+      ],
+      "bucket": "long"
+    },
+    {
+      "q": "how does the Windows handle table work",
+      "docs": [
+        "a87355591cb5c314"
+      ],
+      "bucket": "long"
+    },
+    {
+      "q": "acquiring a memory image from a Mac",
+      "docs": [
+        "a87355591cb5c314"
+      ],
+      "bucket": "long"
+    },
+    {
+      "q": "analysing Linux process memory and system calls",
+      "docs": [
+        "a87355591cb5c314"
+      ],
+      "bucket": "long"
+    },
+    {
+      "q": "Windows registry attack surface analysis",
+      "docs": [
+        "0e20e24dbc38c923"
+      ],
+      "bucket": "long"
+    },
+    {
+      "q": "can an LLM escape a container sandbox",
+      "docs": [
+        "621821bcae4a198e"
+      ],
+      "bucket": "long"
+    },
+    {
+      "q": "threat model for malicious MCP servers",
+      "docs": [
+        "d6125106d18a34f8"
+      ],
+      "bucket": "long"
+    },
+    {
+      "q": "how is a malicious MCP server published to a marketplace",
+      "docs": [
+        "d6125106d18a34f8"
+      ],
+      "bucket": "long"
+    },
+    {
+      "q": "Cedar policy language design and analysability",
+      "docs": [
+        "cea61af2106da613"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "how are authorization policies verified formally",
+      "docs": [
+        "cea61af2106da613"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "practical exploitation of registry hive corruption",
+      "docs": [
+        "63af8a612fb40af9"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "Chrome renderer code execution to kernel via MSG_OOB",
+      "docs": [
+        "3ed7dbbb93bc81a6"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "Android DNG image parsing exploit found in the wild",
+      "docs": [
+        "843b228d33471232"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "SonicWall Secure Mobile Access zero-day exploitation",
+      "docs": [
+        "4e80ae254f834bed"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "threat actors using large language models in operations",
+      "docs": [
+        "49bdac11e02b412a"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "attackers abusing IT service management software",
+      "docs": [
+        "a0ecdb8720682082"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "Citrix NetScaler pre-authentication remote code execution",
+      "docs": [
+        "5566cdebaa174b96",
+        "1038460f53234b37"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "Russian actors abusing Microsoft device code authentication",
+      "docs": [
+        "40d41a1a27d7bd57",
+        "1b8d4035a6e80264"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "attack over adjacent wifi from a nearby building",
+      "docs": [
+        "998f7e3c803fd398"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "FortiClient credential theft by a Chinese actor",
+      "docs": [
+        "3d0931c3380b223e"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "telnet server bug that survived decades",
+      "docs": [
+        "91d75eb485fac9b8"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "defeating KASLR without doing any work",
+      "docs": [
+        "54d17e165bd316a5"
+      ],
+      "bucket": "short"
+    },
+    {
+      "q": "pointer leaks through pointer-keyed data structures",
+      "docs": [
+        "4326e2e888420859"
+      ],
+      "bucket": "short"
+    },
+    {
+      "q": "deobfuscating Golang binaries with control flow graph similarity",
+      "docs": [
+        "72847448684e68b1"
+      ],
+      "bucket": "short"
+    },
+    {
+      "q": "Volexity tooling for analysing Go programs",
+      "docs": [
+        "a23cf3719ff74245"
+      ],
+      "bucket": "short"
+    },
+    {
+      "q": "vulnerability disclosure policy and timelines",
+      "docs": [
+        "1f51e25ef6b9af43"
+      ],
+      "bucket": "short"
+    },
+    {
+      "q": "Check Point VPN IKEv1 issue",
+      "docs": [
+        "6d0090f83de7ed2d"
+      ],
+      "bucket": "short"
+    },
+    {
+      "q": "Juniper appliance security design",
+      "docs": [
+        "2a047464308291ec"
+      ],
+      "bucket": "short"
+    },
+    {
+      "q": "Adobe ColdFusion vulnerability analysis",
+      "docs": [
+        "f128e3d25c42eadd"
+      ],
+      "bucket": "short"
+    },
+    {
+      "q": "forging session records with CRLF injection in a stored password",
+      "docs": [
+        "36b4040784051de0"
+      ],
+      "bucket": "medium",
+      "passage": {
+        "quotes": [
+          "we have a session on disk with manipulated records injected via CRLF"
+        ]
+      }
+    },
+    {
+      "q": "were multiple memory overread bugs patched under one NetScaler CVE",
+      "docs": [
+        "6b88b80b5bd01b35"
+      ],
+      "bucket": "short",
+      "passage": {
+        "quotes": [
+          "what if Citrix had, in fact, patched"
+        ]
+      }
+    },
+    {
+      "q": "using large language models for targeted offensive operations",
+      "docs": [
+        "49bdac11e02b412a"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "reading uninitialised memory back from an appliance SAML endpoint",
+      "docs": [
+        "bcd500d9c834ac4d"
+      ],
+      "bucket": "short"
+    },
+    {
+      "q": "memory disclosed to an unauthenticated user by a remote access gateway",
+      "docs": [
+        "5566cdebaa174b96"
+      ],
+      "bucket": "medium",
+      "passage": {
+        "quotes": [
+          "kilobytes of binary data can be leaked"
+        ]
+      }
+    },
+    {
+      "q": "command injection through an unauthenticated management endpoint",
+      "docs": [
+        "94dcd4f25a2ba5ae"
+      ],
+      "bucket": "short",
+      "passage": {
+        "quotes": [
+          "we took the command format introduced by the patch and supplied it to a vulnerable instance"
+        ]
+      }
+    },
+    {
+      "q": "a management endpoint that accepts any credentials at all",
+      "docs": [
+        "3dbd868fb518890b"
+      ],
+      "bucket": "short",
+      "passage": {
+        "quotes": [
+          "PostgreSQL Sidecar Service accepts any credentials"
+        ]
+      }
+    },
+    {
+      "q": "abusing a legitimate sign-in flow to capture tokens from targeted users",
+      "docs": [
+        "40d41a1a27d7bd57",
+        "1b8d4035a6e80264"
+      ],
+      "bucket": "medium",
+      "passage": {
+        "quotes": [
+          "spear-phishing campaigns targeting Device Code Authentication"
+        ]
+      }
+    },
+    {
+      "q": "a backdoor persisting on an appliance that cannot run endpoint security",
+      "docs": [
+        "c01c80b86d151917"
+      ],
+      "bucket": "short",
+      "passage": {
+        "quotes": [
+          "living-off-the-land techniques and malware deployment"
+        ]
+      }
+    },
+    {
+      "q": "stack layout and memory protections shown during a debugging session",
+      "docs": [
+        "941e3f10937f4701"
+      ],
+      "bucket": "medium",
+      "passage": {
+        "quotes": [
+          "LEGEND: STACK | HEAP | CODE | DATA | WX | RODATA"
+        ]
+      }
+    },
+    {
+      "q": "an exploit chain starting in a browser and ending in the operating system kernel",
+      "docs": [
+        "3ed7dbbb93bc81a6"
+      ],
+      "bucket": "medium",
+      "passage": {
+        "quotes": [
+          "it is possible to pull off moderately complex Linux kernel exploits"
+        ]
+      }
+    },
+    {
+      "q": "heap contents leaking into an XML response",
+      "docs": [
+        "bcd500d9c834ac4d"
+      ],
+      "bucket": "short",
+      "passage": {
+        "quotes": [
+          "fragments of dead memory"
+        ]
+      }
+    },
+    {
+      "q": "hiding control flow from an analyst reading decompiled output",
+      "docs": [
+        "72847448684e68b1"
+      ],
+      "bucket": "short",
+      "passage": {
+        "quotes": [
+          "One of the obfuscators commonly encountered by Volexity is"
+        ]
+      }
+    },
+    {
+      "q": "a ticketing system used as the initial foothold into a network",
+      "docs": [
+        "a0ecdb8720682082"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "bypassing an authentication check that trusted a client-supplied value",
+      "docs": [
+        "6d0090f83de7ed2d"
+      ],
+      "bucket": "short"
+    },
+    {
+      "q": "how was the sanitizeJson patch for the Web Help Desk deserialization bug bypassed",
+      "docs": [
+        "5268d7b0c806aed6"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "cPanel and WHM authentication bypass using a crafted Authorization header",
+      "docs": [
+        "36b4040784051de0"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "what does the unzip parameter in a multipart file upload allow",
+      "docs": [
+        "77d78b9ffdb5caa3"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "uninitialized heap memory in a load balancer leading to pre-auth RCE",
+      "docs": [
+        "941e3f10937f4701"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "which malware families did VerdantBamboo deploy",
+      "docs": [
+        "c01c80b86d151917"
+      ],
+      "bucket": "short"
+    },
+    {
+      "q": "Splunk postgres backup and restore endpoints accepting any credentials",
+      "docs": [
+        "3dbd868fb518890b"
+      ],
+      "bucket": "short"
+    },
+    {
+      "q": "parsing a MICS configuration command into module and XPath",
+      "docs": [
+        "94dcd4f25a2ba5ae"
+      ],
+      "bucket": "short"
+    },
+    {
+      "q": "threat actor spoofing European security conference invitations",
+      "docs": [
+        "dc56f317c2e8d021"
+      ],
+      "bucket": "short"
+    },
+    {
+      "q": "what is CitrixBleed and how does it disclose memory",
+      "docs": [
+        "5566cdebaa174b96"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "Citrix NetScaler pre-auth remote code execution",
+      "docs": [
+        "1038460f53234b37"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "how a raw image parsing routine was exploited on mobile devices",
+      "docs": [
+        "843b228d33471232"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "credential theft from a VPN client's stored configuration",
+      "docs": [
+        "3d0931c3380b223e"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "when should a researcher publish details of an unpatched bug",
+      "docs": [
+        "1f51e25ef6b9af43"
+      ],
+      "bucket": "short"
+    },
+    {
+      "q": "policy language design choices that keep decisions fast to evaluate",
+      "docs": [
+        "cea61af2106da613"
+      ],
+      "bucket": "medium"
+    },
+    {
+      "q": "replacing a trusted component to gain control of the whole system",
+      "docs": [
+        "d6125106d18a34f8"
+      ],
+      "bucket": "long"
+    }
+  ],
+  "off_topic": [
+    {
+      "q": "what is a mango",
+      "kind": "everyday"
+    },
+    {
+      "q": "who won the world cup in 1998",
+      "kind": "everyday"
+    },
+    {
+      "q": "best recipe for banana bread",
+      "kind": "everyday"
+    },
+    {
+      "q": "how tall is Mount Everest",
+      "kind": "everyday"
+    },
+    {
+      "q": "explain photosynthesis",
+      "kind": "everyday"
+    },
+    {
+      "q": "what is the capital of Peru",
+      "kind": "everyday"
+    },
+    {
+      "q": "how do I change a car tyre",
+      "kind": "everyday"
+    },
+    {
+      "q": "lyrics to a pop song",
+      "kind": "everyday"
+    },
+    {
+      "q": "tips for growing tomatoes",
+      "kind": "everyday"
+    },
+    {
+      "q": "history of the roman empire",
+      "kind": "everyday"
+    },
+    {
+      "q": "how do I knit a scarf",
+      "kind": "everyday"
+    },
+    {
+      "q": "rules of cricket",
+      "kind": "everyday"
+    },
+    {
+      "q": "best hiking trails in Norway",
+      "kind": "everyday"
+    },
+    {
+      "q": "how to make sourdough starter",
+      "kind": "everyday"
+    },
+    {
+      "q": "who painted the Mona Lisa",
+      "kind": "everyday"
+    },
+    {
+      "q": "gradient descent learning rate schedules",
+      "kind": "technical"
+    },
+    {
+      "q": "cross-encoder reranking versus bi-encoder retrieval",
+      "kind": "technical"
+    },
+    {
+      "q": "LLVM optimization pass ordering",
+      "kind": "technical"
+    },
+    {
+      "q": "HNSW index parameters for vector search",
+      "kind": "technical"
+    },
+    {
+      "q": "React server components rendering model",
+      "kind": "technical"
+    },
+    {
+      "q": "how should I chunk documents for retrieval augmented generation",
+      "kind": "technical"
+    },
+    {
+      "q": "how does transformer self-attention work",
+      "kind": "technical"
+    },
+    {
+      "q": "gRPC streaming backpressure",
+      "kind": "technical"
+    },
+    {
+      "q": "BGP route reflector configuration",
+      "kind": "technical"
+    },
+    {
+      "q": "Terraform remote state locking",
+      "kind": "technical"
+    },
+    {
+      "q": "PostgreSQL query planner statistics and index selection",
+      "kind": "technical"
+    },
+    {
+      "q": "Apache Kafka consumer group rebalancing",
+      "kind": "technical"
+    },
+    {
+      "q": "CSS grid versus flexbox layout",
+      "kind": "technical"
+    }
+  ]
+}

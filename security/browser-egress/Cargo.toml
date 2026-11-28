@@ -1,0 +1,40 @@
+[package]
+name = "browser-egress"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+publish = false
+
+[dependencies]
+http = "=1.5.0"
+httparse = "=1.10.1"
+tokio = { version = "=1.53.1", features = ["macros", "rt-multi-thread", "net", "io-util", "time", "sync"] }
+
+[profile.release]
+strip = true
+lto = "thin"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+# Explicit baseline groups; the lint runner promotes warnings to errors.
+[lints.clippy]
+suspicious = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+style = { level = "warn", priority = -1 }
+complexity = { level = "warn", priority = -1 }
+# Above the defaults: what turns a malformed input into a panic or a wrong number. The build
+# runs clippy with -D warnings, so each is an error. Test code is exempt (clippy.toml and the
+# allow at the top of each tests/*.rs). Why indexing_slicing is not here: docs/linting.md.
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+unimplemented = "warn"
+dbg_macro = "warn"
+get_unwrap = "warn"
+mem_forget = "warn"
+string_slice = "warn"
+cast_possible_truncation = "warn"
+cast_possible_wrap = "warn"
+cast_sign_loss = "warn"

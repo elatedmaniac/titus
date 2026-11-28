@@ -1,0 +1,1339 @@
+[
+  {
+    "uid": {
+      "type": "ToolGroup",
+      "id": "reader"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "ToolGroup",
+      "id": "operator"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "ToolGroup",
+      "id": "admin"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "arxiv_search"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "reader"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "browser_click"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "browser_navigate"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "browser_type"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "browser_wait_for"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "dataset_fetch"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "dataset_files"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "dataset_search"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "feed_status"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "reader"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "graph_schema"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "graph_query"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "graph_write"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "rag_delete"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "rag_ingest_arxiv"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "rag_ingest_url"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "rag_ingest_attachment"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "rag_list"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "reader"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "rag_read_document"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "reader"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "rag_search"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "reader"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "run_python"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "save_notebook"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "threat_export"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "threat_lookup"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "reader"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "web_fetch"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "data_api_get"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "web_search"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "quiver_data"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "quiver_top"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "quiver_exposure"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "economy_snapshot"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "fred_series"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "fred_search"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "lei_lookup"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "sec_company"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "sec_search"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "federal_recipient"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "federal_awards"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "member_lookup"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "congress_graph"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "lobbying_filings"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "fec_contributions"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "congress_votes"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "offshore_search"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "offshore_node"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "offshore_path"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "offshore_contractors"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "ticket_start"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "ticket_log"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "ticket_handoff"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "ticket_recall"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "reader"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "ticket_update"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "ticket_close"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "dataset_profile"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "dataset_trend"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "dataset_forecast"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "graph_create"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "graph_list"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "graph_status"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "graph_recover"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "resource_list"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "resource_create"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "resource_status"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "resource_recover"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "resource_purge"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "collection_info"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "collection_query"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "collection_upsert"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "collection_delete_points"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "operation_cancel"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "resource_permissions"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "resource_share"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "resource_unshare"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "database_schema"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "database_query"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "database_mutate"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "database_plan"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "database_backup"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "database_restore"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "import_plan"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "import_status"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "import_approve"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "import_execute"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "import_cancel"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "admin"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "research_brief"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "reader"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "rule_propose"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "goal_plan"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "goal_milestone"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "ticket_ask"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "report_publish"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "preference_note"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "reader"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "source_describe"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "reader"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "source_fetch"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "places_search"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "place_reviews"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "route_plan"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "flights_search"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "youtube_search"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "binary_open"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "binary_inspect"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "binary_extract"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "sanctions_screen"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  }
+]

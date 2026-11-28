@@ -1,0 +1,1722 @@
+{
+ "seed": 11,
+ "answers": [
+  {
+   "subject": "CVE-2018-6537",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "Is CVE-2018-6537 in CISA's KEV catalog?",
+   "answer": "No \u2014 CVE-2018-6537 is **not** in CISA's KEV catalog.\n\nFor context, it's a critical buffer overflow in Flexense SyncBreeze Enterprise v10.4.18 (CVSS 9.8, EPSS 0.0418) that allows remote code execution via a crafted packet to TCP port 9121. It's not KEV-listed, meaning CISA has no confirmed in-the-wild exploitation on record for it.\n\nWorks Cited\n- threat_lookup: CVE-2018-6537 (NVD/CISA KEV)",
+   "final": "No \u2014 CVE-2018-6537 is **not** in CISA's KEV catalog.\n\nFor context, it's a critical buffer overflow in Flexense SyncBreeze Enterprise v10.4.18 (CVSS 9.8, EPSS 0.0418) that allows remote code execution via a crafted packet to TCP port 9121. It's not KEV-listed, meaning CISA has no confirmed in-the-wild exploitation on record for it.\n\nWorks Cited\n- threat_lookup: CVE-2018-6537 (NVD/CISA KEV)\n-# \ud83d\udd0e checked: 4 proved from tool facts \u00b7 1 could not be read\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2018-6537) ok",
+   "claims": [
+    {
+     "sentence": "No \u2014 CVE-2018-6537 is **not** in CISA's KEV catalog.",
+     "predicate": "not_in_kev",
+     "args": [
+      "CVE-2018-6537"
+     ]
+    },
+    {
+     "sentence": "For context, it's a critical buffer overflow in Flexense SyncBreeze Enterprise v10.4.18 (CVSS 9.8, EPSS 0.0418) that allows remote code execution via a crafted packet to TCP port 9121.",
+     "predicate": "affects",
+     "args": [
+      "CVE-2018-6537",
+      "Flexense",
+      "SyncBreeze Enterprise v10.4.18"
+     ]
+    },
+    {
+     "sentence": "For context, it's a critical buffer overflow in Flexense SyncBreeze Enterprise v10.4.18 (CVSS 9.8, EPSS 0.0418) that allows remote code execution via a crafted packet to TCP port 9121.",
+     "predicate": "cvss",
+     "args": [
+      "CVE-2018-6537",
+      9.8
+     ]
+    },
+    {
+     "sentence": "For context, it's a critical buffer overflow in Flexense SyncBreeze Enterprise v10.4.18 (CVSS 9.8, EPSS 0.0418) that allows remote code execution via a crafted packet to TCP port 9121.",
+     "predicate": "epss",
+     "args": [
+      "CVE-2018-6537",
+      0.0418
+     ]
+    },
+    {
+     "sentence": "It's not KEV-listed, meaning CISA has no confirmed in-the-wild exploitation on record for it.",
+     "predicate": "not_in_kev",
+     "args": [
+      "CVE-2018-6537"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2018-6537",
+      "2018-02-02"
+     ],
+     "S1 threat_lookup(query=CVE-2018-6537)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2018-6537",
+      9.8
+     ],
+     "S1 threat_lookup(query=CVE-2018-6537)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2018-6537",
+      "CRITICAL"
+     ],
+     "S1 threat_lookup(query=CVE-2018-6537)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2018-6537",
+      0.0418
+     ],
+     "S1 threat_lookup(query=CVE-2018-6537)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2018-6537"
+     ],
+     "S1 threat_lookup(query=CVE-2018-6537)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-6537",
+      "flexense",
+      "syncbreeze"
+     ],
+     "S1 threat_lookup(query=CVE-2018-6537)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=CVE-2018-6537",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 20.8
+  },
+  {
+   "subject": "T1021.003",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1021.003, which tactics does it serve, and how is it used?",
+   "answer": "**T1021.003 \u2014 Remote Services: Distributed Component Object Model (DCOM)**\n\nIt's a sub-technique of **T1021 Remote Services**, which lives under two tactics: **Initial Access** and **Lateral Movement**.\n\n**What it is**\nDCOM extends Windows COM (the API for interacting with software objects) across the network via RPC. By default only Administrators can remotely activate/launch COM objects, and permissions are controlled by ACLs in the Registry.\n\n**How adversaries use it**\n- With a valid, appropriately privileged account, they remotely activate COM objects to get arbitrary \u2014 even direct shellcode \u2014 execution, including through Office applications and other objects with insecure methods.\n- It can execute macros in existing documents and invoke DDE directly via a COM-created Office instance, bypassing the need for a malicious document.\n- It can be used to interact with WMI remotely.\n- Known tooling: **Cobalt Strike** (delivers Beacon payloads for lateral movement via remote COM execution), **Empire**, and **SILENTTRINITY**.\n\n**Detection/mitigation highlights**\n- Detection: a remote DCOM invocation by a privileged account over RPC (port 135) followed by abnormal process instantiation or module loading on the remote host.\n- Mitigations: keep COM alerts/Protected View enabled, consider disabling DCOM via `dcomcnfg.exe`, enforce Windows firewall (blocks DCOM instantiation by default), and manage privileged accounts/registry ACLs.\n\nWorks Cited\n- \"Remote Services: Distributed Component Object Model, Sub-technique T1021.003 - Enterprise.\" MITRE ATT&CK, 2020-02-11, https://attack.mitre.org/techniques/T1021/003\n-# \ud83e\uddfe tools: rag_search(query=MITRE ATT&CK technique T1021.003) ok \u00b7 web_search(query=MITRE ATT&CK T1021.003 Remote Desktop Protocol) ok \u00b7 web_fetch(url=https://attack.mitre.org/techniques/T1021/003) ok",
+   "final": "**T1021.003 \u2014 Remote Services: Distributed Component Object Model (DCOM)**\n\nIt's a sub-technique of **T1021 Remote Services**, which lives under two tactics: **Initial Access** and **Lateral Movement**.\n\n**What it is**\nDCOM extends Windows COM (the API for interacting with software objects) across the network via RPC. By default only Administrators can remotely activate/launch COM objects, and permissions are controlled by ACLs in the Registry.\n\n**How adversaries use it**\n- With a valid, appropriately privileged account, they remotely activate COM objects to get arbitrary \u2014 even direct shellcode \u2014 execution, including through Office applications and other objects with insecure methods.\n- It can execute macros in existing documents and invoke DDE directly via a COM-created Office instance, bypassing the need for a malicious document.\n- It can be used to interact with WMI remotely.\n- Known tooling: **Cobalt Strike** (delivers Beacon payloads for lateral movement via remote COM execution), **Empire**, and **SILENTTRINITY**.\n\n**Detection/mitigation highlights**\n- Detection: a remote DCOM invocation by a privileged account over RPC (port 135) followed by abnormal process instantiation or module loading on the remote host.\n- Mitigations: keep COM alerts/Protected View enabled, consider disabling DCOM via `dcomcnfg.exe`, enforce Windows firewall (blocks DCOM instantiation by default), and manage privileged accounts/registry ACLs.\n\nWorks Cited\n- \"Remote Services: Distributed Component Object Model, Sub-technique T1021.003 - Enterprise.\" MITRE ATT&CK, 2020-02-11, https://attack.mitre.org/techniques/T1021/003\n-# \ud83e\uddfe tools: rag_search(query=MITRE ATT&CK technique T1021.003) ok \u00b7 web_search(query=MITRE ATT&CK T1021.003 Remote Desktop Protocol) ok \u00b7 web_fetch(url=https://attack.mitre.org/techniques/T1021/003) ok",
+   "claims": null,
+   "facts": [],
+   "ledger": [
+    [
+     "rag_search",
+     "query=MITRE ATT&CK technique T1021.003",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=MITRE ATT&CK T1021.003 Remote Desktop Protocol",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://attack.mitre.org/techniques/T1021/003",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 19.0
+  },
+  {
+   "subject": "CVE-2020-5527",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "What is the EPSS score for CVE-2020-5527?",
+   "answer": "**EPSS for CVE-2020-5527: 0.0137** \u2014 a 1.37% estimated probability of exploitation in the next 30 days.\n\nContext:\n- CVSS 7.5 (HIGH)\n- Not on CISA's Known Exploited Vulnerabilities list (no confirmed in-the-wild exploitation on record)\n- It's a DoS in Mitsubishi Electric MELSEC PLCs (iQ-R, iQ-F, Q, L, F series) via the MELSOFT UDP port.\n\nSo the EPSS is low, consistent with the lack of observed exploitation.",
+   "final": "**EPSS for CVE-2020-5527: 0.0137** \u2014 a 1.37% estimated probability of exploitation in the next 30 days.\n\nContext:\n- CVSS 7.5 (HIGH)\n- Not on CISA's Known Exploited Vulnerabilities list (no confirmed in-the-wild exploitation on record)\n- It's a DoS in Mitsubishi Electric MELSEC PLCs (iQ-R, iQ-F, Q, L, F series) via the MELSOFT UDP port.\n\nSo the EPSS is low, consistent with the lack of observed exploitation.\n-# \ud83d\udd0e checked: 4 proved from tool facts \u00b7 1 not established by the research\n-# \u00b7 unverified: \u201cIt's a DoS in Mitsubishi Electric MELSEC PLCs (iQ-R, iQ-F, Q, L, F series) via the MELSOFT UDP port.\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2020-5527) ok",
+   "claims": [
+    {
+     "sentence": "**EPSS for CVE-2020-5527: 0.0137** \u2014 a 1.37% estimated probability of exploitation in the next 30 days.",
+     "predicate": "epss",
+     "args": [
+      "CVE-2020-5527",
+      0.0137
+     ]
+    },
+    {
+     "sentence": "CVSS 7.5 (HIGH)",
+     "predicate": "cvss",
+     "args": [
+      "CVE-2020-5527",
+      7.5
+     ]
+    },
+    {
+     "sentence": "CVSS 7.5 (HIGH)",
+     "predicate": "severity",
+     "args": [
+      "CVE-2020-5527",
+      "HIGH"
+     ]
+    },
+    {
+     "sentence": "Not on CISA's Known Exploited Vulnerabilities list (no confirmed in-the-wild exploitation on record)",
+     "predicate": "not_in_kev",
+     "args": [
+      "CVE-2020-5527"
+     ]
+    },
+    {
+     "sentence": "It's a DoS in Mitsubishi Electric MELSEC PLCs (iQ-R, iQ-F, Q, L, F series) via the MELSOFT UDP port.",
+     "predicate": "affects",
+     "args": [
+      "CVE-2020-5527",
+      "Mitsubishi Electric",
+      "MELSEC PLCs (iQ-R, iQ-F, Q, L, F series)"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2020-5527",
+      "2020-03-30"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2020-5527",
+      7.5
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2020-5527",
+      "HIGH"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2020-5527",
+      0.0137
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2020-5527"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "cr800-q_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "fx3g_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "fx3gc_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "fx3s_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "fx3u_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "fx3uc_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "fx5u_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "fx5uc_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "fx5uj_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "l02cpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "l02cpu-p_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "l02scpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "l02scpu-p_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "l06cpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "l06cpu-p_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "l26cpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "l26cpu-bt_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "l26cpu-p_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "l26cpu-pbt_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "q02phcpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "q06phcpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "q12dccpu-v_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "q12phcpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "q12prhcpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "q172dscpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "q173dscpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "q173nccpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "q24dhccpu-ls_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "q24dhccpu-v_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "q24dhccpu-vg2_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "q25phcpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "q25prhcpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "q26dhccpu-ls_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "r00cpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "r01cpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "r02cpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "r04cpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "r04encpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "r08cpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "r08encpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "r120cpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "r120encpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "r16cpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "r16encpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "r32cpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-5527",
+      "mitsubishielectric",
+      "r32encpu_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2020-5527)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=CVE-2020-5527",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 15.3
+  },
+  {
+   "subject": "T1039",
+   "split": "test",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1039, which tactics does it serve, and how is it used?",
+   "answer": "**T1039 \u2014 Data from Network Shared Drive** is a **Collection** technique in the MITRE ATT&CK Enterprise matrix. It has no sub-techniques.\n\n**What it is:** Adversaries search network shares on compromised computers to find files of interest. Sensitive data is collected from remote systems via shared network drives (host shared directories, network file servers, etc.) that are accessible from the current system, prior to exfiltration. Interactive command shells may be in use, with common `cmd` functionality used to gather the information.\n\n**Tactic:** Collection (TA0009). It's typically paired with **T1135 Network Share Discovery**, which adversaries use first to identify which shares exist and are accessible before targeted collection.\n\n**How it's used in the wild:**\n- **BADNEWS** \u2014 on startup, crawls the victim's mapped drives and collects documents with extensions `.doc`, `.docx`, `.pdf`, `.ppt`, `.pptx`, `.txt`\n- **CosmicDuke** \u2014 steals user files from network shares matching predefined file extensions and keywords\n- **Egregor** \u2014 collects any files found in enumerated drives before sending them to its C2 channel\n- **Gamaredon Group** \u2014 collected Microsoft Office documents from mapped network drives\n- **Sowbug** \u2014 extracted Word documents from a file server on a victim network\n- **Ramsay** \u2014 collects data from network drives and stages it for exfiltration\n- **NIMBUS MANTICORE** \u2014 collected data from SMB shares within the victim network\n- **APT28, BRONZE BUTLER, Chimera, Fox Kitten, menuPass, RedCurl** \u2014 all documented users; BRONZE BUTLER exfiltrated files stolen from file shares, often in double-extortion ransomware schemes\n\n**Detection:** MITRE's detection strategy (DET0410) covers analytics like monitoring file access to network shares (e.g., `C$`, `Admin$`) followed by unusual read/copy operations by atypical processes (PowerShell, certutil), unusual access to mounted SMB/NFS shares by user shells or scripts followed by large data transfer, and file access from SMB shares followed by copy/exfil commands from terminal or script interpreter processes.\n\n**Mitigation note:** MITRE states this technique \"cannot be easily mitigated with preventive controls since it is based on the abuse of system features\" \u2014 detection and network segmentation are the primary defenses.\n\nWorks Cited:\n- \"Data from Network Shared Drive, Technique T1039 - Enterprise.\" MITRE ATT&CK, https://attack.mitre.org/techniques/T1039\n- \"Detection Strategy for Data from Network Shared Drive, DET0410.\" MITRE ATT&CK, https://attack.mitre.org/detectionstrategies/DET0410\n- \"12 Questions and Answers About Data from Network Shared Drive (T1039).\" SecurityScientist, https://www.securityscientist.net/blog/12-questions-and-answers-about-data-from-network-shared-drive-t1039\n-# \ud83e\uddfe tools: rag_search(query=MITRE ATT&CK technique T1039) ok \u00b7 web_search(query=MITRE ATT&CK T1039 Data from Network Shared Spaces tactics) ok \u00b7 web_fetch(url=https://attack.mitre.org/techniques/T1039) ok",
+   "final": "**T1039 \u2014 Data from Network Shared Drive** is a **Collection** technique in the MITRE ATT&CK Enterprise matrix. It has no sub-techniques.\n\n**What it is:** Adversaries search network shares on compromised computers to find files of interest. Sensitive data is collected from remote systems via shared network drives (host shared directories, network file servers, etc.) that are accessible from the current system, prior to exfiltration. Interactive command shells may be in use, with common `cmd` functionality used to gather the information.\n\n**Tactic:** Collection (TA0009). It's typically paired with **T1135 Network Share Discovery**, which adversaries use first to identify which shares exist and are accessible before targeted collection.\n\n**How it's used in the wild:**\n- **BADNEWS** \u2014 on startup, crawls the victim's mapped drives and collects documents with extensions `.doc`, `.docx`, `.pdf`, `.ppt`, `.pptx`, `.txt`\n- **CosmicDuke** \u2014 steals user files from network shares matching predefined file extensions and keywords\n- **Egregor** \u2014 collects any files found in enumerated drives before sending them to its C2 channel\n- **Gamaredon Group** \u2014 collected Microsoft Office documents from mapped network drives\n- **Sowbug** \u2014 extracted Word documents from a file server on a victim network\n- **Ramsay** \u2014 collects data from network drives and stages it for exfiltration\n- **NIMBUS MANTICORE** \u2014 collected data from SMB shares within the victim network\n- **APT28, BRONZE BUTLER, Chimera, Fox Kitten, menuPass, RedCurl** \u2014 all documented users; BRONZE BUTLER exfiltrated files stolen from file shares, often in double-extortion ransomware schemes\n\n**Detection:** MITRE's detection strategy (DET0410) covers analytics like monitoring file access to network shares (e.g., `C$`, `Admin$`) followed by unusual read/copy operations by atypical processes (PowerShell, certutil), unusual access to mounted SMB/NFS shares by user shells or scripts followed by large data transfer, and file access from SMB shares followed by copy/exfil commands from terminal or script interpreter processes.\n\n**Mitigation note:** MITRE states this technique \"cannot be easily mitigated with preventive controls since it is based on the abuse of system features\" \u2014 detection and network segmentation are the primary defenses.\n\nWorks Cited:\n- \"Data from Network Shared Drive, Technique T1039 - Enterprise.\" MITRE ATT&CK, https://attack.mitre.org/techniques/T1039\n- \"Detection Strategy for Data from Network Shared Drive, DET0410.\" MITRE ATT&CK, https://attack.mitre.org/detectionstrategies/DET0410\n- \"12 Questions and Answers About Data from Network Shared Drive (T1039).\" SecurityScientist, https://www.securityscientist.net/blog/12-questions-and-answers-about-data-from-network-shared-drive-t1039\n-# \ud83e\uddfe tools: rag_search(query=MITRE ATT&CK technique T1039) ok \u00b7 web_search(query=MITRE ATT&CK T1039 Data from Network Shared Spaces tactics) ok \u00b7 web_fetch(url=https://attack.mitre.org/techniques/T1039) ok",
+   "claims": null,
+   "facts": [],
+   "ledger": [
+    [
+     "rag_search",
+     "query=MITRE ATT&CK technique T1039",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=MITRE ATT&CK T1039 Data from Network Shared Spaces tactics",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://attack.mitre.org/techniques/T1039",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 24.1
+  },
+  {
+   "subject": "T1588",
+   "split": "test",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1588, which tactics does it serve, and how is it used?",
+   "answer": "**T1588 \u2014 Obtain Capabilities** (MITRE ATT&CK)\n\n- **What it is:** Adversaries acquire the tools and assets they need for an operation rather than building everything in-house. They buy, freely download, or steal capabilities \u2014 malware, software (including licenses), exploits, code-signing/SSL-TLS certificates, and vulnerability information.\n- **Tactic it serves:** **Resource Development** (TA042). It's a pre-attack, preparation-stage technique \u2014 adversaries obtain capabilities to support operations throughout the adversary lifecycle, before and during targeting.\n- **How it's used:**\n  - **Purchase** \u2014 from third parties such as malware/exploit vendors, criminal marketplaces, or individuals (e.g., spyware like Pegasus bought from a vendor).\n  - **Free download** \u2014 grabbing malware, software, and exploits from the internet.\n  - **Steal** \u2014 taking software licenses, malware, certificates, or raiding closed vulnerability/exploit databases from other adversaries or third parties (e.g., the DigiNotar code-signing compromise).\n\nNote: the technique is listed for the **PRE** (pre-attack) platform in ATT&CK, reflecting that it happens before the intrusion itself.\n\nWorks Cited\n- MITRE ATT&CK, \"T1588 Obtain Capabilities,\" https://attack.mitre.org/techniques/T1588",
+   "final": "**T1588 \u2014 Obtain Capabilities** (MITRE ATT&CK)\n\n- **What it is:** Adversaries acquire the tools and assets they need for an operation rather than building everything in-house. They buy, freely download, or steal capabilities \u2014 malware, software (including licenses), exploits, code-signing/SSL-TLS certificates, and vulnerability information.\n- **Tactic it serves:** **Resource Development** (TA042). It's a pre-attack, preparation-stage technique \u2014 adversaries obtain capabilities to support operations throughout the adversary lifecycle, before and during targeting.\n- **How it's used:**\n  - **Purchase** \u2014 from third parties such as malware/exploit vendors, criminal marketplaces, or individuals (e.g., spyware like Pegasus bought from a vendor).\n  - **Free download** \u2014 grabbing malware, software, and exploits from the internet.\n  - **Steal** \u2014 taking software licenses, malware, certificates, or raiding closed vulnerability/exploit databases from other adversaries or third parties (e.g., the DigiNotar code-signing compromise).\n\nNote: the technique is listed for the **PRE** (pre-attack) platform in ATT&CK, reflecting that it happens before the intrusion itself.\n\nWorks Cited\n- MITRE ATT&CK, \"T1588 Obtain Capabilities,\" https://attack.mitre.org/techniques/T1588\n-# \ud83d\udd0e checked: 0 proved from tool facts \u00b7 2 not established by the research\n-# \u00b7 unverified: \u201c**T1588 \u2014 Obtain Capabilities** (MITRE ATT&CK)\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c**Tactic it serves:** **Resource Development** (TA042).\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: rag_search(query=MITRE ATT&CK technique T1588 capability acquisition) ok \u00b7 threat_lookup(query=T1588) ok",
+   "claims": [
+    {
+     "sentence": "**T1588 \u2014 Obtain Capabilities** (MITRE ATT&CK)",
+     "predicate": "attack_object",
+     "args": [
+      "T1588",
+      "technique"
+     ]
+    },
+    {
+     "sentence": "**Tactic it serves:** **Resource Development** (TA042).",
+     "predicate": "tactic",
+     "args": [
+      "T1588",
+      "Resource Development"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1588",
+      "attack-pattern"
+     ],
+     "S2 threat_lookup(query=T1588)"
+    ],
+    [
+     "name",
+     [
+      "T1588",
+      "Obtain Capabilities"
+     ],
+     "S2 threat_lookup(query=T1588)"
+    ],
+    [
+     "tactic",
+     [
+      "T1588",
+      "resource-development"
+     ],
+     "S2 threat_lookup(query=T1588)"
+    ]
+   ],
+   "ledger": [
+    [
+     "rag_search",
+     "query=MITRE ATT&CK technique T1588 capability acquisition",
+     "ok"
+    ],
+    [
+     "threat_lookup",
+     "query=T1588",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 18.3
+  },
+  {
+   "subject": "CVE-2018-0155",
+   "split": "test",
+   "domain": "cyber",
+   "question": "Is CVE-2018-0155 in CISA's KEV catalog?",
+   "answer": "**Yes.** CVE-2018-0155 is in CISA's KEV catalog \u2014 added **2022-03-03**, with a remediation deadline of **2022-03-17**.\n\nQuick context:\n- **CVSS 8.6 (HIGH)**, EPSS 0.0774 (~7.7% exploitation probability in the next 30 days)\n- **What it is:** a DoS in the BFD offload implementation on Cisco Catalyst 4500/4500-X/4900M/4948E switches \u2014 an unauthenticated remote attacker can crash the `iosd` process by sending a crafted BFD message with an incomplete header, triggering a system reload\n- **Ransomware campaign use:** unknown\n- Cisco Bug ID: CSCvc40729\n\nThe library had nothing on this specific CVE, so the answer comes from the threat database.\n\n-# \ud83e\uddfe tools: rag_search, threat_lookup",
+   "final": "**Yes.** CVE-2018-0155 is in CISA's KEV catalog \u2014 added **2022-03-03**, with a remediation deadline of **2022-03-17**.\n\nQuick context:\n- **CVSS 8.6 (HIGH)**, EPSS 0.0774 (~7.7% exploitation probability in the next 30 days)\n- **What it is:** a DoS in the BFD offload implementation on Cisco Catalyst 4500/4500-X/4900M/4948E switches \u2014 an unauthenticated remote attacker can crash the `iosd` process by sending a crafted BFD message with an incomplete header, triggering a system reload\n- **Ransomware campaign use:** unknown\n- Cisco Bug ID: CSCvc40729\n\nThe library had nothing on this specific CVE, so the answer comes from the threat database.\n\n-# \ud83d\udd0e checked: 5 proved from tool facts \u00b7 1 could not be read\n-# \ud83e\uddfe tools: rag_search(query=CVE-2018-0155 CISA KEV catalog) ok \u00b7 threat_lookup(query=CVE-2018-0155) ok",
+   "claims": [
+    {
+     "sentence": "CVE-2018-0155 is in CISA's KEV catalog \u2014 added **2022-03-03**, with a remediation deadline of **2022-03-17**.",
+     "predicate": "kev",
+     "args": [
+      "CVE-2018-0155",
+      "2022-03-03",
+      "2022-03-17"
+     ]
+    },
+    {
+     "sentence": "**CVSS 8.6 (HIGH)**, EPSS 0.0774 (~7.7% exploitation probability in the next 30 days)",
+     "predicate": "cvss",
+     "args": [
+      "CVE-2018-0155",
+      8.6
+     ]
+    },
+    {
+     "sentence": "**CVSS 8.6 (HIGH)**, EPSS 0.0774 (~7.7% exploitation probability in the next 30 days)",
+     "predicate": "severity",
+     "args": [
+      "CVE-2018-0155",
+      "HIGH"
+     ]
+    },
+    {
+     "sentence": "**CVSS 8.6 (HIGH)**, EPSS 0.0774 (~7.7% exploitation probability in the next 30 days)",
+     "predicate": "epss",
+     "args": [
+      "CVE-2018-0155",
+      0.0774
+     ]
+    },
+    {
+     "sentence": "**What it is:** a DoS in the BFD offload implementation on Cisco Catalyst 4500/4500-X/4900M/4948E switches \u2014 an unauthenticated remote attacker can crash the `iosd` process by sending a crafted BFD message with an incomplete header, triggering a system reload",
+     "predicate": "affects",
+     "args": [
+      "CVE-2018-0155",
+      "Cisco",
+      "Catalyst 4500/4500-X/4900M/4948E switches"
+     ]
+    },
+    {
+     "sentence": "**Ransomware campaign use:** unknown",
+     "predicate": "ransomware_use",
+     "args": [
+      "CVE-2018-0155",
+      "Unknown"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2018-0155",
+      "2018-03-28"
+     ],
+     "S2 threat_lookup(query=CVE-2018-0155)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2018-0155",
+      8.6
+     ],
+     "S2 threat_lookup(query=CVE-2018-0155)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2018-0155",
+      "HIGH"
+     ],
+     "S2 threat_lookup(query=CVE-2018-0155)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2018-0155",
+      0.0774
+     ],
+     "S2 threat_lookup(query=CVE-2018-0155)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2018-0155",
+      "2022-03-03",
+      "2022-03-17"
+     ],
+     "S2 threat_lookup(query=CVE-2018-0155)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2018-0155",
+      "Unknown"
+     ],
+     "S2 threat_lookup(query=CVE-2018-0155)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-0155",
+      "cisco",
+      "ios"
+     ],
+     "S2 threat_lookup(query=CVE-2018-0155)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-0155",
+      "cisco",
+      "ios_xe"
+     ],
+     "S2 threat_lookup(query=CVE-2018-0155)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-0155",
+      "cisco",
+      "ios"
+     ],
+     "S2 threat_lookup(query=CVE-2018-0155)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-0155",
+      "cisco",
+      "ios_xe"
+     ],
+     "S2 threat_lookup(query=CVE-2018-0155)"
+    ]
+   ],
+   "ledger": [
+    [
+     "rag_search",
+     "query=CVE-2018-0155 CISA KEV catalog",
+     "ok"
+    ],
+    [
+     "threat_lookup",
+     "query=CVE-2018-0155",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 27.0
+  },
+  {
+   "subject": "lei:64880094B6ASC0XKAC31",
+   "split": "test",
+   "domain": "corruption",
+   "question": "Was STRANDVIEW MANAGEMENT SERVICES LIMITED ever dissolved or struck off?",
+   "answer": "I could not confirm whether **STRANDVIEW MANAGEMENT SERVICES LIMITED** was dissolved or struck off.\n\nWhat I checked:\n- The lab library had no match.\n- Web searches and a Companies House search-page fetch did not return a specific company record for that exact name. The searches mostly returned unrelated \u201cStrandview Capital\u201d results and a different company, **SEA FRONT PROPERTY MANAGEMENT LIMITED** (NI732421), which is active.\n- One later web_search call was not approved, so it did not run.\n\nBecause I could not retrieve the company\u2019s actual Companies House record, I can\u2019t say whether it was dissolved, struck off, or still active. To verify, check the exact company name and company number on the Companies House register: https://find-and-update.company-information.service.gov.uk/\n-# \ud83e\uddfe tools: rag_search(query=STRANDVIEW MANAGEMENT SERVICES LIMITED company status dissol\u2026) empty \u00b7 web_search(query=\"STRANDVIEW MANAGEMENT SERVICES LIMITED\" Companies House dis\u2026) ok \u00b7 web_search(query=\"Strandview Management Services\" company number) ok \u00b7 web_fetch(url=https://find-and-update.company-information.service.gov.uk/s\u2026) ok \u00d72 \u00b7 web_search(query=\"Strandview Management Services Limited\")\u2026",
+   "final": "I could not confirm whether **STRANDVIEW MANAGEMENT SERVICES LIMITED** was dissolved or struck off.\n\nWhat I checked:\n- The lab library had no match.\n- Web searches and a Companies House search-page fetch did not return a specific company record for that exact name. The searches mostly returned unrelated \u201cStrandview Capital\u201d results and a different company, **SEA FRONT PROPERTY MANAGEMENT LIMITED** (NI732421), which is active.\n- One later web_search call was not approved, so it did not run.\n\nBecause I could not retrieve the company\u2019s actual Companies House record, I can\u2019t say whether it was dissolved, struck off, or still active. To verify, check the exact company name and company number on the Companies House register: https://find-and-update.company-information.service.gov.uk/\n-# \ud83e\uddfe tools: rag_search(query=STRANDVIEW MANAGEMENT SERVICES LIMITED company status dissol\u2026) empty \u00b7 web_search(query=\"STRANDVIEW MANAGEMENT SERVICES LIMITED\" Companies House dis\u2026) ok \u00b7 web_search(query=\"Strandview Management Services\" company number) ok \u00b7 web_fetch(url=https://find-and-update.company-information.service.gov.uk/s\u2026) ok \u00d72 \u00b7 web_search(query=\"Strandview Management Services Limited\")\u2026",
+   "claims": null,
+   "facts": [],
+   "ledger": [
+    [
+     "rag_search",
+     "query=STRANDVIEW MANAGEMENT SERVICES LIMITED company status dissol\u2026",
+     "empty"
+    ],
+    [
+     "web_search",
+     "query=\"STRANDVIEW MANAGEMENT SERVICES LIMITED\" Companies House dis\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Strandview Management Services\" company number",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://find-and-update.company-information.service.gov.uk/s\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Strandview Management Services Limited\"",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Strandview Management Services\" site:find-and-update.compan\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Strandview Management Services Limited\" dissolved OR \"struc\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Strandview Management Services\"",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://find-and-update.company-information.service.gov.uk/s\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Strandview Management Services Limited\" NI OR \"company numb\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Strandview Management Services\", \u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Strandview Management Services Limited\", \u2026",
+     "declined"
+    ]
+   ],
+   "stop": "max_iterations",
+   "seconds": 56.3
+  },
+  {
+   "subject": "lei:529900WLUF3CMG1MR126",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "Is Hospitality Europe Fund Holdco 1 S.\u00e0 r.l. a federal contractor with offshore ties?",
+   "answer": "Here's what the public records show:\n\n**Federal contractor? No.** USAspending has no recipient record for \"Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.\" or its parent \"Hospitality Europe Fund,\" and no awards match the name. So there's no evidence of US federal contract money flowing to it.\n\n**Offshore ties? It's a Luxembourg entity, not an offshore secrecy vehicle.**\n- **Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.** \u2014 LEI 529900WLUF3CMG1MR126, Luxembourg (reg. B293492), active, created 2024-12-15, at 15 Boulevard F.W. Raiffeisen, Luxembourg.\n- Direct parent: **Hospitality Europe Fund** (LEI 5299006ZFHI5CS69P762), also Luxembourg, also known as **Generali Real Estate Umbrella Fund \u2013 Hospitality Europe Fund**.\n- Ultimate parent: **Assicurazioni Generali S.p.A.** (LEI 549300X5UKJVE386ZB61) \u2014 the major Italian insurance group.\n\nSo it's a 2024-vintage Luxembourg holding company in the Generali real-estate fund structure. Luxembourg is an EU jurisdiction with public company registration, not an offshore secrecy haven \u2014 but it is a common fund domicile, and the \"Holdco\" structure is typical for holding real-estate assets.\n\nOne caveat: USAspending covers US federal money only. If you want, I can check whether Generali or the fund has any other US government exposure, or look at the Luxembourg registry for the holdco's actual holdings.\n\nWorks Cited\n- GLEIF LEI record 529900WLUF3CMG1MR126 (Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.)\n- GLEIF LEI record 5299006ZFHI5CS69P762 (Hospitality Europe Fund)\n- USAspending recipient/award searches (no matches)",
+   "final": "Here's what the public records show:\n\n**Federal contractor? No.** USAspending has no recipient record for \"Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.\" or its parent \"Hospitality Europe Fund,\" and no awards match the name. So there's no evidence of US federal contract money flowing to it.\n\n**Offshore ties? It's a Luxembourg entity, not an offshore secrecy vehicle.**\n- **Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.** \u2014 LEI 529900WLUF3CMG1MR126, Luxembourg (reg. B293492), active, created 2024-12-15, at 15 Boulevard F.W. Raiffeisen, Luxembourg.\n- Direct parent: **Hospitality Europe Fund** (LEI 5299006ZFHI5CS69P762), also Luxembourg, also known as **Generali Real Estate Umbrella Fund \u2013 Hospitality Europe Fund**.\n- Ultimate parent: **Assicurazioni Generali S.p.A.** (LEI 549300X5UKJVE386ZB61) \u2014 the major Italian insurance group.\n\nSo it's a 2024-vintage Luxembourg holding company in the Generali real-estate fund structure. Luxembourg is an EU jurisdiction with public company registration, not an offshore secrecy haven \u2014 but it is a common fund domicile, and the \"Holdco\" structure is typical for holding real-estate assets.\n\nOne caveat: USAspending covers US federal money only. If you want, I can check whether Generali or the fund has any other US government exposure, or look at the Luxembourg registry for the holdco's actual holdings.\n\nWorks Cited\n- GLEIF LEI record 529900WLUF3CMG1MR126 (Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.)\n- GLEIF LEI record 5299006ZFHI5CS69P762 (Hospitality Europe Fund)\n- USAspending recipient/award searches (no matches)\n-# \ud83d\udd0e checked: 5 proved from tool facts \u00b7 2 not established by the research \u00b7 3 could not be read\n-# \u00b7 unverified: \u201cUSAspending has no recipient record for \"Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.\" or its parent \"Hospitality Europe Fund,\" and no award\u2026\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201cDirect parent: Hospitality Europe Fund (LEI 5299006ZFHI5CS69P762), also Luxembourg, also known as Generali Real Estate Umbrella Fund \u2013 Ho\u2026\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: rag_search(query=Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.) empty \u00b7 lei_lookup(query=Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.) ok \u00b7 federal_recipient(query=Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.) empty \u00b7 lei_lookup(\u2026) ok \u00d72 \u00b7 federal_awards(\u2026) empty \u00b7 federal_recipient(query=Hospitality Europe Fund) empty",
+   "claims": [
+    {
+     "sentence": "USAspending has no recipient record for \"Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.\" or its parent \"Hospitality Europe Fund,\" and no awards match the name.",
+     "predicate": "no_match",
+     "args": [
+      "usaspending",
+      "Hospitality Europe Fund Holdco 1 S.\u00e0 r.l."
+     ]
+    },
+    {
+     "sentence": "USAspending has no recipient record for \"Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.\" or its parent \"Hospitality Europe Fund,\" and no awards match the name.",
+     "predicate": "no_match",
+     "args": [
+      "usaspending",
+      "Hospitality Europe Fund"
+     ]
+    },
+    {
+     "sentence": "Hospitality Europe Fund Holdco 1 S.\u00e0 r.l. \u2014 LEI 529900WLUF3CMG1MR126, Luxembourg (reg. B293492), active, created 2024-12-15, at 15 Boulevard F.W. Raiffeisen, Luxembourg.",
+     "predicate": "name",
+     "args": [
+      "529900WLUF3CMG1MR126",
+      "Hospitality Europe Fund Holdco 1 S.\u00e0 r.l."
+     ]
+    },
+    {
+     "sentence": "Hospitality Europe Fund Holdco 1 S.\u00e0 r.l. \u2014 LEI 529900WLUF3CMG1MR126, Luxembourg (reg. B293492), active, created 2024-12-15, at 15 Boulevard F.W. Raiffeisen, Luxembourg.",
+     "predicate": "jurisdiction",
+     "args": [
+      "529900WLUF3CMG1MR126",
+      "Luxembourg"
+     ]
+    },
+    {
+     "sentence": "Hospitality Europe Fund Holdco 1 S.\u00e0 r.l. \u2014 LEI 529900WLUF3CMG1MR126, Luxembourg (reg. B293492), active, created 2024-12-15, at 15 Boulevard F.W. Raiffeisen, Luxembourg.",
+     "predicate": "created",
+     "args": [
+      "529900WLUF3CMG1MR126",
+      "2024-12-15"
+     ]
+    },
+    {
+     "sentence": "Direct parent: Hospitality Europe Fund (LEI 5299006ZFHI5CS69P762), also Luxembourg, also known as Generali Real Estate Umbrella Fund \u2013 Hospitality Europe Fund.",
+     "predicate": "direct_parent",
+     "args": [
+      "529900WLUF3CMG1MR126",
+      "5299006ZFHI5CS69P762"
+     ]
+    },
+    {
+     "sentence": "Direct parent: Hospitality Europe Fund (LEI 5299006ZFHI5CS69P762), also Luxembourg, also known as Generali Real Estate Umbrella Fund \u2013 Hospitality Europe Fund.",
+     "predicate": "name",
+     "args": [
+      "5299006ZFHI5CS69P762",
+      "Hospitality Europe Fund"
+     ]
+    },
+    {
+     "sentence": "Direct parent: Hospitality Europe Fund (LEI 5299006ZFHI5CS69P762), also Luxembourg, also known as Generali Real Estate Umbrella Fund \u2013 Hospitality Europe Fund.",
+     "predicate": "jurisdiction",
+     "args": [
+      "5299006ZFHI5CS69P762",
+      "Luxembourg"
+     ]
+    },
+    {
+     "sentence": "Direct parent: Hospitality Europe Fund (LEI 5299006ZFHI5CS69P762), also Luxembourg, also known as Generali Real Estate Umbrella Fund \u2013 Hospitality Europe Fund.",
+     "predicate": "alias",
+     "args": [
+      "5299006ZFHI5CS69P762",
+      "Generali Real Estate Umbrella Fund \u2013 Hospitality Europe Fund"
+     ]
+    },
+    {
+     "sentence": "Ultimate parent: Assicurazioni Generali S.p.A. (LEI 549300X5UKJVE386ZB61) \u2014 the major Italian insurance group.",
+     "predicate": "ultimate_parent",
+     "args": [
+      "529900WLUF3CMG1MR126",
+      "549300X5UKJVE386ZB61"
+     ]
+    },
+    {
+     "sentence": "Ultimate parent: Assicurazioni Generali S.p.A. (LEI 549300X5UKJVE386ZB61) \u2014 the major Italian insurance group.",
+     "predicate": "name",
+     "args": [
+      "549300X5UKJVE386ZB61",
+      "Assicurazioni Generali S.p.A."
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "lei:529900WLUF3CMG1MR126",
+      "Hospitality Europe Fund Holdco 1 S.\u00e0 r.l."
+     ],
+     "S2 lei_lookup(query=Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:529900WLUF3CMG1MR126",
+      "LU"
+     ],
+     "S2 lei_lookup(query=Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.)"
+    ],
+    [
+     "created",
+     [
+      "lei:529900WLUF3CMG1MR126",
+      "2024-12-15"
+     ],
+     "S2 lei_lookup(query=Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300X5UKJVE386ZB61",
+      "ASSICURAZIONI GENERALI SOCIETA' PER AZIONI"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:529900WLUF3CMG1MR126",
+      "lei:549300X5UKJVE386ZB61"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:5299006ZFHI5CS69P762",
+      "Hospitality Europe Fund"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:529900WLUF3CMG1MR126",
+      "lei:5299006ZFHI5CS69P762"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:529900WLUF3CMG1MR126",
+      "Hospitality Europe Fund Holdco 1 S.\u00e0 r.l."
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:529900WLUF3CMG1MR126",
+      "LU"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "lei:529900WLUF3CMG1MR126",
+      "2024-12-15"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300X5UKJVE386ZB61",
+      "ASSICURAZIONI GENERALI SOCIETA' PER AZIONI"
+     ],
+     "S6 lei_lookup(\u2026)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:5299006ZFHI5CS69P762",
+      "lei:549300X5UKJVE386ZB61"
+     ],
+     "S6 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300X5UKJVE386ZB61",
+      "ASSICURAZIONI GENERALI SOCIETA' PER AZIONI"
+     ],
+     "S6 lei_lookup(\u2026)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:5299006ZFHI5CS69P762",
+      "lei:549300X5UKJVE386ZB61"
+     ],
+     "S6 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:5299006ZFHI5CS69P762",
+      "Hospitality Europe Fund"
+     ],
+     "S6 lei_lookup(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:5299006ZFHI5CS69P762",
+      "LU"
+     ],
+     "S6 lei_lookup(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "lei:5299006ZFHI5CS69P762",
+      "2024-10-30"
+     ],
+     "S6 lei_lookup(\u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "rag_search",
+     "query=Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.",
+     "empty"
+    ],
+    [
+     "lei_lookup",
+     "query=Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.",
+     "ok"
+    ],
+    [
+     "federal_recipient",
+     "query=Hospitality Europe Fund Holdco 1 S.\u00e0 r.l.",
+     "empty"
+    ],
+    [
+     "lei_lookup",
+     "\u2026",
+     "ok"
+    ],
+    [
+     "federal_awards",
+     "\u2026",
+     "empty"
+    ],
+    [
+     "lei_lookup",
+     "\u2026",
+     "ok"
+    ],
+    [
+     "federal_recipient",
+     "query=Hospitality Europe Fund",
+     "empty"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 53.2
+  },
+  {
+   "subject": "lei:648800AUYPOIH31Z9Z34",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "Who are the officers or intermediaries connected to VENDSYSSEL R\u00c5DGIVNINGSCENTER ApS in the ICIJ data?",
+   "answer": "I could not verify any ICIJ record for **VENDSYSSEL R\u00c5DGIVNINGSCENTER ApS**.\n\nWhat I found:\n- The ICIJ Offshore Leaks Database exists and covers 810,000+ offshore entities, but I could not load a specific company page for this name (the direct URL returned 404).\n- Danish company registries show **VENDSYSSEL R\u00c5DGIVNINGSCENTER ApS** (CVR 25618807) with directors **Lars Vinge** and **Stine Hessner**, and historical founder/director **Bent Hessner** (and founder **Hanne Brandt Hessner**). These are registry facts, not ICIJ facts.\n- No search result linked this company to the Panama Papers, Paradise Papers, Pandora Papers, or any ICIJ leak.\n\nSo: I have no evidence of officers or intermediaries connected to this company in the ICIJ data. If you have a specific ICIJ entity ID or a document reference, I can try to trace it.\n\nSources:\n- https://offshoreleaks.icij.org\n- https://profiler.dk/25618807\n- https://www.proff.dk/firma/vendsyssel-r%C3%A5dgivningscenter-aps/tilst/pleje-og-omsorgstjenester/0F93LJI10K7\n- https://estatistik.dk/virksomhed/vendsyssel-raadgivningscenter-aps/25618807/roller\n- https://companydata.dk/da/virksomhed/25618807-vendsyssel-raadgivningscenter-aps\n- https://cvrapi.dk/virksomhed/dk/vendsyssel-raadgivningscenter-aps/25618807\n-# \ud83e\uddfe tools: web_search(query=VENDSYSSEL R\u00c5DGIVNINGSCENTER ApS ICIJ Offshore Leaks) ok \u00b7 web_fetch(url=https://offshoreleaks.icij.org/companies?q=VENDSYSSEL) invalid \u00b7 web_search(query=\"VENDSYSSEL R\u00c5DGIVNINGSCENTER\" ApS) ok \u00b7 web_search(query=\"Vendsyssel R\u00e5dgivningscenter\" ApS) ok \u00b7 web_search(query=\"Vendsyssel R\u00e5dgivningscenter\") ok \u00b7 web_search(query=\"Vendsyssel R\u00e5dgivningscenter ApS\" CVR) ok \u00b7 \u2026",
+   "final": "I could not verify any ICIJ record for **VENDSYSSEL R\u00c5DGIVNINGSCENTER ApS**.\n\nWhat I found:\n- The ICIJ Offshore Leaks Database exists and covers 810,000+ offshore entities, but I could not load a specific company page for this name (the direct URL returned 404).\n- Danish company registries show **VENDSYSSEL R\u00c5DGIVNINGSCENTER ApS** (CVR 25618807) with directors **Lars Vinge** and **Stine Hessner**, and historical founder/director **Bent Hessner** (and founder **Hanne Brandt Hessner**). These are registry facts, not ICIJ facts.\n- No search result linked this company to the Panama Papers, Paradise Papers, Pandora Papers, or any ICIJ leak.\n\nSo: I have no evidence of officers or intermediaries connected to this company in the ICIJ data. If you have a specific ICIJ entity ID or a document reference, I can try to trace it.\n\nSources:\n- https://offshoreleaks.icij.org\n- https://profiler.dk/25618807\n- https://www.proff.dk/firma/vendsyssel-r%C3%A5dgivningscenter-aps/tilst/pleje-og-omsorgstjenester/0F93LJI10K7\n- https://estatistik.dk/virksomhed/vendsyssel-raadgivningscenter-aps/25618807/roller\n- https://companydata.dk/da/virksomhed/25618807-vendsyssel-raadgivningscenter-aps\n- https://cvrapi.dk/virksomhed/dk/vendsyssel-raadgivningscenter-aps/25618807\n-# \ud83e\uddfe tools: web_search(query=VENDSYSSEL R\u00c5DGIVNINGSCENTER ApS ICIJ Offshore Leaks) ok \u00b7 web_fetch(url=https://offshoreleaks.icij.org/companies?q=VENDSYSSEL) invalid \u00b7 web_search(query=\"VENDSYSSEL R\u00c5DGIVNINGSCENTER\" ApS) ok \u00b7 web_search(query=\"Vendsyssel R\u00e5dgivningscenter\" ApS) ok \u00b7 web_search(query=\"Vendsyssel R\u00e5dgivningscenter\") ok \u00b7 web_search(query=\"Vendsyssel R\u00e5dgivningscenter ApS\" CVR) ok \u00b7 \u2026",
+   "claims": null,
+   "facts": [],
+   "ledger": [
+    [
+     "web_search",
+     "query=VENDSYSSEL R\u00c5DGIVNINGSCENTER ApS ICIJ Offshore Leaks",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://offshoreleaks.icij.org/companies?q=VENDSYSSEL",
+     "invalid"
+    ],
+    [
+     "web_search",
+     "query=\"VENDSYSSEL R\u00c5DGIVNINGSCENTER\" ApS",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Vendsyssel R\u00e5dgivningscenter\" ApS",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Vendsyssel R\u00e5dgivningscenter\"",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Vendsyssel R\u00e5dgivningscenter ApS\" CVR",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Vendsyssel R\u00e5dgivningscenter\" ApS CVR direkt\u00f8r",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://offshoreleaks.icij.org/companies/25618807",
+     "invalid"
+    ],
+    [
+     "web_search",
+     "query=\"Vendsyssel R\u00e5dgivningscenter\" offshoreleaks.icij.org",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Vendsyssel R\u00e5dgivningscenter\" Panama Papers OR Paradise Pap\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "max_iterations",
+   "seconds": 51.6
+  },
+  {
+   "subject": "lei:254900BKEXILMUCLN313",
+   "split": "test",
+   "domain": "corruption",
+   "question": "Who owns \u5fae\u535a\u7db2\u7d61(\u9999\u6e2f)\u6709\u9650\u516c\u53f8?",
+   "answer": "According to GLEIF's public LEI records, \u5fae\u535a\u7db2\u7d61(\u9999\u6e2f)\u6709\u9650\u516c\u53f8 (Weibo Hongkong Limited, LEI 254900BKEXILMUCLN313) is owned by **Weibo Corporation** \u2014 it is listed as both the direct and ultimate parent (LEI 549300Q9ID4640FE0422).\n\nNote: parent links in GLEIF are self-reported by the company and checked by its LEI issuer, so this reflects what the company declared rather than an independent finding.",
+   "final": "According to GLEIF's public LEI records, \u5fae\u535a\u7db2\u7d61(\u9999\u6e2f)\u6709\u9650\u516c\u53f8 (Weibo Hongkong Limited, LEI 254900BKEXILMUCLN313) is owned by **Weibo Corporation** \u2014 it is listed as both the direct and ultimate parent (LEI 549300Q9ID4640FE0422).\n\nNote: parent links in GLEIF are self-reported by the company and checked by its LEI issuer, so this reflects what the company declared rather than an independent finding.\n-# \ud83d\udd0e checked: 3 proved from tool facts\n-# \ud83e\uddfe tools: lei_lookup(query=\u5fae\u535a\u7db2\u7d61(\u9999\u6e2f)\u6709\u9650\u516c\u53f8) ok \u00b7 lei_lookup(\u2026) ok",
+   "claims": [
+    {
+     "sentence": "According to GLEIF's public LEI records, \u5fae\u535a\u7db2\u7d61(\u9999\u6e2f)\u6709\u9650\u516c\u53f8 (Weibo Hongkong Limited, LEI 254900BKEXILMUCLN313) is owned by **Weibo Corporation** \u2014 it is listed as both the direct and ultimate parent (LEI 549300Q9ID4640FE0422).",
+     "predicate": "direct_parent",
+     "args": [
+      "254900BKEXILMUCLN313",
+      "549300Q9ID4640FE0422"
+     ]
+    },
+    {
+     "sentence": "According to GLEIF's public LEI records, \u5fae\u535a\u7db2\u7d61(\u9999\u6e2f)\u6709\u9650\u516c\u53f8 (Weibo Hongkong Limited, LEI 254900BKEXILMUCLN313) is owned by **Weibo Corporation** \u2014 it is listed as both the direct and ultimate parent (LEI 549300Q9ID4640FE0422).",
+     "predicate": "ultimate_parent",
+     "args": [
+      "254900BKEXILMUCLN313",
+      "549300Q9ID4640FE0422"
+     ]
+    },
+    {
+     "sentence": "According to GLEIF's public LEI records, \u5fae\u535a\u7db2\u7d61(\u9999\u6e2f)\u6709\u9650\u516c\u53f8 (Weibo Hongkong Limited, LEI 254900BKEXILMUCLN313) is owned by **Weibo Corporation** \u2014 it is listed as both the direct and ultimate parent (LEI 549300Q9ID4640FE0422).",
+     "predicate": "owned_by",
+     "args": [
+      "254900BKEXILMUCLN313",
+      "549300Q9ID4640FE0422"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "lei:254900BKEXILMUCLN313",
+      "\u5fae\u535a\u7db2\u7d61(\u9999\u6e2f)\u6709\u9650\u516c\u53f8"
+     ],
+     "S1 lei_lookup(query=\u5fae\u535a\u7db2\u7d61(\u9999\u6e2f)\u6709\u9650\u516c\u53f8)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900BKEXILMUCLN313",
+      "HK"
+     ],
+     "S1 lei_lookup(query=\u5fae\u535a\u7db2\u7d61(\u9999\u6e2f)\u6709\u9650\u516c\u53f8)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900BKEXILMUCLN313",
+      "2010-07-19"
+     ],
+     "S1 lei_lookup(query=\u5fae\u535a\u7db2\u7d61(\u9999\u6e2f)\u6709\u9650\u516c\u53f8)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300Q9ID4640FE0422",
+      "Weibo Corporation"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:254900BKEXILMUCLN313",
+      "lei:549300Q9ID4640FE0422"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300Q9ID4640FE0422",
+      "Weibo Corporation"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:254900BKEXILMUCLN313",
+      "lei:549300Q9ID4640FE0422"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900BKEXILMUCLN313",
+      "\u5fae\u535a\u7db2\u7d61(\u9999\u6e2f)\u6709\u9650\u516c\u53f8"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900BKEXILMUCLN313",
+      "HK"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900BKEXILMUCLN313",
+      "2010-07-19"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "lei_lookup",
+     "query=\u5fae\u535a\u7db2\u7d61(\u9999\u6e2f)\u6709\u9650\u516c\u53f8",
+     "ok"
+    ],
+    [
+     "lei_lookup",
+     "\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 21.9
+  },
+  {
+   "subject": "lei:8945007Q2M0QXNH37C93",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "How much federal money has MC AVIATION AOE 3 LIMITED been awarded?",
+   "answer": "**$0 \u2014 no federal awards found.**\n\nI checked USAspending three ways:\n- Recipient lookup for \"MC AVIATION AOE 3 LIMITED\" \u2014 no match\n- Award keyword search for \"MC AVIATION AOE 3 LIMITED\" and \"MC AVIATION\" \u2014 no awards\n\nFor context, the GLEIF record shows it's a very young entity: created **2025-10-09**, registered in Ireland (Shannon Free Zone, Co. Clare), status ACTIVE. It's only been in existence a few months, which is consistent with having no federal contract history.\n\nIf you're tracking this company for a different reason (ownership, filings, etc.), I can pull its LEI parent/child records or SEC filings next.",
+   "final": "**$0 \u2014 no federal awards found.**\n\nI checked USAspending three ways:\n- Recipient lookup for \"MC AVIATION AOE 3 LIMITED\" \u2014 no match\n- Award keyword search for \"MC AVIATION AOE 3 LIMITED\" and \"MC AVIATION\" \u2014 no awards\n\nFor context, the GLEIF record shows it's a very young entity: created **2025-10-09**, registered in Ireland (Shannon Free Zone, Co. Clare), status ACTIVE. It's only been in existence a few months, which is consistent with having no federal contract history.\n\nIf you're tracking this company for a different reason (ownership, filings, etc.), I can pull its LEI parent/child records or SEC filings next.\n-# \ud83d\udd0e checked: 2 proved from tool facts \u00b7 1 not established by the research\n-# \u00b7 unverified: \u201cI checked USAspending three ways:\n- Recipient lookup for \"MC AVIATION AOE 3 LIMITED\" \u2014 no match\n- Award keyword search for \"MC AVIATION A\u2026\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: federal_recipient(query=MC AVIATION AOE 3 LIMITED) empty \u00b7 federal_awards(\u2026) empty \u00d73 \u00b7 lei_lookup(query=MC AVIATION AOE 3 LIMITED) ok",
+   "claims": [
+    {
+     "sentence": "I checked USAspending three ways:\n- Recipient lookup for \"MC AVIATION AOE 3 LIMITED\" \u2014 no match\n- Award keyword search for \"MC AVIATION AOE 3 LIMITED\" and \"MC AVIATION\" \u2014 no awards",
+     "predicate": "no_match",
+     "args": [
+      "usaspending",
+      "MC AVIATION AOE 3 LIMITED"
+     ]
+    },
+    {
+     "sentence": "I checked USAspending three ways:\n- Recipient lookup for \"MC AVIATION AOE 3 LIMITED\" \u2014 no match\n- Award keyword search for \"MC AVIATION AOE 3 LIMITED\" and \"MC AVIATION\" \u2014 no awards",
+     "predicate": "no_match",
+     "args": [
+      "usaspending",
+      "MC AVIATION"
+     ]
+    },
+    {
+     "sentence": "For context, the GLEIF record shows it's a very young entity: created **2025-10-09**, registered in Ireland (Shannon Free Zone, Co. Clare), status ACTIVE.",
+     "predicate": "created",
+     "args": [
+      "MC AVIATION AOE 3 LIMITED",
+      "2025-10-09"
+     ]
+    },
+    {
+     "sentence": "For context, the GLEIF record shows it's a very young entity: created **2025-10-09**, registered in Ireland (Shannon Free Zone, Co. Clare), status ACTIVE.",
+     "predicate": "jurisdiction",
+     "args": [
+      "MC AVIATION AOE 3 LIMITED",
+      "Ireland (Shannon Free Zone, Co. Clare)"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "lei:8945007Q2M0QXNH37C93",
+      "MC AVIATION AOE 3 LIMITED"
+     ],
+     "S4 lei_lookup(query=MC AVIATION AOE 3 LIMITED)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:8945007Q2M0QXNH37C93",
+      "IE"
+     ],
+     "S4 lei_lookup(query=MC AVIATION AOE 3 LIMITED)"
+    ],
+    [
+     "created",
+     [
+      "lei:8945007Q2M0QXNH37C93",
+      "2025-10-09"
+     ],
+     "S4 lei_lookup(query=MC AVIATION AOE 3 LIMITED)"
+    ]
+   ],
+   "ledger": [
+    [
+     "federal_recipient",
+     "query=MC AVIATION AOE 3 LIMITED",
+     "empty"
+    ],
+    [
+     "federal_awards",
+     "\u2026",
+     "empty"
+    ],
+    [
+     "federal_awards",
+     "\u2026",
+     "empty"
+    ],
+    [
+     "lei_lookup",
+     "query=MC AVIATION AOE 3 LIMITED",
+     "ok"
+    ],
+    [
+     "federal_awards",
+     "\u2026",
+     "empty"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 21.8
+  },
+  {
+   "subject": "lei:549300Q3RWW8SVL7GF80",
+   "split": "test",
+   "domain": "corruption",
+   "question": "When was RESOLUTION LIFE FINANCE (BERMUDA) LTD. incorporated, and is it still active?",
+   "answer": "Per the GLEIF record (LEI 549300Q3RWW8SVL7GF80):\n\n- **Created:** 2018-10-19 (registration no. 54090, Bermuda)\n- **Status:** entity **ACTIVE**, but registration **LAPSED** \u2014 so the LEI record is current, yet the underlying Bermuda registration has lapsed\n- **Address:** C/O Wessex House, 45 Reid Street, 2nd Floor, Hamilton, BM\n- **Direct parent:** RESOLUTION LIFE GROUP FINANCE (BERMUDA) LTD. (549300NGVCRXHMGGFD49)\n- **Ultimate parent:** RESOLUTION LIFE GROUP HOLDINGS L.P. (549300ME2S8TZ13D5Y11)\n\nNote: \"created\" in GLEIF is the LEI record creation date, which typically aligns with incorporation but isn't guaranteed to be the exact incorporation date. The \"LAPSED\" registration flag is the key caveat \u2014 the entity is marked active in the LEI system, but its Bermuda registration has lapsed, which usually means it's no longer in good standing with the Bermuda Registrar.\n\nWorks Cited\n- GLEIF record 549300Q3RWW8SVL7GF80 (https://search.gleif.org/#/record/549300Q3RWW8SVL7GF80)",
+   "final": "Per the GLEIF record (LEI 549300Q3RWW8SVL7GF80):\n\n- **Created:** 2018-10-19 (registration no. 54090, Bermuda)\n- **Status:** entity **ACTIVE**, but registration **LAPSED** \u2014 so the LEI record is current, yet the underlying Bermuda registration has lapsed\n- **Address:** C/O Wessex House, 45 Reid Street, 2nd Floor, Hamilton, BM\n- **Direct parent:** RESOLUTION LIFE GROUP FINANCE (BERMUDA) LTD. (549300NGVCRXHMGGFD49)\n- **Ultimate parent:** RESOLUTION LIFE GROUP HOLDINGS L.P. (549300ME2S8TZ13D5Y11)\n\nNote: \"created\" in GLEIF is the LEI record creation date, which typically aligns with incorporation but isn't guaranteed to be the exact incorporation date. The \"LAPSED\" registration flag is the key caveat \u2014 the entity is marked active in the LEI system, but its Bermuda registration has lapsed, which usually means it's no longer in good standing with the Bermuda Registrar.\n\nWorks Cited\n- GLEIF record 549300Q3RWW8SVL7GF80 (https://search.gleif.org/#/record/549300Q3RWW8SVL7GF80)\n-# \ud83d\udd0e checked: 4 proved from tool facts \u00b7 1 could not be read\n-# \ud83e\uddfe tools: lei_lookup(query=RESOLUTION LIFE FINANCE (BERMUDA) LTD) ok \u00b7 lei_lookup(\u2026) ok",
+   "claims": [
+    {
+     "sentence": "Per the GLEIF record (LEI 549300Q3RWW8SVL7GF80):",
+     "predicate": "name",
+     "args": [
+      "549300Q3RWW8SVL7GF80",
+      null
+     ]
+    },
+    {
+     "sentence": "- **Created:** 2018-10-19 (registration no. 54090, Bermuda)",
+     "predicate": "created",
+     "args": [
+      "549300Q3RWW8SVL7GF80",
+      "2018-10-19"
+     ]
+    },
+    {
+     "sentence": "- **Created:** 2018-10-19 (registration no. 54090, Bermuda)",
+     "predicate": "jurisdiction",
+     "args": [
+      "549300Q3RWW8SVL7GF80",
+      "Bermuda"
+     ]
+    },
+    {
+     "sentence": "- **Direct parent:** RESOLUTION LIFE GROUP FINANCE (BERMUDA) LTD. (549300NGVCRXHMGGFD49)",
+     "predicate": "direct_parent",
+     "args": [
+      "549300Q3RWW8SVL7GF80",
+      "549300NGVCRXHMGGFD49"
+     ]
+    },
+    {
+     "sentence": "- **Ultimate parent:** RESOLUTION LIFE GROUP HOLDINGS L.P. (549300ME2S8TZ13D5Y11)",
+     "predicate": "ultimate_parent",
+     "args": [
+      "549300Q3RWW8SVL7GF80",
+      "549300ME2S8TZ13D5Y11"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "lei:549300NGVCRXHMGGFD49",
+      "RESOLUTION LIFE GROUP FINANCE (BERMUDA) LTD."
+     ],
+     "S1 lei_lookup(query=RESOLUTION LIFE FINANCE (BERMUDA) LTD)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:549300NGVCRXHMGGFD49",
+      "BM"
+     ],
+     "S1 lei_lookup(query=RESOLUTION LIFE FINANCE (BERMUDA) LTD)"
+    ],
+    [
+     "created",
+     [
+      "lei:549300NGVCRXHMGGFD49",
+      "2016-12-31"
+     ],
+     "S1 lei_lookup(query=RESOLUTION LIFE FINANCE (BERMUDA) LTD)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300Q3RWW8SVL7GF80",
+      "RESOLUTION LIFE FINANCE (BERMUDA) LTD."
+     ],
+     "S1 lei_lookup(query=RESOLUTION LIFE FINANCE (BERMUDA) LTD)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:549300Q3RWW8SVL7GF80",
+      "BM"
+     ],
+     "S1 lei_lookup(query=RESOLUTION LIFE FINANCE (BERMUDA) LTD)"
+    ],
+    [
+     "created",
+     [
+      "lei:549300Q3RWW8SVL7GF80",
+      "2018-10-19"
+     ],
+     "S1 lei_lookup(query=RESOLUTION LIFE FINANCE (BERMUDA) LTD)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300ME2S8TZ13D5Y11",
+      "RESOLUTION LIFE GROUP HOLDINGS L.P."
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:549300Q3RWW8SVL7GF80",
+      "lei:549300ME2S8TZ13D5Y11"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300NGVCRXHMGGFD49",
+      "RESOLUTION LIFE GROUP FINANCE (BERMUDA) LTD."
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:549300Q3RWW8SVL7GF80",
+      "lei:549300NGVCRXHMGGFD49"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300Q3RWW8SVL7GF80",
+      "RESOLUTION LIFE FINANCE (BERMUDA) LTD."
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:549300Q3RWW8SVL7GF80",
+      "BM"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "lei:549300Q3RWW8SVL7GF80",
+      "2018-10-19"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "lei_lookup",
+     "query=RESOLUTION LIFE FINANCE (BERMUDA) LTD",
+     "ok"
+    ],
+    [
+     "lei_lookup",
+     "\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 25.1
+  }
+ ]
+}

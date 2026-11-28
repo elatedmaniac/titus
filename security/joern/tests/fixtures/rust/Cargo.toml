@@ -1,0 +1,14 @@
+[package]
+name = "analyzer-regression-fixture"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+suspicious = "warn"
+perf = "warn"
+style = "warn"
+complexity = "warn"

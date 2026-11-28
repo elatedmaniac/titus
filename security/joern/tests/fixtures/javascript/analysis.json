@@ -1,0 +1,7 @@
+{
+  "flows": [{
+    "source_method": "behavior.js::program:unchanged", "source_parameter": "resource",
+    "sink_method": "behavior.js::program:unchanged", "sink_call": "emit", "sink_argument_index": 1
+  }],
+  "path_limit": 8
+}
