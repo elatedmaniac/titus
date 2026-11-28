@@ -1,4 +1,4 @@
-//! Keeps the Cloudflare Access group "Vulkan invited" equal to the roster.
+//! Keeps the Cloudflare Access group "Titus invited" equal to the roster.
 //!
 //! Access is the door to the agent host; the allow policy on that application
 //! includes this group and excludes the offboarded group. The roster (`auth_principals`)
@@ -15,7 +15,7 @@ use serde_json::{Value, json};
 use std::collections::BTreeSet;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-pub(crate) const GROUP_NAME: &str = "Vulkan invited";
+pub(crate) const GROUP_NAME: &str = "Titus invited";
 const STALE_SECONDS: u64 = 600;
 const RETRY_SECONDS: u64 = 60;
 
@@ -281,7 +281,7 @@ mod tests {
             members(&ok).unwrap().into_iter().collect::<Vec<_>>(),
             ["a@example.com"]
         );
-        let other = json!({"result":{"name":"Vulkan offboarded identities","include":[],"exclude":[],"require":[]}});
+        let other = json!({"result":{"name":"Titus offboarded identities","include":[],"exclude":[],"require":[]}});
         assert!(members(&other).is_err());
         let rule = json!({"result":{"name":GROUP_NAME,"include":[{"everyone":{}}],"exclude":[],"require":[]}});
         assert!(members(&rule).is_err());

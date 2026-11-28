@@ -13,8 +13,8 @@ Builds on [byok.md](byok.md) and [agent-api.md](agent-api.md).
 Two lists decide, and the control plane keeps them equal.
 
 1. **Cloudflare Access is the door.** The agent application's only allow policy includes the
-   Access group **Vulkan invited**, requires the Google login method and excludes the
-   **Vulkan offboarded identities** group. Nobody signs up: a Google account that is not in
+   Access group **Titus invited**, requires the Google login method and excludes the
+   **Titus offboarded identities** group. Nobody signs up: a Google account that is not in
    the group never sees the page or the API. `identity_access_sync.rs` derives the group from
    the roster (`auth_principals`) minus anyone mid-offboarding or with a pending Cloudflare
    logout, compares it to Cloudflare every 15 s (one API round trip only when the roster
