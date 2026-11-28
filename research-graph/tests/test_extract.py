@@ -171,6 +171,20 @@ class ExtractTest(unittest.TestCase):
         sizes = {t["id"]: t["size"] for t in rows(self.out, "topics")}
         self.assertEqual(sizes["topic:ransomware"], 2)
 
+    def test_arxiv_is_the_host_not_a_substring(self):
+        def kind(url):
+            return extract.source_of({"metadata": {"via": "url"}, "source": url})[2]
+
+        self.assertEqual(kind("https://arxiv.org/abs/2403.04651"), "arxiv")
+        self.assertEqual(kind("https://export.arxiv.org/abs/2403.04651"), "arxiv")
+        for url in (
+            "https://arxiv.org.example.com/abs/2403.04651",
+            "https://notarxiv.org/abs/2403.04651",
+            "https://example.com/arxiv.org/abs/2403.04651",
+        ):
+            with self.subTest(url=url):
+                self.assertNotEqual(kind(url), "arxiv")
+
     def test_sources_and_documents(self):
         docs = {d["doc_id"]: d for d in rows(self.out, "documents")}
         self.assertEqual(docs["aaaa"]["source_key"], "source:bleeping")

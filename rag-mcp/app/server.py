@@ -343,7 +343,7 @@ async def _ingest_url(
 async def rag_ingest_url(
     url: str, ctx: Context, title: str | None = None, ocr: bool = False
 ) -> str:
-    if aid := normalise_arxiv_id(url if "arxiv.org" in url else ""):
+    if aid := sources.arxiv_id_of_url(url):
         return await rag_ingest_arxiv(aid)  # take the metadata-rich path
     return await _ingest_url(url, {"source_url": url}, title=title, ocr=ocr)
 

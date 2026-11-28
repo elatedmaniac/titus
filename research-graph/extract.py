@@ -114,7 +114,9 @@ def source_of(doc: dict) -> tuple[str, str, str]:
         return f"source:{key}", str(meta.get("source_name") or meta["source"]), "feed"
     url = doc.get("source") or ""
     host = urlparse(url).hostname if url.startswith("http") else None
-    if host and "arxiv.org" in host:
+    # The host itself or a subdomain of it: a substring test would also credit arXiv with
+    # a document from arxiv.org.example.com.
+    if host and (host == "arxiv.org" or host.endswith(".arxiv.org")):
         return "source:arxiv", "arXiv", "arxiv"
     if via in ("discord", "rag-mcp"):
         return f"source:{via}", via, via
