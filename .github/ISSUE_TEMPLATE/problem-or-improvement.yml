@@ -1,0 +1,122 @@
+name: Problem or improvement
+description: A bug, a surprising behaviour, or a change you want. One form for all three.
+title: "<area>: <what is wrong or wanted, in one line>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Whoever picks this up, a person or a coding agent, starts with only what is written here. They cannot see your screen, your Discord thread or your terminal. Write it so they could begin without asking you anything.
+
+        **This repository is public.** Leave out tokens, keys, real hostnames, email addresses and anything from a private ticket. Describe a secret, never paste it. For a security vulnerability, do not open an issue: contact the maintainer privately.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of issue is this?
+      options:
+        - "Bug: it does something wrong"
+        - "Gap: it cannot do something it should"
+        - "Improvement: it works, and could work better"
+        - "Chore: tooling, tests, docs, dependencies"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is it?
+      description: Your best guess. Pick more than one if it crosses a boundary; say so below if you do not know.
+      multiple: true
+      options:
+        - Discord bot (agent loop, tools, commands)
+        - Control plane (identity, tickets, approvals, credentials)
+        - Tickets and settings pages (settings-ui, nginx)
+        - VS Code extension
+        - Ingest and retrieval (docling, rag-mcp, Qdrant)
+        - Analysis sandboxes (ds-kernel, binary-analysis, file-vault)
+        - Data sources (congress, sanctions, offshore, source specs)
+        - Ingress and access (nginx, Cloudflare Access, cloudflared)
+        - Monitoring and alerts
+        - CI, linting and security tooling
+        - Docs
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What happens now, and what you expected instead. One problem per issue. State what you observed, and keep what you suspect for the last field.
+      placeholder: |
+        Now: a goal stopped with a reason shows literal backticks around `/goal start` on the ticket page.
+        Expected: the command shown as code, or as plain text without the backticks.
+    validations:
+      required: true
+  - type: textarea
+    id: discovery
+    attributes:
+      label: How it was found
+      description: What you were doing when you noticed, and how to see it again. Exact steps, commands or inputs beat a description of them. If it happens only sometimes, say how often.
+      placeholder: |
+        1. Open the tickets page, Goals tab, as the goal's owner.
+        2. Pick a ticket whose goal was stopped with a note.
+        3. Read the line under the "Goal: Stopped" chip.
+        Seen every time, first noticed 2026-11-27.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: |
+        What shows it is real: the error text, log lines, a failing command with its output, a request or trace id, a ticket reference, a screenshot. Paste the text itself, not a summary of it, and say where each piece came from (which container, which command, which page).
+      placeholder: |
+        From `bash scripts/test.sh cross`:
+          tests-index    FAILED
+          FileNotFoundError: [Errno 2] No such file or directory: 'TESTS.md'
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Who or what it affects
+      description: Who hits this, how often, and what they do instead today. This decides the order of work.
+      placeholder: Every fresh clone. The cross suite cannot pass until the file is copied in by hand.
+    validations:
+      required: true
+  - type: textarea
+    id: ideal
+    attributes:
+      label: What good looks like
+      description: "The behaviour you want once this is done, from the outside: what a person sees or what a command prints. Describe the outcome and leave the implementation open unless there is a reason to fix it."
+      placeholder: A fresh clone passes `bash scripts/test.sh cross` with no manual step.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: How we will know it is done
+      description: A check someone else can run that fails today and passes afterwards. A test to add, a command and its expected output, or a page and what it must show.
+      placeholder: "`python3 scripts/tests-index.py --check` passes in a clone made with `git clone` and nothing else."
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Limits and things to leave alone
+      description: Anything the fix must not change or must stay compatible with, decisions already made, and what is out of scope for this issue.
+      placeholder: Do not change the generated section's format. Stored ticket records must keep reading back.
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you already tried or suspect
+      description: Workarounds, things ruled out, and your guess at the cause. Mark a guess as a guess.
+      placeholder: "Guess: the `*.md` ignore rule catches the file. Not checked."
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before you submit
+      options:
+        - label: Nothing here is a secret, a real hostname, a personal email address or private ticket content.
+          required: true
+        - label: I searched the open issues and this is not already filed.
+          required: true
