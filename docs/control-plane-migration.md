@@ -28,7 +28,7 @@ Live gates were set in `.env` until 2026-11-04 and are literal in `docker-compos
 `CONTROL_NATIVE_DS`, `DISCORD_RESOURCE_API_ENABLED`,
 `DISCORD_RESOURCE_COLLECTIONS_ENABLED`, `DISCORD_RESOURCE_POSTGRES_ENABLED` are
 true; `CONTROL_RESOURCE_SHARING` is false; `DISCORD_DS_KERNEL_URL` is
-`http://data-broker:8100`. Confirm with
+`https://data-broker:8100`. Confirm with
 `docker inspect strands-agents-data-broker-1` rather than trusting the file.
 
 ## Remaining items

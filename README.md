@@ -312,7 +312,7 @@ rollback and must never run alongside the native supervisor on the same volumes.
 Cutover procedure (already applied): stop `ds-kernel` and every writer of
 `agent-workspace`/`session-state`, run
 `python scripts/prepare-native-ds.py --backup-directory /absolute/private/backup`,
-set `CONTROL_NATIVE_DS=true` and `DISCORD_DS_KERNEL_URL=http://data-broker:8100`,
+set `CONTROL_NATIVE_DS=true` and `DISCORD_DS_KERNEL_URL=https://data-broker:8100`,
 recreate `data-broker` and `discord-bot`.
 
 ### Rollback
