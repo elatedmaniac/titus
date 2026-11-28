@@ -30,8 +30,10 @@ fn error(status: u16, code: &'static str) -> Response {
     )
         .into_response()
 }
-fn canonical(id: &str) -> bool {
-    Uuid::parse_str(id).is_ok_and(|u| u.to_string() == id)
+/// The UUID `id` spells in canonical form, and nothing for any other text. A path sent to
+/// the provisioner is built from this parsed value, never from the caller's string.
+fn canonical(id: &str) -> Option<Uuid> {
+    Uuid::parse_str(id).ok().filter(|u| u.to_string() == id)
 }
 async fn forward(gateway: Arc<Gateway>, request: Request, path: String, create: bool) -> Response {
     let Ok(_permit) = gateway.budget.try_acquire() else {
@@ -65,13 +67,13 @@ async fn forward(gateway: Arc<Gateway>, request: Request, path: String, create: 
         };
     let mut upstream = gateway
         .client
-        .request(method, format!("http://rag-provisioner:8120{path}"))
+        .request(method, format!("https://rag-provisioner:8120{path}"))
         .headers(headers);
     if create {
         let Ok(body) = serde_json::from_slice::<Create>(&bytes) else {
             return error(422, "invalid_create");
         };
-        if !canonical(&body.request_id)
+        if canonical(&body.request_id).is_none()
             || body.name.is_empty()
             || body.name.len() > 80
             || !body.name.as_bytes()[0].is_ascii_alphanumeric()
@@ -125,9 +127,9 @@ async fn status(
     Path(id): Path<String>,
     request: Request,
 ) -> Response {
-    if !canonical(&id) {
+    let Some(id) = canonical(&id) else {
         return error(422, "invalid_graph_id");
-    }
+    };
     forward(g, request, format!("/graphs/{id}"), false).await
 }
 async fn recover(
@@ -135,16 +137,15 @@ async fn recover(
     Path(id): Path<String>,
     request: Request,
 ) -> Response {
-    if !canonical(&id) {
+    let Some(id) = canonical(&id) else {
         return error(422, "invalid_graph_id");
-    }
+    };
     forward(g, request, format!("/graphs/{id}/recover"), false).await
 }
-pub fn router() -> Result<Router, reqwest::Error> {
+pub fn router() -> Result<Router, Box<dyn std::error::Error>> {
     let state = Arc::new(Gateway {
-        client: reqwest::Client::builder()
-            .no_proxy()
-            .redirect(reqwest::redirect::Policy::none())
+        // The provisioner answers over TLS only (docs/encryption.md).
+        client: broker_authn::tls::client(std::path::Path::new(broker_authn::tls::CA))?
             .connect_timeout(Duration::from_secs(3))
             .timeout(Duration::from_secs(50))
             .build()?,

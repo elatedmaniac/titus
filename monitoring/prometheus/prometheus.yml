@@ -35,9 +35,14 @@ scrape_configs:
     static_configs:
       - targets: ["docker-exporter:9101"]
 
-  # Verify Qdrant TLS using the internal CA.
+  # Qdrant's metrics, relayed by the control plane's provisioner. The provisioner answers
+  # over TLS only; its certificate and name are verified against the project CA
+  # (docs/encryption.md).
   - job_name: qdrant
-    scheme: http
+    scheme: https
+    tls_config:
+      ca_file: /certs/ca.crt
+      min_version: TLS13
     metrics_path: /metrics
     static_configs:
       - targets: ["rag-provisioner:8120"]
@@ -46,7 +51,10 @@ scrape_configs:
 
   # Control-plane metrics: tickets, the ticket chain, catalog stages and credential counters.
   - job_name: control-plane
-    scheme: http
+    scheme: https
+    tls_config:
+      ca_file: /certs/ca.crt
+      min_version: TLS13
     metrics_path: /control-plane/metrics
     static_configs:
       - targets: ["rag-provisioner:8120"]

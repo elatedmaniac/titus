@@ -15,6 +15,7 @@ document says which of the hops between them are encrypted and why the rest are 
 | Any client to `tickets-db` or `congress-db` | TLS 1.3; the server answers TCP only over TLS and every client verifies the certificate and the name ([below](#postgresql)) | `pg_stat_ssl` ([below](#reading-the-live-state)) |
 | Any client to `congress-graph` or `offshore-graph` | TLS 1.3 on bolt; the server answers bolt only over TLS, HTTP and HTTPS are off, and every client verifies the certificate and the name ([below](#neo4j)) | the container's health, and `openssl s_client` ([below](#reading-the-live-state)) |
 | The control plane's inference gateway, or Prometheus, to `llama-cpp` | HTTPS, TLS 1.3; the server has no plaintext start and both clients verify the certificate and the name ([below](#llama-cpp)) | the container's health, and Prometheus `up{job="llama-cpp"}` ([below](#reading-the-live-state)) |
+| Any client to the control plane's provisioner (`rag-provisioner:8120`) | HTTPS, TLS 1.3; the listener has no plaintext side and every client verifies the certificate and the name ([below](#the-control-plane)) | the control plane's health, and Prometheus `up{job="control-plane"}` ([below](#reading-the-live-state)) |
 | Every other hop between containers | none: plaintext on a bridge network of this one host ([not covered](#not-covered)) | - |
 
 The plaintext hops never leave the host. Each bridge network is a kernel bridge local to it,
@@ -265,7 +266,7 @@ gateway names the server once and reaches it only through its verifying client; 
 source names the server in an `http://` URL. The container policy refuses a second reader of
 the key (CP023) and an unreviewed service on `llm-net` (CP022). The behaviour is exercised
 in three places. The launcher's tests (run by the image build) and the gateway's
-(`backend_tls`, run by the control plane's image build) each start real TLS servers and
+(the tests of `broker-authn/src/tls.rs`, run by the control plane's image build) each start real TLS servers and
 check that a certificate from the CA for the name is accepted and that another CA, another
 name, a TLS 1.2-only server and a plaintext server are refused. The server itself is tried
 by `bash scripts/llama-tls-check.sh MODEL.gguf`, which starts the built image the way the
@@ -274,6 +275,49 @@ TLS 1.3 is answered, TLS 1.2, plaintext, another CA and another name are refused
 healthcheck passes, Prometheus scrapes it with the repository's configuration, and a server
 without its certificate exits. That script is run by hand, before a deploy that changes the
 image; it needs a model file and is not part of `scripts/test.sh`.
+
+## The control plane
+
+The control plane (compose service `data-broker`) is one process with several listeners.
+They share one certificate, `data-broker` in `leaves.conf`, which names the service and its
+network aliases (`rag-provisioner`, `discord-link`) and, because the process dials its own
+listeners, `localhost` and `127.0.0.1`.
+
+A listener is converted together with every client it has, one listener at a time, because
+a listener cannot speak both. `CONTROL_PLANE_TLS` and `CONTROL_PLANE_PLAINTEXT` in
+`tests/cross/tls_test.py` say which ports are which; `control-plane/src/main.rs` is where
+they are bound. Converted so far: the provisioner, `:8120`.
+
+**The server.** `control-plane/src/tls.rs` wraps the TCP listener: a connection reaches the
+router only after a TLS 1.3 handshake with the issuer's certificate (`/tls/cert.pem`,
+`/tls/key.pem`). Plaintext, an older protocol or silence is closed without a byte of HTTP
+read. Handshakes run beside each other and time out, so a stalled peer delays nobody. No
+client certificate is asked for: callers prove themselves with tokens, inside the session.
+Without the certificate files the process does not start.
+
+**The clients of `:8120`.**
+
+| client | how it verifies | what refuses a weaker setting |
+|---|---|---|
+| docling (`docling/app/tenancy.py`), which asks for its Qdrant leases | `INGEST_PROVISIONER_URL=https://rag-provisioner:8120`; the request goes out through `beepboop_security.project_tls.context()`: the project CA alone, TLS 1.3 | there is no plaintext listener to answer an `http://` URL |
+| nginx (`nginx/dashboards.conf`), for the Qdrant dashboard's lease | `proxy_ssl_verify on` against `/etc/nginx/ca/ca.crt`, `proxy_ssl_name rag-provisioner`, `proxy_ssl_protocols TLSv1.3` | as above |
+| Prometheus (jobs `qdrant` and `control-plane`) | `scheme: https`, `tls_config` with the project CA and `min_version: TLS13` | as above |
+| the broker in the same process (`broker-authn/src/managed_graph.rs`) | `GRAPH_RESOLVER_URL=https://127.0.0.1:8120/internal/graphs`, through `broker-authn/src/tls.rs`: HTTPS only, TLS 1.3, the project CA alone | the broker accepts no other resolver URL, and does not start without the CA file |
+
+The Rust clients share `broker-authn/src/tls.rs`; the Python ones share
+`shared/security/beepboop_security/project_tls.py`, which ships in the bot, docling,
+rag-mcp and ds-kernel images.
+
+**What holds this.** `tests/cross/tls_test.py`: every address `main.rs` binds is listed as
+TLS or plaintext, and a converted one has no plaintext bind; the listener's configuration
+is TLS 1.3 with the issued certificate; every service whose environment names the
+provisioner is a listed client and verifies; both Prometheus jobs do; no tracked source
+names `http://rag-provisioner`. The behaviour is exercised by tests that start real
+servers: the listener's (`control-plane/src/tls.rs`, run by the image build) serve a
+verified TLS 1.3 request by name and by loopback address and refuse TLS 1.2, plaintext and
+a client trusting another CA; the Python client's
+(`shared/security/tests/test_project_tls.py`, run in each image's boot suite) refuse another
+CA, another name and a TLS 1.2-only server.
 
 ## At rest
 
@@ -316,6 +360,10 @@ docker inspect -f '{{.State.Health.Status}}' llama-cpp
 docker exec llama-cpp /launch health; echo "exit $?"
 docker exec prometheus wget -qO- 'http://127.0.0.1:9090/api/v1/query?query=up{job="llama-cpp"}'
 docker logs llama-cpp 2>&1 | grep 'listening on'   # must say https://
+
+# The control plane's provisioner: health includes a verified TLS request to it, and so is each scrape
+docker inspect -f '{{.State.Health.Status}}' strands-agents-data-broker-1
+docker exec prometheus wget -qO- 'http://127.0.0.1:9090/api/v1/query?query=up{job="control-plane"}'
 
 # The public CA certificate, for a client on the host
 bash scripts/ca-export.sh
@@ -361,7 +409,8 @@ bash scripts/ca-export.sh
 
 ## Planned stages
 
-Stages 1 to 3 are what this document describes as done. The rest is planned, not built.
+Stages 1 to 3 and the first part of stage 4 are what this document describes as done. The
+rest is planned, not built.
 Each adds lines to `leaves.conf` and converts the clients of one server:
 
 1. **Done: the issuer, Qdrant and PostgreSQL.** The issuer, Qdrant taking its leaf from it,
@@ -369,10 +418,13 @@ Each adds lines to `leaves.conf` and converts the clients of one server:
 2. **Done: Neo4j bolt.** `congress-graph` and `offshore-graph`, and their clients.
 3. **Done: llama-cpp** (`:8000`), and its clients: the control plane's inference gateway and
    Prometheus.
-4. **The control plane's listeners**: the identity service (`discord-link:8110`), the broker
-   (`:8113`), the provisioner (`:8120`) and the data-science API (`:8100`). The largest
-   stage, because of the clients: the bot, docling, rag-mcp, nginx's auth subrequests,
-   ws-guard and Prometheus.
+4. **The control plane's listeners**, one at a time, each with all of its clients
+   ([above](#the-control-plane)):
+   - **Done: the provisioner** (`:8120`), with the listener's TLS itself. Clients: docling,
+     nginx's dashboard lease, Prometheus and the broker in the same process.
+   - The broker (`:8113`) and the data-science API (`:8100`). Clients: the bot and docling.
+   - The identity service (`discord-link:8110`), the largest: the bot, docling, rag-mcp,
+     ds-kernel, nginx's auth subrequests, ws-guard and Grafana.
 
 The graphs and databases the control plane launches on demand are in none of these stages;
 they stay listed under [Not covered](#not-covered).

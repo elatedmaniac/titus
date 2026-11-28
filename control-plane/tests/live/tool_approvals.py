@@ -140,7 +140,7 @@ try:
     status, listed = call("/approvals/list", {"discord_id": admin})
     assert status == 200 and {first["id"], pending["id"]} <= {a["id"] for a in listed["approvals"]}
     metrics = _control.http(
-        args.container, "GET", "/control-plane/metrics", base="http://127.0.0.1:8120"
+        args.container, "GET", "/control-plane/metrics", base="https://127.0.0.1:8120"
     )["body"]
     print(
         json.dumps(

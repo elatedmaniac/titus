@@ -1199,6 +1199,7 @@ pub(crate) mod identity_signing;
 pub(crate) mod identity_tasks;
 mod identity_workload;
 pub mod ticket;
+pub mod tls;
 pub mod workload;
 
 pub(crate) mod identity_inference;

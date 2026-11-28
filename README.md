@@ -414,8 +414,8 @@ The broker alone mounts `.secrets/inference/backend-key`, matching llama.cpp's
 backend key. The agent does not join `llm-net` or receive that key. Prometheus
 still uses `VLLM_API_KEY` for metrics, so that pass entry must remain. Internal
 transport relies on this single host's private Docker networks. Qdrant, the two
-PostgreSQL stores, the two Neo4j graphs of the compose file and llama.cpp serve TLS
-from the project CA; the other hops are not yet
+PostgreSQL stores, the two Neo4j graphs of the compose file, llama.cpp and the control
+plane's provisioner serve TLS from the project CA; the other hops are not yet
 encrypted ([docs/encryption.md](docs/encryption.md) lists them) and must not be
 extended across untrusted hosts without TLS. No OAuth endpoints are exposed by the public nginx routes.
 
