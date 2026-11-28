@@ -1,0 +1,2967 @@
+{
+ "seed": 11,
+ "answers": [
+  {
+   "subject": "CVE-2022-40682",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "Is CVE-2022-40682 in CISA's KEV catalog?",
+   "answer": "No \u2014 CVE-2022-40682 is **not** in CISA's KEV catalog.\n\n- **CVSS:** 7.8 HIGH\n- **EPSS:** 0.0016 (low probability of exploitation in the next 30 days)\n- **KEV status:** not listed \u2014 no confirmed in-the-wild exploitation on record\n\nIt's an incorrect authorization flaw in Fortinet FortiClient (Windows) 7.0.0\u20137.0.7, 6.4.0\u20136.4.9, 6.2.0\u20136.2.9, and 6.0.0\u20136.0.10, allowing unauthorized code execution via a crafted request to a specific named pipe.",
+   "final": "No \u2014 CVE-2022-40682 is **not** in CISA's KEV catalog.\n\n- **CVSS:** 7.8 HIGH\n- **EPSS:** 0.0016 (low probability of exploitation in the next 30 days)\n- **KEV status:** not listed \u2014 no confirmed in-the-wild exploitation on record\n\nIt's an incorrect authorization flaw in Fortinet FortiClient (Windows) 7.0.0\u20137.0.7, 6.4.0\u20136.4.9, 6.2.0\u20136.2.9, and 6.0.0\u20136.0.10, allowing unauthorized code execution via a crafted request to a specific named pipe.\n-# \ud83d\udd0e checked: 5 proved from tool facts \u00b7 1 not established by the research\n-# \u00b7 unverified: \u201cIt's an incorrect authorization flaw in Fortinet FortiClient (Windows) 7.0.0\u20137.0.7, 6.4.0\u20136.4.9, 6.2.0\u20136.2.9, and 6.0.0\u20136.0.10, allowing \u2026\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2022-40682) ok \u00b7 ticket_handoff(\u2026) empty",
+   "claims": [
+    {
+     "sentence": "No \u2014 CVE-2022-40682 is **not** in CISA's KEV catalog.",
+     "predicate": "not_in_kev",
+     "args": [
+      "CVE-2022-40682"
+     ]
+    },
+    {
+     "sentence": "- **CVSS:** 7.8 HIGH",
+     "predicate": "cvss",
+     "args": [
+      "CVE-2022-40682",
+      "]7.8"
+     ]
+    },
+    {
+     "sentence": "- **CVSS:** 7.8 HIGH",
+     "predicate": "severity",
+     "args": [
+      "CVE-2022-40682",
+      "HIGH"
+     ]
+    },
+    {
+     "sentence": "- **EPSS:** 0.0016 (low probability of exploitation in the next 30 days)",
+     "predicate": "epss",
+     "args": [
+      "CVE-2022-40682",
+      "]0.0016"
+     ]
+    },
+    {
+     "sentence": "- **KEV status:** not listed \u2014 no confirmed in-the-wild exploitation on record",
+     "predicate": "not_in_kev",
+     "args": [
+      "CVE-2022-40682"
+     ]
+    },
+    {
+     "sentence": "It's an incorrect authorization flaw in Fortinet FortiClient (Windows) 7.0.0\u20137.0.7, 6.4.0\u20136.4.9, 6.2.0\u20136.2.9, and 6.0.0\u20136.0.10, allowing unauthorized code execution via a crafted request to a specific named pipe.",
+     "predicate": "affects",
+     "args": [
+      "CVE-2022-40682",
+      "Fortinet",
+      "FortiClient (Windows) 7.0.0\u20137.0.7, 6.4.0\u20136.4.9, 6.2.0\u20136.2.9, and 6.0.0\u20136.0.10"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2022-40682",
+      "2023-04-11"
+     ],
+     "S1 threat_lookup(query=CVE-2022-40682)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2022-40682",
+      7.8
+     ],
+     "S1 threat_lookup(query=CVE-2022-40682)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2022-40682",
+      "HIGH"
+     ],
+     "S1 threat_lookup(query=CVE-2022-40682)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2022-40682",
+      0.0016
+     ],
+     "S1 threat_lookup(query=CVE-2022-40682)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2022-40682"
+     ],
+     "S1 threat_lookup(query=CVE-2022-40682)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-40682",
+      "fortinet",
+      "forticlient"
+     ],
+     "S1 threat_lookup(query=CVE-2022-40682)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-40682",
+      "fortinet",
+      "forticlient"
+     ],
+     "S1 threat_lookup(query=CVE-2022-40682)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-40682",
+      "fortinet",
+      "forticlient"
+     ],
+     "S1 threat_lookup(query=CVE-2022-40682)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-40682",
+      "fortinet",
+      "forticlient"
+     ],
+     "S1 threat_lookup(query=CVE-2022-40682)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=CVE-2022-40682",
+     "ok"
+    ],
+    [
+     "ticket_handoff",
+     "\u2026",
+     "empty"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 34.0
+  },
+  {
+   "subject": "T1098.002",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1098.002, which tactics does it serve, and how is it used?",
+   "answer": "**T1098.002 \u2014 Additional Email Delegate Permissions**\n\nThis is a sub-technique of T1098 (Account Manipulation) in the MITRE ATT&CK framework.\n\n**What it is:**\nAdversaries grant additional permission levels to maintain persistent access to an adversary-controlled email account.\n\n**Tactics it serves:**\n- Persistence\n- Privilege Escalation\n\n**Platforms:** Windows, Office Suite\n\n**How it's used:**\n\n1. **Exchange / Office 365:** The `Add-MailboxPermission` PowerShell cmdlet (available in on-premises Exchange and Office 365) is used to add permissions to a mailbox.\n\n2. **Google Workspace:** Delegation can be enabled via the Google Admin console, and users can delegate accounts via their Gmail settings.\n\n3. **Folder-level permissions:** In Office 365, adversaries assign the Default or Anonymous user permissions/roles to mailbox folders (Top of Information Store, Inbox, or others). By assigning user permissions to a folder, the adversary can use any other account in the tenant to maintain persistence to the target user's mail folders.\n\n**Observed in the wild:**\n- APT35 (FireEye, 2018)\n- \"Hiding in Plain Sight\" (CrowdStrike, 2018)\n- UNC2452 (Mandiant)\n\nThe core idea is that by delegating mailbox access to an account the attacker already controls, they gain a durable, hard-to-detect foothold that survives credential resets or session kills.\n\nWorks Cited:\n- MITRE ATT&CK T1098.002, https://attack.mitre.org/techniques/T1098/002\n-# \ud83e\uddfe tools: rag_search(query=MITRE ATT&CK technique T1098.002) ok \u00b7 threat_lookup(query=T1098.002) ok",
+   "final": "**T1098.002 \u2014 Additional Email Delegate Permissions**\n\nThis is a sub-technique of T1098 (Account Manipulation) in the MITRE ATT&CK framework.\n\n**What it is:**\nAdversaries grant additional permission levels to maintain persistent access to an adversary-controlled email account.\n\n**Tactics it serves:**\n- Persistence\n- Privilege Escalation\n\n**Platforms:** Windows, Office Suite\n\n**How it's used:**\n\n1. **Exchange / Office 365:** The `Add-MailboxPermission` PowerShell cmdlet (available in on-premises Exchange and Office 365) is used to add permissions to a mailbox.\n\n2. **Google Workspace:** Delegation can be enabled via the Google Admin console, and users can delegate accounts via their Gmail settings.\n\n3. **Folder-level permissions:** In Office 365, adversaries assign the Default or Anonymous user permissions/roles to mailbox folders (Top of Information Store, Inbox, or others). By assigning user permissions to a folder, the adversary can use any other account in the tenant to maintain persistence to the target user's mail folders.\n\n**Observed in the wild:**\n- APT35 (FireEye, 2018)\n- \"Hiding in Plain Sight\" (CrowdStrike, 2018)\n- UNC2452 (Mandiant)\n\nThe core idea is that by delegating mailbox access to an account the attacker already controls, they gain a durable, hard-to-detect foothold that survives credential resets or session kills.\n\nWorks Cited:\n- MITRE ATT&CK T1098.002, https://attack.mitre.org/techniques/T1098/002\n-# \ud83e\uddfe tools: rag_search(query=MITRE ATT&CK technique T1098.002) ok \u00b7 threat_lookup(query=T1098.002) ok",
+   "claims": null,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1098.002",
+      "attack-pattern"
+     ],
+     "S2 threat_lookup(query=T1098.002)"
+    ],
+    [
+     "name",
+     [
+      "T1098.002",
+      "Additional Email Delegate Permissions"
+     ],
+     "S2 threat_lookup(query=T1098.002)"
+    ],
+    [
+     "tactic",
+     [
+      "T1098.002",
+      "persistence"
+     ],
+     "S2 threat_lookup(query=T1098.002)"
+    ],
+    [
+     "tactic",
+     [
+      "T1098.002",
+      "privilege-escalation"
+     ],
+     "S2 threat_lookup(query=T1098.002)"
+    ]
+   ],
+   "ledger": [
+    [
+     "rag_search",
+     "query=MITRE ATT&CK technique T1098.002",
+     "ok"
+    ],
+    [
+     "threat_lookup",
+     "query=T1098.002",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 137.1
+  },
+  {
+   "subject": "CVE-2015-7538",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "What is the EPSS score for CVE-2015-7538?",
+   "answer": "**EPSS for CVE-2015-7538: 0.0222** \u2014 a ~2.2% estimated probability of exploitation in the next 30 days.\n\nContext: it's a HIGH-severity (CVSS 8.8) Jenkins CSRF-protection bypass (Jenkins < 1.640 / LTS < 1.625.2), but CISA does not list it as known-exploited.",
+   "final": "**EPSS for CVE-2015-7538: 0.0222** \u2014 a ~2.2% estimated probability of exploitation in the next 30 days.\n\nContext: it's a HIGH-severity (CVSS 8.8) Jenkins CSRF-protection bypass (Jenkins < 1.640 / LTS < 1.625.2), but CISA does not list it as known-exploited.\n-# \ud83d\udd0e checked: 4 proved from tool facts\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2015-7538) ok",
+   "claims": [
+    {
+     "sentence": "**EPSS for CVE-2015-7538: 0.0222** \u2014 a ~2.2% estimated probability of exploitation in the next 30 days.",
+     "predicate": "epss",
+     "args": [
+      "CVE-2015-7538",
+      "]0.0222"
+     ]
+    },
+    {
+     "sentence": "Context: it's a HIGH-severity (CVSS 8.8) Jenkins CSRF-protection bypass (Jenkins < 1.640 / LTS < 1.625.2), but CISA does not list it as known-exploited.",
+     "predicate": "severity",
+     "args": [
+      "CVE-2015-7538",
+      "HIGH"
+     ]
+    },
+    {
+     "sentence": "Context: it's a HIGH-severity (CVSS 8.8) Jenkins CSRF-protection bypass (Jenkins < 1.640 / LTS < 1.625.2), but CISA does not list it as known-exploited.",
+     "predicate": "cvss",
+     "args": [
+      "CVE-2015-7538",
+      "]8.8"
+     ]
+    },
+    {
+     "sentence": "Context: it's a HIGH-severity (CVSS 8.8) Jenkins CSRF-protection bypass (Jenkins < 1.640 / LTS < 1.625.2), but CISA does not list it as known-exploited.",
+     "predicate": "affects",
+     "args": [
+      "CVE-2015-7538",
+      "Jenkins",
+      "Jenkins"
+     ]
+    },
+    {
+     "sentence": "Context: it's a HIGH-severity (CVSS 8.8) Jenkins CSRF-protection bypass (Jenkins < 1.640 / LTS < 1.625.2), but CISA does not list it as known-exploited.",
+     "predicate": "not_in_kev",
+     "args": [
+      "CVE-2015-7538"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2015-7538",
+      "2016-02-03"
+     ],
+     "S1 threat_lookup(query=CVE-2015-7538)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2015-7538",
+      8.8
+     ],
+     "S1 threat_lookup(query=CVE-2015-7538)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2015-7538",
+      "HIGH"
+     ],
+     "S1 threat_lookup(query=CVE-2015-7538)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2015-7538",
+      0.0222
+     ],
+     "S1 threat_lookup(query=CVE-2015-7538)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2015-7538"
+     ],
+     "S1 threat_lookup(query=CVE-2015-7538)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-7538",
+      "jenkins",
+      "jenkins"
+     ],
+     "S1 threat_lookup(query=CVE-2015-7538)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-7538",
+      "jenkins",
+      "jenkins"
+     ],
+     "S1 threat_lookup(query=CVE-2015-7538)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-7538",
+      "redhat",
+      "openshift"
+     ],
+     "S1 threat_lookup(query=CVE-2015-7538)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-7538",
+      "redhat",
+      "openshift"
+     ],
+     "S1 threat_lookup(query=CVE-2015-7538)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=CVE-2015-7538",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 18.5
+  },
+  {
+   "subject": "T1548.003",
+   "split": "test",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1548.003, which tactics does it serve, and how is it used?",
+   "answer": "**T1548.003 \u2014 Abuse Elevation Control Mechanism: Sudo and Sudo Caching**\n\nA sub-technique of T1548 (Abuse Elevation Control Mechanism), covering Linux and macOS. Adversaries abuse `sudo` \u2014 either its credential caching or the `sudoers` file \u2014 to run commands as other users or spawn processes with higher privileges.\n\n**Tactic:** Privilege Escalation (the only tactic listed for this sub-technique).\n\n**How it works**\n- `sudo` caches credentials for a configurable `timestamp_timeout` (minutes before re-prompting), tracked via a timestamp file at `/var/db/sudo`. Malware can monitor that timestamp and, if it falls within the timeout window, execute `sudo` commands without the user's password.\n- The `tty_tickets` option isolates the timeout per terminal session. If it's disabled, the cached credential works from *any* tty for that user \u2014 so in the wild, malware has disabled it (e.g., `echo 'Defaults !tty_tickets' >> /etc/sudoers`, then `killall Terminal` to apply).\n- The `/etc/sudoers` file defines who can run what, and can contain `NOPASSWD` entries (e.g., `user1 ALL=(ALL) NOPASSWD: ALL`) that let adversaries escalate without any password at all.\n\n**Known users:** CanisterWorm, Cobalt Strike, Dok, Proton, Shai-Hulud, TeamPCP Cloud Stealer.\n\n**Detection/mitigation:** correlate `sudo` executions with elevated euid (especially when `tty_tickets` is disabled or the timeout is actively abused); alert on `NOPASSWD` entries or `tty_tickets` being disabled in `/etc/sudoers` followed by privileged commands. Mitigations: require passwords, keep `tty_tickets` enabled, and restrict `sudoers` so users can't spawn high-privilege processes.\n\nSource: MITRE ATT&CK, https://attack.mitre.org/techniques/T1548/003",
+   "final": "**T1548.003 \u2014 Abuse Elevation Control Mechanism: Sudo and Sudo Caching**\n\nA sub-technique of T1548 (Abuse Elevation Control Mechanism), covering Linux and macOS. Adversaries abuse `sudo` \u2014 either its credential caching or the `sudoers` file \u2014 to run commands as other users or spawn processes with higher privileges.\n\n**Tactic:** Privilege Escalation (the only tactic listed for this sub-technique).\n\n**How it works**\n- `sudo` caches credentials for a configurable `timestamp_timeout` (minutes before re-prompting), tracked via a timestamp file at `/var/db/sudo`. Malware can monitor that timestamp and, if it falls within the timeout window, execute `sudo` commands without the user's password.\n- The `tty_tickets` option isolates the timeout per terminal session. If it's disabled, the cached credential works from *any* tty for that user \u2014 so in the wild, malware has disabled it (e.g., `echo 'Defaults !tty_tickets' >> /etc/sudoers`, then `killall Terminal` to apply).\n- The `/etc/sudoers` file defines who can run what, and can contain `NOPASSWD` entries (e.g., `user1 ALL=(ALL) NOPASSWD: ALL`) that let adversaries escalate without any password at all.\n\n**Known users:** CanisterWorm, Cobalt Strike, Dok, Proton, Shai-Hulud, TeamPCP Cloud Stealer.\n\n**Detection/mitigation:** correlate `sudo` executions with elevated euid (especially when `tty_tickets` is disabled or the timeout is actively abused); alert on `NOPASSWD` entries or `tty_tickets` being disabled in `/etc/sudoers` followed by privileged commands. Mitigations: require passwords, keep `tty_tickets` enabled, and restrict `sudoers` so users can't spawn high-privilege processes.\n\nSource: MITRE ATT&CK, https://attack.mitre.org/techniques/T1548/003\n-# \ud83d\udd0e checked: 0 proved from tool facts \u00b7 3 not established by the research\n-# \u00b7 unverified: \u201c**Tactic:** Privilege Escalation (the only tactic listed for this sub-technique).\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c**T1548.003 \u2014 Abuse Elevation Control Mechanism: Sudo and Sudo Caching**\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201cA sub-technique of T1548 (Abuse Elevation Control Mechanism), covering Linux and macOS.\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: rag_search(query=MITRE ATT&CK technique T1548.003 abuse elevation control mec\u2026) ok \u00b7 threat_lookup(query=T1548.003) ok \u00b7 web_fetch(url=https://attack.mitre.org/techniques/T1548/003) ok",
+   "claims": [
+    {
+     "sentence": "A sub-technique of T1548 (Abuse Elevation Control Mechanism), covering Linux and macOS.",
+     "predicate": "tactic",
+     "args": [
+      "T1548.003",
+      "Privilege Escalation"
+     ]
+    },
+    {
+     "sentence": "**Tactic:** Privilege Escalation (the only tactic listed for this sub-technique).",
+     "predicate": "tactic",
+     "args": [
+      "T1548.003",
+      "Privilege Escalation"
+     ]
+    },
+    {
+     "sentence": "**Known users:** CanisterWorm, Cobalt Strike, Dok, Proton, Shai-Hulud, TeamPCP Cloud Stealer.",
+     "predicate": "alias",
+     "args": [
+      "T1548.003",
+      "CanisterWorm"
+     ]
+    },
+    {
+     "sentence": "**Known users:** CanisterWorm, Cobalt Strike, Dok, Proton, Shai-Hulud, TeamPCP Cloud Stealer.",
+     "predicate": "alias",
+     "args": [
+      "T1548.003",
+      "Cobalt Strike"
+     ]
+    },
+    {
+     "sentence": "**Known users:** CanisterWorm, Cobalt Strike, Dok, Proton, Shai-Hulud, TeamPCP Cloud Stealer.",
+     "predicate": "alias",
+     "args": [
+      "T1548.003",
+      "Dok"
+     ]
+    },
+    {
+     "sentence": "**Known users:** CanisterWorm, Cobalt Strike, Dok, Proton, Shai-Hulud, TeamPCP Cloud Stealer.",
+     "predicate": "alias",
+     "args": [
+      "T1548.003",
+      "Proton"
+     ]
+    },
+    {
+     "sentence": "**Known users:** CanisterWorm, Cobalt Strike, Dok, Proton, Shai-Hulud, TeamPCP Cloud Stealer.",
+     "predicate": "alias",
+     "args": [
+      "T1548.003",
+      "Shai-Hulud"
+     ]
+    },
+    {
+     "sentence": "**Known users:** CanisterWorm, Cobalt Strike, Dok, Proton, Shai-Hulud, TeamPCP Cloud Stealer.",
+     "predicate": "alias",
+     "args": [
+      "T1548.003",
+      "TeamPCP Cloud Stealer"
+     ]
+    },
+    {
+     "sentence": "**T1548.003 \u2014 Abuse Elevation Control Mechanism: Sudo and Sudo Caching**",
+     "predicate": "attack_object",
+     "args": [
+      "T1548.003",
+      "technique"
+     ]
+    },
+    {
+     "sentence": "**T1548.003 \u2014 Abuse Elevation Control Mechanism: Sudo and Sudo Caching**",
+     "predicate": "alias",
+     "args": [
+      "T1548.003",
+      "Abuse Elevation Control Mechanism: Sudo and Sudo Caching"
+     ]
+    },
+    {
+     "sentence": "A sub-technique of T1548 (Abuse Elevation Control Mechanism), covering Linux and macOS.",
+     "predicate": "alias",
+     "args": [
+      "T1548",
+      "Abuse Elevation Control Mechanism"
+     ]
+    },
+    {
+     "sentence": "A sub-technique of T1548 (Abuse Elevation Control Mechanism), covering Linux and macOS.",
+     "predicate": "attack_object",
+     "args": [
+      "T1548",
+      "technique"
+     ]
+    },
+    {
+     "sentence": "Source: MITRE ATT&CK, https://attack.mitre.org/techniques/T1548/003",
+     "predicate": "alias",
+     "args": [
+      "T1548.003",
+      "https://attack.mitre.org/techniques/T1548/003"
+     ]
+    },
+    {
+     "sentence": "Source: MITRE ATT&CK, https://attack.mitre.org/techniques/T1548/003",
+     "predicate": "alias",
+     "args": [
+      "T1548",
+      "https://attack.mitre.org/techniques/T1548"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1548.003",
+      "attack-pattern"
+     ],
+     "S2 threat_lookup(query=T1548.003)"
+    ],
+    [
+     "name",
+     [
+      "T1548.003",
+      "Sudo and Sudo Caching"
+     ],
+     "S2 threat_lookup(query=T1548.003)"
+    ],
+    [
+     "tactic",
+     [
+      "T1548.003",
+      "privilege-escalation"
+     ],
+     "S2 threat_lookup(query=T1548.003)"
+    ]
+   ],
+   "ledger": [
+    [
+     "rag_search",
+     "query=MITRE ATT&CK technique T1548.003 abuse elevation control mec\u2026",
+     "ok"
+    ],
+    [
+     "threat_lookup",
+     "query=T1548.003",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://attack.mitre.org/techniques/T1548/003",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 39.8
+  },
+  {
+   "subject": "T1564.014",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1564.014, which tactics does it serve, and how is it used?",
+   "answer": "**T1564.014 \u2014 Hide Artifacts: Extended Attributes** (MITRE ATT&CK, Enterprise)\n\n**What it is:** Adversaries abuse extended attributes (xattrs) on macOS and Linux to hide malicious data and evade detection. Xattrs are key-value pairs of file/directory metadata that standard tools like `Finder`, `ls`, or `cat` don't show \u2014 inspecting them requires `xattr` (macOS) or `getfattr` (Linux).\n\n**Tactic:** It's a sub-technique of **T1564 Hide Artifacts**, which falls under the **Defense Evasion** tactic (the technique page also lists the legacy \"Stealth\" tactic).\n\n**How it's used:**\n- **macOS:** A payload is embedded into a custom xattr on a legitimate file using the `xattr` command. A separate loader retrieves it with `xattr -p`, decodes it, and executes it via a scripting interpreter.\n- **Linux:** An adversary uses `setfattr` to write a payload into the `user.` namespace of a legitimate file. A loader script extracts it with `getfattr --only-values`, decodes it, and runs it with `bash` or another interpreter.\n- **Why it evades detection:** The primary file content stays unchanged, so tools and integrity checks that don't inspect xattrs still see the original file hash.\n\n**Detection/mitigation:** Scan xattrs alongside file contents during artifact review; watch for anomalous `setfattr`/`getfattr`/`xattr` usage, unusually large or high-entropy attribute values, and attribute reads followed by interpreter execution.\n\nWorks Cited:\n- \"Hide Artifacts: Extended Attributes, Sub-technique T1564.014 - Enterprise.\" MITRE ATT&CK, https://attack.mitre.org/techniques/T1564/014\n- \"Hide Artifacts, Technique T1564 - Enterprise.\" MITRE ATT&CK, https://attack.mitre.org/techniques/T1564\n-# \ud83e\uddfe tools: rag_search(query=MITRE ATT&CK technique T1564.014) ok \u00b7 web_search(query=MITRE ATT&CK T1564.014 technique) ok \u00b7 web_fetch(url=https://attack.mitre.org/techniques/T1564/014) ok",
+   "final": "**T1564.014 \u2014 Hide Artifacts: Extended Attributes** (MITRE ATT&CK, Enterprise)\n\n**What it is:** Adversaries abuse extended attributes (xattrs) on macOS and Linux to hide malicious data and evade detection. Xattrs are key-value pairs of file/directory metadata that standard tools like `Finder`, `ls`, or `cat` don't show \u2014 inspecting them requires `xattr` (macOS) or `getfattr` (Linux).\n\n**Tactic:** It's a sub-technique of **T1564 Hide Artifacts**, which falls under the **Defense Evasion** tactic (the technique page also lists the legacy \"Stealth\" tactic).\n\n**How it's used:**\n- **macOS:** A payload is embedded into a custom xattr on a legitimate file using the `xattr` command. A separate loader retrieves it with `xattr -p`, decodes it, and executes it via a scripting interpreter.\n- **Linux:** An adversary uses `setfattr` to write a payload into the `user.` namespace of a legitimate file. A loader script extracts it with `getfattr --only-values`, decodes it, and runs it with `bash` or another interpreter.\n- **Why it evades detection:** The primary file content stays unchanged, so tools and integrity checks that don't inspect xattrs still see the original file hash.\n\n**Detection/mitigation:** Scan xattrs alongside file contents during artifact review; watch for anomalous `setfattr`/`getfattr`/`xattr` usage, unusually large or high-entropy attribute values, and attribute reads followed by interpreter execution.\n\nWorks Cited:\n- \"Hide Artifacts: Extended Attributes, Sub-technique T1564.014 - Enterprise.\" MITRE ATT&CK, https://attack.mitre.org/techniques/T1564/014\n- \"Hide Artifacts, Technique T1564 - Enterprise.\" MITRE ATT&CK, https://attack.mitre.org/techniques/T1564\n-# \ud83e\uddfe tools: rag_search(query=MITRE ATT&CK technique T1564.014) ok \u00b7 web_search(query=MITRE ATT&CK T1564.014 technique) ok \u00b7 web_fetch(url=https://attack.mitre.org/techniques/T1564/014) ok",
+   "claims": null,
+   "facts": [],
+   "ledger": [
+    [
+     "rag_search",
+     "query=MITRE ATT&CK technique T1564.014",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=MITRE ATT&CK T1564.014 technique",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://attack.mitre.org/techniques/T1564/014",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 20.1
+  },
+  {
+   "subject": "CVE-2024-45195",
+   "split": "test",
+   "domain": "cyber",
+   "question": "Is CVE-2024-45195 in CISA's KEV catalog?",
+   "answer": "**Yes.** CVE-2024-45195 is in CISA's KEV catalog \u2014 added **2025-02-04**, with a remediation deadline of **2025-02-25**.\n\nA few details:\n- **What it is:** Direct Request (\"Forced Browsing\") vulnerability in **Apache OFBiz**, affecting versions before **18.12.16** (upgrade to 18.12.16 to fix).\n- **Severity:** CVSS **7.5 HIGH**; EPSS **0.9998** (very high probability of exploitation in the next 30 days).\n- **Ransomware campaign use:** Unknown.\n\n-# \ud83e\uddfe tools: threat_lookup(CVE-2024-45195)",
+   "final": "**Yes.** CVE-2024-45195 is in CISA's KEV catalog \u2014 added **2025-02-04**, with a remediation deadline of **2025-02-25**.\n\nA few details:\n- **What it is:** Direct Request (\"Forced Browsing\") vulnerability in **Apache OFBiz**, affecting versions before **18.12.16** (upgrade to 18.12.16 to fix).\n- **Severity:** CVSS **7.5 HIGH**; EPSS **0.9998** (very high probability of exploitation in the next 30 days).\n- **Ransomware campaign use:** Unknown.\n\n-# \ud83d\udd0e checked: 2 proved from tool facts \u00b7 \u26a0\ufe0f 1 contradicted\n-# \u00b7 contradicted: \u201cCVSS 7.5 HIGH\u201d (source says cvss(CVE-2024-45195, 7.5) \u2014 S1 threat_lookup(query=CVE-2024-45195))\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2024-45195) ok",
+   "claims": [
+    {
+     "sentence": "CVE-2024-45195 is in CISA's KEV catalog \u2014 added 2025-02-04, with a remediation deadline of 2025-02-25.",
+     "predicate": "kev",
+     "args": [
+      "CVE-2024-45195",
+      "2025-02-04",
+      "2025-02-25"
+     ]
+    },
+    {
+     "sentence": "Direct Request (\"Forced Browsing\") vulnerability in Apache OFBiz, affecting versions before 18.12.16 (upgrade to 18.12.16 to fix).",
+     "predicate": "affects",
+     "args": [
+      "CVE-2024-45195",
+      "Apache",
+      "OFBiz"
+     ]
+    },
+    {
+     "sentence": "CVSS 7.5 HIGH",
+     "predicate": "cvss",
+     "args": [
+      "CVE-2024-45195",
+      "]}]}{"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2024-45195",
+      "2024-09-04"
+     ],
+     "S1 threat_lookup(query=CVE-2024-45195)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2024-45195",
+      7.5
+     ],
+     "S1 threat_lookup(query=CVE-2024-45195)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2024-45195",
+      "HIGH"
+     ],
+     "S1 threat_lookup(query=CVE-2024-45195)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2024-45195",
+      0.9998
+     ],
+     "S1 threat_lookup(query=CVE-2024-45195)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2024-45195",
+      "2025-02-04",
+      "2025-02-25"
+     ],
+     "S1 threat_lookup(query=CVE-2024-45195)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2024-45195",
+      "Unknown"
+     ],
+     "S1 threat_lookup(query=CVE-2024-45195)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-45195",
+      "apache",
+      "ofbiz"
+     ],
+     "S1 threat_lookup(query=CVE-2024-45195)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=CVE-2024-45195",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 14.0
+  },
+  {
+   "subject": "lei:254900LUZ2EBJN7UZ843",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "Was Trillion Capital Markets AG ever dissolved or struck off?",
+   "answer": "I could not confirm that a company named **Trillion Capital Markets AG** exists, let alone that it was dissolved or struck off.\n\nWhat I found:\n- The only \"Trillion Capital Markets\" entity that shows up in public sources is **Trillion Capital Markets Inc.** (a US crypto/OTC trading firm doing business as Trillion Digital). No \"AG\" (Swiss/Austrian stock corporation) by that name appears in the results.\n- A direct search for `\"Trillion Capital Markets AG\"` on OpenCorporates returned **0 companies**.\n- Searches for the name combined with \"dissolved,\" \"struck off,\" \"gel\u00f6st,\" \"gel\u00f6scht,\" or Swiss/Austrian register terms did not surface any registry entry for an AG by that name.\n\nSo: **no evidence of dissolution or strike-off, but also no evidence the AG itself ever existed.** The name may be a misremembering of the US Inc., or a very small entity not indexed by the sources I could reach.\n\nCaveats / what I could not do:\n- I could not query the Swiss Zefix or Austrian Firmenbuch directly (those lookups were not approved/ran), so I can't rule out a small AG in those registers.\n- One follow-up search was refused, so I did not get to check OpenCorporates or other registries more deeply.\n\nIf you can tell me the country (Switzerland? Austria? Germany?) or a registration number, I can narrow it down.\n\nSources:\n- https://opencorporates.com/companies?q=Trillion+Capital+Markets+AG\n- https://www.bloomberg.com/profile/company/2013638D:US\n- https://trilliondigital.io\n-# \ud83e\uddfe tools: rag_search(query=Trillion Capital Markets AG dissolved struck off) empty \u00b7 web_search(query=\"Trillion Capital Markets AG\" dissolved OR \"struck off\" OR \"\u2026) ok \u00b7 web_search(query=\"Trillion Capital Markets AG\") ok \u00b7 web_search(query=\"Trillion Capital Markets AG\" Switzerland OR Zurich OR \"Hand\u2026) ok \u00b7 web_search(query=\"Trillion Capital Markets\" AG Zefix OR \"CHE-\" OR \"Swiss comm\u2026) ok \u00b7 web_\u2026",
+   "final": "I could not confirm that a company named **Trillion Capital Markets AG** exists, let alone that it was dissolved or struck off.\n\nWhat I found:\n- The only \"Trillion Capital Markets\" entity that shows up in public sources is **Trillion Capital Markets Inc.** (a US crypto/OTC trading firm doing business as Trillion Digital). No \"AG\" (Swiss/Austrian stock corporation) by that name appears in the results.\n- A direct search for `\"Trillion Capital Markets AG\"` on OpenCorporates returned **0 companies**.\n- Searches for the name combined with \"dissolved,\" \"struck off,\" \"gel\u00f6st,\" \"gel\u00f6scht,\" or Swiss/Austrian register terms did not surface any registry entry for an AG by that name.\n\nSo: **no evidence of dissolution or strike-off, but also no evidence the AG itself ever existed.** The name may be a misremembering of the US Inc., or a very small entity not indexed by the sources I could reach.\n\nCaveats / what I could not do:\n- I could not query the Swiss Zefix or Austrian Firmenbuch directly (those lookups were not approved/ran), so I can't rule out a small AG in those registers.\n- One follow-up search was refused, so I did not get to check OpenCorporates or other registries more deeply.\n\nIf you can tell me the country (Switzerland? Austria? Germany?) or a registration number, I can narrow it down.\n\nSources:\n- https://opencorporates.com/companies?q=Trillion+Capital+Markets+AG\n- https://www.bloomberg.com/profile/company/2013638D:US\n- https://trilliondigital.io\n-# \ud83e\uddfe tools: rag_search(query=Trillion Capital Markets AG dissolved struck off) empty \u00b7 web_search(query=\"Trillion Capital Markets AG\" dissolved OR \"struck off\" OR \"\u2026) ok \u00b7 web_search(query=\"Trillion Capital Markets AG\") ok \u00b7 web_search(query=\"Trillion Capital Markets AG\" Switzerland OR Zurich OR \"Hand\u2026) ok \u00b7 web_search(query=\"Trillion Capital Markets\" AG Zefix OR \"CHE-\" OR \"Swiss comm\u2026) ok \u00b7 web_\u2026",
+   "claims": null,
+   "facts": [],
+   "ledger": [
+    [
+     "rag_search",
+     "query=Trillion Capital Markets AG dissolved struck off",
+     "empty"
+    ],
+    [
+     "web_search",
+     "query=\"Trillion Capital Markets AG\" dissolved OR \"struck off\" OR \"\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Trillion Capital Markets AG\"",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Trillion Capital Markets AG\" Switzerland OR Zurich OR \"Hand\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Trillion Capital Markets\" AG Zefix OR \"CHE-\" OR \"Swiss comm\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Trillion Capital Markets AG\" Fischenthal",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Trillion Capital Markets\" Switzerland \"Aktiengesellschaft\" \u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Trillion Capital Markets AG\", \u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Trillion Capital Markets AG\" gel\u00f6st OR gel\u00f6scht OR \"struck \u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Trillion Capital Markets AG\" site:firmenbuch.ai OR site:zef\u2026",
+     "declined"
+    ],
+    [
+     "web_search",
+     "query=\"Trillion Capital Markets AG\" opencorporates",
+     "declined"
+    ],
+    [
+     "web_fetch",
+     "url=https://opencorporates.com/companies?q=Trillion+Capital+Mark\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "max_iterations",
+   "seconds": 58.6
+  },
+  {
+   "subject": "uei:C9C6HPQLL4A8",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "Is CATERPILLAR INC a federal contractor with offshore ties?",
+   "answer": "**Yes on both counts** \u2014 here's what the public records show:\n\n**Federal contractor (USAspending)**\n- CATERPILLAR INC (UEI C9C6HPQLL4A8, parent CATERPILLAR INC., UEI N9K8Y7U3RGA9): **$195,135,257 over 489 transactions in the last 12 months**, US-owned manufacturer, HQ 5205 N O'Connor Blvd, Irving, TX.\n- The offshore-contractor match also lists **$1,316,150,383 in contracts FY2022\u2013FY2026** for the same UEI.\n- Several other Caterpillar entities appear under the same parent (Decatur IL, Greenfield IN, etc.), mostly with $0 recent transactions.\n\n**Offshore ties (ICIJ Offshore Leaks)**\n- **Direct, exact-name match:** \"Caterpillar Inc.\" appears as an officer in the Paradise Papers (Appleby) and Offshore Leaks datasets, with 5 offshore entities it's a shareholder/beneficial owner of \u2014 all Bermuda: Caterpillar Power Ventures International Ltd., Caterpillar NZ Funding Parent Ltd., Caterpillar (Bermuda) Ltd., Caterpillar (Bermuda) Holding Company, Caterpillar Holding Ltd.\n- **Family link (stronger):** GLEIF shows CATERPILLAR FINANCIAL SERVICES ASIA PTE LTD (Singapore, LEI 549300GY04VX7TZZ1V61, active since 1996) has ultimate parent CATERPILLAR INC. \u2014 and that same Singapore entity appears in the Offshore Leaks, with Caterpillar Financial Services Corporation as shareholder.\n\nCaveats: these are name/LEI matches from public records, not findings of wrongdoing \u2014 ICIJ notes offshore structures have legitimate uses (Caterpillar's Bermuda entities are standard corporate-funding vehicles). Inclusion in the leaks doesn't suggest illegality.\n\nWorks Cited\n- USAspending recipient CATERPILLAR INC: https://www.usaspending.gov/recipient/9bca02d6-dc64-52ba-4d3e-bc5b38b1f6a5-C/latest\n- ICIJ Offshore Leaks, Caterpillar Inc. (Paradise Papers \u2013 Appleby): https://offshoreleaks.icij.org/nodes/80045394\n- ICIJ Offshore Leaks, Caterpillar Financial Services Asia Pte Ltd: https://offshoreleaks.icij.org/nodes/161407\n- GLEIF record 549300GY04VX7TZZ1V61: https://search.gleif.org/#/record/549300GY04VX7TZZ1V61",
+   "final": "**Yes on both counts** \u2014 here's what the public records show:\n\n**Federal contractor (USAspending)**\n- CATERPILLAR INC (UEI C9C6HPQLL4A8, parent CATERPILLAR INC., UEI N9K8Y7U3RGA9): **$195,135,257 over 489 transactions in the last 12 months**, US-owned manufacturer, HQ 5205 N O'Connor Blvd, Irving, TX.\n- The offshore-contractor match also lists **$1,316,150,383 in contracts FY2022\u2013FY2026** for the same UEI.\n- Several other Caterpillar entities appear under the same parent (Decatur IL, Greenfield IN, etc.), mostly with $0 recent transactions.\n\n**Offshore ties (ICIJ Offshore Leaks)**\n- **Direct, exact-name match:** \"Caterpillar Inc.\" appears as an officer in the Paradise Papers (Appleby) and Offshore Leaks datasets, with 5 offshore entities it's a shareholder/beneficial owner of \u2014 all Bermuda: Caterpillar Power Ventures International Ltd., Caterpillar NZ Funding Parent Ltd., Caterpillar (Bermuda) Ltd., Caterpillar (Bermuda) Holding Company, Caterpillar Holding Ltd.\n- **Family link (stronger):** GLEIF shows CATERPILLAR FINANCIAL SERVICES ASIA PTE LTD (Singapore, LEI 549300GY04VX7TZZ1V61, active since 1996) has ultimate parent CATERPILLAR INC. \u2014 and that same Singapore entity appears in the Offshore Leaks, with Caterpillar Financial Services Corporation as shareholder.\n\nCaveats: these are name/LEI matches from public records, not findings of wrongdoing \u2014 ICIJ notes offshore structures have legitimate uses (Caterpillar's Bermuda entities are standard corporate-funding vehicles). Inclusion in the leaks doesn't suggest illegality.\n\nWorks Cited\n- USAspending recipient CATERPILLAR INC: https://www.usaspending.gov/recipient/9bca02d6-dc64-52ba-4d3e-bc5b38b1f6a5-C/latest\n- ICIJ Offshore Leaks, Caterpillar Inc. (Paradise Papers \u2013 Appleby): https://offshoreleaks.icij.org/nodes/80045394\n- ICIJ Offshore Leaks, Caterpillar Financial Services Asia Pte Ltd: https://offshoreleaks.icij.org/nodes/161407\n- GLEIF record 549300GY04VX7TZZ1V61: https://search.gleif.org/#/record/549300GY04VX7TZZ1V61\n-# \ud83d\udd0e checked: 11 proved from tool facts \u00b7 6 not established by the research\n-# \u00b7 unverified: \u201c**Direct, exact-name match:** \"Caterpillar Inc.\" appears as an officer in the Paradise Papers (Appleby) and Offshore Leaks datasets, with\u2026\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c**Family link (stronger):** GLEIF shows CATERPILLAR FINANCIAL SERVICES ASIA PTE LTD (Singapore, LEI 549300GY04VX7TZZ1V61, active since 19\u2026\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201cICIJ notes offshore structures have legitimate uses (Caterpillar's Bermuda entities are standard corporate-funding vehicles).\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201cInclusion in the leaks doesn't suggest illegality.\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201cWorks Cited\n- USAspending recipient CATERPILLAR INC: https://www.usaspending.gov/recipient/9bca02d6-dc64-52ba-4d3e-bc5b38b1f6a5-C/latest\n\u2026\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: federal_recipient(query=CATERPILLAR INC) ok \u00b7 offshore_contractors(name=Caterpillar) ok \u00b7 offshore_node(\u2026) ok \u00d72 \u00b7 lei_lookup(\u2026) ok",
+   "claims": [
+    {
+     "sentence": "CATERPILLAR INC (UEI C9C6HPQLL4A8, parent CATERPILLAR INC., UEI N9K8Y7U3RGA9): **$195,135,257 over 489 transactions in the last 12 months**, US-owned manufacturer, HQ 5205 N O'Connor Blvd, Irving, TX.",
+     "predicate": "recipient_parent",
+     "args": [
+      "C9C6HPQLL4A8",
+      "N9K8Y7U3RGA9"
+     ]
+    },
+    {
+     "sentence": "The offshore-contractor match also lists **$1,316,150,383 in contracts FY2022\u2013FY2026** for the same UEI.",
+     "predicate": "leak_match",
+     "args": [
+      "C9C6HPQLL4A8",
+      "80045394",
+      "strong"
+     ]
+    },
+    {
+     "sentence": "**Direct, exact-name match:** \"Caterpillar Inc.\" appears as an officer in the Paradise Papers (Appleby) and Offshore Leaks datasets, with 5 offshore entities it's a shareholder/beneficial owner of \u2014 all Bermuda: Caterpillar Power Ventures International Ltd., Caterpillar NZ Funding Parent Ltd., Caterpillar (Bermuda) Ltd., Caterpillar (Bermuda) Holding Company, Caterpillar Holding Ltd.",
+     "predicate": "offshore_record",
+     "args": [
+      "80045394",
+      "officer",
+      "Paradise Papers"
+     ]
+    },
+    {
+     "sentence": "**Direct, exact-name match:** \"Caterpillar Inc.\" appears as an officer in the Paradise Papers (Appleby) and Offshore Leaks datasets, with 5 offshore entities it's a shareholder/beneficial owner of \u2014 all Bermuda: Caterpillar Power Ventures International Ltd., Caterpillar NZ Funding Parent Ltd., Caterpillar (Bermuda) Ltd., Caterpillar (Bermuda) Holding Company, Caterpillar Holding Ltd.",
+     "predicate": "offshore_link",
+     "args": [
+      "80045394",
+      "OFFICER_OF",
+      "Caterpillar Power Ventures International Ltd."
+     ]
+    },
+    {
+     "sentence": "**Direct, exact-name match:** \"Caterpillar Inc.\" appears as an officer in the Paradise Papers (Appleby) and Offshore Leaks datasets, with 5 offshore entities it's a shareholder/beneficial owner of \u2014 all Bermuda: Caterpillar Power Ventures International Ltd., Caterpillar NZ Funding Parent Ltd., Caterpillar (Bermuda) Ltd., Caterpillar (Bermuda) Holding Company, Caterpillar Holding Ltd.",
+     "predicate": "offshore_link",
+     "args": [
+      "80045394",
+      "OFFICER_OF",
+      "Caterpillar NZ Funding Parent Ltd."
+     ]
+    },
+    {
+     "sentence": "**Direct, exact-name match:** \"Caterpillar Inc.\" appears as an officer in the Paradise Papers (Appleby) and Offshore Leaks datasets, with 5 offshore entities it's a shareholder/beneficial owner of \u2014 all Bermuda: Caterpillar Power Ventures International Ltd., Caterpillar NZ Funding Parent Ltd., Caterpillar (Bermuda) Ltd., Caterpillar (Bermuda) Holding Company, Caterpillar Holding Ltd.",
+     "predicate": "offshore_link",
+     "args": [
+      "80045394",
+      "OFFICER_OF",
+      "Caterpillar (Bermuda) Ltd."
+     ]
+    },
+    {
+     "sentence": "**Direct, exact-name match:** \"Caterpillar Inc.\" appears as an officer in the Paradise Papers (Appleby) and Offshore Leaks datasets, with 5 offshore entities it's a shareholder/beneficial owner of \u2014 all Bermuda: Caterpillar Power Ventures International Ltd., Caterpillar NZ Funding Parent Ltd., Caterpillar (Bermuda) Ltd., Caterpillar (Bermuda) Holding Company, Caterpillar Holding Ltd.",
+     "predicate": "offshore_link",
+     "args": [
+      "80045394",
+      "OFFICER_OF",
+      "Caterpillar (Bermuda) Holding Company"
+     ]
+    },
+    {
+     "sentence": "**Direct, exact-name match:** \"Caterpillar Inc.\" appears as an officer in the Paradise Papers (Appleby) and Offshore Leaks datasets, with 5 offshore entities it's a shareholder/beneficial owner of \u2014 all Bermuda: Caterpillar Power Ventures International Ltd., Caterpillar NZ Funding Parent Ltd., Caterpillar (Bermuda) Ltd., Caterpillar (Bermuda) Holding Company, Caterpillar Holding Ltd.",
+     "predicate": "offshore_link",
+     "args": [
+      "80045394",
+      "OFFICER_OF",
+      "Caterpillar Holding Ltd."
+     ]
+    },
+    {
+     "sentence": "**Family link (stronger):** GLEIF shows CATERPILLAR FINANCIAL SERVICES ASIA PTE LTD (Singapore, LEI 549300GY04VX7TZZ1V61, active since 1996) has ultimate parent CATERPILLAR INC. \u2014 and that same Singapore entity appears in the Offshore Leaks, with Caterpillar Financial Services Corporation as shareholder.",
+     "predicate": "name",
+     "args": [
+      "549300GY04VX7TZZ1V61",
+      "CATERPILLAR FINANCIAL SERVICES ASIA PTE LTD"
+     ]
+    },
+    {
+     "sentence": "**Family link (stronger):** GLEIF shows CATERPILLAR FINANCIAL SERVICES ASIA PTE LTD (Singapore, LEI 549300GY04VX7TZZ1V61, active since 1996) has ultimate parent CATERPILLAR INC. \u2014 and that same Singapore entity appears in the Offshore Leaks, with Caterpillar Financial Services Corporation as shareholder.",
+     "predicate": "jurisdiction",
+     "args": [
+      "549300GY04VX7TZZ1V61",
+      "Singapore"
+     ]
+    },
+    {
+     "sentence": "**Family link (stronger):** GLEIF shows CATERPILLAR FINANCIAL SERVICES ASIA PTE LTD (Singapore, LEI 549300GY04VX7TZZ1V61, active since 1996) has ultimate parent CATERPILLAR INC. \u2014 and that same Singapore entity appears in the Offshore Leaks, with Caterpillar Financial Services Corporation as shareholder.",
+     "predicate": "created",
+     "args": [
+      "549300GY04VX7TZZ1V61",
+      "1996"
+     ]
+    },
+    {
+     "sentence": "**Family link (stronger):** GLEIF shows CATERPILLAR FINANCIAL SERVICES ASIA PTE LTD (Singapore, LEI 549300GY04VX7TZZ1V61, active since 1996) has ultimate parent CATERPILLAR INC. \u2014 and that same Singapore entity appears in the Offshore Leaks, with Caterpillar Financial Services Corporation as shareholder.",
+     "predicate": "ultimate_parent",
+     "args": [
+      "549300GY04VX7TZZ1V61",
+      "CATERPILLAR INC."
+     ]
+    },
+    {
+     "sentence": "**Family link (stronger):** GLEIF shows CATERPILLAR FINANCIAL SERVICES ASIA PTE LTD (Singapore, LEI 549300GY04VX7TZZ1V61, active since 1996) has ultimate parent CATERPILLAR INC. \u2014 and that same Singapore entity appears in the Offshore Leaks, with Caterpillar Financial Services Corporation as shareholder.",
+     "predicate": "offshore_record",
+     "args": [
+      "161407",
+      "entity",
+      "Offshore Leaks"
+     ]
+    },
+    {
+     "sentence": "**Family link (stronger):** GLEIF shows CATERPILLAR FINANCIAL SERVICES ASIA PTE LTD (Singapore, LEI 549300GY04VX7TZZ1V61, active since 1996) has ultimate parent CATERPILLAR INC. \u2014 and that same Singapore entity appears in the Offshore Leaks, with Caterpillar Financial Services Corporation as shareholder.",
+     "predicate": "offshore_link",
+     "args": [
+      "Caterpillar Financial Services Corporation",
+      "SHAREHOLDER_OF",
+      "161407"
+     ]
+    },
+    {
+     "sentence": "ICIJ notes offshore structures have legitimate uses (Caterpillar's Bermuda entities are standard corporate-funding vehicles).",
+     "predicate": "offshore_record",
+     "args": [
+      "80045394",
+      "officer",
+      "Paradise Papers"
+     ]
+    },
+    {
+     "sentence": "ICIJ notes offshore structures have legitimate uses (Caterpillar's Bermuda entities are standard corporate-funding vehicles).",
+     "predicate": "offshore_record",
+     "args": [
+      "161407",
+      "entity",
+      "Offshore Leaks"
+     ]
+    },
+    {
+     "sentence": "Inclusion in the leaks doesn't suggest illegality.",
+     "predicate": "leak_match",
+     "args": [
+      "C9C6HPQLL4A8",
+      "80045394",
+      "strong"
+     ]
+    },
+    {
+     "sentence": "Inclusion in the leaks doesn't suggest illegality.",
+     "predicate": "leak_match",
+     "args": [
+      "C9C6HPQLL4A8",
+      "161407",
+      "strong"
+     ]
+    },
+    {
+     "sentence": "Works Cited\n- USAspending recipient CATERPILLAR INC: https://www.usaspending.gov/recipient/9bca02d6-dc64-52ba-4d3e-bc5b38b1f6a5-C/latest\n- ICIJ Offshore Leaks, Caterpillar Inc. (Paradise Papers \u2013 Appleby): https://offshoreleaks.icij.org/nodes/80045394\n- ICIJ Offshore Leaks, Caterpillar Financial Services Asia Pte Ltd: https://offshoreleaks.icij.org/nodes/161407\n- GLEIF record 549300GY04VX7TZZ1V61: https://search.gleif.org/#/record/549300GY04VX7TZZ1V61",
+     "predicate": "offshore_record",
+     "args": [
+      "80045394",
+      "officer",
+      "Paradise Papers"
+     ]
+    },
+    {
+     "sentence": "Works Cited\n- USAspending recipient CATERPILLAR INC: https://www.usaspending.gov/recipient/9bca02d6-dc64-52ba-4d3e-bc5b38b1f6a5-C/latest\n- ICIJ Offshore Leaks, Caterpillar Inc. (Paradise Papers \u2013 Appleby): https://offshoreleaks.icij.org/nodes/80045394\n- ICIJ Offshore Leaks, Caterpillar Financial Services Asia Pte Ltd: https://offshoreleaks.icij.org/nodes/161407\n- GLEIF record 549300GY04VX7TZZ1V61: https://search.gleif.org/#/record/549300GY04VX7TZZ1V61",
+     "predicate": "offshore_record",
+     "args": [
+      "161407",
+      "entity",
+      "Offshore Leaks"
+     ]
+    },
+    {
+     "sentence": "Works Cited\n- USAspending recipient CATERPILLAR INC: https://www.usaspending.gov/recipient/9bca02d6-dc64-52ba-4d3e-bc5b38b1f6a5-C/latest\n- ICIJ Offshore Leaks, Caterpillar Inc. (Paradise Papers \u2013 Appleby): https://offshoreleaks.icij.org/nodes/80045394\n- ICIJ Offshore Leaks, Caterpillar Financial Services Asia Pte Ltd: https://offshoreleaks.icij.org/nodes/161407\n- GLEIF record 549300GY04VX7TZZ1V61: https://search.gleif.org/#/record/549300GY04VX7TZZ1V61",
+     "predicate": "name",
+     "args": [
+      "549300GY04VX7TZZ1V61",
+      "CATERPILLAR FINANCIAL SERVICES ASIA PTE LTD"
+     ]
+    },
+    {
+     "sentence": "Works Cited\n- USAspending recipient CATERPILLAR INC: https://www.usaspending.gov/recipient/9bca02d6-dc64-52ba-4d3e-bc5b38b1f6a5-C/latest\n- ICIJ Offshore Leaks, Caterpillar Inc. (Paradise Papers \u2013 Appleby): https://offshoreleaks.icij.org/nodes/80045394\n- ICIJ Offshore Leaks, Caterpillar Financial Services Asia Pte Ltd: https://offshoreleaks.icij.org/nodes/161407\n- GLEIF record 549300GY04VX7TZZ1V61: https://search.gleif.org/#/record/549300GY04VX7TZZ1V61",
+     "predicate": "jurisdiction",
+     "args": [
+      "549300GY04VX7TZZ1V61",
+      "Singapore"
+     ]
+    },
+    {
+     "sentence": "Works Cited\n- USAspending recipient CATERPILLAR INC: https://www.usaspending.gov/recipient/9bca02d6-dc64-52ba-4d3e-bc5b38b1f6a5-C/latest\n- ICIJ Offshore Leaks, Caterpillar Inc. (Paradise Papers \u2013 Appleby): https://offshoreleaks.icij.org/nodes/80045394\n- ICIJ Offshore Leaks, Caterpillar Financial Services Asia Pte Ltd: https://offshoreleaks.icij.org/nodes/161407\n- GLEIF record 549300GY04VX7TZZ1V61: https://search.gleif.org/#/record/549300GY04VX7TZZ1V61",
+     "predicate": "created",
+     "args": [
+      "549300GY04VX7TZZ1V61",
+      "1996"
+     ]
+    },
+    {
+     "sentence": "Works Cited\n- USAspending recipient CATERPILLAR INC: https://www.usaspending.gov/recipient/9bca02d6-dc64-52ba-4d3e-bc5b38b1f6a5-C/latest\n- ICIJ Offshore Leaks, Caterpillar Inc. (Paradise Papers \u2013 Appleby): https://offshoreleaks.icij.org/nodes/80045394\n- ICIJ Offshore Leaks, Caterpillar Financial Services Asia Pte Ltd: https://offshoreleaks.icij.org/nodes/161407\n- GLEIF record 549300GY04VX7TZZ1V61: https://search.gleif.org/#/record/549300GY04VX7TZZ1V61",
+     "predicate": "ultimate_parent",
+     "args": [
+      "549300GY04VX7TZZ1V61",
+      "CATERPILLAR INC."
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "uei:HA8DZ6D46K33",
+      "CATERPILLAR INC."
+     ],
+     "S1 federal_recipient(query=CATERPILLAR INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:N9K8Y7U3RGA9",
+      "CATERPILLAR INC."
+     ],
+     "S1 federal_recipient(query=CATERPILLAR INC)"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:HA8DZ6D46K33",
+      "uei:N9K8Y7U3RGA9"
+     ],
+     "S1 federal_recipient(query=CATERPILLAR INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:C9C6HPQLL4A8",
+      "CATERPILLAR INC"
+     ],
+     "S1 federal_recipient(query=CATERPILLAR INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:N9K8Y7U3RGA9",
+      "CATERPILLAR INC."
+     ],
+     "S1 federal_recipient(query=CATERPILLAR INC)"
+    ],
+    [
+     "recipient_parent",
+     [
+      "uei:C9C6HPQLL4A8",
+      "uei:N9K8Y7U3RGA9"
+     ],
+     "S1 federal_recipient(query=CATERPILLAR INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:JG3DA18C6QQ3",
+      "CATERPILLAR INC"
+     ],
+     "S1 federal_recipient(query=CATERPILLAR INC)"
+    ],
+    [
+     "name",
+     [
+      "uei:C9C6HPQLL4A8",
+      "CATERPILLAR INC"
+     ],
+     "S2 offshore_contractors(name=Caterpillar)"
+    ],
+    [
+     "name",
+     [
+      "icij:80045394",
+      "Caterpillar Inc."
+     ],
+     "S2 offshore_contractors(name=Caterpillar)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80045394",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S2 offshore_contractors(name=Caterpillar)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:C9C6HPQLL4A8",
+      "icij:80045394",
+      "strong"
+     ],
+     "S2 offshore_contractors(name=Caterpillar)"
+    ],
+    [
+     "name",
+     [
+      "icij:95874",
+      "Caterpillar Inc."
+     ],
+     "S2 offshore_contractors(name=Caterpillar)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:95874",
+      "Officer",
+      "Offshore Leaks"
+     ],
+     "S2 offshore_contractors(name=Caterpillar)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:C9C6HPQLL4A8",
+      "icij:95874",
+      "strong"
+     ],
+     "S2 offshore_contractors(name=Caterpillar)"
+    ],
+    [
+     "name",
+     [
+      "uei:C9C6HPQLL4A8",
+      "CATERPILLAR INC"
+     ],
+     "S2 offshore_contractors(name=Caterpillar)"
+    ],
+    [
+     "name",
+     [
+      "icij:161407",
+      "CATERPILLAR FINANCIAL SERVICES ASIA PTE LTD"
+     ],
+     "S2 offshore_contractors(name=Caterpillar)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:161407",
+      "Entity",
+      "Offshore Leaks"
+     ],
+     "S2 offshore_contractors(name=Caterpillar)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:C9C6HPQLL4A8",
+      "icij:161407",
+      "family"
+     ],
+     "S2 offshore_contractors(name=Caterpillar)"
+    ],
+    [
+     "name",
+     [
+      "icij:80045394",
+      "Caterpillar Inc."
+     ],
+     "S3 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80045394",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S3 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:82002880",
+      "Caterpillar Power Ventures International, Ltd."
+     ],
+     "S3 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80045394",
+      "OFFICER_OF",
+      "icij:82002880"
+     ],
+     "S3 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:82003546",
+      "Caterpillar NZ Funding Parent Limited"
+     ],
+     "S3 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80045394",
+      "OFFICER_OF",
+      "icij:82003546"
+     ],
+     "S3 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:82004465",
+      "Caterpillar (Bermuda) Ltd."
+     ],
+     "S3 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80045394",
+      "OFFICER_OF",
+      "icij:82004465"
+     ],
+     "S3 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:82005207",
+      "Caterpillar (Bermuda) Holding Company"
+     ],
+     "S3 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80045394",
+      "OFFICER_OF",
+      "icij:82005207"
+     ],
+     "S3 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:82006912",
+      "Caterpillar Holding Ltd."
+     ],
+     "S3 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80045394",
+      "OFFICER_OF",
+      "icij:82006912"
+     ],
+     "S3 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:81029521",
+      "1209 Orange Street; New Castle County; Wilmington Delaware 19801; United States of America"
+     ],
+     "S3 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80045394",
+      "REGISTERED_ADDRESS",
+      "icij:81029521"
+     ],
+     "S3 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:81030320",
+      "100 NE Adams St; Peoria IL 61629; United States of America"
+     ],
+     "S3 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80045394",
+      "REGISTERED_ADDRESS",
+      "icij:81030320"
+     ],
+     "S3 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:161407",
+      "CATERPILLAR FINANCIAL SERVICES ASIA PTE LTD"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:161407",
+      "Entity",
+      "Offshore Leaks"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:161407",
+      "Singapore"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:161407",
+      "1996-11-28"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:293658",
+      "May Chua"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:293658",
+      "INTERMEDIARY_OF",
+      "icij:161407"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:53253",
+      "PricewaterhouseCoopers"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:53253",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:54298",
+      "Coon Robert William"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:54298",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56750",
+      "Caterpillar Financial Services Corporation"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56750",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:75043",
+      "David Thomas Walton"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:75043",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:76550",
+      "Stephen Paul Larson"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:76550",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:85556",
+      "Mok Fee Lee"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:85556",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:85556",
+      "Mok Fee Lee"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:85556",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:86917",
+      "Celine Tan Sze Lian"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:86917",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:87654",
+      "SIM LAY SEE"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:87654",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:94285",
+      "Charles David Brooks"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:94285",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:96622",
+      "Timothy John Gilbreath"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:96622",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:114033",
+      "Siew Boon Him"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:114033",
+      "OFFICER_OF",
+      "icij:161407"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:109843",
+      "No. 7 Tractor Road Singapore 627968"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:161407",
+      "REGISTERED_ADDRESS",
+      "icij:109843"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:WRJR7GS4GTRECRRTVX92",
+      "CATERPILLAR INC."
+     ],
+     "S5 lei_lookup(\u2026)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:549300GY04VX7TZZ1V61",
+      "lei:WRJR7GS4GTRECRRTVX92"
+     ],
+     "S5 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:EDBQKYOPJUCJKLOJDE72",
+      "CATERPILLAR FINANCIAL SERVICES CORPORATION"
+     ],
+     "S5 lei_lookup(\u2026)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:549300GY04VX7TZZ1V61",
+      "lei:EDBQKYOPJUCJKLOJDE72"
+     ],
+     "S5 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300GY04VX7TZZ1V61",
+      "CATERPILLAR FINANCIAL SERVICES ASIA PTE LTD"
+     ],
+     "S5 lei_lookup(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:549300GY04VX7TZZ1V61",
+      "SG"
+     ],
+     "S5 lei_lookup(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "lei:549300GY04VX7TZZ1V61",
+      "1996-11-28"
+     ],
+     "S5 lei_lookup(\u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "federal_recipient",
+     "query=CATERPILLAR INC",
+     "ok"
+    ],
+    [
+     "offshore_contractors",
+     "name=Caterpillar",
+     "ok"
+    ],
+    [
+     "offshore_node",
+     "\u2026",
+     "ok"
+    ],
+    [
+     "offshore_node",
+     "\u2026",
+     "ok"
+    ],
+    [
+     "lei_lookup",
+     "\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 113.3
+  },
+  {
+   "subject": "lei:213800YRD8DTVM842W79",
+   "split": "test",
+   "domain": "corruption",
+   "question": "Who are the officers or intermediaries connected to ROCKHOPPER EXPLORATION (HYDROCARBONS) LIMITED in the ICIJ data?",
+   "answer": "There is no entity named \"ROCKHOPPER EXPLORATION (HYDROCARBONS) LIMITED\" in the ICIJ Offshore Leaks database. The closest matches are the Rockhopper group companies from the Paradise Papers (Malta corporate registry), which connect to **MELITA EXPLORATION COMPANY LIMITED** (Malta, incorporated 2013-02-27, registered at 20/1 Republic Street, Valletta).\n\n**Officers of Melita Exploration Company Limited:**\n- **Fiona Margaret Barkham** (UK) \u2014 director, legal & judicial representative\n- **Samuel John Moody** (UK) \u2014 director, legal & judicial representative\n- **Stewart Macdonald** (UK) \u2014 director, legal & judicial representative\n- **Sergio Morandi** (Italy) \u2014 director, legal & judicial representative\n- **Tanya Sciberras Camilleri** (Malta) \u2014 secretary\n- **Janette Lesley Davies** (UK) \u2014 secretary\n\n**Shareholders (corporate officers):**\n- **Rockhopper Mediterranean Limited** (UK, registered at Hilltop Park, Devizes Road, Salisbury)\n- **Rockhopper Italia SPA** (Italy, registered at Via Cornelia Rome 498-00166)\n\nNo intermediary (law firm, accountant, etc.) is recorded on these nodes \u2014 only the Malta corporate registry data. If you meant a different entity (e.g., a specific jurisdiction or a different Rockhopper name), let me know and I can search again.\n\nWorks Cited:\n- ICIJ Offshore Leaks Database, node 55054975 (Melita Exploration Company Limited), https://offshoreleaks.icij.org/nodes/55054975\n- ICIJ Offshore Leaks Database, node 56051280 (Rockhopper Mediterranean Limited), https://offshoreleaks.icij.org/nodes/56051280\n- ICIJ Offshore Leaks Database, node 56010711 (Rockhopper Italia SPA), https://offshoreleaks.icij.org/nodes/56010711",
+   "final": "There is no entity named \"ROCKHOPPER EXPLORATION (HYDROCARBONS) LIMITED\" in the ICIJ Offshore Leaks database. The closest matches are the Rockhopper group companies from the Paradise Papers (Malta corporate registry), which connect to **MELITA EXPLORATION COMPANY LIMITED** (Malta, incorporated 2013-02-27, registered at 20/1 Republic Street, Valletta).\n\n**Officers of Melita Exploration Company Limited:**\n- **Fiona Margaret Barkham** (UK) \u2014 director, legal & judicial representative\n- **Samuel John Moody** (UK) \u2014 director, legal & judicial representative\n- **Stewart Macdonald** (UK) \u2014 director, legal & judicial representative\n- **Sergio Morandi** (Italy) \u2014 director, legal & judicial representative\n- **Tanya Sciberras Camilleri** (Malta) \u2014 secretary\n- **Janette Lesley Davies** (UK) \u2014 secretary\n\n**Shareholders (corporate officers):**\n- **Rockhopper Mediterranean Limited** (UK, registered at Hilltop Park, Devizes Road, Salisbury)\n- **Rockhopper Italia SPA** (Italy, registered at Via Cornelia Rome 498-00166)\n\nNo intermediary (law firm, accountant, etc.) is recorded on these nodes \u2014 only the Malta corporate registry data. If you meant a different entity (e.g., a specific jurisdiction or a different Rockhopper name), let me know and I can search again.\n\nWorks Cited:\n- ICIJ Offshore Leaks Database, node 55054975 (Melita Exploration Company Limited), https://offshoreleaks.icij.org/nodes/55054975\n- ICIJ Offshore Leaks Database, node 56051280 (Rockhopper Mediterranean Limited), https://offshoreleaks.icij.org/nodes/56051280\n- ICIJ Offshore Leaks Database, node 56010711 (Rockhopper Italia SPA), https://offshoreleaks.icij.org/nodes/56010711\n-# \ud83d\udd0e checked: 6 proved from tool facts \u00b7 3 not established by the research\n-# \u00b7 unverified: \u201cThe closest matches are the Rockhopper group companies from the Paradise Papers (Malta corporate registry), which connect to **MELITA EXP\u2026\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c- **Rockhopper Mediterranean Limited** (UK, registered at Hilltop Park, Devizes Road, Salisbury)\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c- **Rockhopper Italia SPA** (Italy, registered at Via Cornelia Rome 498-00166)\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026) ok \u00b7 offshore_search(name=ROCKHOPPER, \u2026) empty, ok \u00b7 offshore_node(\u2026) ok \u00d73",
+   "claims": [
+    {
+     "sentence": "The closest matches are the Rockhopper group companies from the Paradise Papers (Malta corporate registry), which connect to **MELITA EXPLORATION COMPANY LIMITED** (Malta, incorporated 2013-02-27, registered at 20/1 Republic Street, Valletta).",
+     "predicate": "offshore_record",
+     "args": [
+      "55054975",
+      "company",
+      "Paradise Papers"
+     ]
+    },
+    {
+     "sentence": "The closest matches are the Rockhopper group companies from the Paradise Papers (Malta corporate registry), which connect to **MELITA EXPLORATION COMPANY LIMITED** (Malta, incorporated 2013-02-27, registered at 20/1 Republic Street, Valletta).",
+     "predicate": "jurisdiction",
+     "args": [
+      "55054975",
+      "Malta"
+     ]
+    },
+    {
+     "sentence": "The closest matches are the Rockhopper group companies from the Paradise Papers (Malta corporate registry), which connect to **MELITA EXPLORATION COMPANY LIMITED** (Malta, incorporated 2013-02-27, registered at 20/1 Republic Street, Valletta).",
+     "predicate": "created",
+     "args": [
+      "55054975",
+      "2013-02-27"
+     ]
+    },
+    {
+     "sentence": "- **Fiona Margaret Barkham** (UK) \u2014 director, legal & judicial representative",
+     "predicate": "offshore_link",
+     "args": [
+      "Fiona Margaret Barkham",
+      "OFFICER_OF",
+      "55054975"
+     ]
+    },
+    {
+     "sentence": "- **Samuel John Moody** (UK) \u2014 director, legal & judicial representative",
+     "predicate": "offshore_link",
+     "args": [
+      "Samuel John Moody",
+      "OFFICER_OF",
+      "55054975"
+     ]
+    },
+    {
+     "sentence": "- **Stewart Macdonald** (UK) \u2014 director, legal & judicial representative",
+     "predicate": "offshore_link",
+     "args": [
+      "Stewart Macdonald",
+      "OFFICER_OF",
+      "55054975"
+     ]
+    },
+    {
+     "sentence": "- **Sergio Morandi** (Italy) \u2014 director, legal & judicial representative",
+     "predicate": "offshore_link",
+     "args": [
+      "Sergio Morandi",
+      "OFFICER_OF",
+      "55054975"
+     ]
+    },
+    {
+     "sentence": "- **Tanya Sciberras Camilleri** (Malta) \u2014 secretary",
+     "predicate": "offshore_link",
+     "args": [
+      "Tanya Sciberras Camilleri",
+      "OFFICER_OF",
+      "55054975"
+     ]
+    },
+    {
+     "sentence": "- **Janette Lesley Davies** (UK) \u2014 secretary",
+     "predicate": "offshore_link",
+     "args": [
+      "Janette Lesley Davies",
+      "OFFICER_OF",
+      "55054975"
+     ]
+    },
+    {
+     "sentence": "- **Rockhopper Mediterranean Limited** (UK, registered at Hilltop Park, Devizes Road, Salisbury)",
+     "predicate": "offshore_record",
+     "args": [
+      "56051280",
+      "company",
+      "Paradise Papers"
+     ]
+    },
+    {
+     "sentence": "- **Rockhopper Mediterranean Limited** (UK, registered at Hilltop Park, Devizes Road, Salisbury)",
+     "predicate": "jurisdiction",
+     "args": [
+      "56051280",
+      "UK"
+     ]
+    },
+    {
+     "sentence": "- **Rockhopper Italia SPA** (Italy, registered at Via Cornelia Rome 498-00166)",
+     "predicate": "offshore_record",
+     "args": [
+      "56010711",
+      "company",
+      "Paradise Papers"
+     ]
+    },
+    {
+     "sentence": "- **Rockhopper Italia SPA** (Italy, registered at Via Cornelia Rome 498-00166)",
+     "predicate": "jurisdiction",
+     "args": [
+      "56010711",
+      "Italy"
+     ]
+    },
+    {
+     "sentence": "- **Rockhopper Mediterranean Limited** (UK, registered at Hilltop Park, Devizes Road, Salisbury)",
+     "predicate": "offshore_link",
+     "args": [
+      "56051280",
+      "SHAREHOLDER_OF",
+      "55054975"
+     ]
+    },
+    {
+     "sentence": "- **Rockhopper Italia SPA** (Italy, registered at Via Cornelia Rome 498-00166)",
+     "predicate": "offshore_link",
+     "args": [
+      "56010711",
+      "SHAREHOLDER_OF",
+      "55054975"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "icij:10164762",
+      "Delta Hydrocarbons Corporation"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10164762",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10164762",
+      "Panama"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:10164762",
+      "2012-10-01"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10164762",
+      "2015-01-21"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20165368",
+      "Africa Hydrocarbons Tunisia Ltd."
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20165368",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20165368",
+      "Bahamas"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20165368",
+      "2012-08-01"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20007198",
+      "HYDROCARBONS CONSTRUCTION INTERNATIONAL S.A."
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20007198",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20007198",
+      "Bahamas"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20007198",
+      "1991-11-19"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20165369",
+      "Africa Hydrocarbons (Bahamas) Ltd."
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20165369",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20165369",
+      "Bahamas"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20165369",
+      "2012-08-01"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:10200882",
+      "SADIOLA EXPLORATION LIMITED"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10200882",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10200882",
+      "British Virgin Islands"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:10200882",
+      "1994-08-22"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10200882",
+      "2009-09-22"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:10151708",
+      "YNG EXPLORATION LIMITED"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10151708",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10151708",
+      "British Virgin Islands"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:10151708",
+      "2011-11-25"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:10131250",
+      "ALKANE EXPLORATION LIMITED"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10131250",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10131250",
+      "British Virgin Islands"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:10131250",
+      "2007-06-14"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10131250",
+      "2014-10-23"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:10024561",
+      "Jolanda Exploration Limited"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10024561",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10024561",
+      "Seychelles"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:10024561",
+      "2008-02-28"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10024561",
+      "2010-01-04"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:10113568",
+      "EXPLORATION CAPITAL LIMITED"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10113568",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10113568",
+      "British Virgin Islands"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:10113568",
+      "2004-03-02"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10113568",
+      "2009-11-02"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:10117831",
+      "PERIWINKLE EXPLORATION LIMITED"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10117831",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10117831",
+      "British Virgin Islands"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:10117831",
+      "2005-05-26"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10117831",
+      "2009-11-02"
+     ],
+     "S1 offshore_search(name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80118236",
+      "Rockhopper Investments Limited"
+     ],
+     "S3 offshore_search(name=ROCKHOPPER, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80118236",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S3 offshore_search(name=ROCKHOPPER, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56051280",
+      "ROCKHOPPER MEDITERRANEAN LIMITED"
+     ],
+     "S3 offshore_search(name=ROCKHOPPER, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:56051280",
+      "Officer",
+      "Paradise Papers - Malta corporate registry"
+     ],
+     "S3 offshore_search(name=ROCKHOPPER, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56010711",
+      "ROCKHOPPER ITALIA SPA"
+     ],
+     "S3 offshore_search(name=ROCKHOPPER, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:56010711",
+      "Officer",
+      "Paradise Papers - Malta corporate registry"
+     ],
+     "S3 offshore_search(name=ROCKHOPPER, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80061449",
+      "Rockhopper Property Holdings Limited"
+     ],
+     "S3 offshore_search(name=ROCKHOPPER, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:80061449",
+      "Officer",
+      "Paradise Papers - Appleby"
+     ],
+     "S3 offshore_search(name=ROCKHOPPER, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56010711",
+      "ROCKHOPPER ITALIA SPA"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:56010711",
+      "Officer",
+      "Paradise Papers - Malta corporate registry"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:55054975",
+      "MELITA EXPLORATION COMPANY LIMITED"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56010711",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:58121586",
+      "VIA CORNELIA ROME 498-00166"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56010711",
+      "REGISTERED_ADDRESS",
+      "icij:58121586"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56051280",
+      "ROCKHOPPER MEDITERRANEAN LIMITED"
+     ],
+     "S5 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:56051280",
+      "Officer",
+      "Paradise Papers - Malta corporate registry"
+     ],
+     "S5 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:55054975",
+      "MELITA EXPLORATION COMPANY LIMITED"
+     ],
+     "S5 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56051280",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S5 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:58135185",
+      "HILLTOP PARK, DEVIZES ROAD, SALISBURY, WILTSHIRE SP3 4UF,"
+     ],
+     "S5 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56051280",
+      "REGISTERED_ADDRESS",
+      "icij:58135185"
+     ],
+     "S5 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:55054975",
+      "MELITA EXPLORATION COMPANY LIMITED"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:55054975",
+      "Entity",
+      "Paradise Papers - Malta corporate registry"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:55054975",
+      "Malta"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:55054975",
+      "2013-02-27"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56010711",
+      "ROCKHOPPER ITALIA SPA"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56010711",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56013458",
+      "FIONA MARGARET BARKHAM"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56013458",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56013458",
+      "FIONA MARGARET BARKHAM"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56013458",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56013458",
+      "FIONA MARGARET BARKHAM"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56013458",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56033506",
+      "TANYA SCIBERRAS CAMILLERI"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56033506",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56048490",
+      "JANETTE LESLEY DAVIES"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56048490",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56048642",
+      "SAMUEL JOHN MOODY"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56048642",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56048642",
+      "SAMUEL JOHN MOODY"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56048642",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56048642",
+      "SAMUEL JOHN MOODY"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56048642",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56048955",
+      "STEWART MACDONALD"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56048955",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56048955",
+      "STEWART MACDONALD"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56048955",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56048955",
+      "STEWART MACDONALD"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56048955",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56051280",
+      "ROCKHOPPER MEDITERRANEAN LIMITED"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56051280",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56074734",
+      "SERGIO MORANDI"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56074734",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56074734",
+      "SERGIO MORANDI"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56074734",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56074734",
+      "SERGIO MORANDI"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56074734",
+      "OFFICER_OF",
+      "icij:55054975"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:58011083",
+      "20/1 REPUBLIC STREET, VALLETTAVLT1111, MALTA"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:55054975",
+      "REGISTERED_ADDRESS",
+      "icij:58011083"
+     ],
+     "S6 offshore_node(\u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "offshore_search",
+     "name=ROCKHOPPER EXPLORATION HYDROCARBONS LIMITED, \u2026",
+     "ok"
+    ],
+    [
+     "offshore_search",
+     "name=ROCKHOPPER, \u2026",
+     "empty"
+    ],
+    [
+     "offshore_search",
+     "name=ROCKHOPPER, \u2026",
+     "ok"
+    ],
+    [
+     "offshore_node",
+     "\u2026",
+     "ok"
+    ],
+    [
+     "offshore_node",
+     "\u2026",
+     "ok"
+    ],
+    [
+     "offshore_node",
+     "\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 52.1
+  },
+  {
+   "subject": "lei:969500ARMYFV3S2B8340",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "Who owns HVDR?",
+   "answer": "I couldn't find anything called \"HVDR\" in the library or on the web \u2014 no company, ticker, or organization by that name comes up. The closest matches are unrelated (Hudson Valley Holding, the vdR Group, etc.).\n\nCould you give me a bit more context?\n\n- Is it a **ticker symbol** (and if so, which exchange)?\n- A **company or organization** name \u2014 full name or industry helps\n- Something from a **document or filing** you're looking at?\n\nWith any of that I can dig into ownership properly.\n-# \ud83e\uddfe tools: rag_search(query=HVDR company ownership) empty \u00b7 web_search(query=HVDR company) ok \u00b7 web_search(query=\"HVDR\" ticker stock) ok \u00b7 web_search(query=\"HVDR\") ok",
+   "final": "I couldn't find anything called \"HVDR\" in the library or on the web \u2014 no company, ticker, or organization by that name comes up. The closest matches are unrelated (Hudson Valley Holding, the vdR Group, etc.).\n\nCould you give me a bit more context?\n\n- Is it a **ticker symbol** (and if so, which exchange)?\n- A **company or organization** name \u2014 full name or industry helps\n- Something from a **document or filing** you're looking at?\n\nWith any of that I can dig into ownership properly.\n-# \ud83e\uddfe tools: rag_search(query=HVDR company ownership) empty \u00b7 web_search(query=HVDR company) ok \u00b7 web_search(query=\"HVDR\" ticker stock) ok \u00b7 web_search(query=\"HVDR\") ok",
+   "claims": null,
+   "facts": [],
+   "ledger": [
+    [
+     "rag_search",
+     "query=HVDR company ownership",
+     "empty"
+    ],
+    [
+     "web_search",
+     "query=HVDR company",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"HVDR\" ticker stock",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"HVDR\"",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 17.1
+  },
+  {
+   "subject": "lei:529900K6OJQ84N6MJT31",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "How much federal money has \u30c9\u30c3\u30c8\u30de\u30c6\u30a3\u30af\u30b9\u682a\u5f0f\u4f1a\u793e been awarded?",
+   "answer": "I checked USAspending and GLEIF for \u30c9\u30c3\u30c8\u30de\u30c6\u30a3\u30af\u30b9\u682a\u5f0f\u4f1a\u793e (Dot Matrix Inc., a Japanese company). Here's what the records show:\n\n- **No federal award recipient matches the company.** USAspending has no recipient named \"Dot Matrix Inc.\" or \"Dot Matrix Corporation,\" and GLEIF has no legal entity matching \"Dot Matrix.\"\n- The only \"Dot Matrix\" hits in USAspending are unrelated: a New Jersey design firm (Dot Matrix Design Group Inc., $0 in the last 12 months) and various contracts *for dot-matrix printers* (the printing technology) awarded to other vendors.\n\nSo based on the public federal spending records, **\u30c9\u30c3\u30c8\u30de\u30c6\u30a3\u30af\u30b9\u682a\u5f0f\u4f1a\u793e has received $0 in federal money** \u2014 it doesn't appear as a recipient at all.\n\nOne caveat: USAspending covers US federal awards, and a Japanese company would only appear there if it had been paid directly by a US agency. If you're looking for Japanese government grants or contracts, that's a different database I'd need to search separately.",
+   "final": "I checked USAspending and GLEIF for \u30c9\u30c3\u30c8\u30de\u30c6\u30a3\u30af\u30b9\u682a\u5f0f\u4f1a\u793e (Dot Matrix Inc., a Japanese company). Here's what the records show:\n\n- **No federal award recipient matches the company.** USAspending has no recipient named \"Dot Matrix Inc.\" or \"Dot Matrix Corporation,\" and GLEIF has no legal entity matching \"Dot Matrix.\"\n- The only \"Dot Matrix\" hits in USAspending are unrelated: a New Jersey design firm (Dot Matrix Design Group Inc., $0 in the last 12 months) and various contracts *for dot-matrix printers* (the printing technology) awarded to other vendors.\n\nSo based on the public federal spending records, **\u30c9\u30c3\u30c8\u30de\u30c6\u30a3\u30af\u30b9\u682a\u5f0f\u4f1a\u793e has received $0 in federal money** \u2014 it doesn't appear as a recipient at all.\n\nOne caveat: USAspending covers US federal awards, and a Japanese company would only appear there if it had been paid directly by a US agency. If you're looking for Japanese government grants or contracts, that's a different database I'd need to search separately.\n-# \ud83e\uddfe tools: federal_recipient(query=Dot Matrix Inc) empty \u00b7 federal_recipient(query=Dot Matrix) ok \u00b7 federal_recipient(query=Dot Matrix Corporation) empty \u00b7 federal_awards(\u2026) ok \u00b7 lei_lookup(query=Dot Matrix) empty",
+   "claims": [],
+   "facts": [
+    [
+     "name",
+     [
+      "uei:NAY6BAD7UDX4",
+      "TANAQ GOVERNMENT SERVICES, LLC"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_47PM0724F0056_4740_47PM0722D0003_4740",
+      "uei:NAY6BAD7UDX4",
+      48932.0,
+      "General Services Administration",
+      "2024-03-20"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "uei:HC1YLBBBMJD6",
+      "PSI MATRIX GMBH"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_W564KV19P0061_9700_-NONE-_-NONE-",
+      "uei:HC1YLBBBMJD6",
+      44989.51,
+      "Department of Defense",
+      "2019-06-07"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "uei:PHZDZ8SJ5CM1",
+      "CDW GOVERNMENT LLC"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_VA69D578S00057_3600_NNG07DA35B_8000",
+      "uei:PHZDZ8SJ5CM1",
+      33114.75,
+      "Department of Veterans Affairs",
+      "2010-08-13"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "uei:WSNTMFP45Q38",
+      "KATEK SOLUTIONS LLC"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_N0042113F0187_9700_GS35F0244S_4730",
+      "uei:WSNTMFP45Q38",
+      28819.42,
+      "Department of Defense",
+      "2013-09-05"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "uei:V8FBCBLH2NC9",
+      "K & K SYSTEMS, INC"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_W9115111P0483_9700_-NONE-_-NONE-",
+      "uei:V8FBCBLH2NC9",
+      23691.02,
+      "Department of Defense",
+      "2011-09-27"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "uei:TEW8KRYN5LP9",
+      "ADVANCED DIGITAL SOLUTIONS INTERNATIONAL"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_75H71018F01434_7527_GS35F0032Y_4732",
+      "uei:TEW8KRYN5LP9",
+      18260.0,
+      "Department of Health and Human Services",
+      "2018-08-21"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "uei:JHU8EL7N1485",
+      "COMMUNICATIONS PROFESSIONALS INC."
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_W91QVN10P0331_9700_-NONE-_-NONE-",
+      "uei:JHU8EL7N1485",
+      10266.0,
+      "Department of Defense",
+      "2010-04-20"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "uei:EN2XBKJ744P9",
+      "CIM USA INC"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_129AC719F0120_12C2_47QSMA19D08NF_4732",
+      "uei:EN2XBKJ744P9",
+      8980.0,
+      "Department of Agriculture",
+      "2019-07-15"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "uei:EN2XBKJ744P9",
+      "CIM USA INC"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_N0016413F0191_9700_GS25F0043L_4730",
+      "uei:EN2XBKJ744P9",
+      8882.0,
+      "Department of Defense",
+      "2013-09-23"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "uei:SC8LMLWA6H51",
+      "REGENCY CONSULTING INC"
+     ],
+     "S4 federal_awards(\u2026)"
+    ],
+    [
+     "award",
+     [
+      "award:CONT_AWD_140D0423P0202_1406_-NONE-_-NONE-",
+      "uei:SC8LMLWA6H51",
+      7935.0,
+      "Department of the Interior",
+      "2023-08-18"
+     ],
+     "S4 federal_awards(\u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "federal_recipient",
+     "query=Dot Matrix Inc",
+     "empty"
+    ],
+    [
+     "federal_recipient",
+     "query=Dot Matrix",
+     "ok"
+    ],
+    [
+     "federal_recipient",
+     "query=Dot Matrix Corporation",
+     "empty"
+    ],
+    [
+     "federal_awards",
+     "\u2026",
+     "ok"
+    ],
+    [
+     "lei_lookup",
+     "query=Dot Matrix",
+     "empty"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 17.9
+  },
+  {
+   "subject": "lei:213800WMN3OHFUDHD642",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "When was SEADRILL FINANCE LIMITED incorporated, and is it still active?",
+   "answer": "**Seadrill Finance Limited** is an exempted company limited by shares incorporated under the laws of Bermuda, and a wholly owned subsidiary of Seadrill Limited.\n\n**Incorporation date:** I could not find a specific incorporation date for Seadrill Finance Limited in the sources I retrieved. The search results consistently referenced Seadrill Limited's incorporation (October 15, 2021, for the current entity; May 10, 2005, for the original Seadrill), but not the specific date for the Finance subsidiary. One search summary suggested March 14, 2018, but I could not verify that from a primary source in this conversation.\n\n**Current status:** It appears to be **active**. Seadrill's most recent SEC filing (10-K for fiscal year ended December 31, 2025) and a 2026 press release about a $600 million senior notes offering both reference Seadrill Finance Limited as an operating subsidiary. The company is listed as a subsidiary in Seadrill's consolidated financial statements.\n\n**Sources:**\n- https://www.sec.gov/Archives/edgar/data/1737706/000173770626000010/sdrl-20251231.htm\n- https://ir.seadrill.com/news/news-details/2026/Seadrill-Announces-Private-Offering-of-600-Million-Senior-Notes/default.aspx\n- https://s203.q4cdn.com/237508583/files/doc_downloads/annual-general-meeting/2025/Seadrill-2024-Form-10-K.pdf\n\n**Caveat:** The exact incorporation date for Seadrill Finance Limited specifically was not confirmed in the sources retrieved here. For a definitive date, the Bermuda Registrar of Companies or Seadrill's detailed subsidiary listing in a 10-K exhibit would be the authoritative source.\n-# \ud83e\uddfe tools: rag_search(query=SEADRILL FINANCE LIMITED incorporation) empty \u00b7 web_search(query=SEADRILL FINANCE LIMITED incorporated company status) ok \u00b7 web_search(query=\"Seadrill Finance Limited\" Bermuda \"incorporated\" date) ok \u00b7 web_search(query=\"Seadrill Finance Limited\" \"incorporated on\" OR \"date of inc\u2026) ok \u00b7 web_search(query=\"Seadrill Finance Limited\" 10-K subsidiary \"incorporated in\") ok \u00b7\u2026",
+   "final": "**Seadrill Finance Limited** is an exempted company limited by shares incorporated under the laws of Bermuda, and a wholly owned subsidiary of Seadrill Limited.\n\n**Incorporation date:** I could not find a specific incorporation date for Seadrill Finance Limited in the sources I retrieved. The search results consistently referenced Seadrill Limited's incorporation (October 15, 2021, for the current entity; May 10, 2005, for the original Seadrill), but not the specific date for the Finance subsidiary. One search summary suggested March 14, 2018, but I could not verify that from a primary source in this conversation.\n\n**Current status:** It appears to be **active**. Seadrill's most recent SEC filing (10-K for fiscal year ended December 31, 2025) and a 2026 press release about a $600 million senior notes offering both reference Seadrill Finance Limited as an operating subsidiary. The company is listed as a subsidiary in Seadrill's consolidated financial statements.\n\n**Sources:**\n- https://www.sec.gov/Archives/edgar/data/1737706/000173770626000010/sdrl-20251231.htm\n- https://ir.seadrill.com/news/news-details/2026/Seadrill-Announces-Private-Offering-of-600-Million-Senior-Notes/default.aspx\n- https://s203.q4cdn.com/237508583/files/doc_downloads/annual-general-meeting/2025/Seadrill-2024-Form-10-K.pdf\n\n**Caveat:** The exact incorporation date for Seadrill Finance Limited specifically was not confirmed in the sources retrieved here. For a definitive date, the Bermuda Registrar of Companies or Seadrill's detailed subsidiary listing in a 10-K exhibit would be the authoritative source.\n-# \ud83e\uddfe tools: rag_search(query=SEADRILL FINANCE LIMITED incorporation) empty \u00b7 web_search(query=SEADRILL FINANCE LIMITED incorporated company status) ok \u00b7 web_search(query=\"Seadrill Finance Limited\" Bermuda \"incorporated\" date) ok \u00b7 web_search(query=\"Seadrill Finance Limited\" \"incorporated on\" OR \"date of inc\u2026) ok \u00b7 web_search(query=\"Seadrill Finance Limited\" 10-K subsidiary \"incorporated in\") ok \u00b7\u2026",
+   "claims": null,
+   "facts": [],
+   "ledger": [
+    [
+     "rag_search",
+     "query=SEADRILL FINANCE LIMITED incorporation",
+     "empty"
+    ],
+    [
+     "web_search",
+     "query=SEADRILL FINANCE LIMITED incorporated company status",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Seadrill Finance Limited\" Bermuda \"incorporated\" date",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Seadrill Finance Limited\" \"incorporated on\" OR \"date of inc\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Seadrill Finance Limited\" 10-K subsidiary \"incorporated in\"",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Seadrill Finance Limited\" \"2018\" OR \"2019\" OR \"2020\" OR \"20\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Seadrill Finance Limited\" \"incorporated on\"",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Seadrill Finance Limited\" \"date of incorporation\" OR \"incor\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Seadrill Finance Limited\" \"2018\" OR \"2019\" OR \"2020\" OR \"20\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Seadrill Finance Limited\" \"incorporated\" \"2018\" OR \"2019\" O\u2026",
+     "declined"
+    ],
+    [
+     "web_search",
+     "query=\"Seadrill Finance Limited\" \"incorporated\"",
+     "declined"
+    ],
+    [
+     "web_fetch",
+     "url=https://www.sec.gov/Archives/edgar/data/1737706/000173770626\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "max_iterations",
+   "seconds": 66.9
+  }
+ ]
+}

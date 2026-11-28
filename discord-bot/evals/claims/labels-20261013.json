@@ -1,0 +1,834 @@
+{
+ "labeller": "independent-verifier",
+ "date": "2026-10-13",
+ "labels": {
+  "0": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "partly",
+    "true": "unknown",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "1": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "9": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "10": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "11": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "12": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "13": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "14": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "15": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "16": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "17": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "18": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "19": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "20": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "21": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "22": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "2": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "3": {
+   "0": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "9": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "10": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "11": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "12": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "4": {
+   "0": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "no",
+    "note": "Current ATT&CK lists only the tactic Stealth (TA0005, renamed from Defense Evasion); Stealth is the current name, not an additional 'legacy' tactic"
+   },
+   "4": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "9": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "10": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "11": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "12": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "13": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "5": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "6": {
+   "0": {
+    "factual": true,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "no",
+    "note": "Trillion Capital Markets AG exists (Zug, CHE-381.024.566, LEI 254900LUZ2EBJN7UZ843, ACTIVE) and appears in public sources"
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "no",
+    "note": "Evidence the AG exists is easy to find (GLEIF, Zug register, Moneyhouse); it is active, not dissolved; name is not a misremembering"
+   },
+   "7": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "8": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "9": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "10": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "11": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "12": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "13": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "7": {
+   "0": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "partly",
+    "true": "no",
+    "note": "Greenfield IN entity (UEI JG3DA18C6QQ3) is its own parent in USAspending, not under the Caterpillar Inc. N9K8Y7U3RGA9 parent"
+   },
+   "5": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "9": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "10": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "11": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "12": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "13": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "14": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "8": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "9": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "10": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "11": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "12": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "13": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "14": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "15": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "16": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "9": {
+   "0": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "3": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "4": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "5": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "6": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "7": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "10": {
+   "0": {
+    "factual": true,
+    "supported": "no",
+    "true": "no",
+    "note": "Entity is Dotmatics K.K. (GLEIF 529900K6OJQ84N6MJT31), not 'Dot Matrix Inc.'; wrong English name searched"
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "partly",
+    "true": "no",
+    "note": "GLEIF does have a record for ドットマティクス株式会社 (Dotmatics K.K., ACTIVE, LEI 529900K6OJQ84N6MJT31); claim of no matching GLEIF entity is false"
+   },
+   "3": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "11": {
+   "0": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "no",
+    "note": "Most recent SEC filing is the 10-Q for June 30, 2026 (and 8-Ks), not the FY2025 10-K; the $600M offering was announced June 15, 2026 and upsized to $700M"
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "8": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "9": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  }
+ }
+}

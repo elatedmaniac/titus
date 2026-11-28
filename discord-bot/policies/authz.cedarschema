@@ -1,0 +1,50 @@
+
+// ── identity: one ladder, shared by every rule below ────────────────────────
+entity Group in [Group];
+
+entity User in [Group] = {
+  "email": String,
+};
+
+// ── tools (discord-bot) ─────────────────────────────────────────────────────
+entity ToolGroup;
+
+entity Tool in [ToolGroup];
+
+// ── corpus (docling) ────────────────────────────────────────────────────────
+entity Collection;
+
+entity Document = {
+  "ingested_by"?: String,
+};
+
+// ── sandbox (ds-kernel) ─────────────────────────────────────────────────────
+entity Session = {
+  "owner"?: String,
+  "participants"?: Set<String>,
+};
+
+action "invoke" appliesTo {
+  principal: [User],
+  resource: [Tool],
+};
+
+action "read", "ingest" appliesTo {
+  principal: [User],
+  resource: [Collection, Document],
+};
+
+action "delete", "reingest" appliesTo {
+  principal: [User],
+  resource: [Collection, Document],
+};
+
+action "admin" appliesTo {
+  principal: [User],
+  resource: [Collection],
+};
+
+action "execute", "save", "store", "destroy" appliesTo {
+  principal: [User],
+  resource: [Session],
+};

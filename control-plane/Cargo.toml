@@ -1,0 +1,69 @@
+[package]
+name = "titus-control-plane"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+publish = false
+
+[dependencies]
+base64 = "=0.22.1"
+http-body-util = "=0.1.5"
+percent-encoding = "=2.3.2"
+ring = "=0.17.14"
+serde_urlencoded = "=0.7.1"
+jsonwebtoken = { version = "=10.3.0", default-features = false, features = ["rust_crypto", "use_pem"] }
+sandbox-broker = { path = "../sandbox-broker" }
+broker-authn = { path = "../security/capability-broker-poc/authn-rust" }
+reqwest = { version = "=0.12.24", default-features = false, features = ["json", "rustls-tls", "blocking"] }
+libc = "=0.2.186"
+axum = "=0.8.6"
+cedar-policy = "=4.11.1"
+# System SQLite: the identity database is shared with host maintenance tooling.
+rusqlite = { version = "=0.32.1", features = ["backup"] }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.151"
+sha2 = "=0.10.9"
+uuid = { version = "=1.18.1", features = ["v4", "v5", "serde"] }
+tokio = { version = "=1.53.1", features = ["macros", "rt-multi-thread", "signal", "sync", "net", "time", "fs", "io-util"] }
+fs2 = "=0.4.3"
+tokio-postgres = { version = "=0.7.18", features = ["with-serde_json-1"] }
+# The blocking client over tokio-postgres: the ticket store is sync code run on blocking threads.
+postgres = "=0.19.14"
+tar = "=0.4.46"
+csv = "=1.4.0"
+regex = "=1.13.1"
+parquet = { version = "=60.0.0", optional = true, default-features = false, features = ["arrow"] }
+arrow-array = { version = "=60.0.0", optional = true }
+arrow-schema = { version = "=60.0.0", optional = true }
+flate2 = { version = "=1.1.11", default-features = false, features = ["rust_backend"] }
+zip = { version = "=9.6.0", default-features = false, features = ["deflate"] }
+
+[features]
+parquet-imports = ["dep:parquet", "dep:arrow-array", "dep:arrow-schema"]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+# Above the defaults: what turns a malformed request into a panic or a wrong number. The build
+# runs clippy with -D warnings, so each of these is an error. Test code is exempt (clippy.toml
+# and the allow at the top of each tests/*.rs). Not here: indexing_slicing, see docs/linting.md.
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+unimplemented = "warn"
+dbg_macro = "warn"
+get_unwrap = "warn"
+mem_forget = "warn"
+string_slice = "warn"
+cast_possible_truncation = "warn"
+cast_possible_wrap = "warn"
+cast_sign_loss = "warn"
+
+[profile.release]
+strip = true
+lto = "thin"
+
+[dev-dependencies]
+tower = { version = "=0.5.3", features = ["util"] }

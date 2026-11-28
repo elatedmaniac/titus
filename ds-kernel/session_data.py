@@ -1,0 +1,591 @@
+"""Bounded, offline descriptive profiles inside the session worker."""
+
+from __future__ import annotations
+
+from collections import Counter
+from contextlib import suppress
+import csv
+from datetime import datetime
+import hashlib
+import io
+import json
+import math
+from pathlib import Path, PurePosixPath
+import tempfile
+import zipfile
+
+import polars as pl
+
+VERSION = "1"
+MAX_BYTES = 256 * 1024**2
+MAX_ROWS = 100_000
+MAX_COLUMNS = 128
+MAX_CELLS = 1_000_000
+
+
+def _local(filename):
+    path = Path(filename)
+    if path.name != str(filename) or path.is_symlink() or not path.is_file():
+        raise ValueError("Select a regular session filename without directories or URLs.")
+    if path.stat().st_size > MAX_BYTES:
+        raise ValueError("Input exceeds the 256 MiB profile limit.")
+    return path
+
+
+def _archive(source):
+    entries = source.infolist()
+    if len(entries) > 100 or sum(x.file_size for x in entries) > MAX_BYTES:
+        raise ValueError("Archive exceeds member or expanded-size limits.")
+    seen = set()
+    for item in entries:
+        name = PurePosixPath(item.filename)
+        kind = (item.external_attr >> 16) & 0o170000
+        if (
+            name.is_absolute()
+            or ".." in name.parts
+            or "\\" in item.filename
+            or kind not in (0, 0o100000, 0o040000)
+            or item.filename.casefold() in seen
+            or item.file_size > max(1, item.compress_size) * 200
+        ):
+            raise ValueError("Unsafe archive path, type, duplicate or compression ratio.")
+        seen.add(item.filename.casefold())
+    return entries
+
+
+def open_parquet(path):
+    """A Parquet file whose pages this process is willing to decode.
+
+    The Brotli decoder bundled in the pyarrow and duckdb wheels has an out-of-bounds write
+    (CVE-2026-111497) and no fixed wheel exists. The footer names each column chunk's codec
+    and is read without decompressing anything, so a Brotli file is refused before a page is
+    touched. Notebook code that calls pandas or duckdb on a file directly does not pass
+    through here: docs/linting.md, "Dependencies".
+    """
+    import pyarrow.parquet as pq
+
+    table = pq.ParquetFile(path)
+    meta = table.metadata
+    for group in range(meta.num_row_groups):
+        row_group = meta.row_group(group)
+        for column in range(row_group.num_columns):
+            if row_group.column(column).compression.upper() == "BROTLI":
+                raise ValueError(
+                    "Brotli-compressed Parquet is refused; rewrite it with zstd or snappy."
+                )
+    return table
+
+
+def _table(path, sheet):
+    """Yield header and rows without materializing the entire source."""
+    with path.open("rb") as stream:
+        magic = stream.read(4)
+    if magic == b"PAR1":
+        table = open_parquet(path)
+        yield table.schema_arrow.names
+        for batch in table.iter_batches(batch_size=256):
+            yield from zip(*(column.to_pylist() for column in batch.columns), strict=True)
+    elif zipfile.is_zipfile(path):
+        import openpyxl
+
+        book = openpyxl.load_workbook(io.BytesIO(path.read_bytes()), read_only=True, data_only=True)
+        try:
+            names = book.sheetnames
+            if sheet is None and len(names) != 1:
+                raise ValueError("Select a workbook sheet: " + json.dumps(names[:100]))
+            if sheet is not None and sheet not in names:
+                raise ValueError("Unknown workbook sheet.")
+            yield from book[sheet or names[0]].iter_rows(values_only=True)
+        finally:
+            book.close()
+    else:
+        if path.suffix.lower() not in (".csv", ""):
+            raise ValueError("Unsupported table format; select CSV, Parquet or XLSX.")
+        if sheet is not None:
+            raise ValueError("Sheet selection applies only to workbooks.")
+        # UTF-8 only; malformed records are errors, never silently skipped.
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            reader = csv.reader(stream, strict=True)
+            first = next(reader, [])
+            if first == ["Land-Ocean: Global Means"]:
+                first = next(reader, [])
+                if first[:2] != ["Year", "Jan"] or "J-D" not in first:
+                    raise ValueError("Invalid GISTEMP header.")
+            yield first
+            yield from reader
+
+
+def _measure(values, name):
+    present = [v for v in values if v is not None and v != ""]
+    strings = [str(v) for v in present]
+    result = {"name": name, "nulls": len(values) - len(present), "present": len(present)}
+    # Category values and identifier examples are intentionally never included.
+    counts = Counter(strings)
+    result.update(
+        distinct=len(counts),
+        constant=len(counts) == 1,
+        candidate_key=bool(values) and len(counts) == len(values),
+    )
+    identifier = name.lower().endswith(("id", "_uri")) or name.lower() in {"cpe23uri", "cve"}
+    numbers = (
+        pl.Series(strings).cast(pl.Float64, strict=False)
+        if strings
+        else pl.Series([], dtype=pl.Float64)
+    )
+    if present and numbers.null_count() == 0 and not identifier:
+        finite = numbers.filter(numbers.is_finite())
+        result.update(type="numeric", nonfinite=len(numbers) - len(finite), valid=len(finite))
+        if len(finite):
+            result["statistics"] = {
+                "min": finite.min(),
+                "max": finite.max(),
+                "mean": finite.mean(),
+                "std_ddof_1": finite.std(ddof=1),
+                "q25": finite.quantile(0.25, interpolation="linear"),
+                "median": finite.median(),
+                "q75": finite.quantile(0.75, interpolation="linear"),
+            }
+    else:
+        result["type"] = "identifier" if identifier else "string"
+        if any(token in name.lower() for token in ("date", "time")) and present:
+            parsed = []
+            for value in strings:
+                with suppress(ValueError):
+                    parsed.append(datetime.fromisoformat(value.replace("Z", "+00:00")))
+            result["time"] = {
+                "parsed": len(parsed),
+                "parse_failures": len(present) - len(parsed),
+                "without_timezone": sum(v.tzinfo is None for v in parsed),
+            }
+            if parsed and len({v.tzinfo is None for v in parsed}) == 1:
+                result["time"].update(min=min(parsed).isoformat(), max=max(parsed).isoformat())
+    return result
+
+
+def _scan(path, sheet):
+    rows = _table(path, sheet)
+    try:
+        raw_header = next(rows)
+        names = [str(v) if v is not None else "" for v in raw_header]
+        if not names or any(not v for v in names) or len(set(names)) != len(names):
+            raise ValueError("Header must contain nonempty unique column names.")
+        if len(names) > 10_000 or any(len(v) > 512 for v in names):
+            raise ValueError("Schema exceeds profile limits.")
+        selected = names[:MAX_COLUMNS]
+        limit = min(MAX_ROWS, MAX_CELLS // len(names))
+        columns = [[] for _ in selected]
+        count = 0
+        complete = True
+        for row in rows:
+            if len(row) != len(names):
+                raise ValueError("Malformed row: field count differs from header.")
+            if count == limit:
+                complete = False
+                break
+            for column, value in zip(columns, row[:MAX_COLUMNS], strict=True):
+                column.append(value)
+            count += 1
+        return {
+            "coverage": "complete" if complete else "prefix_sample",
+            "rows_scanned": count,
+            "rows_total": count if complete else None,
+            "column_count": len(names),
+            "columns_skipped": max(0, len(names) - MAX_COLUMNS),
+            "columns": [
+                _measure(values, name) for name, values in zip(selected, columns, strict=True)
+            ],
+            "statistics_scope": "scanned rows only",
+            "duplicates": "skipped",
+            "warnings": []
+            if complete
+            else ["Unscanned rows may have different types, values or parse errors."],
+        }
+    finally:
+        rows.close()
+
+
+def _clean(value):
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    if isinstance(value, dict):
+        return {k: _clean(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_clean(v) for v in value]
+    return value
+
+
+def _compact(report, artifact, cached):
+    result = {k: v for k, v in report.items() if k != "columns"}
+    result.update(artifact=artifact, cached=cached, columns=report["columns"][:12])
+    while len(json.dumps(result)) > 6500 and result["columns"]:
+        result["columns"].pop()
+    result["summary_columns_omitted"] = report["column_count"] - len(result["columns"])
+    return result
+
+
+def profile(filename: str, *, member: str | None = None, sheet: str | None = None):
+    """Return a compact profile and save complete statistics as session JSON."""
+    path = _local(filename)
+    with path.open("rb") as stream:
+        sha = hashlib.file_digest(stream, "sha256").hexdigest()
+    options = {
+        "sha256": sha,
+        "member": member,
+        "sheet": sheet,
+        "version": VERSION,
+        "engine": f"polars-{pl.__version__}",
+        "max_rows": MAX_ROWS,
+        "max_columns": MAX_COLUMNS,
+        "max_cells": MAX_CELLS,
+        "null_tokens": ["", None],
+        "encoding": "utf-8-sig",
+    }
+    key = hashlib.sha256(json.dumps(options, sort_keys=True).encode()).hexdigest()
+    target = Path(f"profile-{key[:24]}.json")
+    if target.is_file() and not target.is_symlink() and target.stat().st_size < 1024**2:
+        try:
+            cached = json.loads(target.read_text())
+            if cached["provenance"] == options:
+                return _compact(cached, target.name, True)
+        except (ValueError, KeyError, TypeError):
+            pass
+    if zipfile.is_zipfile(path):
+        with zipfile.ZipFile(path) as archive:
+            entries = _archive(archive)
+            workbook = "xl/workbook.xml" in archive.namelist()
+            if workbook:
+                if member is not None:
+                    raise ValueError("Use sheet, not member, for a workbook.")
+                report = _scan(path, sheet)
+            else:
+                candidates = [
+                    v.filename
+                    for v in entries
+                    if not v.is_dir()
+                    and Path(v.filename).suffix.lower() in {".csv", ".parquet", ".xlsx"}
+                ]
+                if not candidates:
+                    raise ValueError("No supported table members; use session_maps for geography.")
+                if member is None and len(candidates) != 1:
+                    return {
+                        "status": "selection_required",
+                        "members": candidates,
+                        "sha256": sha,
+                        "message": "Select one table with dataset_profile(member=...).",
+                    }
+                chosen = member or candidates[0]
+                if chosen not in candidates:
+                    raise ValueError("Select a listed CSV, Parquet or XLSX member.")
+                # Stream one selected member to scratch; never extract archive paths.
+                with tempfile.TemporaryDirectory() as directory:
+                    staged = Path(directory) / "table"
+                    with archive.open(chosen) as src, staged.open("wb") as dst:
+                        total = 0
+                        while chunk := src.read(1024**2):
+                            total += len(chunk)
+                            if total > MAX_BYTES:
+                                raise ValueError("Expanded member exceeds limit.")
+                            dst.write(chunk)
+                    if zipfile.is_zipfile(staged):
+                        with zipfile.ZipFile(staged) as nested:
+                            _archive(nested)
+                    report = _scan(staged, sheet)
+                report["selected_member"] = chosen
+    else:
+        if member is not None:
+            raise ValueError("Member selection applies only to archives.")
+        report = _scan(path, sheet)
+    report.update(status="profiled", provenance=options)
+    report = _clean(report)
+    with tempfile.NamedTemporaryFile(mode="w", dir=".", delete=False) as output:
+        temporary = Path(output.name)
+        json.dump(report, output, allow_nan=False)
+    temporary.replace(target)  # Replaces a symlink itself, never its destination.
+    return _compact(report, target.name, False)
+
+
+def trend(
+    filename, year_column, value_column, start_year, end_year, targets, baseline, units, skip_rows=0
+):
+    """Fit annual CSV observations with OLS; return auditable conditional projections."""
+    if any(type(v) is not int for v in (start_year, end_year, skip_rows)):
+        raise ValueError("Years and skipped rows must be integers.")
+    if not 0 <= skip_rows <= 10 or not 1 <= start_year < end_year <= 9999:
+        raise ValueError("Invalid fit interval or header offset.")
+    if (
+        not isinstance(targets, list)
+        or not 1 <= len(targets) <= 10
+        or any(type(y) is not int or not end_year < y <= min(9999, end_year + 100) for y in targets)
+    ):
+        raise ValueError("Choose 1-10 projection years within 100 years after the fit interval.")
+    if any(
+        not isinstance(s, str) or not s.strip() or len(s) > 120
+        for s in (year_column, value_column, baseline, units)
+    ):
+        raise ValueError("Provide bounded column names, units and an explicit baseline.")
+    path = _local(filename)
+    if path.suffix.lower() != ".csv":
+        raise ValueError("Trend input must be a staged CSV; normalize other formats first.")
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        while chunk := stream.read(1024**2):
+            digest.update(chunk)
+    points, seen, missing, outside, total = [], set(), 0, 0, 0
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.reader(stream, strict=True)
+        for _ in range(skip_rows):
+            next(reader, None)
+        header = next(reader, [])
+        if len(header) > MAX_COLUMNS or len(header) != len(set(header)):
+            raise ValueError("Too many or duplicate columns.")
+        if year_column not in header or value_column not in header:
+            raise ValueError("Selected columns are absent from the header.")
+        xi, yi = header.index(year_column), header.index(value_column)
+        for row in reader:
+            total += 1
+            if total > MAX_ROWS or total * len(header) > MAX_CELLS:
+                raise ValueError("Trend requires a full scan; input exceeds scan limits.")
+            if len(row) != len(header):
+                raise ValueError("Malformed CSV row.")
+            year = float(row[xi])
+            if not math.isfinite(year) or not year.is_integer():
+                raise ValueError("Year must be a finite integer.")
+            year = int(year)
+            if not start_year <= year <= end_year:
+                outside += 1
+                continue
+            if year in seen:
+                raise ValueError("Duplicate annual observation; aggregate explicitly first.")
+            seen.add(year)
+            raw = row[yi].strip()
+            if raw in {"", "***", "****", "NA", "N/A", "null"}:
+                missing += 1
+                continue
+            value = float(raw)
+            if not math.isfinite(value):
+                raise ValueError("Nonfinite observation in fit interval.")
+            points.append((year, value))
+    points.sort()
+    n = len(points)
+    if n < 3:
+        raise ValueError("At least three valid annual observations are required.")
+    mx = sum(x for x, y in points) / n
+    my = sum(y for x, y in points) / n
+    sxx = sum((x - mx) ** 2 for x, y in points)
+    slope = sum((x - mx) * (y - my) for x, y in points) / sxx
+    residual = sum((y - (my + slope * (x - mx))) ** 2 for x, y in points)
+    variance = sum((y - my) ** 2 for x, y in points)
+    report = {
+        "status": "analyzed",
+        "method": "OLS with intercept",
+        "version": 1,
+        "provenance": {
+            "filename": filename,
+            "sha256": digest.hexdigest(),
+            "year_column": year_column,
+            "value_column": value_column,
+            "skip_rows": skip_rows,
+            "units": units,
+            "baseline": baseline,
+            "labels_supplied_by_caller": True,
+        },
+        "requested_interval": [start_year, end_year],
+        "observed_interval": [points[0][0], points[-1][0]],
+        "n": n,
+        "rows_scanned": total,
+        "outside_interval": outside,
+        "missing_values": missing,
+        "unobserved_years": end_year - start_year + 1 - n,
+        "last_observation": list(points[-1]),
+        "slope_per_year": slope,
+        "slope_per_decade": slope * 10,
+        "mean_year": mx,
+        "mean_value": my,
+        "residual_rmse": math.sqrt(residual / n),
+        "r_squared": 1 - residual / variance if variance else None,
+        "projections": [{"year": y, "value": my + slope * (y - mx)} for y in targets],
+        "limitations": [
+            "Conditional straight-line extrapolation, not a physical or causal forecast.",
+            "No confidence bounds: autocorrelation and structural changes are not modeled.",
+            "Compare fit intervals; units and baseline are caller labels, not converted or verified.",
+            "Caller must select complete annual observations and exclude provisional years.",
+        ],
+    }
+    json.dumps(report, allow_nan=False)
+    return report
+
+
+def forecast(
+    filename,
+    year_column,
+    value_column,
+    start_year,
+    end_year,
+    targets,
+    target,
+    units,
+    baseline,
+    period,
+    complete_through,
+    skip_rows=0,
+):
+    """Compare annual OLS and last-value forecasts with chronological validation."""
+    for label in (target, units, baseline):
+        if (
+            not isinstance(label, str)
+            or not label.strip()
+            or len(label) > 120
+            or label.strip().lower() in {"unknown", "unspecified", "?"}
+        ):
+            raise ValueError(
+                "Specify the target, known units and reference baseline (or not applicable)."
+            )
+    if period not in {"calendar_year"} | {f"year_ending_{m:02d}" for m in range(1, 13)}:
+        raise ValueError(
+            "Use non-overlapping annual observations: calendar_year or year_ending_MM."
+        )
+    if (
+        type(complete_through) is not int
+        or type(end_year) is not int
+        or end_year > complete_through
+    ):
+        raise ValueError("End year must exclude incomplete reporting periods.")
+    fit = trend(
+        filename,
+        year_column,
+        value_column,
+        start_year,
+        end_year,
+        targets,
+        baseline,
+        units,
+        skip_rows,
+    )
+    if fit["missing_values"] or fit["unobserved_years"]:
+        raise ValueError(
+            "Missing annual observations; supply a documented complete interval, do not silently impute."
+        )
+    if fit["n"] < 5 or fit["n"] > 500:
+        raise ValueError(
+            "Evaluated forecasts require 5-500 complete consecutive annual observations."
+        )
+    if len(set(targets)) != len(targets) or max(targets) - end_year > 10:
+        raise ValueError("Choose distinct forecast years within ten annual periods.")
+    values = []
+    with _local(filename).open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.reader(stream, strict=True)
+        for _ in range(skip_rows):
+            next(reader)
+        header = next(reader)
+        xi, yi = header.index(year_column), header.index(value_column)
+        values = sorted(
+            (int(float(row[xi])), float(row[yi]))
+            for row in reader
+            if start_year <= int(float(row[xi])) <= end_year
+        )
+    if hashlib.sha256(_local(filename).read_bytes()).hexdigest() != fit["provenance"]["sha256"]:
+        raise ValueError("Dataset changed while computing validation.")
+
+    def predict(training, year):
+        n = len(training)
+        mx = sum(x for x, _ in training) / n
+        my = sum(y for _, y in training) / n
+        slope = sum((x - mx) * (y - my) for x, y in training) / sum(
+            (x - mx) ** 2 for x, _ in training
+        )
+        return {"ols": my + slope * (year - mx), "naive": training[-1][1]}
+
+    horizons = sorted({y - end_year for y in targets})
+    validation, folds = [], []
+    for horizon in horizons:
+        errors = {"ols": [], "naive": []}
+        for count in range(3, len(values) - horizon + 1):
+            training = values[:count]
+            year, actual = values[count + horizon - 1]
+            predictions = predict(training, year)
+            folds.append(
+                {
+                    "train_end": training[-1][0],
+                    "n_train": count,
+                    "year": year,
+                    "horizon": horizon,
+                    "actual": actual,
+                    **predictions,
+                }
+            )
+            for method, value in predictions.items():
+                errors[method].append(actual - value)
+        metrics = {
+            method: {
+                "mae": sum(map(abs, e)) / len(e),
+                "rmse": math.sqrt(sum(v * v for v in e) / len(e)),
+            }
+            for method, e in errors.items()
+            if e
+        }
+        validation.append(
+            {
+                "horizon": horizon,
+                "folds": len(errors["ols"]),
+                "evaluated": len(errors["ols"]) >= 2,
+                "metrics": metrics,
+            }
+        )
+    projections = []
+    for year in targets:
+        v = next(v for v in validation if v["horizon"] == year - end_year)
+        if not v["evaluated"]:
+            continue
+        metrics = v["metrics"]
+        method = "ols" if metrics["ols"]["rmse"] < metrics["naive"]["rmse"] - 1e-12 else "naive"
+        candidates = predict(values, year)
+        projections.append(
+            {"year": year, "value": candidates[method], "method": method, "candidates": candidates}
+        )
+    spec = {
+        "target": target,
+        "units": units,
+        "baseline": baseline,
+        "period": period,
+        "train_start": start_year,
+        "train_end": end_year,
+        "complete_through": complete_through,
+        "targets": targets,
+        "validation": "expanding origin; minimum training size 3; per horizon",
+        "selection": "lower validation RMSE per horizon; ties prefer naive",
+    }
+    report = {
+        "status": "analyzed" if len(projections) == len(targets) else "partial",
+        "version": 1,
+        "specification": spec,
+        "provenance": fit["provenance"],
+        "n": fit["n"],
+        "validation": validation,
+        "projections": projections,
+        "training_residual_rmse": fit["residual_rmse"],
+        "limitations": [
+            "Conditional statistical extrapolation, not a causal or physical forecast.",
+            "Validation is also used to select the model; selected-model accuracy is not an independent final test.",
+            "No calibrated prediction intervals; serial correlation and regime changes may invalidate extrapolation.",
+            "Target, units, period and completeness are caller assertions, not independently verified.",
+            "Few validation origins or overlapping multistep errors give weak evidence of future accuracy.",
+        ],
+    }
+    if fit["n"] < 10:
+        report["limitations"].append("Fewer than ten observations: exploratory comparison only.")
+    if any(p["value"] < 0 for p in projections):
+        report["limitations"].append(
+            "Negative predictions may violate the target domain; do not use them for nonnegative counts."
+        )
+    key = hashlib.sha256(
+        json.dumps(
+            {"input": fit["provenance"], "spec": spec, "version": 1}, sort_keys=True
+        ).encode()
+    ).hexdigest()[:24]
+    artifact = Path(f"forecast-{key}.json")
+    report["artifact"] = artifact.name
+    with tempfile.NamedTemporaryFile(mode="w", dir=".", delete=False) as output:
+        temporary = Path(output.name)
+        json.dump({**report, "fold_predictions": folds}, output, allow_nan=False)
+    temporary.replace(artifact)
+    return report

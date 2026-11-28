@@ -1,0 +1,37 @@
+# The repository's own Semgrep rules (security/semgrep: the community rules the lock names and
+# project/), run the way the pre-commit hook runs them: with no token and nothing sent. The
+# community rules are not in the checkout (their licence does not allow redistributing them),
+# so one step fetches them at the pinned commit and refuses a tree the lock does not name;
+# the scan itself fetches nothing. The hosted scan is semgrep.yml; this is the gate a skipped
+# pre-commit hook would otherwise leave open.
+on:
+  workflow_dispatch: {}
+  pull_request: {}
+  push:
+    branches:
+    - main
+    - master
+name: SAST
+jobs:
+  rules:
+    name: sast/repo-rules
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    container:
+      # The version scripts/semgrep-rules.py pins, by digest (the same image as semgrep.yml).
+      image: semgrep/semgrep:1.185.0@sha256:67518c174185a2043fdbed16c70631b79209499b3671178e7194379b48295a0d
+    steps:
+    # A commit, not a tag: a tag can be repointed. This is v6.
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    # The checkout belongs to another user inside the container; Semgrep lists files with git.
+    - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+    - name: Fetch the community rules the lock names
+      run: python3 scripts/semgrep-rules.py fetch
+    - name: Each project rule passes its fixture
+      run: python3 scripts/semgrep-rules.py test
+    - name: Scan
+      run: python3 scripts/semgrep-rules.py scan -v
+    # Not Semgrep: the bridge that lets the Joern passes see the bot's tool calls is current.
+    - name: Joern dispatch bridge matches the bot's tools
+      run: python3 security/joern/scripts/bridge_gen.py --check

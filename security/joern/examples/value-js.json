@@ -1,0 +1,8 @@
+{
+  "checks": [
+    {"callee": "behavior.js::program:check", "argument_index": 1, "property": "resource", "pure": true}
+  ],
+  "effects": [
+    {"callee": "behavior.js::program:emit", "argument_index": 1, "property": "resource", "pure": true}
+  ]
+}

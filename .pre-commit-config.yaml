@@ -1,0 +1,116 @@
+# Install with pre-commit install; run checks with pre-commit run --all-files.
+default_install_hook_types: [pre-commit, commit-msg]
+# Hooks run at commit time unless they name another stage (the commit-msg check does).
+default_stages: [pre-commit]
+# The fetched Semgrep community rules are untracked and byte-exact against their lock
+# (scripts/semgrep-rules.py --check): no hook reads or rewrites them.
+exclude: ^security/semgrep/community/
+repos:
+  - repo: local
+    hooks:
+      # docs/SYSTEM.md is generated from the code; regenerate it with the change.
+      # Needs the bot and docling images present locally (source is mounted, no rebuild).
+      - id: system-docs
+        name: System reference (docs/SYSTEM.md) up to date
+        language: system
+        entry: python3 scripts/describe.py --check
+        pass_filenames: false
+        files: ^(docker-compose\.yml|docs/SYSTEM\.md|scripts/describe\.py|discord-bot/app/(bot|tools|tool_provider|tool_catalog|command_.*|.*_commands|describe|upstream_cache|config|mcp_api|session_api)\.py|control-plane/src/(describe|api|identity_api|identity_google|identity_reads|identity_ops|graph_provisioner|collection_provisioner|ticket/api)\.rs|docling/app/(main|authz)\.py|.*/policies/.*)$
+      # docs/INDEX.md is generated from the tracked docs, and every path a tracked doc names
+      # must exist. Runs on every commit: renaming code can break a doc that was not touched.
+      - id: docs-index
+        name: Docs index (docs/INDEX.md) up to date, doc references resolve
+        language: system
+        entry: python3 scripts/docs-index.py --check
+        pass_filenames: false
+        always_run: true
+      # Claude session links in a commit message leak a private URL; see CLAUDE.md.
+      - id: no-session-links
+        name: No Claude session links in the commit message
+        language: system
+        entry: bash scripts/check-commit-message.sh
+        stages: [commit-msg]
+        always_run: true
+      - id: secrets
+        name: Credentials and personal email (Gitleaks)
+        entry: bash scripts/check-secrets.sh
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+      - id: container-policy
+        name: Container users, privileges and mounts
+        entry: python scripts/container-policy.py
+        language: system
+        pass_filenames: false
+        files: '((^|/)Dockerfile$|\.dockerfile$|compose.*\.ya?ml$|\.sh$|^security/container-policy/|^scripts/container-policy\.py$)'
+        require_serial: true
+      # A tool added to the bot is invisible to the Joern passes until the bridge names it.
+      - id: joern-bridge
+        name: Joern dispatch bridge matches the bot's tools
+        entry: python3 security/joern/scripts/bridge_gen.py --check
+        language: system
+        pass_filenames: false
+        files: '^(discord-bot/app/(tools|tool_specs|resource_tools)\.py|security/joern/(scripts/(bridge_gen\.py|_bridge\.py|bridge_spec\.json)|codeql/ToolHandlers\.qll))$'
+      - id: clippy
+        name: Clippy (affected Rust crates)
+        entry: bash scripts/lint-rust.sh
+        language: system
+        files: '(\.rs$|(^|/)Cargo\.(toml|lock)$|^scripts/lint-rust\.sh$)'
+        require_serial: true
+      - id: mypy
+        name: mypy (services listed in scripts/lint.sh)
+        entry: bash scripts/lint.sh --only mypy
+        language: system
+        pass_filenames: false
+        files: '^(discord-bot/app/.*\.py|pyproject\.toml|scripts/lint\.sh)$'
+      - id: semgrep
+        name: Semgrep (locked community rules + security/semgrep/project)
+        entry: python3 scripts/semgrep-rules.py scan
+        language: system
+        pass_filenames: false
+        types_or: [python, ts, javascript, rust, go, shell, dockerfile, yaml, toml]
+      - id: semgrep-nginx
+        name: Semgrep (nginx configuration)
+        entry: python3 scripts/semgrep-rules.py scan nginx
+        language: system
+        pass_filenames: false
+        files: '^nginx/.*\.conf$'
+      - id: tsc
+        name: TypeScript type check (settings-ui, vscode-extension)
+        entry: bash -c 'for d in settings-ui vscode-extension; do (cd "$d" && npm run -s lint) || exit 1; done'
+        language: system
+        pass_filenames: false
+        files: '^(settings-ui|vscode-extension)/.*\.(ts|json)$'
+      - id: go-vet
+        name: go vet (reasoner)
+        entry: bash -c 'cd discord-bot/reasoner && go vet ./...'
+        language: system
+        pass_filenames: false
+        files: '^discord-bot/reasoner/'
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.4
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.14.0
+    hooks:
+      - id: hadolint-docker
+        exclude: \.dockerignore$
+        # Ignore apt version pinning, adjacent RUN layers, and shell-form healthcheck warnings.
+        args: [--ignore, DL3008, --ignore, DL3059, --ignore, DL3025]
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+        exclude: ^docker-compose.*\.yml$   # compose extensions confuse the parser
+      - id: check-json
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-merge-conflict
+      - id: detect-private-key

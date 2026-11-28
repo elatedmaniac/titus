@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "_doc": "Rule topics for research-graph/extract.py (method=rule). A topic matches a document when its keywords hit the title, headings and body at least min_hits times; weight = hits / sum(hits over matched topics). heading_stoplist removes feed boilerplate before headings are scored. Phase 2 adds method=cluster topics from embeddings.",
+  "min_hits": 2,
+  "title_weight": 3,
+  "heading_weight": 2,
+  "heading_stoplist": ["related articles", "you may also like", "cite this post", "share this", "popular stories", "sponsored", "newsletter", "subscribe", "comments", "tags", "about the author", "references", "table of contents", "leave a reply", "post navigation", "recent posts"],
+  "topics": [
+    {"id": "topic:vulnerabilities-patches", "label": "Vulnerabilities & patches", "keywords": ["cve-", "vulnerability", "vulnerabilities", "patch", "patches", "security update", "exploit", "exploited", "zero-day", "flaw", "advisory", "proof-of-concept", "poc"]},
+    {"id": "topic:malware-threat-intel", "label": "Malware & threat intelligence", "keywords": ["malware", "threat actor", "apt", "campaign", "backdoor", "trojan", "infostealer", "c2", "command and control", "espionage", "state-sponsored", "indicators of compromise", "ioc"]},
+    {"id": "topic:llm-agent-security", "label": "LLM / agent security", "keywords": ["llm", "large language model", "ai agent", "agentic", "prompt injection", "model context protocol", "mcp", "jailbreak", "copilot", "chatgpt", "claude", "gemini", "tool use", "sandbox escape"]},
+    {"id": "topic:web-security-research", "label": "Browser & web security research", "keywords": ["browser", "http", "cache poisoning", "request smuggling", "desync", "xss", "csrf", "cors", "web cache", "javascript", "same-origin", "portswigger", "burp"]},
+    {"id": "topic:phishing-identity", "label": "Phishing, credential & identity", "keywords": ["phishing", "credential", "credentials", "mfa", "multi-factor", "passkey", "oauth", "session token", "account takeover", "social engineering", "identity provider", "sso"]},
+    {"id": "topic:cloud-infrastructure", "label": "Cloud, containers & infrastructure", "keywords": ["cloud", "kubernetes", "docker", "container", "aws", "azure", "gcp", "iam", "s3", "terraform", "serverless", "vm escape", "hypervisor"]},
+    {"id": "topic:policy-governance", "label": "Policy, law & governance", "keywords": ["cisa", "regulation", "compliance", "law", "lawsuit", "fine", "gdpr", "executive order", "disclosure policy", "legislation", "court", "sanction", "government"]},
+    {"id": "topic:data-breaches", "label": "Data breaches & disclosures", "keywords": ["data breach", "breach", "exposed", "leaked", "stolen data", "records", "notification", "personal information", "customer data", "extortion"]},
+    {"id": "topic:ransomware", "label": "Ransomware & extortion", "keywords": ["ransomware", "ransom", "extortion", "leak site", "encryptor", "double extortion", "affiliate", "raas", "lockbit", "qilin", "clop", "shinyhunters", "akira"]},
+    {"id": "topic:memory-safety-systems", "label": "Memory safety, Rust & systems", "keywords": ["memory safety", "rust", "use-after-free", "buffer overflow", "fuzzing", "fuzzer", "kernel", "sanitizer", "unsafe", "formal verification", "cedar", "type system"]},
+    {"id": "topic:supply-chain", "label": "Supply chain & package ecosystems", "keywords": ["supply chain", "npm", "pypi", "package", "github actions", "dependency", "typosquat", "malicious package", "sbom", "build pipeline", "ci/cd"]},
+    {"id": "topic:software-engineering", "label": "Software engineering & SEI practice", "keywords": ["software engineering", "architecture", "technical debt", "devsecops", "requirements", "sei", "carnegie mellon", "assurance", "lifecycle", "modeling", "testing practice"]},
+    {"id": "topic:data-science", "label": "Data science & statistics", "keywords": ["regression", "statistical learning", "forecast", "forecasting", "time series", "estimator", "variance", "dataset", "classification", "clustering", "bayesian", "likelihood"]}
+  ]
+}

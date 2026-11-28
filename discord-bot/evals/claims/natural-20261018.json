@@ -1,0 +1,3876 @@
+{
+ "seed": 11,
+ "answers": [
+  {
+   "subject": "CVE-2017-14971",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "Is CVE-2017-14971 in CISA's KEV catalog?",
+   "answer": "No \u2014 CVE-2017-14971 is **not** in CISA's KEV catalog.\n\nFor context: it's a MEDIUM (CVSS 5.5) hashed credential disclosure in InFocus Mondopad 2.2.08 (a NetNTLMv2 hash leak via a crafted Office document with a UNC path), with an EPSS of 0.0086 \u2014 no confirmed in-the-wild exploitation on record.\n\n-# \ud83e\uddfe tools: threat_lookup",
+   "final": "No \u2014 CVE-2017-14971 is **not** in CISA's KEV catalog.\n\nFor context: it's a MEDIUM (CVSS 5.5) hashed credential disclosure in InFocus Mondopad 2.2.08 (a NetNTLMv2 hash leak via a crafted Office document with a UNC path), with an EPSS of 0.0086 \u2014 no confirmed in-the-wild exploitation on record.\n\n-# \ud83d\udd0e checked: 4 proved from tool facts \u00b7 1 could not be read\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2017-14971) ok",
+   "claims": [
+    {
+     "sentence": "No \u2014 CVE-2017-14971 is **not** in CISA's KEV catalog.",
+     "predicate": "not_in_kev",
+     "args": [
+      "CVE-2017-14971"
+     ]
+    },
+    {
+     "sentence": "For context: it's a MEDIUM (CVSS 5.5) hashed credential disclosure in InFocus Mondopad 2.2.08 (a NetNTLMv2 hash leak via a crafted Office document with a UNC path), with an EPSS of 0.0086 \u2014 no confirmed in-the-wild exploitation on record.",
+     "predicate": "severity",
+     "args": [
+      "CVE-2017-14971",
+      "MEDIUM"
+     ]
+    },
+    {
+     "sentence": "For context: it's a MEDIUM (CVSS 5.5) hashed credential disclosure in InFocus Mondopad 2.2.08 (a NetNTLMv2 hash leak via a crafted Office document with a UNC path), with an EPSS of 0.0086 \u2014 no confirmed in-the-wild exploitation on record.",
+     "predicate": "cvss",
+     "args": [
+      "CVE-2017-14971",
+      5.5
+     ]
+    },
+    {
+     "sentence": "For context: it's a MEDIUM (CVSS 5.5) hashed credential disclosure in InFocus Mondopad 2.2.08 (a NetNTLMv2 hash leak via a crafted Office document with a UNC path), with an EPSS of 0.0086 \u2014 no confirmed in-the-wild exploitation on record.",
+     "predicate": "affects",
+     "args": [
+      "CVE-2017-14971",
+      "InFocus",
+      "Mondopad 2.2.08"
+     ]
+    },
+    {
+     "sentence": "For context: it's a MEDIUM (CVSS 5.5) hashed credential disclosure in InFocus Mondopad 2.2.08 (a NetNTLMv2 hash leak via a crafted Office document with a UNC path), with an EPSS of 0.0086 \u2014 no confirmed in-the-wild exploitation on record.",
+     "predicate": "epss",
+     "args": [
+      "CVE-2017-14971",
+      0.0086
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2017-14971",
+      "2017-10-09"
+     ],
+     "S1 threat_lookup(query=CVE-2017-14971)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2017-14971",
+      5.5
+     ],
+     "S1 threat_lookup(query=CVE-2017-14971)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2017-14971",
+      "MEDIUM"
+     ],
+     "S1 threat_lookup(query=CVE-2017-14971)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2017-14971",
+      0.0086
+     ],
+     "S1 threat_lookup(query=CVE-2017-14971)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2017-14971"
+     ],
+     "S1 threat_lookup(query=CVE-2017-14971)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-14971",
+      "infocuscorp",
+      "infocus_mondopad"
+     ],
+     "S1 threat_lookup(query=CVE-2017-14971)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=CVE-2017-14971",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 18.7
+  },
+  {
+   "subject": "T1027.005",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1027.005, which tactics does it serve, and how is it used?",
+   "answer": "**T1027.005 \u2014 Indicator Removal from Tools** (MITRE ATT&CK)\n\n- **Tactic:** Stealth (TA0005)\n- **Platforms:** Linux, macOS, Windows\n- **Parent technique:** T1027 (Obfuscated Files or Information)\n\n**What it is:** Adversaries remove indicators from their own tools when they believe a tool has been detected, quarantined, or otherwise curtailed. They modify the tool to strip the triggering indicator and re-deploy the updated version, which is no longer caught by the target's defenses (or by subsequent targets running similar systems).\n\n**How it's used:** The canonical example is signature-based detection. If malware is quarantined by anti-virus because of a file signature, the adversary can determine that the signature was the trigger, modify the file to avoid it, and re-use the malware. The same logic applies to other detectable properties of a tool \u2014 strings, hashes, or behavioral markers that a defender has keyed on.\n\n**Why it matters:** It's a feedback loop between defender and attacker. Every detection that reveals *what* was matched (rather than just blocking) hands the adversary a free upgrade path. It's also why defenders should avoid detection that is trivially evadable by a single byte change, and why tooling should be built to resist indicator removal (e.g., packing, polymorphism, or detection on behavior rather than static properties).\n\n**Works Cited**\n- MITRE ATT&CK, \"T1027.005 Indicator Removal from Tools,\" https://attack.mitre.org/techniques/T1027/005",
+   "final": "**T1027.005 \u2014 Indicator Removal from Tools** (MITRE ATT&CK)\n\n- **Tactic:** Stealth (TA0005)\n- **Platforms:** Linux, macOS, Windows\n- **Parent technique:** T1027 (Obfuscated Files or Information)\n\n**What it is:** Adversaries remove indicators from their own tools when they believe a tool has been detected, quarantined, or otherwise curtailed. They modify the tool to strip the triggering indicator and re-deploy the updated version, which is no longer caught by the target's defenses (or by subsequent targets running similar systems).\n\n**How it's used:** The canonical example is signature-based detection. If malware is quarantined by anti-virus because of a file signature, the adversary can determine that the signature was the trigger, modify the file to avoid it, and re-use the malware. The same logic applies to other detectable properties of a tool \u2014 strings, hashes, or behavioral markers that a defender has keyed on.\n\n**Why it matters:** It's a feedback loop between defender and attacker. Every detection that reveals *what* was matched (rather than just blocking) hands the adversary a free upgrade path. It's also why defenders should avoid detection that is trivially evadable by a single byte change, and why tooling should be built to resist indicator removal (e.g., packing, polymorphism, or detection on behavior rather than static properties).\n\n**Works Cited**\n- MITRE ATT&CK, \"T1027.005 Indicator Removal from Tools,\" https://attack.mitre.org/techniques/T1027/005\n-# \ud83d\udd0e checked: 1 proved from tool facts \u00b7 1 not established by the research \u00b7 1 could not be read\n-# \u00b7 unverified: \u201c**Parent technique:** T1027 (Obfuscated Files or Information)\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: threat_lookup(query=T1027.005) ok \u00b7 rag_search(query=T1027.005 indicator removal from tools) empty",
+   "claims": [
+    {
+     "sentence": "**T1027.005 \u2014 Indicator Removal from Tools** (MITRE ATT&CK)",
+     "predicate": "name",
+     "args": [
+      "T1027.005",
+      "Indicator Removal from Tools"
+     ]
+    },
+    {
+     "sentence": "**Tactic:** Stealth (TA0005)",
+     "predicate": "tactic",
+     "args": [
+      "T1027.005",
+      "TA0005"
+     ]
+    },
+    {
+     "sentence": "**Parent technique:** T1027 (Obfuscated Files or Information)",
+     "predicate": "direct_parent",
+     "args": [
+      "T1027.005",
+      "T1027"
+     ]
+    },
+    {
+     "sentence": "**Parent technique:** T1027 (Obfuscated Files or Information)",
+     "predicate": "name",
+     "args": [
+      "T1027",
+      "Obfuscated Files or Information"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1027.005",
+      "attack-pattern"
+     ],
+     "S1 threat_lookup(query=T1027.005)"
+    ],
+    [
+     "name",
+     [
+      "T1027.005",
+      "Indicator Removal from Tools"
+     ],
+     "S1 threat_lookup(query=T1027.005)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0005",
+      "x-mitre-tactic"
+     ],
+     "S1 threat_lookup(query=T1027.005)"
+    ],
+    [
+     "name",
+     [
+      "TA0005",
+      "Stealth"
+     ],
+     "S1 threat_lookup(query=T1027.005)"
+    ],
+    [
+     "alias",
+     [
+      "TA0005",
+      "stealth"
+     ],
+     "S1 threat_lookup(query=T1027.005)"
+    ],
+    [
+     "tactic",
+     [
+      "T1027.005",
+      "TA0005"
+     ],
+     "S1 threat_lookup(query=T1027.005)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=T1027.005",
+     "ok"
+    ],
+    [
+     "rag_search",
+     "query=T1027.005 indicator removal from tools",
+     "empty"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 22.2
+  },
+  {
+   "subject": "CVE-2017-13797",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "What is the EPSS score for CVE-2017-13797?",
+   "answer": "**EPSS for CVE-2017-13797: 0.0525** \u2014 a 5.25% probability of exploitation in the next 30 days.\n\nContext: CVSS 8.8 (HIGH), not listed on CISA KEV (no confirmed in-the-wild exploitation on record). It's a WebKit memory-corruption issue in Apple products (iOS < 11.1, Safari < 11.0.1, iCloud < 7.1 on Windows, iTunes < 12.7.1 on Windows, tvOS < 11.1).\n\n-# \ud83e\uddfe tools: threat_lookup",
+   "final": "**EPSS for CVE-2017-13797: 0.0525** \u2014 a 5.25% probability of exploitation in the next 30 days.\n\nContext: CVSS 8.8 (HIGH), not listed on CISA KEV (no confirmed in-the-wild exploitation on record). It's a WebKit memory-corruption issue in Apple products (iOS < 11.1, Safari < 11.0.1, iCloud < 7.1 on Windows, iTunes < 12.7.1 on Windows, tvOS < 11.1).\n\n-# \ud83d\udd0e checked: 4 proved from tool facts \u00b7 1 could not be read\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2017-13797) ok",
+   "claims": [
+    {
+     "sentence": "**EPSS for CVE-2017-13797: 0.0525** \u2014 a 5.25% probability of exploitation in the next 30 days.",
+     "predicate": "epss",
+     "args": [
+      "CVE-2017-13797",
+      0.0525
+     ]
+    },
+    {
+     "sentence": "Context: CVSS 8.8 (HIGH), not listed on CISA KEV (no confirmed in-the-wild exploitation on record).",
+     "predicate": "cvss",
+     "args": [
+      "CVE-2017-13797",
+      8.8
+     ]
+    },
+    {
+     "sentence": "Context: CVSS 8.8 (HIGH), not listed on CISA KEV (no confirmed in-the-wild exploitation on record).",
+     "predicate": "severity",
+     "args": [
+      "CVE-2017-13797",
+      "HIGH"
+     ]
+    },
+    {
+     "sentence": "Context: CVSS 8.8 (HIGH), not listed on CISA KEV (no confirmed in-the-wild exploitation on record).",
+     "predicate": "not_in_kev",
+     "args": [
+      "CVE-2017-13797"
+     ]
+    },
+    {
+     "sentence": "Context: CVSS 8.8 (HIGH), not listed on CISA KEV (no confirmed in-the-wild exploitation on record).",
+     "predicate": "affects",
+     "args": [
+      "CVE-2017-13797",
+      "Apple",
+      "iOS"
+     ]
+    },
+    {
+     "sentence": "Context: CVSS 8.8 (HIGH), not listed on CISA KEV (no confirmed in-the-wild exploitation on record).",
+     "predicate": "affects",
+     "args": [
+      "CVE-2017-13797",
+      "Apple",
+      "Safari"
+     ]
+    },
+    {
+     "sentence": "Context: CVSS 8.8 (HIGH), not listed on CISA KEV (no confirmed in-the-wild exploitation on record).",
+     "predicate": "affects",
+     "args": [
+      "CVE-2017-13797",
+      "Apple",
+      "iCloud"
+     ]
+    },
+    {
+     "sentence": "Context: CVSS 8.8 (HIGH), not listed on CISA KEV (no confirmed in-the-wild exploitation on record).",
+     "predicate": "affects",
+     "args": [
+      "CVE-2017-13797",
+      "Apple",
+      "iTunes"
+     ]
+    },
+    {
+     "sentence": "Context: CVSS 8.8 (HIGH), not listed on CISA KEV (no confirmed in-the-wild exploitation on record).",
+     "predicate": "affects",
+     "args": [
+      "CVE-2017-13797",
+      "Apple",
+      "tvOS"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2017-13797",
+      "2017-11-13"
+     ],
+     "S1 threat_lookup(query=CVE-2017-13797)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2017-13797",
+      8.8
+     ],
+     "S1 threat_lookup(query=CVE-2017-13797)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2017-13797",
+      "HIGH"
+     ],
+     "S1 threat_lookup(query=CVE-2017-13797)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2017-13797",
+      0.0525
+     ],
+     "S1 threat_lookup(query=CVE-2017-13797)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2017-13797"
+     ],
+     "S1 threat_lookup(query=CVE-2017-13797)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-13797",
+      "apple",
+      "icloud"
+     ],
+     "S1 threat_lookup(query=CVE-2017-13797)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-13797",
+      "apple",
+      "itunes"
+     ],
+     "S1 threat_lookup(query=CVE-2017-13797)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-13797",
+      "apple",
+      "safari"
+     ],
+     "S1 threat_lookup(query=CVE-2017-13797)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-13797",
+      "apple",
+      "iphone_os"
+     ],
+     "S1 threat_lookup(query=CVE-2017-13797)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-13797",
+      "apple",
+      "tvos"
+     ],
+     "S1 threat_lookup(query=CVE-2017-13797)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=CVE-2017-13797",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 22.1
+  },
+  {
+   "subject": "T1218.012",
+   "split": "test",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1218.012, which tactics does it serve, and how is it used?",
+   "answer": "**T1218.012 \u2014 Verclsid** (a sub-technique of T1218 \"System Binary Proxy Execution\")\n\n**What it is:** Adversaries abuse `verclsid.exe` \u2014 the \"Extension CLSID Verification Host,\" a legitimate Windows binary responsible for verifying shell extensions before Windows Explorer/the Shell uses them \u2014 to proxy execution of malicious code.\n\n**Tactic:** Stealth (TA0005). Platform: Windows.\n\n**How it's used:**\n- The attacker runs `verclsid.exe /S /C {CLSID}`, where the CLSID is a unique identifier for a COM object. The malicious payload is registered under that CLSID, so the trusted binary loads and executes it.\n- Because the payload is a COM object, it can do things like load and execute COM scriptlets (SCT) from remote servers \u2014 similar to the Regsvr32 abuse (T1218.010).\n- Since `verclsid.exe` is signed and/or native to Windows, proxying through it can bypass application-control solutions that don't account for its abuse.\n\n**Detection angle:** look for `verclsid.exe` spawning or loading unusual COM objects/scriptlets, especially with the `/S /C` arguments, or CLSIDs registered to unexpected locations.\n\nSource: MITRE ATT&CK, https://attack.mitre.org/techniques/T1218/012",
+   "final": "**T1218.012 \u2014 Verclsid** (a sub-technique of T1218 \"System Binary Proxy Execution\")\n\n**What it is:** Adversaries abuse `verclsid.exe` \u2014 the \"Extension CLSID Verification Host,\" a legitimate Windows binary responsible for verifying shell extensions before Windows Explorer/the Shell uses them \u2014 to proxy execution of malicious code.\n\n**Tactic:** Stealth (TA0005). Platform: Windows.\n\n**How it's used:**\n- The attacker runs `verclsid.exe /S /C {CLSID}`, where the CLSID is a unique identifier for a COM object. The malicious payload is registered under that CLSID, so the trusted binary loads and executes it.\n- Because the payload is a COM object, it can do things like load and execute COM scriptlets (SCT) from remote servers \u2014 similar to the Regsvr32 abuse (T1218.010).\n- Since `verclsid.exe` is signed and/or native to Windows, proxying through it can bypass application-control solutions that don't account for its abuse.\n\n**Detection angle:** look for `verclsid.exe` spawning or loading unusual COM objects/scriptlets, especially with the `/S /C` arguments, or CLSIDs registered to unexpected locations.\n\nSource: MITRE ATT&CK, https://attack.mitre.org/techniques/T1218/012\n-# \ud83d\udd0e checked: 1 proved from tool facts\n-# \ud83e\uddfe tools: threat_lookup(query=T1218.012) ok \u00b7 rag_search(query=verclsid.exe abuse proxy execution signed binary) ok",
+   "claims": [
+    {
+     "sentence": "**T1218.012 \u2014 Verclsid** (a sub-technique of T1218 \"System Binary Proxy Execution\")",
+     "predicate": "name",
+     "args": [
+      "T1218.012",
+      "Verclsid"
+     ]
+    },
+    {
+     "sentence": "**Tactic:** Stealth (TA0005). Platform: Windows.",
+     "predicate": "tactic",
+     "args": [
+      "T1218.012",
+      "TA0005"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1218.012",
+      "attack-pattern"
+     ],
+     "S1 threat_lookup(query=T1218.012)"
+    ],
+    [
+     "name",
+     [
+      "T1218.012",
+      "Verclsid"
+     ],
+     "S1 threat_lookup(query=T1218.012)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0005",
+      "x-mitre-tactic"
+     ],
+     "S1 threat_lookup(query=T1218.012)"
+    ],
+    [
+     "name",
+     [
+      "TA0005",
+      "Stealth"
+     ],
+     "S1 threat_lookup(query=T1218.012)"
+    ],
+    [
+     "alias",
+     [
+      "TA0005",
+      "stealth"
+     ],
+     "S1 threat_lookup(query=T1218.012)"
+    ],
+    [
+     "tactic",
+     [
+      "T1218.012",
+      "TA0005"
+     ],
+     "S1 threat_lookup(query=T1218.012)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=T1218.012",
+     "ok"
+    ],
+    [
+     "rag_search",
+     "query=verclsid.exe abuse proxy execution signed binary",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 16.9
+  },
+  {
+   "subject": "T1098.005",
+   "split": "test",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1098.005, which tactics does it serve, and how is it used?",
+   "answer": "**T1098.005 \u2014 Account Manipulation: Device Registration** (sub-technique of T1098 Account Manipulation)\n\n**What it is:** An adversary registers a device to an adversary-controlled account \u2014 either in an MFA system (Duo, Okta) or a device management system (Entra ID / Microsoft Intune).\n\n**Tactics it serves:**\n- **Persistence** (TA0003)\n- **Privilege Escalation** (TA0004)\n\nPlatforms: Windows, Identity Provider.\n\n**How it's used:**\n- **MFA bypass / persistence:** After compromising a user's credentials, the adversary enrolls a new device so they can complete MFA and keep persistent network access. Self-enrollment sometimes needs only a username/password for the account's *first* device, or for an *inactive* account.\n- **Conditional access bypass:** With existing network access, registering a device or VM to Entra ID/Intune lets the adversary reach sensitive data while evading conditional access policies.\n- **Follow-on abuse:** Entra-registered devices can send intra-organizational email (internal spearphishing that looks less suspicious), and mass device registration can be used for a Service Exhaustion Flood against an Entra ID tenant.\n\n**Known usage:**\n- **APT29 (G0016):** enrolled devices into compromised cloud tenants, including MFA enrollment to Azure AD after a password-guessing attack on a dormant account.\n- **Scattered Spider (C0027):** registered MFA devices to maintain persistence through victims' VPN.\n- **SolarWinds Compromise (C0024):** APT29 registered devices to enable mailbox syncing.\n- **Tool:** AADInternals (S0677) can register a device to Azure AD.\n\n**Mitigations (M1032):** require MFA to register devices in Entra ID; disallow enrolling new devices for inactive accounts; restrict first-time device enrollment to trusted locations/devices via conditional access, and consider temporary access passes for initial MFA.\n\n**Detection:** analytics AN0103/AN0104 \u2014 suspicious new device registrations to compromised accounts via Entra ID, Okta, or Duo self-enrollment portals, or Intune registration using stolen credentials.\n\nWorks Cited:\n- MITRE ATT&CK, \"Account Manipulation: Device Registration, Sub-technique T1098.005\" \u2014 https://attack.mitre.org/techniques/T1098/005",
+   "final": "**T1098.005 \u2014 Account Manipulation: Device Registration** (sub-technique of T1098 Account Manipulation)\n\n**What it is:** An adversary registers a device to an adversary-controlled account \u2014 either in an MFA system (Duo, Okta) or a device management system (Entra ID / Microsoft Intune).\n\n**Tactics it serves:**\n- **Persistence** (TA0003)\n- **Privilege Escalation** (TA0004)\n\nPlatforms: Windows, Identity Provider.\n\n**How it's used:**\n- **MFA bypass / persistence:** After compromising a user's credentials, the adversary enrolls a new device so they can complete MFA and keep persistent network access. Self-enrollment sometimes needs only a username/password for the account's *first* device, or for an *inactive* account.\n- **Conditional access bypass:** With existing network access, registering a device or VM to Entra ID/Intune lets the adversary reach sensitive data while evading conditional access policies.\n- **Follow-on abuse:** Entra-registered devices can send intra-organizational email (internal spearphishing that looks less suspicious), and mass device registration can be used for a Service Exhaustion Flood against an Entra ID tenant.\n\n**Known usage:**\n- **APT29 (G0016):** enrolled devices into compromised cloud tenants, including MFA enrollment to Azure AD after a password-guessing attack on a dormant account.\n- **Scattered Spider (C0027):** registered MFA devices to maintain persistence through victims' VPN.\n- **SolarWinds Compromise (C0024):** APT29 registered devices to enable mailbox syncing.\n- **Tool:** AADInternals (S0677) can register a device to Azure AD.\n\n**Mitigations (M1032):** require MFA to register devices in Entra ID; disallow enrolling new devices for inactive accounts; restrict first-time device enrollment to trusted locations/devices via conditional access, and consider temporary access passes for initial MFA.\n\n**Detection:** analytics AN0103/AN0104 \u2014 suspicious new device registrations to compromised accounts via Entra ID, Okta, or Duo self-enrollment portals, or Intune registration using stolen credentials.\n\nWorks Cited:\n- MITRE ATT&CK, \"Account Manipulation: Device Registration, Sub-technique T1098.005\" \u2014 https://attack.mitre.org/techniques/T1098/005\n-# \ud83d\udd0e checked: 1 proved from tool facts \u00b7 5 not established by the research\n-# \u00b7 unverified: \u201c**T1098.005 \u2014 Account Manipulation: Device Registration** (sub-technique of T1098 Account Manipulation)\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c**APT29 (G0016):** enrolled devices into compromised cloud tenants, including MFA enrollment to Azure AD after a password-guessing attack\u2026\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c**Scattered Spider (C0027):** registered MFA devices to maintain persistence through victims' VPN.\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c**SolarWinds Compromise (C0024):** APT29 registered devices to enable mailbox syncing.\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c**Tool:** AADInternals (S0677) can register a device to Azure AD.\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: threat_lookup(query=T1098.005) ok \u00b7 web_fetch(url=https://attack.mitre.org/techniques/T1098/005) ok",
+   "claims": [
+    {
+     "sentence": "**T1098.005 \u2014 Account Manipulation: Device Registration** (sub-technique of T1098 Account Manipulation)",
+     "predicate": "name",
+     "args": [
+      "T1098.005",
+      "Account Manipulation: Device Registration"
+     ]
+    },
+    {
+     "sentence": "**T1098.005 \u2014 Account Manipulation: Device Registration** (sub-technique of T1098 Account Manipulation)",
+     "predicate": "tactic",
+     "args": [
+      "T1098.005",
+      "TA0003"
+     ]
+    },
+    {
+     "sentence": "**T1098.005 \u2014 Account Manipulation: Device Registration** (sub-technique of T1098 Account Manipulation)",
+     "predicate": "tactic",
+     "args": [
+      "T1098.005",
+      "TA0004"
+     ]
+    },
+    {
+     "sentence": "**APT29 (G0016):** enrolled devices into compromised cloud tenants, including MFA enrollment to Azure AD after a password-guessing attack on a dormant account.",
+     "predicate": "name",
+     "args": [
+      "G0016",
+      "APT29"
+     ]
+    },
+    {
+     "sentence": "**Scattered Spider (C0027):** registered MFA devices to maintain persistence through victims' VPN.",
+     "predicate": "name",
+     "args": [
+      "C0027",
+      "Scattered Spider"
+     ]
+    },
+    {
+     "sentence": "**SolarWinds Compromise (C0024):** APT29 registered devices to enable mailbox syncing.",
+     "predicate": "name",
+     "args": [
+      "C0024",
+      "SolarWinds Compromise"
+     ]
+    },
+    {
+     "sentence": "**Tool:** AADInternals (S0677) can register a device to Azure AD.",
+     "predicate": "name",
+     "args": [
+      "S0677",
+      "AADInternals"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1098.005",
+      "attack-pattern"
+     ],
+     "S1 threat_lookup(query=T1098.005)"
+    ],
+    [
+     "name",
+     [
+      "T1098.005",
+      "Device Registration"
+     ],
+     "S1 threat_lookup(query=T1098.005)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0003",
+      "x-mitre-tactic"
+     ],
+     "S1 threat_lookup(query=T1098.005)"
+    ],
+    [
+     "name",
+     [
+      "TA0003",
+      "Persistence"
+     ],
+     "S1 threat_lookup(query=T1098.005)"
+    ],
+    [
+     "alias",
+     [
+      "TA0003",
+      "persistence"
+     ],
+     "S1 threat_lookup(query=T1098.005)"
+    ],
+    [
+     "tactic",
+     [
+      "T1098.005",
+      "TA0003"
+     ],
+     "S1 threat_lookup(query=T1098.005)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0004",
+      "x-mitre-tactic"
+     ],
+     "S1 threat_lookup(query=T1098.005)"
+    ],
+    [
+     "name",
+     [
+      "TA0004",
+      "Privilege Escalation"
+     ],
+     "S1 threat_lookup(query=T1098.005)"
+    ],
+    [
+     "alias",
+     [
+      "TA0004",
+      "privilege-escalation"
+     ],
+     "S1 threat_lookup(query=T1098.005)"
+    ],
+    [
+     "tactic",
+     [
+      "T1098.005",
+      "TA0004"
+     ],
+     "S1 threat_lookup(query=T1098.005)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=T1098.005",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://attack.mitre.org/techniques/T1098/005",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 31.8
+  },
+  {
+   "subject": "CVE-2025-62221",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "Is CVE-2025-62221 in CISA's KEV catalog?",
+   "answer": "**Yes.** CVE-2025-62221 is in CISA's KEV catalog \u2014 added 2025-12-09, with a remediation deadline of 2025-12-30.\n\nQuick context:\n- **What it is:** Use-after-free in the Windows Cloud Files Mini Filter Driver \u2192 local privilege escalation\n- **Severity:** CVSS 7.8 (HIGH), EPSS 0.025 (low 30-day exploitation probability)\n- **Ransomware campaign use:** Unknown\n- **Affected:** Windows 10 (1809/21H2/22H2), Windows 11 (23H2/24H2/25H2), Windows Server 2019/2022\n\nPatch by the 2025-12-30 deadline.\n\n-# \ud83e\uddfe tools: threat_lookup",
+   "final": "**Yes.** CVE-2025-62221 is in CISA's KEV catalog \u2014 added 2025-12-09, with a remediation deadline of 2025-12-30.\n\nQuick context:\n- **What it is:** Use-after-free in the Windows Cloud Files Mini Filter Driver \u2192 local privilege escalation\n- **Severity:** CVSS 7.8 (HIGH), EPSS 0.025 (low 30-day exploitation probability)\n- **Ransomware campaign use:** Unknown\n- **Affected:** Windows 10 (1809/21H2/22H2), Windows 11 (23H2/24H2/25H2), Windows Server 2019/2022\n\nPatch by the 2025-12-30 deadline.\n\n-# \ud83d\udd0e checked: 5 proved from tool facts \u00b7 1 not established by the research\n-# \u00b7 unverified: \u201cAffected: Windows 10 (1809/21H2/22H2), Windows 11 (23H2/24H2/25H2), Windows Server 2019/2022\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2025-62221) ok",
+   "claims": [
+    {
+     "sentence": "CVE-2025-62221 is in CISA's KEV catalog \u2014 added 2025-12-09, with a remediation deadline of 2025-12-30.",
+     "predicate": "kev",
+     "args": [
+      "CVE-2025-62221",
+      "2025-12-09",
+      "2025-12-30"
+     ]
+    },
+    {
+     "sentence": "Severity: CVSS 7.8 (HIGH), EPSS 0.025 (low 30-day exploitation probability)",
+     "predicate": "cvss",
+     "args": [
+      "CVE-2025-62221",
+      7.8
+     ]
+    },
+    {
+     "sentence": "Severity: CVSS 7.8 (HIGH), EPSS 0.025 (low 30-day exploitation probability)",
+     "predicate": "severity",
+     "args": [
+      "CVE-2025-62221",
+      "HIGH"
+     ]
+    },
+    {
+     "sentence": "Severity: CVSS 7.8 (HIGH), EPSS 0.025 (low 30-day exploitation probability)",
+     "predicate": "epss",
+     "args": [
+      "CVE-2025-62221",
+      0.025
+     ]
+    },
+    {
+     "sentence": "Ransomware campaign use: Unknown",
+     "predicate": "ransomware_use",
+     "args": [
+      "CVE-2025-62221",
+      "Unknown"
+     ]
+    },
+    {
+     "sentence": "Affected: Windows 10 (1809/21H2/22H2), Windows 11 (23H2/24H2/25H2), Windows Server 2019/2022",
+     "predicate": "affects",
+     "args": [
+      "CVE-2025-62221",
+      null,
+      "Windows 10 (1809/21H2/22H2)"
+     ]
+    },
+    {
+     "sentence": "Affected: Windows 10 (1809/21H2/22H2), Windows 11 (23H2/24H2/25H2), Windows Server 2019/2022",
+     "predicate": "affects",
+     "args": [
+      "CVE-2025-62221",
+      null,
+      "Windows 11 (23H2/24H2/25H2)"
+     ]
+    },
+    {
+     "sentence": "Affected: Windows 10 (1809/21H2/22H2), Windows 11 (23H2/24H2/25H2), Windows Server 2019/2022",
+     "predicate": "affects",
+     "args": [
+      "CVE-2025-62221",
+      null,
+      "Windows Server 2019/2022"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2025-62221",
+      "2025-12-09"
+     ],
+     "S1 threat_lookup(query=CVE-2025-62221)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2025-62221",
+      7.8
+     ],
+     "S1 threat_lookup(query=CVE-2025-62221)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2025-62221",
+      "HIGH"
+     ],
+     "S1 threat_lookup(query=CVE-2025-62221)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2025-62221",
+      0.025
+     ],
+     "S1 threat_lookup(query=CVE-2025-62221)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2025-62221",
+      "2025-12-09",
+      "2025-12-30"
+     ],
+     "S1 threat_lookup(query=CVE-2025-62221)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2025-62221",
+      "Unknown"
+     ],
+     "S1 threat_lookup(query=CVE-2025-62221)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-62221",
+      "microsoft",
+      "windows_10_1809"
+     ],
+     "S1 threat_lookup(query=CVE-2025-62221)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-62221",
+      "microsoft",
+      "windows_10_1809"
+     ],
+     "S1 threat_lookup(query=CVE-2025-62221)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-62221",
+      "microsoft",
+      "windows_10_21h2"
+     ],
+     "S1 threat_lookup(query=CVE-2025-62221)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-62221",
+      "microsoft",
+      "windows_10_22h2"
+     ],
+     "S1 threat_lookup(query=CVE-2025-62221)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-62221",
+      "microsoft",
+      "windows_11_23h2"
+     ],
+     "S1 threat_lookup(query=CVE-2025-62221)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-62221",
+      "microsoft",
+      "windows_11_24h2"
+     ],
+     "S1 threat_lookup(query=CVE-2025-62221)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-62221",
+      "microsoft",
+      "windows_11_25h2"
+     ],
+     "S1 threat_lookup(query=CVE-2025-62221)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-62221",
+      "microsoft",
+      "windows_server_2019"
+     ],
+     "S1 threat_lookup(query=CVE-2025-62221)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-62221",
+      "microsoft",
+      "windows_server_2022"
+     ],
+     "S1 threat_lookup(query=CVE-2025-62221)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-62221",
+      "microsoft",
+      "windows_server_2022_23h2"
+     ],
+     "S1 threat_lookup(query=CVE-2025-62221)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-62221",
+      "microsoft",
+      "windows_server_2025"
+     ],
+     "S1 threat_lookup(query=CVE-2025-62221)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=CVE-2025-62221",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 27.6
+  },
+  {
+   "subject": "lei:506700RGM0198MXZ8365",
+   "split": "test",
+   "domain": "corruption",
+   "question": "Was aventron solar AG ever dissolved or struck off?",
+   "answer": "No \u2014 I found no evidence that aventron solar AG was dissolved or struck off.\n\n- The GLEIF LEI record for aventron solar AG (LEI 506700RGM0198MXZ8365, CHE-182121538, M\u00fcnchenstein) lists company status **ACTIVE**, with the LEI record issued 2025-11-18.\n- A Moneyhouse listing for aventron Holding AG (same address) lists aventron solar AG among **active** companies at that address.\n- I could not directly verify the Swiss commercial register (northdata returned HTTP 429; moneyhouse had no static text), so I could not independently confirm the register status beyond the LEI record.\n\nSource URLs:\n- https://search.gleif.org/#/record/506700RGM0198MXZ8365\n- https://www.moneyhouse.ch/en/company/aventron-holding-ag-9883023181",
+   "final": "No \u2014 I found no evidence that aventron solar AG was dissolved or struck off.\n\n- The GLEIF LEI record for aventron solar AG (LEI 506700RGM0198MXZ8365, CHE-182121538, M\u00fcnchenstein) lists company status **ACTIVE**, with the LEI record issued 2025-11-18.\n- A Moneyhouse listing for aventron Holding AG (same address) lists aventron solar AG among **active** companies at that address.\n- I could not directly verify the Swiss commercial register (northdata returned HTTP 429; moneyhouse had no static text), so I could not independently confirm the register status beyond the LEI record.\n\nSource URLs:\n- https://search.gleif.org/#/record/506700RGM0198MXZ8365\n- https://www.moneyhouse.ch/en/company/aventron-holding-ag-9883023181\n-# \ud83d\udd0e checked: 3 proved from tool facts \u00b7 1 not established by the research\n-# \u00b7 unverified: \u201cNo \u2014 I found no evidence that aventron solar AG was dissolved or struck off.\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: lei_lookup(query=Aventron Solar AG) ok \u00b7 web_search(query=Aventron Solar AG M\u00fcnchenstein CHE-182121538 gel\u00f6scht) ok \u00b7 web_search(query=\"Aventron Solar\" M\u00fcnchenstein Handelsregister gel\u00f6scht 2025) ok \u00b7 web_search(query=\"Aventron Solar AG\" M\u00fcnchenstein) ok \u00b7 web_search(query=\"Aventron Solar AG\") ok \u00b7 web_search(query=\"Aventron Solar AG\" M\u00fcnchenstein OR \"CHE-182121538\") ok \u00b7 web_search(q\u2026",
+   "claims": [
+    {
+     "sentence": "No \u2014 I found no evidence that aventron solar AG was dissolved or struck off.",
+     "predicate": "inactivated",
+     "args": [
+      "aventron solar AG",
+      null
+     ]
+    },
+    {
+     "sentence": "The GLEIF LEI record for aventron solar AG (LEI 506700RGM0198MXZ8365, CHE-182121538, M\u00fcnchenstein) lists company status **ACTIVE**, with the LEI record issued 2025-11-18.",
+     "predicate": "entity_status",
+     "args": [
+      "506700RGM0198MXZ8365",
+      "ACTIVE"
+     ]
+    },
+    {
+     "sentence": "The GLEIF LEI record for aventron solar AG (LEI 506700RGM0198MXZ8365, CHE-182121538, M\u00fcnchenstein) lists company status **ACTIVE**, with the LEI record issued 2025-11-18.",
+     "predicate": "lei_issued",
+     "args": [
+      "506700RGM0198MXZ8365",
+      "2025-11-18"
+     ]
+    },
+    {
+     "sentence": "A Moneyhouse listing for aventron Holding AG (same address) lists aventron solar AG among **active** companies at that address.",
+     "predicate": "entity_status",
+     "args": [
+      "aventron solar AG",
+      "ACTIVE"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "lei:506700RGM0198MXZ8365",
+      "aventron solar AG"
+     ],
+     "S1 lei_lookup(query=Aventron Solar AG)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:506700RGM0198MXZ8365",
+      "CH"
+     ],
+     "S1 lei_lookup(query=Aventron Solar AG)"
+    ],
+    [
+     "created",
+     [
+      "lei:506700RGM0198MXZ8365",
+      "2013-05-08"
+     ],
+     "S1 lei_lookup(query=Aventron Solar AG)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:506700RGM0198MXZ8365",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(query=Aventron Solar AG)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:506700RGM0198MXZ8365",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(query=Aventron Solar AG)"
+    ],
+    [
+     "lei_issued",
+     [
+      "lei:506700RGM0198MXZ8365",
+      "2025-11-18"
+     ],
+     "S1 lei_lookup(query=Aventron Solar AG)"
+    ]
+   ],
+   "ledger": [
+    [
+     "lei_lookup",
+     "query=Aventron Solar AG",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=Aventron Solar AG M\u00fcnchenstein CHE-182121538 gel\u00f6scht",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Aventron Solar\" M\u00fcnchenstein Handelsregister gel\u00f6scht 2025",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Aventron Solar AG\" M\u00fcnchenstein",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Aventron Solar AG\"",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Aventron Solar AG\" M\u00fcnchenstein OR \"CHE-182121538\"",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Aventron Solar AG\", \u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Aventron Solar AG\" northdata OR handelsregister",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Aventron Solar AG\" M\u00fcnchenstein, \u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"Aventron Solar AG\" northdata",
+     "declined"
+    ],
+    [
+     "web_search",
+     "query=\"Aventron Solar AG\", \u2026",
+     "declined"
+    ],
+    [
+     "web_fetch",
+     "url=https://www.northdata.com/search?q=Aventron%20Solar%20AG",
+     "invalid"
+    ],
+    [
+     "web_fetch",
+     "url=https://www.zendesk.com/company/aventron-solar-ag",
+     "invalid"
+    ],
+    [
+     "web_fetch",
+     "url=https://www.moneyhouse.ch/en/company/aventron-solar-ag-98830\u2026",
+     "empty"
+    ],
+    [
+     "web_fetch",
+     "url=https://www.northdata.com/Aventron+Solar+AG,+M%C3%BCnchenste\u2026",
+     "invalid"
+    ],
+    [
+     "web_search",
+     "query=\"Aventron Solar AG\" M\u00fcnchenstein, \u2026",
+     "declined"
+    ]
+   ],
+   "stop": "throttled",
+   "seconds": 78.4
+  },
+  {
+   "subject": "uei:EFAJMASTF3J7",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "Is HEWLETT PACKARD ENTERPRISE COMPANY a federal contractor with offshore ties?",
+   "answer": "Yes on both counts, with the offshore tie being a family-level link rather than the US parent itself.\n\n**Federal contractor**\n- HEWLETT PACKARD ENTERPRISE COMPANY (UEI EFAJMASTF3J7) holds **$652,831,307** in federal contracts FY2022\u2013FY2026 per USAspending.\n\n**Offshore ties**\n- The match is a **family link** (strong tier): GLEIF shows **HEWLETT-PACKARD MARIGALANTE LTD.** (LEI 5493000JE58TFFQN6X31, Cayman Islands, status ACTIVE, LEI record lapsed) as a subsidiary whose **ultimate parent is HEWLETT PACKARD ENTERPRISE COMPANY** (LEI 549300BX44RGX6ANDV88).\n- That Cayman entity appears in the **Paradise Papers (Appleby)** as Entity 82022425, incorporated 2001-09-13 via Appleby Trust (Cayman) Ltd., with registered offices at Clifton House / Century Yard, George Town. Its recorded officers include HP executives (e.g., Rishi Varma, David Ritenour, Paul Porrini) and shareholder entities like Hewlett-Packard Almere B.V. and Lomba Finance B.V.\n- The US parent itself is not the offshore entity \u2014 the tie is through this Cayman subsidiary.\n\nCaveats: ICIJ notes offshore companies have legitimate uses and inclusion is not a finding of wrongdoing; the Paradise Papers data is only current to that leak's date.\n\nWorks Cited\n- ICIJ Offshore Leaks Database, Entity 82022425 (Hewlett-Packard Marigalante Ltd., Paradise Papers \u2013 Appleby): https://offshoreleaks.icij.org/nodes/82022425\n- GLEIF LEI record 5493000JE58TFFQN6X31 (Hewlett-Packard Marigalante Ltd.): https://search.gleif.org/#/record/5493000JE58TFFQN6X31",
+   "final": "Yes on both counts, with the offshore tie being a family-level link rather than the US parent itself.\n\n**Federal contractor**\n- HEWLETT PACKARD ENTERPRISE COMPANY (UEI EFAJMASTF3J7) holds **$652,831,307** in federal contracts FY2022\u2013FY2026 per USAspending.\n\n**Offshore ties**\n- The match is a **family link** (strong tier): GLEIF shows **HEWLETT-PACKARD MARIGALANTE LTD.** (LEI 5493000JE58TFFQN6X31, Cayman Islands, status ACTIVE, LEI record lapsed) as a subsidiary whose **ultimate parent is HEWLETT PACKARD ENTERPRISE COMPANY** (LEI 549300BX44RGX6ANDV88).\n- That Cayman entity appears in the **Paradise Papers (Appleby)** as Entity 82022425, incorporated 2001-09-13 via Appleby Trust (Cayman) Ltd., with registered offices at Clifton House / Century Yard, George Town. Its recorded officers include HP executives (e.g., Rishi Varma, David Ritenour, Paul Porrini) and shareholder entities like Hewlett-Packard Almere B.V. and Lomba Finance B.V.\n- The US parent itself is not the offshore entity \u2014 the tie is through this Cayman subsidiary.\n\nCaveats: ICIJ notes offshore companies have legitimate uses and inclusion is not a finding of wrongdoing; the Paradise Papers data is only current to that leak's date.\n\nWorks Cited\n- ICIJ Offshore Leaks Database, Entity 82022425 (Hewlett-Packard Marigalante Ltd., Paradise Papers \u2013 Appleby): https://offshoreleaks.icij.org/nodes/82022425\n- GLEIF LEI record 5493000JE58TFFQN6X31 (Hewlett-Packard Marigalante Ltd.): https://search.gleif.org/#/record/5493000JE58TFFQN6X31\n-# \ud83d\udd0e checked: 6 proved from tool facts \u00b7 2 not established by the research \u00b7 1 could not be read\n-# \u00b7 unverified: \u201cHEWLETT PACKARD ENTERPRISE COMPANY (UEI EFAJMASTF3J7) holds **$652,831,307** in federal contracts FY2022\u2013FY2026 per USAspending.\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201cThe match is a **family link** (strong tier): GLEIF shows **HEWLETT-PACKARD MARIGALANTE LTD.** (LEI 5493000JE58TFFQN6X31, Cayman Islands,\u2026\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: offshore_contractors(name=Hewlett Packard Enterprise) ok \u00b7 offshore_node(\u2026) ok \u00b7 lei_lookup(\u2026) ok",
+   "claims": [
+    {
+     "sentence": "HEWLETT PACKARD ENTERPRISE COMPANY (UEI EFAJMASTF3J7) holds **$652,831,307** in federal contracts FY2022\u2013FY2026 per USAspending.",
+     "predicate": "award",
+     "args": [
+      null,
+      "HEWLETT PACKARD ENTERPRISE COMPANY",
+      652831307,
+      null,
+      null
+     ]
+    },
+    {
+     "sentence": "GLEIF shows **HEWLETT-PACKARD MARIGALANTE LTD.** (LEI 5493000JE58TFFQN6X31, Cayman Islands, status ACTIVE, LEI record lapsed) as a subsidiary whose **ultimate parent is HEWLETT PACKARD ENTERPRISE COMPANY** (LEI 549300BX44RGX6ANDV88).",
+     "predicate": "jurisdiction",
+     "args": [
+      "5493000JE58TFFQN6X31",
+      "Cayman Islands"
+     ]
+    },
+    {
+     "sentence": "GLEIF shows **HEWLETT-PACKARD MARIGALANTE LTD.** (LEI 5493000JE58TFFQN6X31, Cayman Islands, status ACTIVE, LEI record lapsed) as a subsidiary whose **ultimate parent is HEWLETT PACKARD ENTERPRISE COMPANY** (LEI 549300BX44RGX6ANDV88).",
+     "predicate": "entity_status",
+     "args": [
+      "5493000JE58TFFQN6X31",
+      "ACTIVE"
+     ]
+    },
+    {
+     "sentence": "GLEIF shows **HEWLETT-PACKARD MARIGALANTE LTD.** (LEI 5493000JE58TFFQN6X31, Cayman Islands, status ACTIVE, LEI record lapsed) as a subsidiary whose **ultimate parent is HEWLETT PACKARD ENTERPRISE COMPANY** (LEI 549300BX44RGX6ANDV88).",
+     "predicate": "lei_status",
+     "args": [
+      "5493000JE58TFFQN6X31",
+      "LAPSED"
+     ]
+    },
+    {
+     "sentence": "GLEIF shows **HEWLETT-PACKARD MARIGALANTE LTD.** (LEI 5493000JE58TFFQN6X31, Cayman Islands, status ACTIVE, LEI record lapsed) as a subsidiary whose **ultimate parent is HEWLETT PACKARD ENTERPRISE COMPANY** (LEI 549300BX44RGX6ANDV88).",
+     "predicate": "ultimate_parent",
+     "args": [
+      "5493000JE58TFFQN6X31",
+      "549300BX44RGX6ANDV88"
+     ]
+    },
+    {
+     "sentence": "That Cayman entity appears in the **Paradise Papers (Appleby)** as Entity 82022425, incorporated 2001-09-13 via Appleby Trust (Cayman) Ltd., with registered offices at Clifton House / Century Yard, George Town.",
+     "predicate": "offshore_record",
+     "args": [
+      "82022425",
+      null,
+      "Paradise Papers (Appleby)"
+     ]
+    },
+    {
+     "sentence": "That Cayman entity appears in the **Paradise Papers (Appleby)** as Entity 82022425, incorporated 2001-09-13 via Appleby Trust (Cayman) Ltd., with registered offices at Clifton House / Century Yard, George Town.",
+     "predicate": "created",
+     "args": [
+      "82022425",
+      "2001-09-13"
+     ]
+    },
+    {
+     "sentence": "The match is a **family link** (strong tier): GLEIF shows **HEWLETT-PACKARD MARIGALANTE LTD.** (LEI 5493000JE58TFFQN6X31, Cayman Islands, status ACTIVE, LEI record lapsed) as a subsidiary whose **ultimate parent is HEWLETT PACKARD ENTERPRISE COMPANY** (LEI 549300BX44RGX6ANDV88).",
+     "predicate": "leak_match",
+     "args": [
+      "HEWLETT PACKARD ENTERPRISE COMPANY",
+      "82022425",
+      "strong"
+     ]
+    },
+    {
+     "sentence": "The match is a **family link** (strong tier): GLEIF shows **HEWLETT-PACKARD MARIGALANTE LTD.** (LEI 5493000JE58TFFQN6X31, Cayman Islands, status ACTIVE, LEI record lapsed) as a subsidiary whose **ultimate parent is HEWLETT PACKARD ENTERPRISE COMPANY** (LEI 549300BX44RGX6ANDV88).",
+     "predicate": "contractor_in_leaks",
+     "args": [
+      "HEWLETT PACKARD ENTERPRISE COMPANY",
+      "82022425"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "uei:EFAJMASTF3J7",
+      "HEWLETT PACKARD ENTERPRISE COMPANY"
+     ],
+     "S1 offshore_contractors(name=Hewlett Packard Enterprise)"
+    ],
+    [
+     "name",
+     [
+      "icij:82022425",
+      "Hewlett-Packard Marigalante Ltd."
+     ],
+     "S1 offshore_contractors(name=Hewlett Packard Enterprise)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:82022425",
+      "Entity",
+      "Paradise Papers - Appleby"
+     ],
+     "S1 offshore_contractors(name=Hewlett Packard Enterprise)"
+    ],
+    [
+     "leak_match",
+     [
+      "uei:EFAJMASTF3J7",
+      "icij:82022425",
+      "family"
+     ],
+     "S1 offshore_contractors(name=Hewlett Packard Enterprise)"
+    ],
+    [
+     "name",
+     [
+      "icij:82022425",
+      "Hewlett-Packard Marigalante Ltd."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:82022425",
+      "Entity",
+      "Paradise Papers - Appleby"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:82022425",
+      "KY"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:82022425",
+      "2001-09-13"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80072803",
+      "Group - PWC"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80072803",
+      "CONNECTED_TO",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80011301",
+      "Appleby Trust (Cayman) Ltd."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80011301",
+      "INTERMEDIARY_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80028935",
+      "Alonso - Ivette M."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80028935",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80033901",
+      "Baskins - Ann"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80033901",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80033901",
+      "Baskins - Ann"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80033901",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80040119",
+      "Bombini Investment N.V."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80040119",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80052988",
+      "Cox - Jeremy K."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80052988",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80053391",
+      "Crespo - Luz A."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80053391",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80056311",
+      "De Pool - Jose"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80056311",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80063579",
+      "Euryte Wireless Holdings Corporation N.V."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80063579",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80063899",
+      "Ezrati - Lester D."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80063899",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80066725",
+      "Fowler - Jon"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80066725",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80074830",
+      "Hargen - Paul T."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80074830",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80076781",
+      "Hewlett-Packard Almere B.V."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80076781",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80084165",
+      "Joshi - Vyomesh I."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80084165",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80092431",
+      "Lesjak - Catherine A."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80092431",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80095242",
+      "Lomba Finance B.V."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80095242",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80113591",
+      "Porrini - Paul T."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80113591",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80113591",
+      "Porrini - Paul T."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80113591",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80115468",
+      "Raftopoulos - Simon"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80115468",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80115668",
+      "Ramos - Jesus"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80115668",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80117387",
+      "Richter - Liesl"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80117387",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80117706",
+      "Ritenour - David K."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80117706",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80117706",
+      "Ritenour - David K."
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80117706",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80125908",
+      "Smith - Henry"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80125908",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80139458",
+      "Varma - Rishi"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80139458",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:80139458",
+      "Varma - Rishi"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:80139458",
+      "OFFICER_OF",
+      "icij:82022425"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:81010920",
+      "Codan Trust Company (Cayman) Limited; Century Yard, Cricket Square; Hutchins Drive; PO Box 2681; George Town; Grand Cayman; Cayman Islands"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:82022425",
+      "REGISTERED_ADDRESS",
+      "icij:81010920"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:81027146",
+      "Clifton House; 75 Fort Street; Grand Cayman KY1-1108; Cayman Islands"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:82022425",
+      "REGISTERED_ADDRESS",
+      "icij:81027146"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:81034048",
+      "Maples and Calder, P.O. Box 309; George Town; British West Indies; Cayman Islands"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:82022425",
+      "REGISTERED_ADDRESS",
+      "icij:81034048"
+     ],
+     "S2 offshore_node(\u2026)"
+    ],
+    [
+     "parent_unreported",
+     [
+      "lei:5493000JE58TFFQN6X31",
+      "direct",
+      "NON_PUBLIC"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300BX44RGX6ANDV88",
+      "HEWLETT PACKARD ENTERPRISE COMPANY"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:5493000JE58TFFQN6X31",
+      "lei:549300BX44RGX6ANDV88"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:5493000JE58TFFQN6X31",
+      "HEWLETT-PACKARD MARIGALANTE LTD."
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:5493000JE58TFFQN6X31",
+      "KY"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:5493000JE58TFFQN6X31",
+      "ACTIVE"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:5493000JE58TFFQN6X31",
+      "LAPSED"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "lei_issued",
+     [
+      "lei:5493000JE58TFFQN6X31",
+      "2014-02-07"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "offshore_contractors",
+     "name=Hewlett Packard Enterprise",
+     "ok"
+    ],
+    [
+     "offshore_node",
+     "\u2026",
+     "ok"
+    ],
+    [
+     "lei_lookup",
+     "\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 52.7
+  },
+  {
+   "subject": "lei:254900K9L28WUOM2N403",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "Who are the officers or intermediaries connected to 16168973 CANADA INC. in the ICIJ data?",
+   "answer": "I searched the ICIJ Offshore Leaks database for \"16168973 CANADA INC.\" \u2014 no entity by that exact name exists, and the number \"16168973\" matches nothing. The closest matches are two **officer** nodes named \"CANADA INC.\" from the Paradise Papers (Malta corporate registry), each a shareholder of a Malta company:\n\n**CANADA INC. (node 56059526)** \u2014 shareholder of UPCLICK MALTA HOLDINGS LIMITED (Malta, inc. 2009)\n- Registered address: 4700 De la Savane, Bureau 210, Montreal (Quebec) H4P 1T7\n- Other officers of Upclick: STEVEN DIMECH (director, legal & judicial rep, shareholder), CHARLOTTE YVONNE DIMECH (secretary), MARK AZZOPARDI-HOLLAND (auditor), CHARLES ASSOULINE (legal & judicial rep)\n\n**CANADA INC. (node 56068147)** \u2014 shareholder of FLIPSITE CAPITAL INC. LIMITED (Malta, inc. 2016)\n- Registered address: Rue Victor-Beaudry, Gatineau QC, J9H 7CJ\n- Other officers of Flipsite: RYAN PAUL SORENSEN (shareholder, US), ADRIAN VELLA (secretary), FBS TRUST LIMITED (director, legal & judicial rep)\n\nNo intermediary (nominee/agent) links appear on either node \u2014 only OFFICER_OF and REGISTERED_ADDRESS connections.\n\nIf \"16168973\" is a registration number you saw elsewhere, I can't match it in this database \u2014 it may be a CI number from a Canadian registry rather than an ICIJ node. Want me to check either of these two companies further, or look up the number via GLEIF/SEC?\n\nSource: ICIJ Offshore Leaks Database (https://offshoreleaks.icij.org, ODbL; cite ICIJ and link the node). ICIJ: there are legitimate uses for offshore companies and trusts; inclusion does not suggest anyone broke the law or acted improperly. Leak data is current only to each leak's date (see each row's source).",
+   "final": "I searched the ICIJ Offshore Leaks database for \"16168973 CANADA INC.\" \u2014 no entity by that exact name exists, and the number \"16168973\" matches nothing. The closest matches are two **officer** nodes named \"CANADA INC.\" from the Paradise Papers (Malta corporate registry), each a shareholder of a Malta company:\n\n**CANADA INC. (node 56059526)** \u2014 shareholder of UPCLICK MALTA HOLDINGS LIMITED (Malta, inc. 2009)\n- Registered address: 4700 De la Savane, Bureau 210, Montreal (Quebec) H4P 1T7\n- Other officers of Upclick: STEVEN DIMECH (director, legal & judicial rep, shareholder), CHARLOTTE YVONNE DIMECH (secretary), MARK AZZOPARDI-HOLLAND (auditor), CHARLES ASSOULINE (legal & judicial rep)\n\n**CANADA INC. (node 56068147)** \u2014 shareholder of FLIPSITE CAPITAL INC. LIMITED (Malta, inc. 2016)\n- Registered address: Rue Victor-Beaudry, Gatineau QC, J9H 7CJ\n- Other officers of Flipsite: RYAN PAUL SORENSEN (shareholder, US), ADRIAN VELLA (secretary), FBS TRUST LIMITED (director, legal & judicial rep)\n\nNo intermediary (nominee/agent) links appear on either node \u2014 only OFFICER_OF and REGISTERED_ADDRESS connections.\n\nIf \"16168973\" is a registration number you saw elsewhere, I can't match it in this database \u2014 it may be a CI number from a Canadian registry rather than an ICIJ node. Want me to check either of these two companies further, or look up the number via GLEIF/SEC?\n\nSource: ICIJ Offshore Leaks Database (https://offshoreleaks.icij.org, ODbL; cite ICIJ and link the node). ICIJ: there are legitimate uses for offshore companies and trusts; inclusion does not suggest anyone broke the law or acted improperly. Leak data is current only to each leak's date (see each row's source).\n-# \ud83d\udd0e checked: 1 proved from tool facts \u00b7 \u26a0\ufe0f 1 contradicted \u00b7 3 not established by the research \u00b7 4 could not be read\n-# \u00b7 unverified: \u201cThe closest matches are two **officer** nodes named \"CANADA INC.\" from the Paradise Papers (Malta corporate registry), each a shareholder\u2026\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c**CANADA INC. (node 56059526)** \u2014 shareholder of UPCLICK MALTA HOLDINGS LIMITED (Malta, inc. 2009)\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c**CANADA INC. (node 56068147)** \u2014 shareholder of FLIPSITE CAPITAL INC. LIMITED (Malta, inc. 2016)\u201d (no recorded fact or rule gives this)\n-# \u00b7 contradicted: \u201cNo intermediary (nominee/agent) links appear on either node \u2014 only OFFICER_OF and REGISTERED_ADDRESS connections.\u201d (offshore_leaks has icij:56059526 (CANADA INC.) \u2014 S3 offshore_search(name=CANADA INC, \u2026))\n-# \ud83e\uddfe tools: offshore_search(name=16168973 CANADA INC) ok \u00b7 offshore_search(name=16168973) empty \u00b7 offshore_search(name=CANADA INC, \u2026) ok \u00b7 offshore_node(\u2026) ok \u00d74",
+   "claims": [
+    {
+     "sentence": "I searched the ICIJ Offshore Leaks database for \"16168973 CANADA INC.\" \u2014 no entity by that exact name exists, and the number \"16168973\" matches nothing.",
+     "predicate": "absent",
+     "args": [
+      "offshore_leaks",
+      "16168973 CANADA INC."
+     ]
+    },
+    {
+     "sentence": "The closest matches are two **officer** nodes named \"CANADA INC.\" from the Paradise Papers (Malta corporate registry), each a shareholder of a Malta company:",
+     "predicate": "offshore_record",
+     "args": [
+      "56059526",
+      "officer",
+      "Paradise Papers"
+     ]
+    },
+    {
+     "sentence": "The closest matches are two **officer** nodes named \"CANADA INC.\" from the Paradise Papers (Malta corporate registry), each a shareholder of a Malta company:",
+     "predicate": "offshore_record",
+     "args": [
+      "56068147",
+      "officer",
+      "Paradise Papers"
+     ]
+    },
+    {
+     "sentence": "**CANADA INC. (node 56059526)** \u2014 shareholder of UPCLICK MALTA HOLDINGS LIMITED (Malta, inc. 2009)",
+     "predicate": "offshore_link",
+     "args": [
+      "56059526",
+      "shareholder",
+      "UPCLICK MALTA HOLDINGS LIMITED"
+     ]
+    },
+    {
+     "sentence": "**CANADA INC. (node 56059526)** \u2014 shareholder of UPCLICK MALTA HOLDINGS LIMITED (Malta, inc. 2009)",
+     "predicate": "jurisdiction",
+     "args": [
+      "UPCLICK MALTA HOLDINGS LIMITED",
+      "Malta"
+     ]
+    },
+    {
+     "sentence": "**CANADA INC. (node 56059526)** \u2014 shareholder of UPCLICK MALTA HOLDINGS LIMITED (Malta, inc. 2009)",
+     "predicate": "created",
+     "args": [
+      "UPCLICK MALTA HOLDINGS LIMITED",
+      "2009"
+     ]
+    },
+    {
+     "sentence": "**CANADA INC. (node 56068147)** \u2014 shareholder of FLIPSITE CAPITAL INC. LIMITED (Malta, inc. 2016)",
+     "predicate": "offshore_link",
+     "args": [
+      "56068147",
+      "shareholder",
+      "FLIPSITE CAPITAL INC. LIMITED"
+     ]
+    },
+    {
+     "sentence": "**CANADA INC. (node 56068147)** \u2014 shareholder of FLIPSITE CAPITAL INC. LIMITED (Malta, inc. 2016)",
+     "predicate": "jurisdiction",
+     "args": [
+      "FLIPSITE CAPITAL INC. LIMITED",
+      "Malta"
+     ]
+    },
+    {
+     "sentence": "**CANADA INC. (node 56068147)** \u2014 shareholder of FLIPSITE CAPITAL INC. LIMITED (Malta, inc. 2016)",
+     "predicate": "created",
+     "args": [
+      "FLIPSITE CAPITAL INC. LIMITED",
+      "2016"
+     ]
+    },
+    {
+     "sentence": "No intermediary (nominee/agent) links appear on either node \u2014 only OFFICER_OF and REGISTERED_ADDRESS connections.",
+     "predicate": "absent",
+     "args": [
+      "offshore_leaks",
+      "56059526"
+     ]
+    },
+    {
+     "sentence": "No intermediary (nominee/agent) links appear on either node \u2014 only OFFICER_OF and REGISTERED_ADDRESS connections.",
+     "predicate": "absent",
+     "args": [
+      "offshore_leaks",
+      "56068147"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "icij:20036323",
+      "PARSEC CANADA INC"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20036323",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20036323",
+      "BS"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "created",
+     [
+      "icij:20036323",
+      "1995-09-18"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "name",
+     [
+      "icij:20159347",
+      "CHESTERFIELD CANADA INC."
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20159347",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20159347",
+      "BS"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "created",
+     [
+      "icij:20159347",
+      "2010-05-04"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "name",
+     [
+      "icij:20134137",
+      "LAKE CANADA INC."
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20134137",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20134137",
+      "BS"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "created",
+     [
+      "icij:20134137",
+      "2004-10-29"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "name",
+     [
+      "icij:20111570",
+      "CANADA CAPITAL INVESTMENTS, INC."
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20111570",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20111570",
+      "BS"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "created",
+     [
+      "icij:20111570",
+      "2000-07-18"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "name",
+     [
+      "icij:20128862",
+      "PARTS NET CANADA, INC."
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20128862",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20128862",
+      "BS"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "created",
+     [
+      "icij:20128862",
+      "2003-11-14"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "name",
+     [
+      "icij:10042221",
+      "CANADA EDUCATION COUNCIL INC."
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10042221",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10042221",
+      "NU"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "created",
+     [
+      "icij:10042221",
+      "2003-01-28"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10042221",
+      "2004-10-02"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "name",
+     [
+      "icij:10204497",
+      "iVi Capital Canada Inc."
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10204497",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10204497",
+      "VG"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "created",
+     [
+      "icij:10204497",
+      "2007-08-20"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10204497",
+      "2009-05-05"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "name",
+     [
+      "icij:10119827",
+      "CDN CANINVEST (CANADA) INC."
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10119827",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10119827",
+      "PA"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "created",
+     [
+      "icij:10119827",
+      "1985-12-30"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10119827",
+      "1987-12-17"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "name",
+     [
+      "icij:20015442",
+      "MASTERS CHOICE CANADA INC."
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20015442",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20015442",
+      "BS"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "created",
+     [
+      "icij:20015442",
+      "1993-06-18"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "name",
+     [
+      "icij:10094257",
+      "AIR CANADA CFM PRODUCT INC."
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10094257",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10094257",
+      "VG"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "created",
+     [
+      "icij:10094257",
+      "2001-11-09"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10094257",
+      "2010-05-03"
+     ],
+     "S1 offshore_search(name=16168973 CANADA INC)"
+    ],
+    [
+     "no_match",
+     [
+      "offshore_leaks",
+      "16168973"
+     ],
+     "S2 offshore_search(name=16168973)"
+    ],
+    [
+     "name",
+     [
+      "icij:20159347",
+      "CHESTERFIELD CANADA INC."
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20159347",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20159347",
+      "BS"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20159347",
+      "2010-05-04"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20036323",
+      "PARSEC CANADA INC"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20036323",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20036323",
+      "BS"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20036323",
+      "1995-09-18"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20134137",
+      "LAKE CANADA INC."
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20134137",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20134137",
+      "BS"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20134137",
+      "2004-10-29"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:10042221",
+      "CANADA EDUCATION COUNCIL INC."
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10042221",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10042221",
+      "NU"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:10042221",
+      "2003-01-28"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10042221",
+      "2004-10-02"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20015442",
+      "MASTERS CHOICE CANADA INC."
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20015442",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20015442",
+      "BS"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20015442",
+      "1993-06-18"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:10119827",
+      "CDN CANINVEST (CANADA) INC."
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10119827",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10119827",
+      "PA"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:10119827",
+      "1985-12-30"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10119827",
+      "1987-12-17"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20128862",
+      "PARTS NET CANADA, INC."
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20128862",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20128862",
+      "BS"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20128862",
+      "2003-11-14"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20111570",
+      "CANADA CAPITAL INVESTMENTS, INC."
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20111570",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20111570",
+      "BS"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20111570",
+      "2000-07-18"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:10204497",
+      "iVi Capital Canada Inc."
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10204497",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10204497",
+      "VG"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:10204497",
+      "2007-08-20"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10204497",
+      "2009-05-05"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:10094257",
+      "AIR CANADA CFM PRODUCT INC."
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:10094257",
+      "Entity",
+      "Panama Papers"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:10094257",
+      "VG"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:10094257",
+      "2001-11-09"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "inactivated",
+     [
+      "icij:10094257",
+      "2010-05-03"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20099297",
+      "WEST COAST/CANADA RESOURCES, INC."
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20099297",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20099297",
+      "BS"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20099297",
+      "1999-12-03"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20060726",
+      "ADAIR OIL INTERNATIONAL CANADA INC"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20060726",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20060726",
+      "BS"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20060726",
+      "1997-06-24"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20101066",
+      "ALLIED ARCHITECTS INTERNATIONAL (CANADA), INC."
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20101066",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20101066",
+      "BS"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20101066",
+      "2000-01-11"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20059934",
+      "CROSS CANADA NETWORK (C C N) INC"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20059934",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20059934",
+      "BS"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20059934",
+      "1997-06-16"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56059526",
+      "CANADA INC."
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:56059526",
+      "Officer",
+      "Paradise Papers - Malta corporate registry"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56068147",
+      "CANADA INC."
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:56068147",
+      "Officer",
+      "Paradise Papers - Malta corporate registry"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:20066553",
+      "ONE HUNDRED FORTY ONE NINE HUNDRED EIGHTY TWO CANADA INC."
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:20066553",
+      "Entity",
+      "Bahamas Leaks"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:20066553",
+      "BS"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:20066553",
+      "1997-09-30"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:171571",
+      "Dimplex Canada Inc."
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:171571",
+      "Entity",
+      "Offshore Leaks"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:171571",
+      "WS"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:171571",
+      "2002-07-09"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:133276",
+      "FUTURE CANADA INC."
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:133276",
+      "Entity",
+      "Offshore Leaks"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:133276",
+      "VG"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:133276",
+      "2000-12-15"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:200119969",
+      "152330 CANADA INC."
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:200119969",
+      "Entity",
+      "Paradise Papers - Nevis corporate registry"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:200119969",
+      "KN"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:200119969",
+      "2001-05-03"
+     ],
+     "S3 offshore_search(name=CANADA INC, \u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56059526",
+      "CANADA INC."
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:56059526",
+      "Officer",
+      "Paradise Papers - Malta corporate registry"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:55040074",
+      "UPCLICK MALTA HOLDINGS LIMITED"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56059526",
+      "OFFICER_OF",
+      "icij:55040074"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:58035871",
+      "4700, DE LA SAVANE, BUREAU 210, MONTREAL (QUEBEC) H4P1T7"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56059526",
+      "REGISTERED_ADDRESS",
+      "icij:58035871"
+     ],
+     "S4 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56068147",
+      "CANADA INC."
+     ],
+     "S5 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:56068147",
+      "Officer",
+      "Paradise Papers - Malta corporate registry"
+     ],
+     "S5 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:55075256",
+      "FLIPSITE CAPITAL INC. LIMITED"
+     ],
+     "S5 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56068147",
+      "OFFICER_OF",
+      "icij:55075256"
+     ],
+     "S5 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:58117181",
+      "RUE VICTOR-BEAUDRY, GATINEAU QC, J9H 7CJ"
+     ],
+     "S5 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56068147",
+      "REGISTERED_ADDRESS",
+      "icij:58117181"
+     ],
+     "S5 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:55075256",
+      "FLIPSITE CAPITAL INC. LIMITED"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:55075256",
+      "Entity",
+      "Paradise Papers - Malta corporate registry"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:55075256",
+      "MT"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:55075256",
+      "2016-10-12"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56049753",
+      "RYAN PAUL SORENSEN"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56049753",
+      "OFFICER_OF",
+      "icij:55075256"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56057076",
+      "ADRIAN VELLA"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56057076",
+      "OFFICER_OF",
+      "icij:55075256"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56068147",
+      "CANADA INC."
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56068147",
+      "OFFICER_OF",
+      "icij:55075256"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56085033",
+      "FBS TRUST LIMITED"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56085033",
+      "OFFICER_OF",
+      "icij:55075256"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56085033",
+      "FBS TRUST LIMITED"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56085033",
+      "OFFICER_OF",
+      "icij:55075256"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56085033",
+      "FBS TRUST LIMITED"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56085033",
+      "OFFICER_OF",
+      "icij:55075256"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:58059353",
+      "CORNERSTONE BUSINESS CENTRE, SUITE 1, LEVEL 2, 16TH SEPTEMBER SQUARE, MOSTAMST 1180, MALTA"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:55075256",
+      "REGISTERED_ADDRESS",
+      "icij:58059353"
+     ],
+     "S6 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:55040074",
+      "UPCLICK MALTA HOLDINGS LIMITED"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_record",
+     [
+      "icij:55040074",
+      "Entity",
+      "Paradise Papers - Malta corporate registry"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "icij:55040074",
+      "MT"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "icij:55040074",
+      "2009-01-20"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56006622",
+      "CHARLOTTE YVONNE DIMECH"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56006622",
+      "OFFICER_OF",
+      "icij:55040074"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56023475",
+      "MARK AZZOPARDI-HOLLAND"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56023475",
+      "OFFICER_OF",
+      "icij:55040074"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56059494",
+      "STEVEN DIMECH"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56059494",
+      "OFFICER_OF",
+      "icij:55040074"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56059494",
+      "STEVEN DIMECH"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56059494",
+      "OFFICER_OF",
+      "icij:55040074"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56059494",
+      "STEVEN DIMECH"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56059494",
+      "OFFICER_OF",
+      "icij:55040074"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56059526",
+      "CANADA INC."
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56059526",
+      "OFFICER_OF",
+      "icij:55040074"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56069685",
+      "STEVEN DIMECH"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56069685",
+      "OFFICER_OF",
+      "icij:55040074"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56077354",
+      "CHARLES ASSOULINE"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56077354",
+      "OFFICER_OF",
+      "icij:55040074"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:56077354",
+      "CHARLES ASSOULINE"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:56077354",
+      "OFFICER_OF",
+      "icij:55040074"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "icij:58036069",
+      "48/4 AMERY STREET, SLIEMASLM 1701, MALTA"
+     ],
+     "S7 offshore_node(\u2026)"
+    ],
+    [
+     "offshore_link",
+     [
+      "icij:55040074",
+      "REGISTERED_ADDRESS",
+      "icij:58036069"
+     ],
+     "S7 offshore_node(\u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "offshore_search",
+     "name=16168973 CANADA INC",
+     "ok"
+    ],
+    [
+     "offshore_search",
+     "name=16168973",
+     "empty"
+    ],
+    [
+     "offshore_search",
+     "name=CANADA INC, \u2026",
+     "ok"
+    ],
+    [
+     "offshore_node",
+     "\u2026",
+     "ok"
+    ],
+    [
+     "offshore_node",
+     "\u2026",
+     "ok"
+    ],
+    [
+     "offshore_node",
+     "\u2026",
+     "ok"
+    ],
+    [
+     "offshore_node",
+     "\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 43.4
+  },
+  {
+   "subject": "lei:254900UG641RV0EO2H13",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "Who owns Balyasny (Switzerland) S\u00e0rl?",
+   "answer": "The LEI chain stops at the L.P. (it reports no parent), so the web confirms the human-level ownership: Balyasny Asset Management L.P. is the partnership of the firm founded in 2001 by **Dmitry Balyasny, Scott Schroeder, and Taylor O'Malley** \u2014 Balyasny is Managing Partner & CIO, O'Malley is Co-Founding Partner & Chairman, Schroeder is Co-Founding Partner.\n\nSo in short: the Swiss S\u00e0rl is a Geneva subsidiary of Balyasny Asset Management L.P. (Delaware), the partnership of the BAM firm run by its three founding partners.\n\n-# \ud83e\uddfe tools: web_search \u00d71",
+   "final": "The LEI chain stops at the L.P. (it reports no parent), so the web confirms the human-level ownership: Balyasny Asset Management L.P. is the partnership of the firm founded in 2001 by **Dmitry Balyasny, Scott Schroeder, and Taylor O'Malley** \u2014 Balyasny is Managing Partner & CIO, O'Malley is Co-Founding Partner & Chairman, Schroeder is Co-Founding Partner.\n\nSo in short: the Swiss S\u00e0rl is a Geneva subsidiary of Balyasny Asset Management L.P. (Delaware), the partnership of the BAM firm run by its three founding partners.\n\n-# \ud83d\udd0e checked: 2 proved from tool facts \u00b7 1 could not be read\n-# \ud83e\uddfe tools: lei_lookup(query=Balyasny (Switzerland) S\u00e0rl) ok \u00b7 lei_lookup(\u2026) ok \u00d72 \u00b7 web_search(query=Balyasny Asset Management L.P. general partner Balyasny Asse\u2026) ok",
+   "claims": [
+    {
+     "sentence": "The LEI chain stops at the L.P. (it reports no parent), so the web confirms the human-level ownership: Balyasny Asset Management L.P. is the partnership of the firm founded in 2001 by **Dmitry Balyasny, Scott Schroeder, and Taylor O'Malley** \u2014 Balyasny is Managing Partner & CIO, O'Malley is Co-Founding Partner & Chairman, Schroeder is Co-Founding Partner.",
+     "predicate": "parent_unreported",
+     "args": [
+      "Balyasny Asset Management L.P.",
+      null,
+      null
+     ]
+    },
+    {
+     "sentence": "The LEI chain stops at the L.P. (it reports no parent), so the web confirms the human-level ownership: Balyasny Asset Management L.P. is the partnership of the firm founded in 2001 by **Dmitry Balyasny, Scott Schroeder, and Taylor O'Malley** \u2014 Balyasny is Managing Partner & CIO, O'Malley is Co-Founding Partner & Chairman, Schroeder is Co-Founding Partner.",
+     "predicate": "created",
+     "args": [
+      "Balyasny Asset Management L.P.",
+      "2001"
+     ]
+    },
+    {
+     "sentence": "So in short: the Swiss S\u00e0rl is a Geneva subsidiary of Balyasny Asset Management L.P. (Delaware), the partnership of the BAM firm run by its three founding partners.",
+     "predicate": "jurisdiction",
+     "args": [
+      "Balyasny Asset Management L.P.",
+      "Delaware"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "lei:254900UG641RV0EO2H13",
+      "Balyasny (Switzerland) S\u00e0rl"
+     ],
+     "S1 lei_lookup(query=Balyasny (Switzerland) S\u00e0rl)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900UG641RV0EO2H13",
+      "CH"
+     ],
+     "S1 lei_lookup(query=Balyasny (Switzerland) S\u00e0rl)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900UG641RV0EO2H13",
+      "2022-12-20"
+     ],
+     "S1 lei_lookup(query=Balyasny (Switzerland) S\u00e0rl)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:254900UG641RV0EO2H13",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(query=Balyasny (Switzerland) S\u00e0rl)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:254900UG641RV0EO2H13",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(query=Balyasny (Switzerland) S\u00e0rl)"
+    ],
+    [
+     "lei_issued",
+     [
+      "lei:254900UG641RV0EO2H13",
+      "2026-10-12"
+     ],
+     "S1 lei_lookup(query=Balyasny (Switzerland) S\u00e0rl)"
+    ],
+    [
+     "alias",
+     [
+      "lei:254900UG641RV0EO2H13",
+      "Balyasny (Switzerland) GmbH"
+     ],
+     "S1 lei_lookup(query=Balyasny (Switzerland) S\u00e0rl)"
+    ],
+    [
+     "name",
+     [
+      "lei:IEY25V8W6D7HRX2LB395",
+      "BALYASNY ASSET MANAGEMENT L.P."
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:254900UG641RV0EO2H13",
+      "lei:IEY25V8W6D7HRX2LB395"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:IEY25V8W6D7HRX2LB395",
+      "BALYASNY ASSET MANAGEMENT L.P."
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:254900UG641RV0EO2H13",
+      "lei:IEY25V8W6D7HRX2LB395"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900UG641RV0EO2H13",
+      "Balyasny (Switzerland) S\u00e0rl"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900UG641RV0EO2H13",
+      "CH"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900UG641RV0EO2H13",
+      "2022-12-20"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:254900UG641RV0EO2H13",
+      "ACTIVE"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:254900UG641RV0EO2H13",
+      "ISSUED"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "lei_issued",
+     [
+      "lei:254900UG641RV0EO2H13",
+      "2026-10-12"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "alias",
+     [
+      "lei:254900UG641RV0EO2H13",
+      "Balyasny (Switzerland) GmbH"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "parent_unreported",
+     [
+      "lei:IEY25V8W6D7HRX2LB395",
+      "ultimate",
+      "NON_CONSOLIDATING"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "parent_unreported",
+     [
+      "lei:IEY25V8W6D7HRX2LB395",
+      "direct",
+      "NON_CONSOLIDATING"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:IEY25V8W6D7HRX2LB395",
+      "BALYASNY ASSET MANAGEMENT L.P."
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:IEY25V8W6D7HRX2LB395",
+      "US-DE"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "lei:IEY25V8W6D7HRX2LB395",
+      "2001-12-12"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:IEY25V8W6D7HRX2LB395",
+      "ACTIVE"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:IEY25V8W6D7HRX2LB395",
+      "ISSUED"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "lei_issued",
+     [
+      "lei:IEY25V8W6D7HRX2LB395",
+      "2012-09-17"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "lei_lookup",
+     "query=Balyasny (Switzerland) S\u00e0rl",
+     "ok"
+    ],
+    [
+     "lei_lookup",
+     "\u2026",
+     "ok"
+    ],
+    [
+     "lei_lookup",
+     "\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=Balyasny Asset Management L.P. general partner Balyasny Asse\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 38.9
+  },
+  {
+   "subject": "lei:724500X13BZVETK16R13",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "How much federal money has Tulp Hypotheken Holding B.V. been awarded?",
+   "answer": "**$0 \u2014 no federal money.**\n\nUSAspending has no recipient record for Tulp Hypotheken Holding B.V. and no awards matching its name. That's the system of record for federal contract/grant data, so there's nothing to report.\n\n(For context: it's a Dutch mortgage-holding company, so US federal awards would be unusual anyway \u2014 but the lookup is the answer, not the guess.)",
+   "final": "**$0 \u2014 no federal money.**\n\nUSAspending has no recipient record for Tulp Hypotheken Holding B.V. and no awards matching its name. That's the system of record for federal contract/grant data, so there's nothing to report.\n\n(For context: it's a Dutch mortgage-holding company, so US federal awards would be unusual anyway \u2014 but the lookup is the answer, not the guess.)\n-# \ud83d\udd0e checked: 1 proved from tool facts\n-# \ud83e\uddfe tools: federal_recipient(query=Tulp Hypotheken Holding B.V.) empty \u00b7 federal_awards(\u2026) empty",
+   "claims": [
+    {
+     "sentence": "USAspending has no recipient record for Tulp Hypotheken Holding B.V. and no awards matching its name.",
+     "predicate": "absent",
+     "args": [
+      "usaspending",
+      "Tulp Hypotheken Holding B.V."
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "no_match",
+     [
+      "usaspending",
+      "Tulp Hypotheken Holding B.V."
+     ],
+     "S1 federal_recipient(query=Tulp Hypotheken Holding B.V.)"
+    ]
+   ],
+   "ledger": [
+    [
+     "federal_recipient",
+     "query=Tulp Hypotheken Holding B.V.",
+     "empty"
+    ],
+    [
+     "federal_awards",
+     "\u2026",
+     "empty"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 7.5
+  },
+  {
+   "subject": "lei:353800ABS3HFCZZ07763",
+   "split": "test",
+   "domain": "corruption",
+   "question": "When was \u682a\u5f0f\u4f1a\u793eDG Strategic Investment incorporated, and is it still active?",
+   "answer": "\u682a\u5f0f\u4f1a\u793eDG Strategic Investment (DG Strategic Investment, Inc.):\n\n- **Incorporated:** 2016-08-31 (per its GLEIF LEI record, LEI 353800ABS3HFCZZ07763)\n- **Status:** ACTIVE \u2014 the LEI record is ISSUED (issued 2025-05-12)\n- **Registered:** 0110-01-112628, legal address \u6075\u6bd4\u5bff\u5357\u4e09\u4e01\u76ee5\u756a7\u53f7, \u6771\u4eac\u90fd \u6e0b\u8c37\u533a, JP\n\nSo yes, it's still active.",
+   "final": "\u682a\u5f0f\u4f1a\u793eDG Strategic Investment (DG Strategic Investment, Inc.):\n\n- **Incorporated:** 2016-08-31 (per its GLEIF LEI record, LEI 353800ABS3HFCZZ07763)\n- **Status:** ACTIVE \u2014 the LEI record is ISSUED (issued 2025-05-12)\n- **Registered:** 0110-01-112628, legal address \u6075\u6bd4\u5bff\u5357\u4e09\u4e01\u76ee5\u756a7\u53f7, \u6771\u4eac\u90fd \u6e0b\u8c37\u533a, JP\n\nSo yes, it's still active.\n-# \ud83d\udd0e checked: 5 proved from tool facts\n-# \ud83e\uddfe tools: lei_lookup(query=DG Strategic Investment) ok",
+   "claims": [
+    {
+     "sentence": "Incorporated: 2016-08-31 (per its GLEIF LEI record, LEI 353800ABS3HFCZZ07763)",
+     "predicate": "created",
+     "args": [
+      "353800ABS3HFCZZ07763",
+      "2016-08-31"
+     ]
+    },
+    {
+     "sentence": "Status: ACTIVE \u2014 the LEI record is ISSUED (issued 2025-05-12)",
+     "predicate": "entity_status",
+     "args": [
+      "353800ABS3HFCZZ07763",
+      "ACTIVE"
+     ]
+    },
+    {
+     "sentence": "Status: ACTIVE \u2014 the LEI record is ISSUED (issued 2025-05-12)",
+     "predicate": "lei_status",
+     "args": [
+      "353800ABS3HFCZZ07763",
+      "ISSUED"
+     ]
+    },
+    {
+     "sentence": "Status: ACTIVE \u2014 the LEI record is ISSUED (issued 2025-05-12)",
+     "predicate": "lei_issued",
+     "args": [
+      "353800ABS3HFCZZ07763",
+      "2025-05-12"
+     ]
+    },
+    {
+     "sentence": "Registered: 0110-01-112628, legal address \u6075\u6bd4\u5bff\u5357\u4e09\u4e01\u76ee5\u756a7\u53f7, \u6771\u4eac\u90fd \u6e0b\u8c37\u533a, JP",
+     "predicate": "jurisdiction",
+     "args": [
+      "353800ABS3HFCZZ07763",
+      "JP"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "lei:353800ABS3HFCZZ07763",
+      "\u682a\u5f0f\u4f1a\u793eDG Strategic Investment"
+     ],
+     "S1 lei_lookup(query=DG Strategic Investment)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:353800ABS3HFCZZ07763",
+      "JP"
+     ],
+     "S1 lei_lookup(query=DG Strategic Investment)"
+    ],
+    [
+     "created",
+     [
+      "lei:353800ABS3HFCZZ07763",
+      "2016-08-31"
+     ],
+     "S1 lei_lookup(query=DG Strategic Investment)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:353800ABS3HFCZZ07763",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(query=DG Strategic Investment)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:353800ABS3HFCZZ07763",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(query=DG Strategic Investment)"
+    ],
+    [
+     "lei_issued",
+     [
+      "lei:353800ABS3HFCZZ07763",
+      "2025-05-12"
+     ],
+     "S1 lei_lookup(query=DG Strategic Investment)"
+    ],
+    [
+     "alias",
+     [
+      "lei:353800ABS3HFCZZ07763",
+      "DG Strategic Investment, Inc."
+     ],
+     "S1 lei_lookup(query=DG Strategic Investment)"
+    ]
+   ],
+   "ledger": [
+    [
+     "lei_lookup",
+     "query=DG Strategic Investment",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 17.2
+  }
+ ]
+}

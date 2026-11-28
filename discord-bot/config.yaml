@@ -1,0 +1,107 @@
+# Discord bot configuration (non-secret). Loaded by app/config.py under the environment:
+# any DISCORD_<KEY> environment variable overrides the key here. Keys are the field names
+# in app/config.py; an unknown key fails the boot suite. Secrets, API keys, Discord ids
+# and roles, owner identities and the shared model alias stay in .env.
+
+# Rollout gates (paired CONTROL_* gates for the control plane still live in .env)
+ticket_backend: control-plane
+goals_enabled: true
+tool_catalog: shadow
+call_policy: enforce
+# Hidden-character screen and the guardrails sidecar (app/text_guard.py, app/guardrails.py):
+# shadow until the false-positive rate on real traffic is known, then enforce per guard.
+text_guard: shadow
+guardrails: "off"  # off 2026-11-03: false positives on congress_graph rows (injection 0.98+)
+guardrails_url: http://guardrails:8120
+# Static reverse engineering of attached files (binary-analysis/, app/binary_analysis.py).
+binary_analysis_url: http://binary-analysis:8130
+# Sanctions, PEP and watch-list matching against the local OpenSanctions copy (docs/sanctions-cache.md).
+sanctions_url: http://sanctions-yente:8000
+# The claim check, its revision and the feedback turn run to completion (0 = no deadline,
+# 2026-11-06): a check cut short left long answers unverified, which is the failure the
+# check exists to prevent. A goal run's own deadline still bounds them.
+check_claims_seconds: 0
+check_claims_revise_seconds: 0
+check_claims_feedback: true
+check_claims_feedback_seconds: 0
+server_approvals: true
+tool_surface: tiered
+resource_api_enabled: true
+resource_collections_enabled: true
+resource_postgres_enabled: true
+agent_api_enabled: true
+agent_execution_enabled: true
+task_grants_required: true
+inference_oauth: true
+# Third-party keys (docs/byok.md): a person's own first. Metered providers (SerpApi,
+# QuiverQuant) never fall back to an operator key unless this is true (evals and suites).
+metered_operator_keys: false
+
+# Wiring between containers (compose service names)
+model_base_url: http://data-broker:8113/v1
+ds_kernel_url: http://data-broker:8100
+browser_mcp_url: http://playwright-mcp:8931/mcp
+graph_provisioner_url: http://data-broker:8113
+graph_broker_url: http://data-broker:8113
+offshore_graph_url: bolt://offshore-graph:7687
+congress_db_host: congress-db
+congress_graph_url: bolt://congress-graph:7687
+metrics_host: 172.20.0.21
+metrics_port: 9102
+feed_db_path: /data/feeds/feeds.db
+
+# Feeds
+feed_poll_seconds: 1800
+feed_alert_keywords: ""
+
+# Model and run limits
+max_tokens: 16384
+context_tokens: 40960      # llama-server LLAMA_CTX; the prompt must fit in context minus the reserve
+output_reserve_tokens: 4096
+# Conversation tokens (system prompt and tools excluded) above which older tool results
+# are compacted. Scaled with the window: ~22k of the ~27k left after prompt and reserve.
+compact_after_tokens: 22000
+max_iterations: 12
+# A refused action retried this many times ends the turn (the closer writes the answer).
+max_declined_repeats: 2
+# rag_ingest_url waits this long for docling; report PDFs parse in 3-4 minutes.
+ingest_wait_seconds: 240
+request_timeout: 0
+run_budget_seconds: 0
+run_ceiling_seconds: 0
+investigation_budget_seconds: 0
+agent_api_timeout_seconds: 0
+metered_calls_per_run: 8
+
+# Goals: budgets, approvals and unattended runs
+goal_run_seconds: 0
+goal_run_calls: 0
+approval_timeout_seconds: 300
+goal_approval_timeout_seconds: 1800
+goal_approvals_per_run: 40
+goal_unattended_max_runs: 24
+goal_unattended_max_iterations: 40
+goal_unattended_gap_seconds: 30
+goal_facts_preload: 400
+goal_plan_thinking: true
+# The gateway caps one request at LINK_INFERENCE_MAX_TOKENS (16,384): a larger ask is refused
+# (inference_token_limit_exceeded). Measured outlines reached 14,160.
+goal_plan_outline_max_tokens: 16000
+goal_plan_max_tokens: 3000
+goal_plan_timeout: 780
+thread_memory_days: 14
+# The ticket record (app/turn_record.py, docs/work-items-api.md): each turn in a ticket's
+# thread is stored in the control plane and chained on the ticket as a `turn` event.
+turn_records: true
+# turn_record_timeout_seconds: 8
+reports_dir: /artifacts/reports
+# site_origin, tickets_url, artifacts_url and access_launcher_url name this deployment's
+# hosts: docker-compose.yml sets them from AGENT_HOST, DASHBOARD_HOST and
+# CF_ACCESS_TEAM_DOMAIN in .env.
+# Uploads of files up to 15 GB for analysis (docs/file-vault.md).
+file_vault_url: http://file-vault:8140
+
+# Rules workbench (app/rules_api.py): facts kept per trace for replay by rid (0 keeps none);
+# the graph corpora's read-only mount (docker-compose.yml binds research-graph and joern).
+# trace_facts_max: 400
+# rule_corpora_root: /corpora

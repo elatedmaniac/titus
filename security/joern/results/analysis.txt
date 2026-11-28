@@ -1,0 +1,104 @@
+DISPATCH not in TOOL_TIER: ['_RESOURCE_HANDLERS'] | TOOL_TIER not in DISPATCH: []
+
+DOCLING ROUTES (middleware: private_workspace -> verify_request task grant when task_grants_required & auth header; app-level Depends(authz.reject_unbound_approval))
+  GET    /metrics                           metrics                  authed=N how=['get_registry']
+  GET    /healthz                           healthz                  authed=N how=[]
+  GET    /readyz                            readyz                   authed=N how=['get_store']
+  POST   /documents                         ingest_upload            authed=Y how=['authz.require("ingest")', 'get_pipeline', 'get_registry', 'get_store']
+  POST   /documents/url                     ingest_url               authed=Y how=['[Depends(authz.bound_json("url"))]', 'authz.require("ingest")', 'get_pipeline', 'get_registry', 'get_store']
+  POST   /work                              work_open                authed=Y how=['_WRITE=[Depends(_work_writable)]', 'authz.require("ingest")']
+  POST   /work/{item_id}/notes              work_note                authed=Y how=['_WRITE=[Depends(_work_writable)]', 'authz.require("ingest")']
+  PUT    /work/{item_id}/checkpoint         work_checkpoint          authed=Y how=['_WRITE=[Depends(_work_writable)]', 'authz.require("ingest")']
+  POST   /work/{item_id}/close-proposal     work_close_proposal      authed=Y how=['_WRITE=[Depends(_work_writable)]', 'authz.require("ingest")']
+  POST   /work/{item_id}/close              work_close               authed=Y how=['_WRITE=[Depends(_work_writable)]', 'authz.require("ingest")']
+  POST   /work/{item_id}/reopen             work_reopen              authed=Y how=['_WRITE=[Depends(_work_writable)]', 'authz.require("ingest")']
+  GET    /work/{item_id}                    work_read                authed=Y how=['authz.require("read")']
+  GET    /work                              work_list                authed=Y how=['authz.require("read")']
+  POST   /feeds/preview                     preview_feed             authed=Y how=['authz.require("read")']
+  POST   /extract                           extract_url              authed=Y how=['authz.require("read")']
+  PUT    /documents/{doc_id}                reingest                 authed=Y how=['[Depends(authz.require("reingest"))]', 'get_pipeline', 'get_registry']
+  GET    /documents                         list_documents           authed=Y how=['[Depends(authz.require("read"))]', 'get_registry']
+  GET    /documents/{doc_id}                get_document             authed=Y how=['[Depends(authz.require("read"))]', 'get_registry', 'get_store']
+  GET    /documents/{doc_id}/chunks         get_document_chunks      authed=Y how=['[Depends(authz.require("read"))]', 'get_store']
+  GET    /documents/{doc_id}/markdown       get_document_markdown    authed=Y how=['[Depends(authz.require("read"))]', 'get_registry']
+  DELETE /documents/{doc_id}                delete_document          authed=Y how=['[Depends(authz.bound_path("doc_id")), Depends(authz.require("delete"))]', 'get_registry', 'get_store']
+  POST   /search                            search                   authed=Y how=['[Depends(authz.require("read"))]', 'get_store', 'get_embedder', 'authz.require("read")']
+  POST   /tickets/search                    ticket_search            authed=Y how=['[Depends(authz.require("read"))]', 'authz.require("read")']
+  DELETE /jobs/{job_id}                     cancel_job               authed=Y how=['authz.require("read")', 'get_registry']
+  GET    /jobs/{job_id}                     get_job                  authed=Y how=['[Depends(authz.require("read"))]', 'get_registry']
+  GET    /jobs                              list_jobs                authed=Y how=['[Depends(authz.require("read"))]', 'get_registry']
+  GET    /scan/status                       scan_status              authed=Y how=['authz.require("read")']
+  GET    /quarantine                        list_quarantine          authed=Y how=['authz.require("admin")']
+  GET    /quarantine/{sha256}               show_quarantine          authed=Y how=['authz.require("admin")']
+  POST   /quarantine/{sha256}/release       release_quarantine       authed=Y how=['authz.require("admin")']
+  POST   /quarantine/{sha256}/deny          deny_quarantine          authed=Y how=['authz.require("admin")']
+  POST   /admin/scan-backfill               scan_backfill            authed=Y how=['authz.require("admin")']
+  POST   /admin/reconcile                   reconcile                authed=Y how=['[Depends(authz.require("admin"))]', 'get_registry', 'get_store']
+ROUTES_TOTAL 37
+  GET    /healthz                           health                   L95 how=[] (def found=False)
+  POST   /lease                             lease                    L100 how=[] (def found=False)
+  POST   /dashboard-lease                   dashboard_lease          L174 how=[] (def found=False)
+  GET    /metrics                           metrics                  L223 how=['get_registry'] (def found=True)
+
+DOCLING FLOWS total=168 interprocedural=133 distinct_sinks=39 distinct_sources=56
+  top sinks:
+     23 registry.py:200 self._conn.execute("SELECT * FROM jobs WHERE job_id=?", (job_id,))
+     17 tickets.py:299 os.open(path.parent, os.O_RDONLY)
+     10 registry.py:160 self._conn.execute("SELECT * FROM documents WHERE doc_id=?", (doc_id,)
+     10 registry.py:235 self._conn.execute("UPDATE jobs SET state='cancelled',error=?,updated_
+     10 registry.py:229 self._conn.execute("UPDATE job_authorizations SET cancelled_by=? WHERE
+      9 registry.py:266 self._conn.execute("INSERT OR IGNORE INTO idempotency VALUES (?,?,?,?)
+      8 registry.py:241 self._conn.execute("UPDATE jobs SET state='cancel_requested',updated_a
+      7 registry.py:165 self._conn.execute("SELECT * FROM documents ORDER BY created_at DESC L
+      7 tickets.py:291 tmp.open("x", encoding = "utf-8")
+      6 registry.py:329 path.write_bytes(data)
+      6 registry.py:331 manifest.write_text(json.dumps({**metadata, "raw_sha256":digest}, sort
+      6 registry.py:173 self._conn.execute("DELETE FROM documents WHERE doc_id=?", (doc_id,))
+  interprocedural sample:
+    ingest_upload(registry) -> registry.py:200 self._conn.execute("SELECT * FROM jobs WHERE job_id=?", (job_id,)) via ingest_upload > _ingest > get_document > remember_request > get_job [19 steps]
+    ingest_url(registry) -> registry.py:329 path.write_bytes(data) via ingest_url > request_result > quarantine > _ingest > get_document > save_evidence > _write_evidence [42 steps]
+    ingest_upload(file) -> registry.py:266 self._conn.execute("INSERT OR IGNORE INTO idempotency VALUES (?,?,?,?)", (reques via ingest_upload > _read_upload > _ingest > compute_doc_id > get_document > count_chunks > submit > remember_request [85 steps]
+    ingest_url(request) -> registry.py:331 manifest.write_text(json.dumps({**metadata, "raw_sha256":digest}, sort_keys = Tr via ingest_url > _ingest > save_evidence > _write_evidence [38 steps]
+    ingest_upload(registry) -> registry.py:160 self._conn.execute("SELECT * FROM documents WHERE doc_id=?", (doc_id,)) via ingest_upload > _ingest > get_document [9 steps]
+    get_job(self) -> registry.py:235 self._conn.execute("UPDATE jobs SET state='cancelled',error=?,updated_at=?,finis via get_job > cancel_job [8 steps]
+    cancel_job(job_id) -> registry.py:229 self._conn.execute("UPDATE job_authorizations SET cancelled_by=? WHERE job_id=?" via cancel_job > recover > update_job > check > job_authorization > get_job [42 steps]
+    reconcile(row) -> graph_provisioning.py:119 os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600) via reconcile > credential [15 steps]
+    work_close_proposal(request) -> tickets.py:299 os.open(path.parent, os.O_RDONLY) via work_close_proposal > propose_close > _one_line > _append > to_markdown > frontmatter > _write [88 steps]
+    get_document(self) -> registry.py:329 path.write_bytes(data) via get_document > _ingest > save_evidence > _write_evidence [25 steps]
+    reconcile(row) -> graph_provisioning.py:147 db.execute("UPDATE graphs SET volume_known=1 WHERE id=?", (graph_id,)) via reconcile > credential [15 steps]
+    metrics(registry) -> registry.py:501 self._conn.execute("SELECT COUNT(*) FROM documents WHERE COALESCE(num_chunks, 0) via metrics > metrics_snapshot [7 steps]
+    reingest(registry) -> registry.py:160 self._conn.execute("SELECT * FROM documents WHERE doc_id=?", (doc_id,)) via reingest > get_document [7 steps]
+    get_document(self) -> registry.py:200 self._conn.execute("SELECT * FROM jobs WHERE job_id=?", (job_id,)) via get_document > _row_to_document > reingest > resubmit > submit > get_job [83 steps]
+
+BOT FLOWS total=481 interprocedural=442 distinct_sinks=89 distinct_sources=137
+  top sinks:
+     24 resources.py:58 client.stream(method, settings.graph_provisioner_url.rstrip("/") + pat
+     20 ticket_client.py:124 client.request(method, target, json = json_body, params = params, head
+     16 dataset_sdk.py:101 client.request(request.method, request.url, headers = dict(request.hea
+     16 data_sources.py:312 r.headers.get("content-length")
+     14 data_catalog.py:146 db.execute("UPDATE assets SET state=?,receipt=? WHERE id=? AND session
+     13 data_catalog.py:60 db.execute("INSERT INTO audit(at,actor,action,subject) VALUES (?,?,?,?
+     13 tools.py:2059 _ds.post(f"/sessions/{ctx.thread_id}/data", params = {"name":name}, co
+     13 graph.py:101 resources.execute(graph_id, command, "graph." + operation, key = reque
+     12 tools.py:2231 _ds.post("/exec", json = {"session":current().thread_id, "code":code})
+     11 tools.py:2034 r.json().get("path", "")
+     10 tools.py:2266 _ds.post("/exec", json = {"session":ctx.thread_id, "code":code})
+     10 data_catalog.py:70 db.execute("SELECT * FROM providers WHERE key=?", (provider,))
+  interprocedural sample:
+    request(key) -> dataset_sdk.py:101 client.request(request.method, request.url, headers = dict(request.headers), con via request > send > response > check_url [110 steps]
+    source_enable(provider) -> data_catalog.py:60 db.execute("INSERT INTO audit(at,actor,action,subject) VALUES (?,?,?,?)", (now() via source_enable > enable > audit [11 steps]
+    request(body) -> feed_reports.py:101 conn.execute("SELECT s.key,s.name,s.enabled,p.at AS poll_at,p.ok AS poll_ok " "F via request > execute > daily_snapshot [40 steps]
+    dataset_fetch(ref) -> tools.py:2034 r.json().get("path", "") via dataset_fetch > download > policy > credentials > response > send > _stash_stream > _stash_result [111 steps]
+    request(json) -> data_sources.py:312 r.headers.get("content-length") via request > _docling > send > response > download [41 steps]
+    threat_export(limit) -> tools.py:1862 c.get("published") via threat_export > _cve_search [40 steps]
+    request(revision) -> feed_reports.py:131 conn.execute("SELECT COUNT(*) FROM daily_candidates WHERE (?='' OR source=?) " " via request > execute > daily_snapshot [65 steps]
+    request(key) -> metrics.py:128 conn.execute("SELECT source, COUNT(*) FROM items GROUP BY source") via request > execute > render [44 steps]
+    request(key) -> graph_provisioning.py:46 resources.execute(graph_id, {"operation":"recover"}, "resources.recover") via request > execute > call [44 steps]
+    quiver_data(dataset) -> feeds.py:869 conn.execute("UPDATE items SET ingest_job_id=NULL, ingest_error=?,record_state=? via quiver_data > get > feed_scan_detail > _ingest_new > mark_failed [62 steps]
+    dataset_fetch(source) -> dataset_sdk.py:101 client.request(request.method, request.url, headers = dict(request.headers), con via dataset_fetch > _source_of > download > policy > credentials > response > send > request [110 steps]
+    request(body) -> feed_reports.py:121 conn.execute("SELECT COUNT(*),COUNT(DISTINCT source) " + window, args) via request > execute > daily_snapshot [54 steps]
+    request(key) -> feed_reports.py:111 conn.execute("""CREATE TEMP VIEW daily_candidates AS             SELECT i.*,s.na via request > execute > daily_snapshot [44 steps]
+    graph_write(graph_id) -> resources.py:58 client.stream(method, settings.graph_provisioner_url.rstrip("/") + path, json =  via graph_write > write > _managed > execute > request [68 steps]
+
+BOT CALLGRAPH nodes=962 edges=74197 unresolved_callee_edges=17073 internal_edges=1673
+edges from _run_tool to internal: ['<module>._run_tool.done', '<module>.current', '<module>.authorize', '<module>._run_tool.done', '<module>._run_tool.done', '<module>.outcome_of', '<module>.outcome_of', '<module>._run_tool.done', '<module>._run_tool.done', '<module>.unwrapped', '<module>.access_denial', '<module>._run_tool.done', '<module>.outcome_of', '<module>.access_denial', '<module>._run_tool.done', '<module>.outcome_of']

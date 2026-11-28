@@ -1,0 +1,66 @@
+# The claims checker's Datalog engine: Google's Mangle, embedded in a small Go program
+# (reasoner/). Static binary; the runtime image has no Go.
+FROM golang:1.27-alpine@sha256:eb61c3873c97416fff0116553fff65d67a3549f72e11d9758849a689cdd8b523 AS reasoner
+WORKDIR /src
+COPY reasoner/go.mod reasoner/go.sum ./
+RUN go mod download
+COPY reasoner/ ./
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/reasoner . && go test ./...
+
+FROM python:3.14.10-slim-bookworm@sha256:3fe1a0b6c2d6b2ebb572906cdabeca75aeb558c0c17db5ffefbcf8094871c32b
+# Where this interpreter keeps site-packages. It is spelled out because COPY needs a
+# literal path; the check fails the build when a base-image bump changes the Python
+# minor version, instead of copying the shared modules somewhere nothing imports from.
+ARG PYTHON_SITE=/usr/local/lib/python3.14/site-packages
+RUN test "$(python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')" = "$PYTHON_SITE"
+# shared-security is a Compose additional_contexts input, not a build stage.
+# hadolint ignore=DL3022
+COPY --from=shared-security beepboop_security ${PYTHON_SITE}/beepboop_security
+# shared-security is a Compose additional_contexts input, not a build stage.
+# hadolint ignore=DL3022
+COPY --from=shared-security tests /app/security_contract_tests
+
+# curl: container healthcheck. The bot has no HTTP surface of its own, so the
+# check is a liveness probe on the process, not on a port -- see HEALTHCHECK.
+RUN apt-get update && apt-get install -y --no-install-recommends curl fonts-dejavu-core \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+# uid 10003 -- docling-ingest holds 10001, discord-link 10002.
+RUN useradd --create-home --uid 10003 botsvc \
+    && mkdir -p /data/feeds /data/inference-identity \
+    && chown -R botsvc:botsvc /data/feeds /data/inference-identity
+
+COPY --chown=botsvc:botsvc app /app/app
+COPY --from=reasoner /out/reasoner /usr/local/bin/reasoner
+# The boot-suite runner and its check helper live once, in shared/ (shared-http context).
+# hadolint ignore=DL3022
+COPY --from=shared-http selftest.py /app/app/selftest.py
+# hadolint ignore=DL3022
+COPY --from=shared-http _check.py ${PYTHON_SITE}/_check.py
+# shared-http is a Compose additional_contexts input, not a build stage.
+# hadolint ignore=DL3022
+COPY --from=shared-http public_http.py ${PYTHON_SITE}/public_http.py
+# The congress graph's ontology, which congress_graph's templates are checked against.
+# hadolint ignore=DL3022
+COPY --from=congress-sync ontology.yaml /app/congress_ontology.yaml
+COPY --chown=botsvc:botsvc policies /app/policies
+COPY --chown=botsvc:botsvc sources /app/sources
+COPY --chown=botsvc:botsvc config.yaml /app/config.yaml
+COPY --chown=botsvc:botsvc tests /app/tests
+COPY --chown=botsvc:botsvc evals /app/evals
+WORKDIR /app
+# Numeric, not the name: a named USER may not resolve if the image is
+# ever run under userns remapping (hadolint DL3066).
+USER 10003
+
+
+HEALTHCHECK --interval=60s --timeout=15s --start-period=120s --retries=3 \
+    CMD python -m app.healthcheck || exit 1
+
+CMD ["python", "-m", "app"]

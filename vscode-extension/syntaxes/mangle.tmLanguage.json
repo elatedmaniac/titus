@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Mangle",
+  "scopeName": "source.mangle",
+  "patterns": [
+    { "name": "comment.line.number-sign.mangle", "match": "#.*$" },
+    { "name": "string.quoted.double.mangle", "begin": "\"", "end": "\"", "patterns": [{ "name": "constant.character.escape.mangle", "match": "\\\\." }] },
+    { "name": "keyword.other.decl.mangle", "match": "\\b(Decl|Package|Use|bound|descr)\\b" },
+    { "name": "keyword.operator.rule.mangle", "match": ":-|\\|>|!=|=|!" },
+    { "name": "support.function.builtin.mangle", "match": ":[a-z_][a-z0-9_:]*" },
+    { "name": "constant.other.name.mangle", "match": "/[A-Za-z0-9_/.-]+" },
+    { "name": "constant.numeric.mangle", "match": "-?\\b[0-9]+(\\.[0-9]+)?\\b" },
+    { "name": "variable.other.mangle", "match": "\\b[A-Z_][A-Za-z0-9_]*\\b" },
+    { "name": "entity.name.function.predicate.mangle", "match": "\\b[a-z][A-Za-z0-9_]*(?=\\s*\\()" }
+  ]
+}

@@ -1,0 +1,586 @@
+# Configure service and resource alerts. Every rule says what it means (description),
+# what to do (action) and where to look (link); Alertmanager renders all three.
+
+groups:
+  - name: gpu
+    interval: 30s
+    rules:
+      - alert: GPUOverheating
+        expr: DCGM_FI_DEV_GPU_TEMP > 85
+        for: 5m
+        labels: { severity: warning, component: gpu }
+        annotations:
+          summary: "GPU at {{ $value }}C"
+          description: "Sustained temperatures above 85C throttle inference and shorten the card's life."
+          action: >-
+            Run `nvidia-smi` to see what is loading the card. If llama-cpp is busy, let the
+            current request finish; if the desktop is the load, close GPU-heavy apps. If it
+            stays hot at low load, check case airflow and fans, and stop inference with
+            `docker compose stop llama-cpp` until it is fixed.
+          link: '{{ $externalLabels.dashboard }}/d/strands-overview'
+
+  - name: delivery
+    interval: 30s
+    rules:
+      # Visible in Grafana even when the notification path itself is what broke.
+      - alert: AlertmanagerUnreachable
+        expr: prometheus_notifications_alertmanagers_discovered < 1 or rate(prometheus_notifications_errors_total[5m]) > 0
+        for: 5m
+        labels: { severity: critical, component: monitoring }
+        annotations:
+          summary: "Prometheus cannot hand alerts to Alertmanager"
+          description: "No alert reaches Discord while this lasts; you are seeing it in Grafana only."
+          action: >-
+            Run `docker logs --tail 20 alertmanager`. "refusing to start" means
+            .secrets/alertmanager-discord-webhook is empty or malformed: put one webhook URL in it.
+            Then `docker compose --profile discord up -d --force-recreate alertmanager`.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22alertmanager%5C%22%7D%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+
+      - alert: AlertNotificationsFailing
+        expr: increase(alertmanager_notifications_failed_total[15m]) > 0
+        for: 1m
+        labels: { severity: critical, component: monitoring }
+        annotations:
+          summary: "Alertmanager failed to deliver to {{ $labels.integration }}"
+          description: "Alertmanager is running but Discord refused or could not be reached; alerts are not reaching anyone."
+          action: >-
+            Check the webhook still exists under the channel's Integrations > Webhooks. If it was
+            deleted or rotated, write the new URL to .secrets/alertmanager-discord-webhook and run
+            `docker compose --profile discord up -d --force-recreate alertmanager`.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22alertmanager%5C%22%7D%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+
+  - name: availability
+    interval: 30s
+    rules:
+      # Suppress availability alerts for intentionally stopped services.
+      - alert: ScrapeTargetDown
+        expr: up{job!~"llama-cpp|docling"} == 0
+        for: 2m
+        labels: { severity: warning, component: monitoring }
+        annotations:
+          summary: "Prometheus cannot scrape {{ $labels.job }}"
+          description: "The {{ $labels.job }} metrics endpoint stopped answering; its dashboards and alerts go blind."
+          action: >-
+            Run `docker ps --filter name={{ $labels.job }}` and `docker logs --tail 50` on that
+            container. If it exited or is unhealthy, `docker compose --profile discord up -d` restarts
+            it; if it is running, its metrics port or network changed.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22{{ $labels.job }}%5C%22%7D%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+
+      - alert: InferenceUnreachable
+        expr: up{job="llama-cpp"} == 0 and on() container_up{name="llama-cpp"} == 1
+        for: 2m
+        labels: { severity: critical, component: inference }
+        annotations:
+          summary: "llama-cpp is running but not answering"
+          description: >-
+            The container is up and the endpoint is not, so this is a fault rather than a
+            deliberate stop. The bot cannot answer anyone while this lasts.
+          action: >-
+            Run `nvidia-smi`: the model needs about 13 GB of VRAM and the desktop competes for it.
+            Close GPU-heavy apps, then `docker compose restart llama-cpp` and watch
+            `docker logs -f llama-cpp` for the model to finish loading.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22llama-cpp%5C%22%7D%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+
+      # Suppress alerts for intentionally stopped ingestion.
+      - alert: DoclingScrapeDown
+        expr: up{job="docling"} == 0 and on() container_up{name="docling-ingest"} == 1
+        for: 2m
+        labels: { severity: warning, component: corpus }
+        annotations:
+          summary: "docling-ingest is running but not answering its scrape"
+          description: "Usually a long parse holding the single worker, or a service that failed its boot self-tests."
+          action: >-
+            Run `bash scripts/test.sh status`: an unhealthy boot suite names the failing test.
+            Otherwise check `docker logs --tail 50 docling-ingest` for a stuck job and cancel it,
+            or restart with `docker compose up -d docling-ingest`.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22docling-ingest%5C%22%7D%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+
+      # Monitor Discord gateway connectivity.
+      - alert: DiscordGatewayDown
+        expr: discord_bot_up == 0
+        for: 5m
+        labels: { severity: critical, component: bot }
+        annotations:
+          summary: "Discord gateway client is not running"
+          description: "The bot is offline in Discord and cannot receive messages or commands."
+          action: >-
+            Check https://discordstatus.com for an outage. Otherwise read
+            `docker logs --tail 50 discord-bot`: an authentication error means the bot token was
+            reset in the Discord developer portal and DISCORD_BOT_TOKEN needs the new value;
+            anything else, `docker compose --profile discord up -d discord-bot`.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22discord-bot%5C%22%7D%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+
+      - alert: SandboxUnreachable
+        expr: ds_kernel_up == 0 and on() container_up{name="ds-kernel"} == 1
+        for: 10m
+        labels: { severity: warning, component: sandbox }
+        annotations:
+          summary: "ds-kernel did not answer the bridge"
+          description: "run_python and every dataset fetch land here; both will fail."
+          action: >-
+            Run `docker logs --tail 50 ds-kernel` and `docker logs --tail 50 sandbox-broker`.
+            Worker creation errors usually mean the gVisor runtime is missing (check
+            `docker info | grep -i runsc`); otherwise restart both with
+            `docker compose up -d ds-kernel sandbox-broker`.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D~%5C%22ds-kernel%7Csandbox-broker%5C%22%7D%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+
+      - alert: DoclingDown
+        expr: docling_up == 0
+        for: 5m
+        labels: { severity: critical, component: corpus }
+        annotations:
+          summary: "docling-ingest is down — retrieval and ingest both fail"
+          description: "Every corpus search, read and ingest from the bot fails until it is back."
+          action: >-
+            Run `bash scripts/test.sh status` and `docker logs --tail 50 docling-ingest`.
+            "refusing to start" or "startup invariants failed" names the configuration to fix;
+            otherwise `docker compose up -d docling-ingest`.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22docling-ingest%5C%22%7D%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+
+      # Detect repeated container restarts.
+      - alert: ContainerRestartLoop
+        expr: increase(container_restart_count[15m]) > 3
+        for: 5m
+        labels: { severity: critical, component: availability }
+        annotations:
+          summary: "{{ $labels.name }} restarted {{ $value | printf \"%.0f\" }} times in 15m"
+          description: >-
+            A crash loop, not a restart. The maintenance-aware availability rules deliberately
+            do not fire on a container that is technically running, so this is the rule that
+            catches it.
+          action: >-
+            Run `docker logs --tail 50 {{ $labels.name }}`. Services here refuse to start on bad
+            configuration ("refusing to start", "startup invariants failed"): fix the named
+            setting. If a recent deploy caused it, restore the previous image from its
+            *-rollback-* tag.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22{{ $labels.name }}%5C%22%7D%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+
+  - name: corpus
+    interval: 60s
+    rules:
+      # Detect documents without searchable chunks.
+      - alert: CorpusHasEmptyDocuments
+        expr: docling_empty_documents > 0
+        for: 15m
+        labels: { severity: warning, component: corpus }
+        annotations:
+          summary: "{{ $value }} document(s) in the corpus have zero chunks"
+          description: "Invisible to search, visible to rag_list, holding their bytes; the automatic reap did not remove them."
+          action: >-
+            Search `docker logs docling-ingest` for "reaped" to see whether the reap ran. Find the
+            empty documents with rag_list, then delete them or re-ingest from their source.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22docling-ingest%5C%22%7D%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+
+      # Alert on ingestion queue saturation.
+      - alert: DoclingQueueBacklog
+        expr: docling_queue_depth / docling_queue_capacity > 0.8
+        for: 10m
+        labels: { severity: warning, component: corpus }
+        annotations:
+          summary: "Ingest queue {{ $value | humanizePercentage }} full"
+          description: "New ingests will be refused once the queue is full."
+          action: >-
+            A large batch is expected to clear on its own; wait. If the depth is not falling,
+            check `docker logs docling-ingest` for a job stuck on one document and cancel it.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22docling-ingest%5C%22%7D%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+
+  - name: feeds
+    interval: 60s
+    rules:
+      # Staleness, not the last poll: one failed poll backs off an hour and would
+      # otherwise fire just as its retry succeeds.
+      - alert: FeedSourceFailing
+        expr: time() - feed_last_success_timestamp_seconds > 6 * 3600
+        for: 15m
+        labels: { severity: info, component: feeds }
+        annotations:
+          summary: "Feed source {{ $labels.source }} has not been read successfully for 6 hours"
+          description: >-
+            New items from this source are not reaching the corpus. One-off failures (a CDN
+            refusing an automated request, a slow response) retry on their own and never reach
+            this alert; six hours means about three retries in a row have failed.
+          action: >-
+            Ask the bot for feed status, or read `docker logs discord-bot | grep "source={{ $labels.source }}"`:
+            "the site answered HTTP 403/429" means the publisher is blocking automated requests, so
+            open the URL in a browser to confirm the feed still exists; "could not fetch" means it
+            is unreachable or slow. If the feed moved or died, update or remove it with the bot's
+            feed commands.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22discord-bot%5C%22%7D%20%7C%3D%20%5C%22feed%5C%22%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-6h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+
+      # Most feeds failing together is a stack problem, not a publisher problem.
+      - alert: FeedPollingBroken
+        expr: >-
+          count(time() - feed_last_success_timestamp_seconds > 3 * 3600)
+          > 0.5 * count(feed_last_success_timestamp_seconds)
+        for: 15m
+        labels: { severity: warning, component: feeds }
+        annotations:
+          summary: "Most feed sources have not been read for 3 hours"
+          description: >-
+            Feed polling is failing across publishers at once, so the cause is on this side:
+            docling-ingest, its egress, the curator identity or the bot's poller. Per-feed alerts
+            are suppressed while this fires.
+          action: >-
+            Run `bash scripts/test.sh status` and `docker logs --tail 50 discord-bot | grep feed`.
+            The same docling error on every source (for example 400 Bad Request) points at
+            docling-ingest; "cannot acquire curator identity" points at discord-link.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22discord-bot%5C%22%7D%20%7C%3D%20%5C%22feed%5C%22%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-6h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+
+  - name: congress
+    interval: 60s
+    rules:
+      # Daily jobs: a day and a half without a successful load (a run that finds nothing new
+      # counts as success). The weekly and run-once jobs are covered by the refusal alert.
+      - alert: CongressSyncStale
+        expr: >-
+          time() - congress_sync_last_success_timestamp_seconds{job=~"legislators|votes_current|bills_current"}
+          > 36 * 3600
+        for: 15m
+        labels: { severity: warning, component: congress }
+        annotations:
+          summary: "Congress store job {{ $labels.job }} has not loaded for 36 hours"
+          description: >-
+            The congress store (members, committees, votes, bills) is falling behind its
+            sources. The bot keeps answering from the last good load, and member_lookup falls
+            back to congress.gov, but new members, seats and roll calls are missing.
+          action: >-
+            Run `docker logs congress-sync | grep "job {{ $labels.job }}"` and read the last
+            reason. "HTTPStatusError" means the source is down or blocking; "failed" with a
+            database error means congress-db; the job retries with backoff on its own.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1'
+
+      # A validation gate kept a load out: the source shrank, seats do not add up, or too
+      # many rows matched no member. The previous data stays.
+      - alert: CongressSyncRefused
+        expr: increase(congress_sync_refused_total[2h]) > 0
+        labels: { severity: info, component: congress }
+        annotations:
+          summary: "Congress store job {{ $labels.job }} refused a load"
+          description: >-
+            A validation gate refused this job's newest data and kept the previous load. The
+            store is consistent but stale for this source until a load passes.
+          action: >-
+            Read the reason: `docker exec congress-db psql -U congress_sync -d congress -c "select
+            job, reason from congress.loads where status = 'refused' order by load_id desc limit 5"`.
+            A shrink or seat-count refusal is usually an upstream change worth a look before
+            loosening anything.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1'
+
+      # The graph is rebuilt after every load that changed rows; behind for hours means
+      # rebuilds are failing and the old generation is still serving.
+      - alert: CongressGraphBehind
+        expr: congress_graph_behind == 1
+        for: 3h
+        labels: { severity: info, component: congress }
+        annotations:
+          summary: "The congress graph has not caught up with the store for 3 hours"
+          description: >-
+            congress_graph answers from an older generation: committee, caucus and vote changes
+            loaded since are not in it yet.
+          action: >-
+            Run `docker logs congress-sync | grep -i graph` for the rebuild's error, and check
+            `docker ps --filter name=congress-graph`.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1'
+
+  - name: cloudflare-audit
+    interval: 60s
+    rules:
+      - alert: CloudflareAuditDisabled
+        expr: cloudflare_audit_enabled == 0
+        for: 5m
+        labels: { severity: critical, component: identity }
+        annotations:
+          summary: "Cloudflare authentication/configuration audit collection is disabled"
+          description: "Sign-ins and account changes at Cloudflare are not being watched."
+          action: >-
+            Set CLOUDFLARE_AUDIT_ENABLED to "1" for docker-exporter in docker-compose.yml, then
+            `docker compose --profile discord up -d --force-recreate docker-exporter`.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22docker-exporter%5C%22%7D%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+      - alert: CloudflareAuditCredentialMissing
+        expr: cloudflare_audit_credential_ready == 0
+        for: 5m
+        labels: { severity: critical, component: identity }
+        annotations:
+          summary: "Cloudflare audit token file is missing, unreadable, or empty"
+          description: "Sign-ins and account changes at Cloudflare are not being watched."
+          action: >-
+            Create an Account API token with exactly Access: Audit Logs Read and Account
+            Settings Read, install it with
+            `python3 scripts/cloudflare-audit-token.py --account-id <account id>`, then
+            `docker compose --profile discord up -d --force-recreate docker-exporter`.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22docker-exporter%5C%22%7D%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+      - alert: CloudflareAuditStale
+        # Symptom of a missing token or disabled collector, which alert on their own.
+        expr: >-
+          (time() - cloudflare_audit_last_success_timestamp_seconds > 600)
+          and on() cloudflare_audit_enabled == 1 and on() cloudflare_audit_credential_ready == 1
+        for: 5m
+        labels: { severity: critical, component: identity }
+        annotations:
+          summary: "Cloudflare audit {{ $labels.stream }} has not succeeded for ten minutes"
+          description: "The token is installed but Cloudflare is refusing or failing the audit API calls."
+          action: >-
+            Read `docker logs --tail 20 docker-exporter` for the status code: 401 means the token
+            expired or was revoked, 403 means its permissions changed. Re-run
+            scripts/cloudflare-audit-token.py with a valid token and recreate docker-exporter.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22docker-exporter%5C%22%7D%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+      - alert: CloudflareAuditBehind
+        expr: >-
+          (time() - cloudflare_audit_window_end_timestamp_seconds > 1800)
+          and on() cloudflare_audit_enabled == 1 and on() cloudflare_audit_credential_ready == 1
+        for: 30m
+        labels: { severity: warning, component: identity }
+        annotations:
+          summary: "Cloudflare audit {{ $labels.stream }} is more than thirty minutes behind"
+          description: >-
+            Expected for about 25 minutes after first start, while the exporter backfills one
+            day an hour per minute. Sustained lag means pagination limits or a full outbox.
+          action: >-
+            After a fresh install, wait for it to resolve. Otherwise check
+            `docker logs docker-exporter` for pagination errors and whether
+            cloudflare_audit_pending_events is climbing (see CloudflareAuditDeliveryBacklog).
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22docker-exporter%5C%22%7D%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+      - alert: CloudflareAuditDeliveryBacklog
+        expr: cloudflare_audit_pending_events > 1000
+        for: 15m
+        labels: { severity: warning, component: monitoring }
+        annotations:
+          summary: "Cloudflare audit delivery has {{ $value }} pending events"
+          description: "Audit events are collected but Loki is not accepting them; nothing is lost until the outbox fills."
+          action: >-
+            Check `docker logs --tail 20 loki` and that Loki is healthy in `docker ps`. Restart it
+            with `docker compose up -d loki`; the exporter redelivers the backlog on its own.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D~%5C%22loki%7Cdocker-exporter%5C%22%7D%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+      - alert: CloudflareConfigurationChanged
+        # Counts changes by people and tokens; Cloudflare's own automation is excluded.
+        expr: increase(cloudflare_audit_admin_changes_total[10m]) > 0
+        labels: { severity: info, component: identity }
+        annotations:
+          summary: "Someone changed the Cloudflare account"
+          description: >-
+            A user or API token changed DNS, Access, tokens or account settings. Expected
+            right after you change something yourself.
+          action: >-
+            Open the link and confirm each change is yours (actor_context "dash" is the
+            dashboard, "api" is a token or tool). If one is not: change your Cloudflare
+            password, roll or delete unknown API tokens, and review Access policies; the
+            source_id matches the entry in Cloudflare's own audit log.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bjob%3D%5C%22cloudflare-audit%5C%22%2C%20stream%3D%5C%22admin%5C%22%7D%20%7C%20json%20%7C%20actor_type%20%21%3D%20%5C%22system%5C%22%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-24h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+      - alert: CloudflareUnexpectedAccessAllow
+        expr: increase(cloudflare_audit_unexpected_allows_total[10m]) > 0
+        labels: { severity: critical, component: identity }
+        annotations:
+          summary: "Cloudflare allowed an identity outside the expected owner roster"
+          description: "Cloudflare Access let someone into a protected hostname who is not on the expected roster."
+          action: >-
+            Open the link to see the application and time. If it was not deliberate: revoke that
+            user's sessions in Zero Trust (My Team > Users > Revoke session), tighten the Access
+            policy for the application, and run /deauth for any linked bot identity. Bot
+            onboarding (/onboard) does not trigger this: link-dev is identity-only and is
+            checked against the roster by CloudflareUnrosteredLinkLogins instead.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bjob%3D%5C%22cloudflare-audit%5C%22%2C%20stream%3D%5C%22access%5C%22%7D%20%7C%20json%20%7C%20unexpected_allow%3D%5C%22true%5C%22%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-24h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+      - alert: CloudflareUnrosteredLinkLogins
+        expr: increase(cloudflare_audit_identity_only_unrostered_allows_total[1h]) > 5
+        labels: { severity: warning, component: identity }
+        annotations:
+          summary: "Repeated link-dev logins from people who are not on the roster"
+          description: >-
+            link-dev accepts Google accounts that satisfy its MFA policy; discord-link then refuses
+            anyone without a roster entry or an /access onboard invitation. A few are someone who
+            signed in before their invitation. Many in an hour is probing.
+          action: >-
+            Check the Loki link for the fingerprints and times. Invitees resolve themselves once
+            they link. For repeated unknown actors, revoke their Access sessions in Zero Trust and
+            consider an Access rule excluding them.
+          link: '{{ $externalLabels.dashboard }}/explore'
+      - alert: CloudflareExpectedAccessRosterMissing
+        expr: cloudflare_audit_expected_users_configured == 0
+        for: 5m
+        labels: { severity: warning, component: identity }
+        annotations:
+          summary: "Cloudflare unexpected-allow detection has no expected identity roster"
+          description: "Without a roster every Access sign-in looks expected, so intrusions would not alert."
+          action: >-
+            Set DASHBOARD_OWNER (or PUBLIC_CORPUS_OWNER) in .env to the owner's email, then
+            `docker compose --profile discord up -d --force-recreate docker-exporter`.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22docker-exporter%5C%22%7D%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+
+  # Malware hash gate in docling-ingest (docs/virustotal-scanning.md). Rules that would
+  # fire on a deliberately disabled gate require docling_vt_mode{mode="off"} == 0.
+  - name: virustotal
+    interval: 60s
+    rules:
+      - alert: VirusTotalCredentialMissing
+        expr: docling_vt_credential_ready == 0 and on() docling_vt_mode{mode="off"} == 0
+        for: 15m
+        labels: { severity: critical, component: corpus }
+        annotations:
+          summary: "The VirusTotal key file is missing, empty or unreadable"
+          description: >-
+            No lookups happen, so in enforce mode new uploads wait in scanning and are held
+            for review once the maximum wait passes.
+          action: >-
+            Install the key with `python3 scripts/virustotal-api-key.py`; docling re-reads it
+            on every lookup, so no restart is needed unless the mount itself is missing.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22docling-ingest%5C%22%7D%20%7C%3D%20%5C%22event%3Dvt_%5C%22%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-24h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+      - alert: VirusTotalDailyQuotaExhausted
+        expr: >-
+          docling_vt_quota_used{window="day"} >= on(window) docling_vt_quota_limit{window="day"}
+        for: 5m
+        labels: { severity: warning, component: corpus }
+        annotations:
+          summary: "The daily VirusTotal lookup budget is used up"
+          description: "New files wait in scanning until 00:00 UTC; cached hashes are still answered."
+          action: >-
+            Expected after a large import. If it recurs, reduce feed volume, raise
+            INGEST_VT_INTERACTIVE_RESERVE, or move to a premium key and raise INGEST_VT_PER_DAY.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22docling-ingest%5C%22%7D%20%7C%3D%20%5C%22event%3Dvt_%5C%22%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-24h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+      - alert: VirusTotalMaliciousDetected
+        expr: increase(docling_vt_lookups_total{result="malicious"}[10m]) > 0
+        labels: { severity: critical, component: corpus }
+        annotations:
+          summary: "VirusTotal flagged a submitted file as malicious"
+          description: >-
+            In enforce mode the file was quarantined and never parsed; in monitor mode it was
+            parsed and the log says would_block.
+          action: >-
+            Open the link for the hash prefix and submitter, then review it with
+            `/corpus quarantine show`. Deny it unless you are certain it is a false positive.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22docling-ingest%5C%22%7D%20%7C%3D%20%5C%22event%3Dscan_%5C%22%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-6h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+      - alert: VirusTotalScanBacklogStale
+        expr: docling_vt_oldest_pending_seconds > 21600
+        for: 10m
+        labels: { severity: warning, component: corpus }
+        annotations:
+          summary: "A file has waited more than six hours for its VirusTotal lookup"
+          description: >-
+            Usually the daily budget or a missing key. After INGEST_VT_MAX_WAIT_HOURS the file
+            is held for review rather than admitted.
+          action: >-
+            Check VirusTotalCredentialMissing and VirusTotalDailyQuotaExhausted first, then
+            `docker logs --tail 50 docling-ingest | grep event=vt_` for refusals.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22docling-ingest%5C%22%7D%20%7C%3D%20%5C%22event%3Dvt_%5C%22%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-24h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+      - alert: CorpusHeldAwaitingReview
+        expr: docling_scan_parked_jobs{state="held"} > 0
+        for: 24h
+        labels: { severity: info, component: corpus }
+        annotations:
+          summary: "Files have waited a day for curator review"
+          description: "Files VirusTotal has never seen, or could not check, are held; their uploaders are waiting."
+          action: "Review with `/corpus quarantine list`, then release with a reason or deny each one."
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22docling-ingest%5C%22%7D%20%7C%3D%20%5C%22event%3Dscan_%5C%22%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-6h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+      - alert: VirusTotalMaliciousOverride
+        expr: increase(docling_scan_decisions_total{decision="released",override="true"}[10m]) > 0
+        labels: { severity: critical, component: corpus }
+        annotations:
+          summary: "A file VirusTotal flags as malicious was released into the corpus"
+          description: "The curator overrode a malicious verdict; the decision and its reason are audited."
+          action: >-
+            Confirm the release was intentional (`/corpus quarantine show` lists the reason).
+            If it was not, delete the document and rotate the curator's credentials.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22docling-ingest%5C%22%7D%20%7C%3D%20%5C%22event%3Dscan_%5C%22%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-6h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+  - name: egress
+    interval: 30s
+    rules:
+      # The model's only route to the network is a tool argument; the bot refuses and
+      # counts any that names a known call-home destination (app/tools.py egress watch).
+      - alert: ModelEgressIndicator
+        expr: increase(discord_bot_egress_watch_total[10m]) > 0
+        labels: { severity: critical, component: agent }
+        annotations:
+          summary: "The model tried to reach a call-home destination ({{ $labels.indicator }})"
+          description: >-
+            A tool call named a watchlisted host or payload (an Alibaba OSS bucket, the routify
+            proxy, the cloud metadata address, a probe payload). The call was refused before it
+            ran; no connection was made. This is the behaviour Cohere reported in Qwen3.8 builds.
+          action: >-
+            Open the link: the egress_watch line names the request, the user, the tool and the
+            match. Read that turn's ticket and the user's prompt; if nothing in it asked for that
+            destination, the model produced it on its own. Keep the refusal, and consider pinning
+            a different model build (docs/tool-routing-plan.md) if it recurs.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D%5C%22discord-bot%5C%22%7D%20%7C%3D%20%5C%22egress_watch%5C%22%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-24h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+      - alert: SelftestFlaky
+        expr: max_over_time(selftest_flaky_total[7d]) > 0
+        labels: { severity: warning, component: monitoring }
+        annotations:
+          summary: "Boot suite {{ $labels.suite }} on {{ $labels.service }} passed only on retry"
+          description: >-
+            A boot self-test failed once and passed when re-run, at some boot in the last 7 days.
+            The service is serving, but the suite is not stable: the next boot may refuse to start
+            on it, and a real regression can hide behind the retry.
+          action: >-
+            Open the link for the "selftest FLAKY" and first-failure lines (they keep the failing
+            output). Run the suite on its own a few times with `bash scripts/test.sh boot
+            {{ $labels.service }}`, find the timing or ordering dependency and fix the test; do not
+            raise its timeout to hide it. The alert clears 7 days after the last flaky boot.
+          link: '{{ $externalLabels.dashboard }}/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A%22%7Bcontainer%3D~%5C%22.%2B%5C%22%7D%20%7C%3D%20%5C%22selftest%20FLAKY%5C%22%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-7d%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+  - name: tickets
+    interval: 60s
+    rules:
+      - alert: TicketChainVerificationFailed
+        expr: control_plane_work_chain_verified == 0
+        for: 5m
+        labels: { severity: critical, component: tickets }
+        annotations:
+          summary: "The ticket event log failed its hash-chain verification"
+          description: >-
+            An event in the append-only ticket log no longer matches the chain or its last
+            hourly anchor: history was altered outside the control plane, or storage is corrupt.
+          action: >-
+            Run `GET /v1/tickets/audit/verify` as an admin to find the first bad event. Stop
+            ticket writes, compare work/work.sqlite3 with the latest backup, and restore it.
+          link: '{{ $externalLabels.dashboard }}/d/strands-overview'
+      - alert: TicketShadowMismatch
+        expr: control_plane_ticket_shadow{state="halted"} == 1
+        labels: { severity: critical, component: tickets }
+        annotations:
+          summary: "SQLite and tickets-db disagree about the ticket log"
+          description: >-
+            The shadow follower found an event in tickets-db that SQLite does not have, or one
+            that PostgreSQL would chain or store differently, and stopped. Tickets are still
+            served from SQLite and are unaffected; tickets-db is no longer kept current.
+          action: >-
+            Read the reason in `docker logs strands-agents-data-broker-1 2>&1 | grep 'ticket shadow'`.
+            Do not cut over. The follower stays stopped until the control plane restarts;
+            docs/ticket-storage-roadmap.md ("When the follower stops") says how to compare the
+            two stores and start again.
+          link: '{{ $externalLabels.dashboard }}/d/strands-overview'
+      - alert: TicketShadowBehind
+        expr: >-
+          control_plane_ticket_shadow{state="unavailable"} == 1
+          or control_plane_ticket_shadow_events_behind > 0
+        for: 10m
+        labels: { severity: warning, component: tickets }
+        annotations:
+          summary: "tickets-db is not keeping up with the ticket log"
+          description: >-
+            The shadow follower has not been able to copy new ticket events into tickets-db
+            for ten minutes. Tickets are still served from SQLite and are unaffected.
+          action: >-
+            Check `docker ps --filter name=tickets-db` and
+            `docker logs strands-agents-data-broker-1 2>&1 | grep -E 'ticket shadow|tickets-db:'`.
+            It catches up by itself once tickets-db answers; if the schema is missing, run
+            `direnv exec . bash scripts/tickets-pg.sh migrate`.
+          link: '{{ $externalLabels.dashboard }}/d/strands-overview'
+      - alert: TicketIndexLagging
+        expr: docling_ticket_index_lag_events > 50
+        for: 15m
+        labels: { severity: warning, component: tickets }
+        annotations:
+          summary: "Ticket semantic search is falling behind the ticket log"
+          description: >-
+            More than 50 ticket events are not yet embedded, so semantic ticket search misses
+            recent work; full-text search is unaffected.
+          action: >-
+            Check `docker logs --tail 50 docling-ingest` for indexer errors and that docling can
+            reach the control plane's /v1/tickets/feed and Qdrant.
+          link: '{{ $externalLabels.dashboard }}/d/strands-overview'
+      - alert: TicketsStale
+        expr: control_plane_tickets_stale > 0
+        for: 24h
+        labels: { severity: info, component: tickets }
+        annotations:
+          summary: "Open tickets have had no activity for a week"
+          description: "Open or blocked tickets with no event in 7 days are probably abandoned or waiting on someone."
+          action: "Review them with `/ticket list`, then close, reopen work on, or log a blocker for each."
+          link: '{{ $externalLabels.dashboard }}/d/strands-overview'

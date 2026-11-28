@@ -1,0 +1,83 @@
+# Configure Prometheus scrape targets.
+
+# Load alert rules from the mounted rules directory.
+rule_files:
+  - /etc/prometheus/rules/*.yml
+
+# Deliver firing alerts; Grafana only displays them.
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+global:
+  scrape_interval: 15s
+  scrape_timeout: 10s
+  external_labels:
+    stack: strands-agents
+    # The dashboard origin every alert's link starts with ({{ $externalLabels.dashboard }} in
+    # rules/alerts.yml). Prometheus expands the variable; docker-compose.yml sets it from
+    # DASHBOARD_HOST in .env.
+    dashboard: ${DASHBOARD_URL}
+
+scrape_configs:
+  # ── Prometheus itself ─────────────────────────────────────────────────────
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: alertmanager
+    static_configs:
+      - targets: ["alertmanager:9093"]
+
+  # Scrape container resource metrics.
+  - job_name: containers
+    static_configs:
+      - targets: ["docker-exporter:9101"]
+
+  # Verify Qdrant TLS using the internal CA.
+  - job_name: qdrant
+    scheme: http
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["rag-provisioner:8120"]
+        labels:
+          instance: "qdrant:6333"  # preserve the database series across the relay change
+
+  # Control-plane metrics: tickets, the ticket chain, catalog stages and credential counters.
+  - job_name: control-plane
+    scheme: http
+    metrics_path: /control-plane/metrics
+    static_configs:
+      - targets: ["rag-provisioner:8120"]
+        labels:
+          instance: "data-broker"
+
+  # Scrape authenticated inference metrics.
+  - job_name: llama-cpp
+    metrics_path: /metrics
+    authorization:
+      type: Bearer
+      credentials_file: /run/prom/llamacpp.key
+    static_configs:
+      - targets: ["llama-cpp:8000"]
+
+  # GPU metrics arrive through the containers job.
+
+  # Scrape application counters and capacities.
+  - job_name: docling
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["docling-ingest:8090"]
+
+  # Scrape kernel metrics through the bot.
+  - job_name: discord-bot
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["172.20.0.21:9102"]
+
+  # Read link audit records through Grafana's datasource.
+
+  - job_name: congress-sync
+    static_configs:
+      - targets: ["congress-sync:8120"]

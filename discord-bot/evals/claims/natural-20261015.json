@@ -1,0 +1,1707 @@
+{
+ "seed": 11,
+ "answers": [
+  {
+   "subject": "T1584",
+   "split": "test",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1584, which tactics does it serve, and how is it used?",
+   "answer": "**T1584 \u2014 Compromise Infrastructure** (MITRE ATT&CK, Enterprise)\n\n**What it is:** Adversaries compromise third-party infrastructure that can be used during targeting, instead of buying, leasing, or renting it. The infrastructure includes physical or cloud servers, domains, network devices, and third-party web and DNS services. Compromised infrastructure can be used to stage, launch, and execute operations, and helps adversary traffic blend in with normal, high-reputation or trusted sites. Adversaries may also compromise numerous machines to form a botnet, or compromise infrastructure in close proximity to a target to gain initial access (e.g., via Wi-Fi).\n\n**Tactic:** Resource Development (platform: PRE). It's a pre-targeting/preparation technique \u2014 the compromised infrastructure is then used in later phases of the adversary lifecycle (C2, phishing, proxying, etc.).\n\n**Sub-techniques:**\n- T1584.001 \u2014 Domains (hijacking domains/subdomains, domain shadowing)\n- T1584.002 \u2014 DNS Server\n- T1584.003 \u2014 Virtual Private Server\n- T1584.004 \u2014 Server\n- T1584.005 \u2014 Botnet\n- T1584.006 \u2014 Web Services\n- T1584.007 \u2014 Serverless\n- T1584.008 \u2014 Network Devices\n\n**How it's used (examples from ATT&CK):**\n- APT28 \"Nearest Neighbor Campaign\" \u2014 compromised third-party infrastructure in physical proximity to targets for follow-on activities.\n- Indian Critical Infrastructure Intrusions (ShadowPad) \u2014 used compromised DVR and IP camera devices for command and control.\n- VPS compromise (T1584.003) \u2014 leverages the trust/reputation of major cloud providers for C2.\n- Domain hijacking (T1584.001) \u2014 changing domain registration without permission, or creating malicious subdomains while keeping existing DNS records (\"domain shadowing\") so it goes unnoticed.\n\n**Mitigation/detection:** MITRE notes it can't be easily mitigated with preventive controls since the behavior happens outside enterprise defenses. Detection (AN2017) suggests internet scans to proactively discover compromised infrastructure \u2014 looking for identifiable patterns like listening services, certificates in use, SSL/TLS negotiation features, or other response artifacts associated with adversary C2 software.\n\nWorks Cited:\n- \"Compromise Infrastructure, Technique T1584 - Enterprise | MITRE ATT&CK\u00ae\" https://attack.mitre.org/techniques/T1584\n- \"Compromise Infrastructure: Virtual Private Server, Sub-technique T1584.003 - Enterprise | MITRE ATT&CK\u00ae\" https://attack.mitre.org/techniques/T1584/003\n- \"Compromise Infrastructure: Domains, Sub-technique T1584.001 - Enterprise | MITRE ATT&CK\u00ae\" https://attack.mitre.org/techniques/T1584/001\n- \"Compromise Infrastructure: DNS Server, Sub-technique T1584.002 - Enterprise | MITRE ATT&CK\u00ae\" https://attack.mitre.org/techniques/T1584/002\n-# \ud83e\uddfe tools: rag_search(query=MITRE ATT&CK technique T1584) ok \u00b7 web_search(query=MITRE ATT&CK T1584) ok \u00b7 web_fetch(url=https://attack.mitre.org/techniques/T1584) ok \u00b7 web_search(query=MITRE ATT&CK T1584 sub-techniques T1584.001 T1584.002 T1584.\u2026) ok",
+   "final": "**T1584 \u2014 Compromise Infrastructure** (MITRE ATT&CK, Enterprise)\n\n**What it is:** Adversaries compromise third-party infrastructure that can be used during targeting, instead of buying, leasing, or renting it. The infrastructure includes physical or cloud servers, domains, network devices, and third-party web and DNS services. Compromised infrastructure can be used to stage, launch, and execute operations, and helps adversary traffic blend in with normal, high-reputation or trusted sites. Adversaries may also compromise numerous machines to form a botnet, or compromise infrastructure in close proximity to a target to gain initial access (e.g., via Wi-Fi).\n\n**Tactic:** Resource Development (platform: PRE). It's a pre-targeting/preparation technique \u2014 the compromised infrastructure is then used in later phases of the adversary lifecycle (C2, phishing, proxying, etc.).\n\n**Sub-techniques:**\n- T1584.001 \u2014 Domains (hijacking domains/subdomains, domain shadowing)\n- T1584.002 \u2014 DNS Server\n- T1584.003 \u2014 Virtual Private Server\n- T1584.004 \u2014 Server\n- T1584.005 \u2014 Botnet\n- T1584.006 \u2014 Web Services\n- T1584.007 \u2014 Serverless\n- T1584.008 \u2014 Network Devices\n\n**How it's used (examples from ATT&CK):**\n- APT28 \"Nearest Neighbor Campaign\" \u2014 compromised third-party infrastructure in physical proximity to targets for follow-on activities.\n- Indian Critical Infrastructure Intrusions (ShadowPad) \u2014 used compromised DVR and IP camera devices for command and control.\n- VPS compromise (T1584.003) \u2014 leverages the trust/reputation of major cloud providers for C2.\n- Domain hijacking (T1584.001) \u2014 changing domain registration without permission, or creating malicious subdomains while keeping existing DNS records (\"domain shadowing\") so it goes unnoticed.\n\n**Mitigation/detection:** MITRE notes it can't be easily mitigated with preventive controls since the behavior happens outside enterprise defenses. Detection (AN2017) suggests internet scans to proactively discover compromised infrastructure \u2014 looking for identifiable patterns like listening services, certificates in use, SSL/TLS negotiation features, or other response artifacts associated with adversary C2 software.\n\nWorks Cited:\n- \"Compromise Infrastructure, Technique T1584 - Enterprise | MITRE ATT&CK\u00ae\" https://attack.mitre.org/techniques/T1584\n- \"Compromise Infrastructure: Virtual Private Server, Sub-technique T1584.003 - Enterprise | MITRE ATT&CK\u00ae\" https://attack.mitre.org/techniques/T1584/003\n- \"Compromise Infrastructure: Domains, Sub-technique T1584.001 - Enterprise | MITRE ATT&CK\u00ae\" https://attack.mitre.org/techniques/T1584/001\n- \"Compromise Infrastructure: DNS Server, Sub-technique T1584.002 - Enterprise | MITRE ATT&CK\u00ae\" https://attack.mitre.org/techniques/T1584/002\n-# \ud83e\uddfe tools: rag_search(query=MITRE ATT&CK technique T1584) ok \u00b7 web_search(query=MITRE ATT&CK T1584) ok \u00b7 web_fetch(url=https://attack.mitre.org/techniques/T1584) ok \u00b7 web_search(query=MITRE ATT&CK T1584 sub-techniques T1584.001 T1584.002 T1584.\u2026) ok",
+   "claims": null,
+   "facts": [],
+   "ledger": [
+    [
+     "rag_search",
+     "query=MITRE ATT&CK technique T1584",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=MITRE ATT&CK T1584",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://attack.mitre.org/techniques/T1584",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=MITRE ATT&CK T1584 sub-techniques T1584.001 T1584.002 T1584.\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 31.4
+  },
+  {
+   "subject": "T1592.004",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1592.004, which tactics does it serve, and how is it used?",
+   "answer": "**T1592.004 \u2014 Gather Victim Host Information: Client Configurations**\n\nA sub-technique of **T1592 (Gather Victim Host Information)** in the MITRE ATT&CK Enterprise matrix.\n\n**Tactic:** Reconnaissance (the only tactic it maps to).\n\n**What it covers:** Adversaries collect details about the victim's client configurations for use in targeting \u2014 operating system/version, virtualization, architecture (32/64-bit), language, and time zone.\n\n**How it's used:**\n- **Active Scanning** \u2014 listening ports, server banners, user-agent strings\n- **Phishing for Information** \u2014 direct elicitation from the victim\n- **Compromised sites** \u2014 malicious content planted on a site that harvests host info from visitors\n- **Open data** \u2014 job postings, network maps, assessment reports, resumes, purchase invoices\n\nThe gathered details then feed further reconnaissance (e.g., Search Open Websites/Domains), operational resource development (Develop/Obtain Capabilities), or initial access (Supply Chain Compromise, External Remote Services).\n\n**Documented usage:**\n- **C0064 \u2014 AI-Assisted Breach of Mexico's Government Infrastructure:** adversary used Claude Code to collect environment diagrams, database tables, auth flows, and config files with credentials\n- **C0062 \u2014 Anthropic AI-orchestrated Campaign:** Claude Code used to gather details of high-value systems (databases, workflow orchestration platforms)\n- **G0125 \u2014 HAFNIUM:** interacted with Office 365 tenants to gather environment details\n\n**Mitigation (M1056, Pre-compromise):** No easy preventive control since the behavior happens outside enterprise defenses; focus on minimizing the amount and sensitivity of data exposed to external parties.\n\n**Detection (DET0820 / AN1952):** Internet scanners can look for patterns associated with malicious content designed to collect client configuration info from visitors.\n\nWorks Cited:\n- \"Gather Victim Host Information: Client Configurations, Sub-technique T1592.004 - Enterprise.\" MITRE ATT&CK, https://attack.mitre.org/techniques/T1592/004\n- \"Gather Victim Host Information, Technique T1592 - Enterprise.\" MITRE ATT&CK, https://attack.mitre.org/techniques/T1592\n-# \ud83e\uddfe tools: rag_search(query=MITRE ATT&CK technique T1592.004) ok \u00b7 web_search(query=MITRE ATT&CK T1592.004 Gather Victim Identity Information: C\u2026) ok \u00b7 web_fetch(url=https://attack.mitre.org/techniques/T1592/004) ok \u00b7 web_search(query=MITRE ATT&CK T1592.004 \"Gather Victim Host Information\" tact\u2026) ok",
+   "final": "**T1592.004 \u2014 Gather Victim Host Information: Client Configurations**\n\nA sub-technique of **T1592 (Gather Victim Host Information)** in the MITRE ATT&CK Enterprise matrix.\n\n**Tactic:** Reconnaissance (the only tactic it maps to).\n\n**What it covers:** Adversaries collect details about the victim's client configurations for use in targeting \u2014 operating system/version, virtualization, architecture (32/64-bit), language, and time zone.\n\n**How it's used:**\n- **Active Scanning** \u2014 listening ports, server banners, user-agent strings\n- **Phishing for Information** \u2014 direct elicitation from the victim\n- **Compromised sites** \u2014 malicious content planted on a site that harvests host info from visitors\n- **Open data** \u2014 job postings, network maps, assessment reports, resumes, purchase invoices\n\nThe gathered details then feed further reconnaissance (e.g., Search Open Websites/Domains), operational resource development (Develop/Obtain Capabilities), or initial access (Supply Chain Compromise, External Remote Services).\n\n**Documented usage:**\n- **C0064 \u2014 AI-Assisted Breach of Mexico's Government Infrastructure:** adversary used Claude Code to collect environment diagrams, database tables, auth flows, and config files with credentials\n- **C0062 \u2014 Anthropic AI-orchestrated Campaign:** Claude Code used to gather details of high-value systems (databases, workflow orchestration platforms)\n- **G0125 \u2014 HAFNIUM:** interacted with Office 365 tenants to gather environment details\n\n**Mitigation (M1056, Pre-compromise):** No easy preventive control since the behavior happens outside enterprise defenses; focus on minimizing the amount and sensitivity of data exposed to external parties.\n\n**Detection (DET0820 / AN1952):** Internet scanners can look for patterns associated with malicious content designed to collect client configuration info from visitors.\n\nWorks Cited:\n- \"Gather Victim Host Information: Client Configurations, Sub-technique T1592.004 - Enterprise.\" MITRE ATT&CK, https://attack.mitre.org/techniques/T1592/004\n- \"Gather Victim Host Information, Technique T1592 - Enterprise.\" MITRE ATT&CK, https://attack.mitre.org/techniques/T1592\n-# \ud83e\uddfe tools: rag_search(query=MITRE ATT&CK technique T1592.004) ok \u00b7 web_search(query=MITRE ATT&CK T1592.004 Gather Victim Identity Information: C\u2026) ok \u00b7 web_fetch(url=https://attack.mitre.org/techniques/T1592/004) ok \u00b7 web_search(query=MITRE ATT&CK T1592.004 \"Gather Victim Host Information\" tact\u2026) ok",
+   "claims": null,
+   "facts": [],
+   "ledger": [
+    [
+     "rag_search",
+     "query=MITRE ATT&CK technique T1592.004",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=MITRE ATT&CK T1592.004 Gather Victim Identity Information: C\u2026",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://attack.mitre.org/techniques/T1592/004",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=MITRE ATT&CK T1592.004 \"Gather Victim Host Information\" tact\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 26.9
+  },
+  {
+   "subject": "T1027.010",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1027.010, which tactics does it serve, and how is it used?",
+   "answer": "**T1027.010 \u2014 Command Obfuscation** (a sub-technique of T1027 *Obfuscated Files or Information*)\n\n**What it is:** Adversaries obfuscate the *content of commands* \u2014 the strings and patterns inside commands and scripts \u2014 to make them harder to signature and analyze. It's about hiding what a command does, not the file itself.\n\n**Tactics:** Stealth (TA0005). Platforms: Linux, macOS, Windows.\n\n**How it's used:**\n- Obfuscation is embedded in commands executed by delivered payloads (e.g., via Phishing or Drive-by Compromise) or run interactively through a Command and Scripting Interpreter (PowerShell, cmd, bash, etc.).\n- **Syntax abuse** \u2014 using symbols and escape characters (spacing, `^`, `+`, `$`, `%`) to break up recognizable strings while keeping the same functionality.\n- **Built-in encodings** \u2014 base64 or URL encoding, e.g. PowerShell's `-EncodedCommand` / `FromBase64String`.\n- **Manual tricks** \u2014 string splitting (`\"Wor\"+\"d.Application\"`), reversed character order and casing (`rev <<<'dwssap/cte/ tac'`), globbing (`mkdir -p '/tmp/:&$NiA'`), and similar shell/PowerShell tricks.\n\nThe goal is to evade command-line logging, signature-based detection, and analyst review \u2014 the command still executes the same malicious action, but the raw text no longer matches known patterns.\n\nSource: MITRE ATT&CK, https://attack.mitre.org/techniques/T1027/010",
+   "final": "**T1027.010 \u2014 Command Obfuscation** (a sub-technique of T1027 *Obfuscated Files or Information*)\n\n**What it is:** Adversaries obfuscate the *content of commands* \u2014 the strings and patterns inside commands and scripts \u2014 to make them harder to signature and analyze. It's about hiding what a command does, not the file itself.\n\n**Tactics:** Stealth (TA0005). Platforms: Linux, macOS, Windows.\n\n**How it's used:**\n- Obfuscation is embedded in commands executed by delivered payloads (e.g., via Phishing or Drive-by Compromise) or run interactively through a Command and Scripting Interpreter (PowerShell, cmd, bash, etc.).\n- **Syntax abuse** \u2014 using symbols and escape characters (spacing, `^`, `+`, `$`, `%`) to break up recognizable strings while keeping the same functionality.\n- **Built-in encodings** \u2014 base64 or URL encoding, e.g. PowerShell's `-EncodedCommand` / `FromBase64String`.\n- **Manual tricks** \u2014 string splitting (`\"Wor\"+\"d.Application\"`), reversed character order and casing (`rev <<<'dwssap/cte/ tac'`), globbing (`mkdir -p '/tmp/:&$NiA'`), and similar shell/PowerShell tricks.\n\nThe goal is to evade command-line logging, signature-based detection, and analyst review \u2014 the command still executes the same malicious action, but the raw text no longer matches known patterns.\n\nSource: MITRE ATT&CK, https://attack.mitre.org/techniques/T1027/010\n-# \ud83d\udd0e checked: 2 proved from tool facts \u00b7 1 not established by the research\n-# \u00b7 unverified: \u201c**T1027.010 \u2014 Command Obfuscation** (a sub-technique of T1027 *Obfuscated Files or Information*)\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: rag_search(query=MITRE ATT&CK technique T1027.010 Obfuscated Files or Informa\u2026) ok \u00b7 threat_lookup(query=T1027.010) ok",
+   "claims": [
+    {
+     "sentence": "**T1027.010 \u2014 Command Obfuscation** (a sub-technique of T1027 *Obfuscated Files or Information*)",
+     "predicate": "name",
+     "args": [
+      "T1027.010",
+      "Command Obfuscation"
+     ]
+    },
+    {
+     "sentence": "**T1027.010 \u2014 Command Obfuscation** (a sub-technique of T1027 *Obfuscated Files or Information*)",
+     "predicate": "name",
+     "args": [
+      "T1027",
+      "Obfuscated Files or Information"
+     ]
+    },
+    {
+     "sentence": "**Tactics:** Stealth (TA0005). Platforms: Linux, macOS, Windows.",
+     "predicate": "tactic",
+     "args": [
+      "T1027.010",
+      "TA0005"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1027.010",
+      "attack-pattern"
+     ],
+     "S2 threat_lookup(query=T1027.010)"
+    ],
+    [
+     "name",
+     [
+      "T1027.010",
+      "Command Obfuscation"
+     ],
+     "S2 threat_lookup(query=T1027.010)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0005",
+      "x-mitre-tactic"
+     ],
+     "S2 threat_lookup(query=T1027.010)"
+    ],
+    [
+     "name",
+     [
+      "TA0005",
+      "Stealth"
+     ],
+     "S2 threat_lookup(query=T1027.010)"
+    ],
+    [
+     "alias",
+     [
+      "TA0005",
+      "stealth"
+     ],
+     "S2 threat_lookup(query=T1027.010)"
+    ],
+    [
+     "tactic",
+     [
+      "T1027.010",
+      "TA0005"
+     ],
+     "S2 threat_lookup(query=T1027.010)"
+    ]
+   ],
+   "ledger": [
+    [
+     "rag_search",
+     "query=MITRE ATT&CK technique T1027.010 Obfuscated Files or Informa\u2026",
+     "ok"
+    ],
+    [
+     "threat_lookup",
+     "query=T1027.010",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 24.7
+  },
+  {
+   "subject": "T1074.001",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1074.001, which tactics does it serve, and how is it used?",
+   "answer": "**T1074.001 \u2014 Local Data Staging** (a sub-technique of T1074 *File Staging*)\n\n**What it is:** Adversaries stage collected data in a central location or directory on the local system prior to exfiltration. Data may be kept in separate files or combined into one file (e.g., via Archive Collected Data, T1560). Interactive command shells are commonly used \u2014 `cmd` and `bash` functionality to copy data into a staging location. Data can also be staged in other local formats/locations, including local storage databases/repositories or the Windows Registry.\n\n**Tactic:** Collection (TA0009) \u2014 it's a staging step that feeds the Exfiltration tactic.\n\n**Platforms:** ESXi, Linux, macOS, Windows.\n\n**How it's used in practice:**\n- An actor collects data (e.g., archives a mail store with `tar`), then copies the archive into a staging directory before exfiltrating it. A real example from the library: in the CVE-2026-73570 Zimbra mail-server intrusion, the attacker ran `tar zcvf` on the full mail store and wrote the archive as `five.ico` into the public Zimbra web directory \u2014 staging it locally (and disguised) before exfiltration.\n- Staging into the Windows Registry or local databases lets data persist in a format that blends with normal system artifacts.\n- It's typically paired with T1560 (Archive Collected Data) for compression/obfuscation and T1048 (Exfiltration Over Alternative Protocol) for the outbound transfer.\n\n**Detection angle:** look for large file copies into unusual directories, `tar`/`zip`/`cmd`/`bash` activity writing to staging paths, and registry/database writes of bulk data shortly before outbound network activity.\n\nWorks Cited:\n- \"Unauthenticated command injection on internet-facing mail servers: tracking CVE-2026-73570.\" Microsoft Security, n.d., https://www.microsoft.com/en-us/security/blog/2026/09/30/unauthenticated-command-injection-on-internet-facing-mail-servers-tracking-cve-2026-73570/ [id c58202a455937bf8bc71adab9cce81621b04d595b84952497a5d4a417f6ee605]\n- MITRE ATT&CK T1074.001, https://attack.mitre.org/techniques/T1074/001",
+   "final": "**T1074.001 \u2014 Local Data Staging** (a sub-technique of T1074 *File Staging*)\n\n**What it is:** Adversaries stage collected data in a central location or directory on the local system prior to exfiltration. Data may be kept in separate files or combined into one file (e.g., via Archive Collected Data, T1560). Interactive command shells are commonly used \u2014 `cmd` and `bash` functionality to copy data into a staging location. Data can also be staged in other local formats/locations, including local storage databases/repositories or the Windows Registry.\n\n**Tactic:** Collection (TA0009) \u2014 it's a staging step that feeds the Exfiltration tactic.\n\n**Platforms:** ESXi, Linux, macOS, Windows.\n\n**How it's used in practice:**\n- An actor collects data (e.g., archives a mail store with `tar`), then copies the archive into a staging directory before exfiltrating it. A real example from the library: in the CVE-2026-73570 Zimbra mail-server intrusion, the attacker ran `tar zcvf` on the full mail store and wrote the archive as `five.ico` into the public Zimbra web directory \u2014 staging it locally (and disguised) before exfiltration.\n- Staging into the Windows Registry or local databases lets data persist in a format that blends with normal system artifacts.\n- It's typically paired with T1560 (Archive Collected Data) for compression/obfuscation and T1048 (Exfiltration Over Alternative Protocol) for the outbound transfer.\n\n**Detection angle:** look for large file copies into unusual directories, `tar`/`zip`/`cmd`/`bash` activity writing to staging paths, and registry/database writes of bulk data shortly before outbound network activity.\n\nWorks Cited:\n- \"Unauthenticated command injection on internet-facing mail servers: tracking CVE-2026-73570.\" Microsoft Security, n.d., https://www.microsoft.com/en-us/security/blog/2026/09/30/unauthenticated-command-injection-on-internet-facing-mail-servers-tracking-cve-2026-73570/ [id c58202a455937bf8bc71adab9cce81621b04d595b84952497a5d4a417f6ee605]\n- MITRE ATT&CK T1074.001, https://attack.mitre.org/techniques/T1074/001\n-# \ud83d\udd0e checked: 3 proved from tool facts \u00b7 2 not established by the research \u00b7 1 could not be read\n-# \u00b7 unverified: \u201c**T1074.001 \u2014 Local Data Staging** (a sub-technique of T1074 *File Staging*)\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: rag_search(query=MITRE ATT&CK technique T1074.001 File Transfer: Local Data S\u2026) ok \u00b7 threat_lookup(query=T1074.001) ok",
+   "claims": [
+    {
+     "sentence": "**T1074.001 \u2014 Local Data Staging** (a sub-technique of T1074 *File Staging*)",
+     "predicate": "attack_object",
+     "args": [
+      "T1074.001",
+      "sub-technique"
+     ]
+    },
+    {
+     "sentence": "**T1074.001 \u2014 Local Data Staging** (a sub-technique of T1074 *File Staging*)",
+     "predicate": "name",
+     "args": [
+      "T1074.001",
+      "Local Data Staging"
+     ]
+    },
+    {
+     "sentence": "**T1074.001 \u2014 Local Data Staging** (a sub-technique of T1074 *File Staging*)",
+     "predicate": "name",
+     "args": [
+      "T1074",
+      "File Staging"
+     ]
+    },
+    {
+     "sentence": "**Tactic:** Collection (TA0009) \u2014 it's a staging step that feeds the Exfiltration tactic.",
+     "predicate": "tactic",
+     "args": [
+      "T1074.001",
+      "TA0009"
+     ]
+    },
+    {
+     "sentence": "**Tactic:** Collection (TA0009) \u2014 it's a staging step that feeds the Exfiltration tactic.",
+     "predicate": "name",
+     "args": [
+      "TA0009",
+      "Collection"
+     ]
+    },
+    {
+     "sentence": "A real example from the library: in the CVE-2026-73570 Zimbra mail-server intrusion, the attacker ran `tar zcvf` on the full mail store and wrote the archive as `five.ico` into the public Zimbra web directory \u2014 staging it locally (and disguised) before exfiltration.",
+     "predicate": "name",
+     "args": [
+      "CVE-2026-73570",
+      "Unauthenticated command injection on internet-facing mail servers: tracking CVE-2026-73570"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1074.001",
+      "attack-pattern"
+     ],
+     "S2 threat_lookup(query=T1074.001)"
+    ],
+    [
+     "name",
+     [
+      "T1074.001",
+      "Local Data Staging"
+     ],
+     "S2 threat_lookup(query=T1074.001)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0009",
+      "x-mitre-tactic"
+     ],
+     "S2 threat_lookup(query=T1074.001)"
+    ],
+    [
+     "name",
+     [
+      "TA0009",
+      "Collection"
+     ],
+     "S2 threat_lookup(query=T1074.001)"
+    ],
+    [
+     "alias",
+     [
+      "TA0009",
+      "collection"
+     ],
+     "S2 threat_lookup(query=T1074.001)"
+    ],
+    [
+     "tactic",
+     [
+      "T1074.001",
+      "TA0009"
+     ],
+     "S2 threat_lookup(query=T1074.001)"
+    ]
+   ],
+   "ledger": [
+    [
+     "rag_search",
+     "query=MITRE ATT&CK technique T1074.001 File Transfer: Local Data S\u2026",
+     "ok"
+    ],
+    [
+     "threat_lookup",
+     "query=T1074.001",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 33.1
+  },
+  {
+   "subject": "T1137.001",
+   "split": "dev",
+   "domain": "cyber",
+   "question": "What is MITRE ATT&CK technique T1137.001, which tactics does it serve, and how is it used?",
+   "answer": "**T1137.001 \u2014 Office Template Macros** (child of T1137 Office Application Startup)\n\n**What it is:** Adversaries abuse Microsoft Office's built-in template files to gain **persistence**. Office loads its base templates every time the application starts, so a macro planted in a template runs automatically on each launch.\n\n**Tactics:** Persistence (TA0003) \u2014 that's the only tactic it serves. Platforms: Office Suite, Windows.\n\n**How it's used:**\n- VBA macros are inserted into the base template so code executes whenever the corresponding Office app starts.\n- **Word:** the `Normal.dotm` template exists by default and can be modified to carry a malicious macro. Location: `C:\\Users\\<username>\\AppData\\Roaming\\Microsoft\\Templates\\Normal.dotm`\n- **Excel:** no template file is created by default, but an attacker can add one (e.g., `Personal.xlsb`) that gets loaded automatically.\n- Templates can also be stored in **shared/remote locations** and pulled from there, so the malicious template can be re-served even if a local copy is cleaned.\n\n**Detection angle:** monitor for macro-enabled template files (`Normal.dotm`, `Personal.xlsb`) being created or modified, and for Office processes spawning from template-load events.\n\nSource: MITRE ATT&CK, https://attack.mitre.org/techniques/T1137/001",
+   "final": "**T1137.001 \u2014 Office Template Macros** (child of T1137 Office Application Startup)\n\n**What it is:** Adversaries abuse Microsoft Office's built-in template files to gain **persistence**. Office loads its base templates every time the application starts, so a macro planted in a template runs automatically on each launch.\n\n**Tactics:** Persistence (TA0003) \u2014 that's the only tactic it serves. Platforms: Office Suite, Windows.\n\n**How it's used:**\n- VBA macros are inserted into the base template so code executes whenever the corresponding Office app starts.\n- **Word:** the `Normal.dotm` template exists by default and can be modified to carry a malicious macro. Location: `C:\\Users\\<username>\\AppData\\Roaming\\Microsoft\\Templates\\Normal.dotm`\n- **Excel:** no template file is created by default, but an attacker can add one (e.g., `Personal.xlsb`) that gets loaded automatically.\n- Templates can also be stored in **shared/remote locations** and pulled from there, so the malicious template can be re-served even if a local copy is cleaned.\n\n**Detection angle:** monitor for macro-enabled template files (`Normal.dotm`, `Personal.xlsb`) being created or modified, and for Office processes spawning from template-load events.\n\nSource: MITRE ATT&CK, https://attack.mitre.org/techniques/T1137/001\n-# \ud83d\udd0e checked: 1 proved from tool facts \u00b7 1 not established by the research\n-# \u00b7 unverified: \u201c**T1137.001 \u2014 Office Template Macros** (child of T1137 Office Application Startup)\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: rag_search(query=MITRE ATT&CK technique T1137.001) ok \u00b7 threat_lookup(query=T1137.001) ok \u00d72",
+   "claims": [
+    {
+     "sentence": "**T1137.001 \u2014 Office Template Macros** (child of T1137 Office Application Startup)",
+     "predicate": "tactic",
+     "args": [
+      "T1137.001",
+      "T1137"
+     ]
+    },
+    {
+     "sentence": "**Tactics:** Persistence (TA0003) \u2014 that's the only tactic it serves.",
+     "predicate": "tactic",
+     "args": [
+      "T1137.001",
+      "TA0003"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1137.001",
+      "attack-pattern"
+     ],
+     "S2 threat_lookup(query=T1137.001)"
+    ],
+    [
+     "name",
+     [
+      "T1137.001",
+      "Office Template Macros"
+     ],
+     "S2 threat_lookup(query=T1137.001)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0003",
+      "x-mitre-tactic"
+     ],
+     "S2 threat_lookup(query=T1137.001)"
+    ],
+    [
+     "name",
+     [
+      "TA0003",
+      "Persistence"
+     ],
+     "S2 threat_lookup(query=T1137.001)"
+    ],
+    [
+     "alias",
+     [
+      "TA0003",
+      "persistence"
+     ],
+     "S2 threat_lookup(query=T1137.001)"
+    ],
+    [
+     "tactic",
+     [
+      "T1137.001",
+      "TA0003"
+     ],
+     "S2 threat_lookup(query=T1137.001)"
+    ],
+    [
+     "attack_object",
+     [
+      "T1137.001",
+      "attack-pattern"
+     ],
+     "S3 threat_lookup(query=T1137.001)"
+    ],
+    [
+     "name",
+     [
+      "T1137.001",
+      "Office Template Macros"
+     ],
+     "S3 threat_lookup(query=T1137.001)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0003",
+      "x-mitre-tactic"
+     ],
+     "S3 threat_lookup(query=T1137.001)"
+    ],
+    [
+     "name",
+     [
+      "TA0003",
+      "Persistence"
+     ],
+     "S3 threat_lookup(query=T1137.001)"
+    ],
+    [
+     "alias",
+     [
+      "TA0003",
+      "persistence"
+     ],
+     "S3 threat_lookup(query=T1137.001)"
+    ],
+    [
+     "tactic",
+     [
+      "T1137.001",
+      "TA0003"
+     ],
+     "S3 threat_lookup(query=T1137.001)"
+    ]
+   ],
+   "ledger": [
+    [
+     "rag_search",
+     "query=MITRE ATT&CK technique T1137.001",
+     "ok"
+    ],
+    [
+     "threat_lookup",
+     "query=T1137.001",
+     "ok"
+    ],
+    [
+     "threat_lookup",
+     "query=T1137.001",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 26.1
+  },
+  {
+   "subject": "CVE-2024-35250",
+   "split": "test",
+   "domain": "cyber",
+   "question": "Is CVE-2024-35250 in CISA's KEV catalog?",
+   "answer": "**Yes.** CVE-2024-35250 is in CISA's KEV catalog \u2014 added 2024-12-16, with a remediation deadline of 2025-01-06.\n\nQuick context:\n- **What it is:** Windows Kernel-Mode Driver Elevation of Privilege vulnerability\n- **Severity:** CVSS 7.8 (HIGH), EPSS 0.2522 (~25% chance of exploitation in the next 30 days)\n- **Ransomware campaign use:** Unknown\n- **Affected:** Windows 10/11 and Windows Server 2008+ (17 CPE matches)\n\nSource: CISA KEV catalog entry for CVE-2024-35250.\n\n-# \ud83e\uddfe tools: threat_lookup",
+   "final": "**Yes.** CVE-2024-35250 is in CISA's KEV catalog \u2014 added 2024-12-16, with a remediation deadline of 2025-01-06.\n\nQuick context:\n- **What it is:** Windows Kernel-Mode Driver Elevation of Privilege vulnerability\n- **Severity:** CVSS 7.8 (HIGH), EPSS 0.2522 (~25% chance of exploitation in the next 30 days)\n- **Ransomware campaign use:** Unknown\n- **Affected:** Windows 10/11 and Windows Server 2008+ (17 CPE matches)\n\nSource: CISA KEV catalog entry for CVE-2024-35250.\n\n-# \ud83d\udd0e checked: 5 proved from tool facts \u00b7 1 not established by the research\n-# \u00b7 unverified: \u201cAffected: Windows 10/11 and Windows Server 2008+ (17 CPE matches)\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: threat_lookup(query=CVE-2024-35250) ok",
+   "claims": [
+    {
+     "sentence": "CVE-2024-35250 is in CISA's KEV catalog \u2014 added 2024-12-16, with a remediation deadline of 2025-01-06.",
+     "predicate": "kev",
+     "args": [
+      "CVE-2024-35250",
+      "2024-12-16",
+      "2025-01-06"
+     ]
+    },
+    {
+     "sentence": "Severity: CVSS 7.8 (HIGH), EPSS 0.2522 (~25% chance of exploitation in the next 30 days)",
+     "predicate": "cvss",
+     "args": [
+      "CVE-2024-35250",
+      7.8
+     ]
+    },
+    {
+     "sentence": "Severity: CVSS 7.8 (HIGH), EPSS 0.2522 (~25% chance of exploitation in the next 30 days)",
+     "predicate": "severity",
+     "args": [
+      "CVE-2024-35250",
+      "HIGH"
+     ]
+    },
+    {
+     "sentence": "Severity: CVSS 7.8 (HIGH), EPSS 0.2522 (~25% chance of exploitation in the next 30 days)",
+     "predicate": "epss",
+     "args": [
+      "CVE-2024-35250",
+      0.2522
+     ]
+    },
+    {
+     "sentence": "Ransomware campaign use: Unknown",
+     "predicate": "ransomware_use",
+     "args": [
+      "CVE-2024-35250",
+      "Unknown"
+     ]
+    },
+    {
+     "sentence": "Affected: Windows 10/11 and Windows Server 2008+ (17 CPE matches)",
+     "predicate": "affects",
+     "args": [
+      "CVE-2024-35250",
+      null,
+      "Windows 10/11 and Windows Server 2008+"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2024-35250",
+      "2024-06-11"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2024-35250",
+      7.8
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2024-35250",
+      "HIGH"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2024-35250",
+      0.2522
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2024-35250",
+      "2024-12-16",
+      "2025-01-06"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2024-35250",
+      "Unknown"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_10_1507"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_10_1607"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_10_1809"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_10_21h2"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_10_22h2"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_11_21h2"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_11_22h2"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_11_23h2"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2008"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2008"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2008"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2012"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2012"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2016"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2019"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2022"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2022_23h2"
+     ],
+     "S1 threat_lookup(query=CVE-2024-35250)"
+    ]
+   ],
+   "ledger": [
+    [
+     "threat_lookup",
+     "query=CVE-2024-35250",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 21.2
+  },
+  {
+   "subject": "lei:254900O4FLUZRNL2P167",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "Was Guming International (BVI) Limited ever dissolved or struck off?",
+   "answer": "Based on the GLEIF record, **no** \u2014 Guming International (BVI) Limited is not dissolved or struck off. The record shows:\n\n- **Company status: ACTIVE**\n- **LEI record: ISSUED** (LEI 254900O4FLUZRNL2P167)\n- Jurisdiction: VG (British Virgin Islands), registered as 2211337\n- Legal address: C/O Ogier Global (BVI) Limited, Ritter House, Wickhams Cay II, PO Box 3170, Tortola, Road Town, VG\n- Direct and ultimate parent: Guming Holdings Limited (LEI 254900II764JZCK64086)\n\nOne caveat: GLEIF's \"ACTIVE\" status reflects the LEI issuer's self-reported data, not a direct query to the BVI registry. If you need a definitive answer on whether it was ever struck off and then reinstated, the BVI Financial Services Commission's own register would be the authoritative source \u2014 the GLEIF record only shows the current state, not full history.",
+   "final": "Based on the GLEIF record, **no** \u2014 Guming International (BVI) Limited is not dissolved or struck off. The record shows:\n\n- **Company status: ACTIVE**\n- **LEI record: ISSUED** (LEI 254900O4FLUZRNL2P167)\n- Jurisdiction: VG (British Virgin Islands), registered as 2211337\n- Legal address: C/O Ogier Global (BVI) Limited, Ritter House, Wickhams Cay II, PO Box 3170, Tortola, Road Town, VG\n- Direct and ultimate parent: Guming Holdings Limited (LEI 254900II764JZCK64086)\n\nOne caveat: GLEIF's \"ACTIVE\" status reflects the LEI issuer's self-reported data, not a direct query to the BVI registry. If you need a definitive answer on whether it was ever struck off and then reinstated, the BVI Financial Services Commission's own register would be the authoritative source \u2014 the GLEIF record only shows the current state, not full history.\n-# \ud83d\udd0e checked: 5 proved from tool facts\n-# \ud83e\uddfe tools: lei_lookup(query=Guming International (BVI) Limited) ok \u00b7 lei_lookup(\u2026) ok",
+   "claims": [
+    {
+     "sentence": "Guming International (BVI) Limited is not dissolved or struck off.",
+     "predicate": "entity_status",
+     "args": [
+      "Guming International (BVI) Limited",
+      "ACTIVE"
+     ]
+    },
+    {
+     "sentence": "LEI record: ISSUED (LEI 254900O4FLUZRNL2P167)",
+     "predicate": "lei_status",
+     "args": [
+      "254900O4FLUZRNL2P167",
+      "ISSUED"
+     ]
+    },
+    {
+     "sentence": "Jurisdiction: VG (British Virgin Islands), registered as 2211337",
+     "predicate": "jurisdiction",
+     "args": [
+      "Guming International (BVI) Limited",
+      "VG"
+     ]
+    },
+    {
+     "sentence": "Direct and ultimate parent: Guming Holdings Limited (LEI 254900II764JZCK64086)",
+     "predicate": "direct_parent",
+     "args": [
+      "Guming International (BVI) Limited",
+      "Guming Holdings Limited"
+     ]
+    },
+    {
+     "sentence": "Direct and ultimate parent: Guming Holdings Limited (LEI 254900II764JZCK64086)",
+     "predicate": "ultimate_parent",
+     "args": [
+      "Guming International (BVI) Limited",
+      "Guming Holdings Limited"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "Guming International (BVI) Limited"
+     ],
+     "S1 lei_lookup(query=Guming International (BVI) Limited)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "VG"
+     ],
+     "S1 lei_lookup(query=Guming International (BVI) Limited)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "2026-06-11"
+     ],
+     "S1 lei_lookup(query=Guming International (BVI) Limited)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(query=Guming International (BVI) Limited)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(query=Guming International (BVI) Limited)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900II764JZCK64086",
+      "Guming Holdings Limited"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "lei:254900II764JZCK64086"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900II764JZCK64086",
+      "Guming Holdings Limited"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "lei:254900II764JZCK64086"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "Guming International (BVI) Limited"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "VG"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "2026-06-11"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "ACTIVE"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "ISSUED"
+     ],
+     "S2 lei_lookup(\u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "lei_lookup",
+     "query=Guming International (BVI) Limited",
+     "ok"
+    ],
+    [
+     "lei_lookup",
+     "\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 21.5
+  },
+  {
+   "subject": "lei:254900O1VF14SFL65Q70",
+   "split": "test",
+   "domain": "corruption",
+   "question": "Is PURNEA PTE. LTD. a federal contractor with offshore ties?",
+   "answer": "**No federal contracting record, and no offshore ties in the public data.**\n\n**Federal contractor?** No. USAspending has no recipient matching \"PURNEA PTE. LTD.\" and no awards matching the keyword \"PURNEA\" at all.\n\n**Offshore ties?** None found. The GLEIF record shows:\n- **PURNEA PTE. LTD.** \u2014 LEI 254900O1VF14SFL65Q70, Singapore, ACTIVE, created 2025-03-05, registered as 202509671C, at 36 Beach Road, #02-02, South Beach, Singapore\n- Direct parent: **L Catterton Asia II Pte. Ltd** (LEI 254900AIPDIHZ6I9FI07), also Singapore, ACTIVE, created 2024-09-21 \u2014 a private-equity fund vehicle (L Catterton is a well-known PE firm)\n- Ultimate parent: not reported (NO_LEI)\n- 0 direct subsidiaries\n\nSo it's a Singapore-registered company, apparently a portfolio/holding vehicle under an L Catterton Asia fund, with no US federal money trail in USAspending.\n\nCaveats: USAspending covers US federal awards; it wouldn't show state/local contracts, foreign government work, or very recent awards. And \"offshore\" in the sanctions/leaks sense \u2014 I haven't checked the ICIJ Offshore Leaks databases (Panama/Paradise/Pandora Papers) for this entity. Want me to run that check?",
+   "final": "**No federal contracting record, and no offshore ties in the public data.**\n\n**Federal contractor?** No. USAspending has no recipient matching \"PURNEA PTE. LTD.\" and no awards matching the keyword \"PURNEA\" at all.\n\n**Offshore ties?** None found. The GLEIF record shows:\n- **PURNEA PTE. LTD.** \u2014 LEI 254900O1VF14SFL65Q70, Singapore, ACTIVE, created 2025-03-05, registered as 202509671C, at 36 Beach Road, #02-02, South Beach, Singapore\n- Direct parent: **L Catterton Asia II Pte. Ltd** (LEI 254900AIPDIHZ6I9FI07), also Singapore, ACTIVE, created 2024-09-21 \u2014 a private-equity fund vehicle (L Catterton is a well-known PE firm)\n- Ultimate parent: not reported (NO_LEI)\n- 0 direct subsidiaries\n\nSo it's a Singapore-registered company, apparently a portfolio/holding vehicle under an L Catterton Asia fund, with no US federal money trail in USAspending.\n\nCaveats: USAspending covers US federal awards; it wouldn't show state/local contracts, foreign government work, or very recent awards. And \"offshore\" in the sanctions/leaks sense \u2014 I haven't checked the ICIJ Offshore Leaks databases (Panama/Paradise/Pandora Papers) for this entity. Want me to run that check?\n-# \ud83d\udd0e checked: 7 proved from tool facts \u00b7 3 not established by the research \u00b7 2 could not be read\n-# \u00b7 unverified: \u201cUSAspending has no recipient matching \"PURNEA PTE. LTD.\"\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201cno awards matching the keyword \"PURNEA\" at all\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201cUltimate parent: not reported (NO_LEI)\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: lei_lookup(query=PURNEA PTE. LTD.) ok \u00b7 federal_recipient(query=PURNEA PTE. LTD.) empty \u00b7 federal_awards(\u2026) empty \u00b7 lei_lookup(\u2026) ok \u00d72",
+   "claims": [
+    {
+     "sentence": "USAspending has no recipient matching \"PURNEA PTE. LTD.\"",
+     "predicate": "no_match",
+     "args": [
+      "usaspending",
+      "PURNEA PTE. LTD."
+     ]
+    },
+    {
+     "sentence": "no awards matching the keyword \"PURNEA\" at all",
+     "predicate": "no_match",
+     "args": [
+      "usaspending",
+      "PURNEA"
+     ]
+    },
+    {
+     "sentence": "PURNEA PTE. LTD. \u2014 LEI 254900O1VF14SFL65Q70, Singapore, ACTIVE, created 2025-03-05, registered as 202509671C, at 36 Beach Road, #02-02, South Beach, Singapore",
+     "predicate": "name",
+     "args": [
+      "254900O1VF14SFL65Q70",
+      "PURNEA PTE. LTD."
+     ]
+    },
+    {
+     "sentence": "PURNEA PTE. LTD. \u2014 LEI 254900O1VF14SFL65Q70, Singapore, ACTIVE, created 2025-03-05, registered as 202509671C, at 36 Beach Road, #02-02, South Beach, Singapore",
+     "predicate": "jurisdiction",
+     "args": [
+      "254900O1VF14SFL65Q70",
+      "Singapore"
+     ]
+    },
+    {
+     "sentence": "PURNEA PTE. LTD. \u2014 LEI 254900O1VF14SFL65Q70, Singapore, ACTIVE, created 2025-03-05, registered as 202509671C, at 36 Beach Road, #02-02, South Beach, Singapore",
+     "predicate": "entity_status",
+     "args": [
+      "254900O1VF14SFL65Q70",
+      "ACTIVE"
+     ]
+    },
+    {
+     "sentence": "PURNEA PTE. LTD. \u2014 LEI 254900O1VF14SFL65Q70, Singapore, ACTIVE, created 2025-03-05, registered as 202509671C, at 36 Beach Road, #02-02, South Beach, Singapore",
+     "predicate": "created",
+     "args": [
+      "254900O1VF14SFL65Q70",
+      "2025-03-05"
+     ]
+    },
+    {
+     "sentence": "Direct parent: L Catterton Asia II Pte. Ltd (LEI 254900AIPDIHZ6I9FI07), also Singapore, ACTIVE, created 2024-09-21 \u2014 a private-equity fund vehicle (L Catterton is a well-known PE firm)",
+     "predicate": "direct_parent",
+     "args": [
+      "254900O1VF14SFL65Q70",
+      "254900AIPDIHZ6I9FI07"
+     ]
+    },
+    {
+     "sentence": "Direct parent: L Catterton Asia II Pte. Ltd (LEI 254900AIPDIHZ6I9FI07), also Singapore, ACTIVE, created 2024-09-21 \u2014 a private-equity fund vehicle (L Catterton is a well-known PE firm)",
+     "predicate": "name",
+     "args": [
+      "254900AIPDIHZ6I9FI07",
+      "L Catterton Asia II Pte. Ltd"
+     ]
+    },
+    {
+     "sentence": "Direct parent: L Catterton Asia II Pte. Ltd (LEI 254900AIPDIHZ6I9FI07), also Singapore, ACTIVE, created 2024-09-21 \u2014 a private-equity fund vehicle (L Catterton is a well-known PE firm)",
+     "predicate": "jurisdiction",
+     "args": [
+      "254900AIPDIHZ6I9FI07",
+      "Singapore"
+     ]
+    },
+    {
+     "sentence": "Direct parent: L Catterton Asia II Pte. Ltd (LEI 254900AIPDIHZ6I9FI07), also Singapore, ACTIVE, created 2024-09-21 \u2014 a private-equity fund vehicle (L Catterton is a well-known PE firm)",
+     "predicate": "entity_status",
+     "args": [
+      "254900AIPDIHZ6I9FI07",
+      "ACTIVE"
+     ]
+    },
+    {
+     "sentence": "Direct parent: L Catterton Asia II Pte. Ltd (LEI 254900AIPDIHZ6I9FI07), also Singapore, ACTIVE, created 2024-09-21 \u2014 a private-equity fund vehicle (L Catterton is a well-known PE firm)",
+     "predicate": "created",
+     "args": [
+      "254900AIPDIHZ6I9FI07",
+      "2024-09-21"
+     ]
+    },
+    {
+     "sentence": "Ultimate parent: not reported (NO_LEI)",
+     "predicate": "parent_unreported",
+     "args": [
+      "254900O1VF14SFL65Q70",
+      "NO_LEI"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "PURNEA PTE. LTD."
+     ],
+     "S1 lei_lookup(query=PURNEA PTE. LTD.)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "SG"
+     ],
+     "S1 lei_lookup(query=PURNEA PTE. LTD.)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "2025-03-05"
+     ],
+     "S1 lei_lookup(query=PURNEA PTE. LTD.)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(query=PURNEA PTE. LTD.)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(query=PURNEA PTE. LTD.)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900AIPDIHZ6I9FI07",
+      "L Catterton Asia II Pte. Ltd"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "lei:254900AIPDIHZ6I9FI07"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "parent_unreported",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "ultimate: NO_LEI"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "PURNEA PTE. LTD."
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "SG"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "2025-03-05"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "ACTIVE"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "ISSUED"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "parent_unreported",
+     [
+      "lei:254900AIPDIHZ6I9FI07",
+      "ultimate: NO_LEI"
+     ],
+     "S5 lei_lookup(\u2026)"
+    ],
+    [
+     "parent_unreported",
+     [
+      "lei:254900AIPDIHZ6I9FI07",
+      "direct: NO_LEI"
+     ],
+     "S5 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900AIPDIHZ6I9FI07",
+      "L Catterton Asia II Pte. Ltd"
+     ],
+     "S5 lei_lookup(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900AIPDIHZ6I9FI07",
+      "SG"
+     ],
+     "S5 lei_lookup(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900AIPDIHZ6I9FI07",
+      "2024-09-21"
+     ],
+     "S5 lei_lookup(\u2026)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:254900AIPDIHZ6I9FI07",
+      "ACTIVE"
+     ],
+     "S5 lei_lookup(\u2026)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:254900AIPDIHZ6I9FI07",
+      "ISSUED"
+     ],
+     "S5 lei_lookup(\u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "lei_lookup",
+     "query=PURNEA PTE. LTD.",
+     "ok"
+    ],
+    [
+     "federal_recipient",
+     "query=PURNEA PTE. LTD.",
+     "empty"
+    ],
+    [
+     "federal_awards",
+     "\u2026",
+     "empty"
+    ],
+    [
+     "lei_lookup",
+     "\u2026",
+     "ok"
+    ],
+    [
+     "lei_lookup",
+     "\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 50.3
+  },
+  {
+   "subject": "lei:969500ZU19A9B9H9QF58",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "Who are the officers or intermediaries connected to DAHER BUSINESS SUPPORT in the ICIJ data?",
+   "answer": "I could not verify any officers or intermediaries for \u201cDAHER BUSINESS SUPPORT\u201d in the ICIJ data.\n\nWhat I actually checked:\n- The lab library had no matching material.\n- Web searches for the exact name plus ICIJ/Panama/Pandora/Paradise terms did not return a specific ICIJ entity record.\n- I tried to open the ICIJ Offshore Leaks Database search page, but the browser step was not approved, so that lookup did not run.\n- The OpenSanctions API attempt failed with an authentication error, so that lookup did not run either.\n\nSo, based on completed tool results only: I have no confirmed names, roles, or intermediary links for \u201cDAHER BUSINESS SUPPORT\u201d from ICIJ. The searches did surface the ICIJ Offshore Leaks Database itself, but not a record for that specific entity.\n\nRelevant source URLs returned:\n- https://offshoreleaks.icij.org\n- https://offshoreleaks.icij.org/schema/oldb/officer\n- https://offshoreleaks.icij.org/schema/oldb/intermediary\n- https://www.opensanctions.org/datasets/ext_icij_offshoreleaks\n\nIf you want, I can try again with a different route, such as the ICIJ API or a direct entity URL if you have one.\n-# \ud83e\uddfe tools: rag_search(query=DAHER BUSINESS SUPPORT ICIJ offshore leaks officers intermed\u2026) empty \u00b7 web_search(query=ICIJ Offshore Leaks \"DAHER BUSINESS SUPPORT\" officers) ok \u00b7 web_fetch(url=https://offshoreleaks.icij.org/search?q=DAHER%20BUSINESS%20S\u2026) empty \u00b7 browser_navigate(url=https://offshoreleaks.icij.org/search?q=DAHER%20BUSINESS%20S\u2026) declined \u00b7 web_search(query=\"DAHER BUSINESS SUPPORT\" \u2026",
+   "final": "I could not verify any officers or intermediaries for \u201cDAHER BUSINESS SUPPORT\u201d in the ICIJ data.\n\nWhat I actually checked:\n- The lab library had no matching material.\n- Web searches for the exact name plus ICIJ/Panama/Pandora/Paradise terms did not return a specific ICIJ entity record.\n- I tried to open the ICIJ Offshore Leaks Database search page, but the browser step was not approved, so that lookup did not run.\n- The OpenSanctions API attempt failed with an authentication error, so that lookup did not run either.\n\nSo, based on completed tool results only: I have no confirmed names, roles, or intermediary links for \u201cDAHER BUSINESS SUPPORT\u201d from ICIJ. The searches did surface the ICIJ Offshore Leaks Database itself, but not a record for that specific entity.\n\nRelevant source URLs returned:\n- https://offshoreleaks.icij.org\n- https://offshoreleaks.icij.org/schema/oldb/officer\n- https://offshoreleaks.icij.org/schema/oldb/intermediary\n- https://www.opensanctions.org/datasets/ext_icij_offshoreleaks\n\nIf you want, I can try again with a different route, such as the ICIJ API or a direct entity URL if you have one.\n-# \ud83e\uddfe tools: rag_search(query=DAHER BUSINESS SUPPORT ICIJ offshore leaks officers intermed\u2026) empty \u00b7 web_search(query=ICIJ Offshore Leaks \"DAHER BUSINESS SUPPORT\" officers) ok \u00b7 web_fetch(url=https://offshoreleaks.icij.org/search?q=DAHER%20BUSINESS%20S\u2026) empty \u00b7 browser_navigate(url=https://offshoreleaks.icij.org/search?q=DAHER%20BUSINESS%20S\u2026) declined \u00b7 web_search(query=\"DAHER BUSINESS SUPPORT\" \u2026",
+   "claims": null,
+   "facts": [],
+   "ledger": [
+    [
+     "rag_search",
+     "query=DAHER BUSINESS SUPPORT ICIJ offshore leaks officers intermed\u2026",
+     "empty"
+    ],
+    [
+     "web_search",
+     "query=ICIJ Offshore Leaks \"DAHER BUSINESS SUPPORT\" officers",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://offshoreleaks.icij.org/search?q=DAHER%20BUSINESS%20S\u2026",
+     "empty"
+    ],
+    [
+     "browser_navigate",
+     "url=https://offshoreleaks.icij.org/search?q=DAHER%20BUSINESS%20S\u2026",
+     "declined"
+    ],
+    [
+     "web_search",
+     "query=\"DAHER BUSINESS SUPPORT\" offshoreleaks.icij.org",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://www.opensanctions.org/datasets/ext_icij_offshoreleak\u2026",
+     "ok"
+    ],
+    [
+     "web_fetch",
+     "url=https://api.opensanctions.org/match/default/ext_icij_offshor\u2026",
+     "invalid"
+    ],
+    [
+     "web_search",
+     "query=\"DAHER BUSINESS SUPPORT\" Panama OR Pandora OR Paradise Paper\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"DAHER BUSINESS SUPPORT\"",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"DAHER BUSINESS SUPPORT\" Panama Papers OR Mossack Fonseca OR\u2026",
+     "ok"
+    ],
+    [
+     "web_search",
+     "query=\"DAHER BUSINESS SUPPORT\" ICIJ",
+     "ok"
+    ]
+   ],
+   "stop": "max_iterations",
+   "seconds": 55.3
+  },
+  {
+   "subject": "lei:213800R1CZ86VDSO3530",
+   "split": "test",
+   "domain": "corruption",
+   "question": "Who owns TAG WORLDWIDE FRANCE?",
+   "answer": "Per GLEIF's public LEI records, **TAG WORLDWIDE FRANCE** (LEI 213800R1CZ86VDSO3530, Paris, active) is owned through this chain:\n\n- **Direct parent:** DENTSU INTERNATIONAL LIMITED (London, LEI 213800FERQ5LE3H7WJ58) \u2014 also known as DENTSU AEGIS NETWORK LTD. / AEGIS GROUP PLC\n- **Ultimate parent:** \u682a\u5f0f\u4f1a\u793e\u96fb\u901a\u30b0\u30eb\u30fc\u30d7 (Dentsu Group Inc., Japan, LEI 5299007PBBE83ZLJZG91)\n\nSo it's a Dentsu Group company \u2014 the French entity sits under Dentsu International Limited, which in turn reports to Dentsu Group Inc. in Japan.\n\nOne caveat: these parent links are self-reported by the company and checked by its LEI issuer, so they're public records rather than independently verified findings.",
+   "final": "Per GLEIF's public LEI records, **TAG WORLDWIDE FRANCE** (LEI 213800R1CZ86VDSO3530, Paris, active) is owned through this chain:\n\n- **Direct parent:** DENTSU INTERNATIONAL LIMITED (London, LEI 213800FERQ5LE3H7WJ58) \u2014 also known as DENTSU AEGIS NETWORK LTD. / AEGIS GROUP PLC\n- **Ultimate parent:** \u682a\u5f0f\u4f1a\u793e\u96fb\u901a\u30b0\u30eb\u30fc\u30d7 (Dentsu Group Inc., Japan, LEI 5299007PBBE83ZLJZG91)\n\nSo it's a Dentsu Group company \u2014 the French entity sits under Dentsu International Limited, which in turn reports to Dentsu Group Inc. in Japan.\n\nOne caveat: these parent links are self-reported by the company and checked by its LEI issuer, so they're public records rather than independently verified findings.\n-# \ud83d\udd0e checked: 4 proved from tool facts \u00b7 2 not established by the research \u00b7 6 could not be read\n-# \u00b7 unverified: \u201c- **Direct parent:** DENTSU INTERNATIONAL LIMITED (London, LEI 213800FERQ5LE3H7WJ58) \u2014 also known as DENTSU AEGIS NETWORK LTD. / AEGIS GR\u2026\u201d (no recorded fact or rule gives this)\n-# \u00b7 unverified: \u201c- **Ultimate parent:** \u682a\u5f0f\u4f1a\u793e\u96fb\u901a\u30b0\u30eb\u30fc\u30d7 (Dentsu Group Inc., Japan, LEI 5299007PBBE83ZLJZG91)\u201d (no recorded fact or rule gives this)\n-# \ud83e\uddfe tools: rag_search(query=TAG WORLDWIDE FRANCE ownership) empty \u00b7 lei_lookup(query=TAG WORLDWIDE FRANCE) ok \u00b7 lei_lookup(\u2026) ok \u00d72",
+   "claims": [
+    {
+     "sentence": "Per GLEIF's public LEI records, **TAG WORLDWIDE FRANCE** (LEI 213800R1CZ86VDSO3530, Paris, active) is owned through this chain:",
+     "predicate": "name",
+     "args": [
+      "213800R1CZ86VDSO3530",
+      "TAG WORLDWIDE FRANCE"
+     ]
+    },
+    {
+     "sentence": "Per GLEIF's public LEI records, **TAG WORLDWIDE FRANCE** (LEI 213800R1CZ86VDSO3530, Paris, active) is owned through this chain:",
+     "predicate": "jurisdiction",
+     "args": [
+      "213800R1CZ86VDSO3530",
+      "Paris"
+     ]
+    },
+    {
+     "sentence": "Per GLEIF's public LEI records, **TAG WORLDWIDE FRANCE** (LEI 213800R1CZ86VDSO3530, Paris, active) is owned through this chain:",
+     "predicate": "entity_status",
+     "args": [
+      "213800R1CZ86VDSO3530",
+      "ACTIVE"
+     ]
+    },
+    {
+     "sentence": "- **Direct parent:** DENTSU INTERNATIONAL LIMITED (London, LEI 213800FERQ5LE3H7WJ58) \u2014 also known as DENTSU AEGIS NETWORK LTD. / AEGIS GROUP PLC",
+     "predicate": "direct_parent",
+     "args": [
+      "213800R1CZ86VDSO3530",
+      "213800FERQ5LE3H7WJ58"
+     ]
+    },
+    {
+     "sentence": "- **Direct parent:** DENTSU INTERNATIONAL LIMITED (London, LEI 213800FERQ5LE3H7WJ58) \u2014 also known as DENTSU AEGIS NETWORK LTD. / AEGIS GROUP PLC",
+     "predicate": "name",
+     "args": [
+      "213800FERQ5LE3H7WJ58",
+      "DENTSU INTERNATIONAL LIMITED"
+     ]
+    },
+    {
+     "sentence": "- **Direct parent:** DENTSU INTERNATIONAL LIMITED (London, LEI 213800FERQ5LE3H7WJ58) \u2014 also known as DENTSU AEGIS NETWORK LTD. / AEGIS GROUP PLC",
+     "predicate": "jurisdiction",
+     "args": [
+      "213800FERQ5LE3H7WJ58",
+      "London"
+     ]
+    },
+    {
+     "sentence": "- **Direct parent:** DENTSU INTERNATIONAL LIMITED (London, LEI 213800FERQ5LE3H7WJ58) \u2014 also known as DENTSU AEGIS NETWORK LTD. / AEGIS GROUP PLC",
+     "predicate": "alias",
+     "args": [
+      "213800FERQ5LE3H7WJ58",
+      "DENTSU AEGIS NETWORK LTD."
+     ]
+    },
+    {
+     "sentence": "- **Direct parent:** DENTSU INTERNATIONAL LIMITED (London, LEI 213800FERQ5LE3H7WJ58) \u2014 also known as DENTSU AEGIS NETWORK LTD. / AEGIS GROUP PLC",
+     "predicate": "alias",
+     "args": [
+      "213800FERQ5LE3H7WJ58",
+      "AEGIS GROUP PLC"
+     ]
+    },
+    {
+     "sentence": "- **Ultimate parent:** \u682a\u5f0f\u4f1a\u793e\u96fb\u901a\u30b0\u30eb\u30fc\u30d7 (Dentsu Group Inc., Japan, LEI 5299007PBBE83ZLJZG91)",
+     "predicate": "ultimate_parent",
+     "args": [
+      "213800R1CZ86VDSO3530",
+      "5299007PBBE83ZLJZG91"
+     ]
+    },
+    {
+     "sentence": "- **Ultimate parent:** \u682a\u5f0f\u4f1a\u793e\u96fb\u901a\u30b0\u30eb\u30fc\u30d7 (Dentsu Group Inc., Japan, LEI 5299007PBBE83ZLJZG91)",
+     "predicate": "name",
+     "args": [
+      "5299007PBBE83ZLJZG91",
+      "\u682a\u5f0f\u4f1a\u793e\u96fb\u901a\u30b0\u30eb\u30fc\u30d7"
+     ]
+    },
+    {
+     "sentence": "- **Ultimate parent:** \u682a\u5f0f\u4f1a\u793e\u96fb\u901a\u30b0\u30eb\u30fc\u30d7 (Dentsu Group Inc., Japan, LEI 5299007PBBE83ZLJZG91)",
+     "predicate": "alias",
+     "args": [
+      "5299007PBBE83ZLJZG91",
+      "Dentsu Group Inc."
+     ]
+    },
+    {
+     "sentence": "- **Ultimate parent:** \u682a\u5f0f\u4f1a\u793e\u96fb\u901a\u30b0\u30eb\u30fc\u30d7 (Dentsu Group Inc., Japan, LEI 5299007PBBE83ZLJZG91)",
+     "predicate": "jurisdiction",
+     "args": [
+      "5299007PBBE83ZLJZG91",
+      "Japan"
+     ]
+    },
+    {
+     "sentence": "So it's a Dentsu Group company \u2014 the French entity sits under Dentsu International Limited, which in turn reports to Dentsu Group Inc. in Japan.",
+     "predicate": "owned_by",
+     "args": [
+      "213800R1CZ86VDSO3530",
+      "5299007PBBE83ZLJZG91"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "TAG WORLDWIDE FRANCE"
+     ],
+     "S2 lei_lookup(query=TAG WORLDWIDE FRANCE)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "FR"
+     ],
+     "S2 lei_lookup(query=TAG WORLDWIDE FRANCE)"
+    ],
+    [
+     "created",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "2001-11-06"
+     ],
+     "S2 lei_lookup(query=TAG WORLDWIDE FRANCE)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "ACTIVE"
+     ],
+     "S2 lei_lookup(query=TAG WORLDWIDE FRANCE)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "ISSUED"
+     ],
+     "S2 lei_lookup(query=TAG WORLDWIDE FRANCE)"
+    ],
+    [
+     "name",
+     [
+      "lei:213800FERQ5LE3H7WJ58",
+      "DENTSU INTERNATIONAL LIMITED"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "lei:213800FERQ5LE3H7WJ58"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:5299007PBBE83ZLJZG91",
+      "\u682a\u5f0f\u4f1a\u793e\u96fb\u901a\u30b0\u30eb\u30fc\u30d7"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "lei:5299007PBBE83ZLJZG91"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "TAG WORLDWIDE FRANCE"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "FR"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "2001-11-06"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "ACTIVE"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "ISSUED"
+     ],
+     "S3 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:5299007PBBE83ZLJZG91",
+      "\u682a\u5f0f\u4f1a\u793e\u96fb\u901a\u30b0\u30eb\u30fc\u30d7"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:213800FERQ5LE3H7WJ58",
+      "lei:5299007PBBE83ZLJZG91"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:5299007PBBE83ZLJZG91",
+      "\u682a\u5f0f\u4f1a\u793e\u96fb\u901a\u30b0\u30eb\u30fc\u30d7"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:213800FERQ5LE3H7WJ58",
+      "lei:5299007PBBE83ZLJZG91"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "name",
+     [
+      "lei:213800FERQ5LE3H7WJ58",
+      "DENTSU INTERNATIONAL LIMITED"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:213800FERQ5LE3H7WJ58",
+      "GB"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "created",
+     [
+      "lei:213800FERQ5LE3H7WJ58",
+      "1978-12-05"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:213800FERQ5LE3H7WJ58",
+      "ACTIVE"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:213800FERQ5LE3H7WJ58",
+      "ISSUED"
+     ],
+     "S4 lei_lookup(\u2026)"
+    ]
+   ],
+   "ledger": [
+    [
+     "rag_search",
+     "query=TAG WORLDWIDE FRANCE ownership",
+     "empty"
+    ],
+    [
+     "lei_lookup",
+     "query=TAG WORLDWIDE FRANCE",
+     "ok"
+    ],
+    [
+     "lei_lookup",
+     "\u2026",
+     "ok"
+    ],
+    [
+     "lei_lookup",
+     "\u2026",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 43.6
+  },
+  {
+   "subject": "lei:894500V17TFW8KB5O728",
+   "split": "dev",
+   "domain": "corruption",
+   "question": "How much federal money has MR. LUBE CANADA LTD. been awarded?",
+   "answer": "No federal money found for **MR. LUBE CANADA LTD.**\n\n- USAspending has no recipient record matching that name\n- A keyword search across federal awards (contracts, grants, loans, etc.) also returned nothing\n\nThat's expected for a Canadian company \u2014 USAspending only covers US federal awards. If you meant a different entity (e.g., a US subsidiary or a similarly named firm), give me the exact name or a LEI and I'll check again.\n-# \ud83e\uddfe tools: federal_recipient(query=MR. LUBE CANADA LTD.) empty \u00b7 federal_awards(\u2026) empty",
+   "final": "No federal money found for **MR. LUBE CANADA LTD.**\n\n- USAspending has no recipient record matching that name\n- A keyword search across federal awards (contracts, grants, loans, etc.) also returned nothing\n\nThat's expected for a Canadian company \u2014 USAspending only covers US federal awards. If you meant a different entity (e.g., a US subsidiary or a similarly named firm), give me the exact name or a LEI and I'll check again.\n-# \ud83e\uddfe tools: federal_recipient(query=MR. LUBE CANADA LTD.) empty \u00b7 federal_awards(\u2026) empty",
+   "claims": null,
+   "facts": [],
+   "ledger": [
+    [
+     "federal_recipient",
+     "query=MR. LUBE CANADA LTD.",
+     "empty"
+    ],
+    [
+     "federal_awards",
+     "\u2026",
+     "empty"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 6.9
+  },
+  {
+   "subject": "lei:815600245D00337C6421",
+   "split": "test",
+   "domain": "corruption",
+   "question": "When was ED SOLAR 3 S.R.L. incorporated, and is it still active?",
+   "answer": "**ED SOLAR 3 S.R.L.** (LEI 815600245D00337C6421) is an Italian company, registered as 03299120596, with its legal address at Via Vincenzo Monti 35, Latina (LT), Italy.\n\n- **Incorporated:** 2024-10-14 (per its GLEIF LEI record)\n- **Status:** ACTIVE \u2014 the LEI record is ISSUED and the company status is listed as active\n\nSo it's a fairly young entity, incorporated in October 2024, and still active as of the GLEIF record.\n\nWorks Cited\n- GLEIF LEI record for ED SOLAR 3 S.R.L., LEI 815600245D00337C6421, https://search.gleif.org/#/record/815600245D00337C6421",
+   "final": "**ED SOLAR 3 S.R.L.** (LEI 815600245D00337C6421) is an Italian company, registered as 03299120596, with its legal address at Via Vincenzo Monti 35, Latina (LT), Italy.\n\n- **Incorporated:** 2024-10-14 (per its GLEIF LEI record)\n- **Status:** ACTIVE \u2014 the LEI record is ISSUED and the company status is listed as active\n\nSo it's a fairly young entity, incorporated in October 2024, and still active as of the GLEIF record.\n\nWorks Cited\n- GLEIF LEI record for ED SOLAR 3 S.R.L., LEI 815600245D00337C6421, https://search.gleif.org/#/record/815600245D00337C6421\n-# \ud83d\udd0e checked: 4 proved from tool facts \u00b7 1 could not be read\n-# \ud83e\uddfe tools: rag_search(query=ED SOLAR 3 S.R.L. incorporation date status) ok \u00b7 lei_lookup(query=ED SOLAR 3 S.R.L.) ok",
+   "claims": [
+    {
+     "sentence": "**ED SOLAR 3 S.R.L.** (LEI 815600245D00337C6421) is an Italian company, registered as 03299120596, with its legal address at Via Vincenzo Monti 35, Latina (LT), Italy.",
+     "predicate": "name",
+     "args": [
+      "815600245D00337C6421",
+      "ED SOLAR 3 S.R.L."
+     ]
+    },
+    {
+     "sentence": "**ED SOLAR 3 S.R.L.** (LEI 815600245D00337C6421) is an Italian company, registered as 03299120596, with its legal address at Via Vincenzo Monti 35, Latina (LT), Italy.",
+     "predicate": "jurisdiction",
+     "args": [
+      "815600245D00337C6421",
+      "Italy"
+     ]
+    },
+    {
+     "sentence": "- **Incorporated:** 2024-10-14 (per its GLEIF LEI record)",
+     "predicate": "created",
+     "args": [
+      "815600245D00337C6421",
+      "2024-10-14"
+     ]
+    },
+    {
+     "sentence": "- **Status:** ACTIVE \u2014 the LEI record is ISSUED and the company status is listed as active",
+     "predicate": "lei_status",
+     "args": [
+      "815600245D00337C6421",
+      "ISSUED"
+     ]
+    },
+    {
+     "sentence": "- **Status:** ACTIVE \u2014 the LEI record is ISSUED and the company status is listed as active",
+     "predicate": "entity_status",
+     "args": [
+      "815600245D00337C6421",
+      "ACTIVE"
+     ]
+    }
+   ],
+   "facts": [
+    [
+     "name",
+     [
+      "lei:815600245D00337C6421",
+      "ED SOLAR 3 S.R.L."
+     ],
+     "S2 lei_lookup(query=ED SOLAR 3 S.R.L.)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:815600245D00337C6421",
+      "IT"
+     ],
+     "S2 lei_lookup(query=ED SOLAR 3 S.R.L.)"
+    ],
+    [
+     "created",
+     [
+      "lei:815600245D00337C6421",
+      "2024-10-14"
+     ],
+     "S2 lei_lookup(query=ED SOLAR 3 S.R.L.)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:815600245D00337C6421",
+      "ACTIVE"
+     ],
+     "S2 lei_lookup(query=ED SOLAR 3 S.R.L.)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:815600245D00337C6421",
+      "ISSUED"
+     ],
+     "S2 lei_lookup(query=ED SOLAR 3 S.R.L.)"
+    ]
+   ],
+   "ledger": [
+    [
+     "rag_search",
+     "query=ED SOLAR 3 S.R.L. incorporation date status",
+     "ok"
+    ],
+    [
+     "lei_lookup",
+     "query=ED SOLAR 3 S.R.L.",
+     "ok"
+    ]
+   ],
+   "stop": "end_turn",
+   "seconds": 22.0
+  }
+ ]
+}

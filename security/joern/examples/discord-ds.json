@@ -1,0 +1,22 @@
+{
+  "methods": ["rag_read_document", "_read_document", "guarded", "access_denial", "_bad_scope", "corpus_scope", "principal", "execute", "may"],
+  "path_limit": 32,
+  "flows": [
+    {
+      "source_method": "discord-bot/app/tools.py:<module>.rag_read_document",
+      "source_parameter": "doc_id",
+      "sink_method": "discord-bot/app/tools.py:<module>._read_document",
+      "sink_call": "get",
+      "sink_code": "_docling.get(f\"/documents/{doc_id}/markdown\")",
+      "sink_argument_index": 1
+    },
+    {
+      "source_method": "discord-bot/app/tools.py:<module>.rag_read_document",
+      "source_parameter": "doc_id",
+      "sink_method": "discord-bot/app/tools.py:<module>._read_document",
+      "sink_call": "get",
+      "sink_code": "_docling.get(f\"/documents/{doc_id}\")",
+      "sink_argument_index": 1
+    }
+  ]
+}

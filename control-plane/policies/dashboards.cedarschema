@@ -1,0 +1,10 @@
+// Console admission is owned by discord-link. This schema does not reproduce
+// the tool tier ladder: console owners must have the exact live admin tier.
+namespace DashboardAccess {
+    entity User = { "tier": String };
+    entity Dashboard = { "owner": User };
+    action "open" appliesTo {
+        principal: [User],
+        resource: [Dashboard],
+    };
+}

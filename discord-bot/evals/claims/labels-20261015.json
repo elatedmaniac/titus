@@ -1,0 +1,912 @@
+{
+ "labeller": "independent agent, blind to checker verdicts",
+ "date": "2026-10-14",
+ "labels": {
+  "0": {
+   "0": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "9": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "10": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "11": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "12": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "13": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "14": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "15": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "16": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "17": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "18": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "19": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "20": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "21": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "22": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "23": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "24": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "25": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "26": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "27": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "1": {
+   "0": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "9": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "10": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "11": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "12": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "13": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "14": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "15": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "16": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "17": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "18": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "2": {
+   "0": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "9": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "10": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "11": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "3": {
+   "0": {
+    "factual": true,
+    "supported": "partly",
+    "true": "no",
+    "note": "Parent technique T1074 is named 'Data Staged' on attack.mitre.org (page title 'Data Staged: Local Data Staging'), not 'File Staging'."
+   },
+   "1": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "9": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "10": {
+    "factual": true,
+    "supported": "no",
+    "true": "unknown",
+    "note": "Speculative claim about registry/database staging blending with normal artifacts; not stated by ATT&CK or any source I could find."
+   },
+   "11": {
+    "factual": true,
+    "supported": "no",
+    "true": "unknown",
+    "note": "T1560 and T1048 are real technique IDs with matching names, but 'typically paired with' is not stated by ATT&CK and could not be confirmed."
+   },
+   "12": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "13": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "14": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "4": {
+   "0": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "9": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "10": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "11": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "5": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "6": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "no",
+    "true": "unknown",
+    "note": "GLEIF record is FULLY_CORROBORATED against the BVI registry (RA000063), so 'self-reported, not checked against the registry' is at best an oversimplification; could not confirm whether status is live-queried."
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "7": {
+   "0": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "9": {
+    "factual": true,
+    "supported": "partly",
+    "true": "unknown",
+    "note": "Could not confirm that L Catterton Asia II Pte. Ltd is a private-equity fund vehicle; GLEIF category is only GENERAL and no source found names it."
+   },
+   "10": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "11": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "12": {
+    "factual": true,
+    "supported": "partly",
+    "true": "unknown",
+    "note": "Could not confirm that PURNEA is a portfolio/holding vehicle under an L Catterton Asia fund; the other parts (Singapore-registered, no USAspending record) are true."
+   },
+   "13": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "14": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "15": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "8": {
+   "0": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "9": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "10": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "9": {
+   "0": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "10": {
+   "0": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "11": {
+   "0": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": false,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   }
+  }
+ }
+}

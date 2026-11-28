@@ -1,0 +1,4335 @@
+{
+ "seed": 20261107,
+ "drawn_on": "2026-11-07",
+ "subjects": [
+  {
+   "key": "member:Daniel Meuser",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "stock_trade",
+     [
+      "Daniel Meuser",
+      "NVDA",
+      "sell",
+      "2026-09-25"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Daniel Meuser",
+      "NVDA",
+      "sell",
+      "2026-08-31"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "NVDA",
+      "$NVDA"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "NVDA",
+      "$NVDA"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Daniel Meuser",
+      "Meuser"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Daniel Meuser",
+      "Rep. Meuser"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Daniel Meuser",
+      "Rep Meuser"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Daniel Meuser",
+      "Representative Meuser"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Daniel Meuser",
+      "Representative Daniel Meuser"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "NVDA",
+      "$NVDA"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "NVDA",
+      "$NVDA"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "NVDA",
+      "$NVDA"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "NVDA",
+      "$NVDA"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "NVDA",
+      "$NVDA"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Daniel Meuser",
+      "Meuser"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Daniel Meuser",
+      "Rep. Meuser"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Daniel Meuser",
+      "Rep Meuser"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Daniel Meuser",
+      "Representative Meuser"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Daniel Meuser",
+      "Representative Daniel Meuser"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "NVDA",
+      "$NVDA"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "member_trade_count",
+     [
+      "Daniel Meuser",
+      83.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Daniel Meuser",
+      "Meuser"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Daniel Meuser",
+      "Rep. Meuser"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Daniel Meuser",
+      "Rep Meuser"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Daniel Meuser",
+      "Representative Meuser"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Daniel Meuser",
+      "Representative Daniel Meuser"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Josh Gottheimer",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "stock_trade",
+     [
+      "Josh Gottheimer",
+      "AMAT",
+      "buy",
+      "2026-10-26"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Josh Gottheimer",
+      "TLK",
+      "sell",
+      "2026-10-15"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Josh Gottheimer",
+      "BHE",
+      "buy",
+      "2026-10-12"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Josh Gottheimer",
+      "MCD",
+      "sell",
+      "2026-09-25"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Rep. Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Rep Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Representative Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Representative Josh Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "AMAT",
+      "$AMAT"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Rep. Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Rep Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Representative Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Representative Josh Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "TLK",
+      "$TLK"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Rep. Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Rep Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Representative Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Representative Josh Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "BHE",
+      "$BHE"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "MCD",
+      "$MCD"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "MCD",
+      "$MCD"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "BHE",
+      "$BHE"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Rep. Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Rep Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Representative Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Representative Josh Gottheimer"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "MCD",
+      "$MCD"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "member_trade_count",
+     [
+      "Josh Gottheimer",
+      3608.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Gottheimer"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Rep. Gottheimer"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Rep Gottheimer"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Representative Gottheimer"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Josh Gottheimer",
+      "Representative Josh Gottheimer"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Robert E. Latta",
+   "domain": "markets",
+   "kind": "member",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "stock_trade",
+     [
+      "Robert E. Latta",
+      "FMAO",
+      "buy",
+      "2026-10-20"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Robert E. Latta",
+      "Latta"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Robert E. Latta",
+      "Rep. Latta"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Robert E. Latta",
+      "Rep Latta"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Robert E. Latta",
+      "Representative Latta"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Robert E. Latta",
+      "Representative Robert E. Latta"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "FMAO",
+      "$FMAO"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "member_trade_count",
+     [
+      "Robert E. Latta",
+      24.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Robert E. Latta",
+      "Latta"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Robert E. Latta",
+      "Rep. Latta"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Robert E. Latta",
+      "Rep Latta"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Robert E. Latta",
+      "Representative Latta"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Robert E. Latta",
+      "Representative Robert E. Latta"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Cleo Fields",
+   "domain": "markets",
+   "kind": "member",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "stock_trade",
+     [
+      "Cleo Fields",
+      "TSM",
+      "buy",
+      "2026-10-09"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Cleo Fields",
+      "NVDA",
+      "buy",
+      "2026-10-01"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Cleo Fields",
+      "NVDA",
+      "buy",
+      "2026-10-01"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Cleo Fields",
+      "NVDA",
+      "buy",
+      "2026-10-01"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "NVDA",
+      "$NVDA"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "NVDA",
+      "$NVDA"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "NVDA",
+      "$NVDA"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "NVDA",
+      "$NVDA"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Rep. Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Rep Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Representative Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Representative Cleo Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "TSM",
+      "$TSM"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Rep. Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Rep Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Representative Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Representative Cleo Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "NVDA",
+      "$NVDA"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Rep. Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Rep Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Representative Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Representative Cleo Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "NVDA",
+      "$NVDA"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Rep. Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Rep Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Representative Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Representative Cleo Fields"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "NVDA",
+      "$NVDA"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "NVDA",
+      "$NVDA"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "TSM",
+      "$TSM"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "member_trade_count",
+     [
+      "Cleo Fields",
+      241.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Fields"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Rep. Fields"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Rep Fields"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Representative Fields"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Cleo Fields",
+      "Representative Cleo Fields"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Kevin Hern",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "STX",
+      "sell",
+      "2026-10-23"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "ASML",
+      "sell",
+      "2026-10-23"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "TXN",
+      "sell",
+      "2026-10-14"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "NEE",
+      "sell",
+      "2026-10-02"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "CB",
+      "sell",
+      "2026-09-23"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "HD",
+      "sell",
+      "2026-09-23"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "CVX",
+      "sell",
+      "2026-09-23"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "SBUX",
+      "sell",
+      "2026-09-23"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "UNH",
+      "sell",
+      "2026-09-23"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "LMT",
+      "sell",
+      "2026-09-23"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "LMT",
+      "sell",
+      "2026-09-23"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "MRSH",
+      "sell",
+      "2026-09-23"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "DVN",
+      "sell",
+      "2026-09-23"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "DVN",
+      "sell",
+      "2026-09-23"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "LMT",
+      "sell",
+      "2026-09-17"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "ROK",
+      "sell",
+      "2026-09-17"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "EMR",
+      "sell",
+      "2026-09-17"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "LMT",
+      "sell",
+      "2026-09-17"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "LIN",
+      "sell",
+      "2026-09-17"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "MRSH",
+      "sell",
+      "2026-09-17"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "stock_trade",
+     [
+      "Kevin Hern",
+      "LOW",
+      "sell",
+      "2026-09-17"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "TXN",
+      "$TXN"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "STX",
+      "$STX"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "ASML",
+      "$ASML"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "TXN",
+      "$TXN"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "HD",
+      "$HD"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "LOW",
+      "$LOW"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "CVX",
+      "$CVX"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "SBUX",
+      "$SBUX"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "NEE",
+      "$NEE"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "CB",
+      "$CB"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "HD",
+      "$HD"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "CVX",
+      "$CVX"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "SBUX",
+      "$SBUX"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "UNH",
+      "$UNH"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "LMT",
+      "$LMT"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "LMT",
+      "$LMT"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "MRSH",
+      "$MRSH"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "DVN",
+      "$DVN"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "DVN",
+      "$DVN"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "LMT",
+      "$LMT"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "ROK",
+      "$ROK"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "EMR",
+      "$EMR"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "LMT",
+      "$LMT"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "LIN",
+      "$LIN"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "MRSH",
+      "$MRSH"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "LOW",
+      "$LOW"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "HD",
+      "$HD"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "STX",
+      "$STX"
+     ],
+     "S1 quiver_data(dataset=congress_trading, limit=200)"
+    ],
+    [
+     "member_trade_count",
+     [
+      "Kevin Hern",
+      1059.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Hern"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep. Hern"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Rep Hern"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Hern"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kevin Hern",
+      "Representative Kevin Hern"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Jodey C. Arrington",
+   "domain": "markets",
+   "kind": "member",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Jodey C. Arrington",
+      1.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jodey C. Arrington",
+      "Arrington"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jodey C. Arrington",
+      "Rep. Arrington"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jodey C. Arrington",
+      "Rep Arrington"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jodey C. Arrington",
+      "Representative Arrington"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jodey C. Arrington",
+      "Representative Jodey C. Arrington"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Kathy Castor",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Kathy Castor",
+      84.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kathy Castor",
+      "Castor"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kathy Castor",
+      "Rep. Castor"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kathy Castor",
+      "Rep Castor"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kathy Castor",
+      "Representative Castor"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Kathy Castor",
+      "Representative Kathy Castor"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Nicholas Begich",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Nicholas Begich",
+      2.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Nicholas Begich",
+      "Begich"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Nicholas Begich",
+      "Rep. Begich"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Nicholas Begich",
+      "Rep Begich"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Nicholas Begich",
+      "Representative Begich"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Nicholas Begich",
+      "Representative Nicholas Begich"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Sheri Biggs",
+   "domain": "markets",
+   "kind": "member",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Sheri Biggs",
+      264.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Sheri Biggs",
+      "Biggs"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Sheri Biggs",
+      "Rep. Biggs"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Sheri Biggs",
+      "Rep Biggs"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Sheri Biggs",
+      "Representative Biggs"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Sheri Biggs",
+      "Representative Sheri Biggs"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:George Whitesides",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "George Whitesides",
+      35.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "George Whitesides",
+      "Whitesides"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "George Whitesides",
+      "Rep. Whitesides"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "George Whitesides",
+      "Rep Whitesides"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "George Whitesides",
+      "Representative Whitesides"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "George Whitesides",
+      "Representative George Whitesides"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Mike Kennedy",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Mike Kennedy",
+      1.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Mike Kennedy",
+      "Kennedy"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Mike Kennedy",
+      "Rep. Kennedy"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Mike Kennedy",
+      "Rep Kennedy"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Mike Kennedy",
+      "Representative Kennedy"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Mike Kennedy",
+      "Representative Mike Kennedy"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Jared Moskowitz",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Jared Moskowitz",
+      457.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jared Moskowitz",
+      "Moskowitz"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jared Moskowitz",
+      "Rep. Moskowitz"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jared Moskowitz",
+      "Rep Moskowitz"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jared Moskowitz",
+      "Representative Moskowitz"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jared Moskowitz",
+      "Representative Jared Moskowitz"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Suzan K. DelBene",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Suzan K. DelBene",
+      844.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Suzan K. DelBene",
+      "DelBene"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Suzan K. DelBene",
+      "Rep. DelBene"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Suzan K. DelBene",
+      "Rep DelBene"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Suzan K. DelBene",
+      "Representative DelBene"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Suzan K. DelBene",
+      "Representative Suzan K. DelBene"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:John McGuire",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "John McGuire",
+      26.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "John McGuire",
+      "McGuire"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "John McGuire",
+      "Rep. McGuire"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "John McGuire",
+      "Rep McGuire"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "John McGuire",
+      "Representative McGuire"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "John McGuire",
+      "Representative John McGuire"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:April McClain Delaney",
+   "domain": "markets",
+   "kind": "member",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "April McClain Delaney",
+      484.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "April McClain Delaney",
+      "Delaney"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "April McClain Delaney",
+      "Rep. Delaney"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "April McClain Delaney",
+      "Rep Delaney"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "April McClain Delaney",
+      "Representative Delaney"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "April McClain Delaney",
+      "Representative April McClain Delaney"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Vern Buchanan",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Vern Buchanan",
+      228.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Vern Buchanan",
+      "Buchanan"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Vern Buchanan",
+      "Rep. Buchanan"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Vern Buchanan",
+      "Rep Buchanan"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Vern Buchanan",
+      "Representative Buchanan"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Vern Buchanan",
+      "Representative Vern Buchanan"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Scott H. Peters",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Scott H. Peters",
+      1024.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Scott H. Peters",
+      "Peters"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Scott H. Peters",
+      "Rep. Peters"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Scott H. Peters",
+      "Rep Peters"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Scott H. Peters",
+      "Representative Peters"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Scott H. Peters",
+      "Representative Scott H. Peters"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Marjorie Taylor Greene",
+   "domain": "markets",
+   "kind": "member",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Marjorie Taylor Greene",
+      557.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Marjorie Taylor Greene",
+      "Greene"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Marjorie Taylor Greene",
+      "Rep. Greene"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Marjorie Taylor Greene",
+      "Rep Greene"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Marjorie Taylor Greene",
+      "Representative Greene"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Marjorie Taylor Greene",
+      "Representative Marjorie Taylor Greene"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Greg Landsman",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Greg Landsman",
+      169.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Greg Landsman",
+      "Landsman"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Greg Landsman",
+      "Rep. Landsman"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Greg Landsman",
+      "Rep Landsman"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Greg Landsman",
+      "Representative Landsman"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Greg Landsman",
+      "Representative Greg Landsman"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Gilbert Ray Cisneros, Jr.",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Gilbert Ray Cisneros, Jr.",
+      2785.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Gilbert Ray Cisneros, Jr.",
+      "Cisneros,"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Gilbert Ray Cisneros, Jr.",
+      "Rep. Cisneros,"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Gilbert Ray Cisneros, Jr.",
+      "Rep Cisneros,"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Gilbert Ray Cisneros, Jr.",
+      "Representative Cisneros,"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Gilbert Ray Cisneros, Jr.",
+      "Representative Gilbert Ray Cisneros, Jr."
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Glenn Grothman",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Glenn Grothman",
+      5.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Glenn Grothman",
+      "Grothman"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Glenn Grothman",
+      "Rep. Grothman"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Glenn Grothman",
+      "Rep Grothman"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Glenn Grothman",
+      "Representative Grothman"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Glenn Grothman",
+      "Representative Glenn Grothman"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Jefferson Shreve",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Jefferson Shreve",
+      633.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jefferson Shreve",
+      "Shreve"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jefferson Shreve",
+      "Rep. Shreve"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jefferson Shreve",
+      "Rep Shreve"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jefferson Shreve",
+      "Representative Shreve"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jefferson Shreve",
+      "Representative Jefferson Shreve"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Barry Moore",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Barry Moore",
+      8.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Barry Moore",
+      "Moore"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Barry Moore",
+      "Rep. Moore"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Barry Moore",
+      "Rep Moore"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Barry Moore",
+      "Representative Moore"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Barry Moore",
+      "Representative Barry Moore"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Vince Fong",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Vince Fong",
+      1.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Vince Fong",
+      "Fong"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Vince Fong",
+      "Rep. Fong"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Vince Fong",
+      "Rep Fong"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Vince Fong",
+      "Representative Fong"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Vince Fong",
+      "Representative Vince Fong"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Sam Liccardo",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Sam Liccardo",
+      1.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Sam Liccardo",
+      "Liccardo"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Sam Liccardo",
+      "Rep. Liccardo"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Sam Liccardo",
+      "Rep Liccardo"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Sam Liccardo",
+      "Representative Liccardo"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Sam Liccardo",
+      "Representative Sam Liccardo"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Jonathan L. Jackson",
+   "domain": "markets",
+   "kind": "member",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Jonathan L. Jackson",
+      201.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jonathan L. Jackson",
+      "Jackson"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jonathan L. Jackson",
+      "Rep. Jackson"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jonathan L. Jackson",
+      "Rep Jackson"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jonathan L. Jackson",
+      "Representative Jackson"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jonathan L. Jackson",
+      "Representative Jonathan L. Jackson"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Tim Moore",
+   "domain": "markets",
+   "kind": "member",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Tim Moore",
+      235.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Tim Moore",
+      "Moore"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Tim Moore",
+      "Rep. Moore"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Tim Moore",
+      "Rep Moore"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Tim Moore",
+      "Representative Moore"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Tim Moore",
+      "Representative Tim Moore"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Laura Friedman",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Laura Friedman",
+      6.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Laura Friedman",
+      "Friedman"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Laura Friedman",
+      "Rep. Friedman"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Laura Friedman",
+      "Rep Friedman"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Laura Friedman",
+      "Representative Friedman"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Laura Friedman",
+      "Representative Laura Friedman"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Jake Auchincloss",
+   "domain": "markets",
+   "kind": "member",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Jake Auchincloss",
+      10.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jake Auchincloss",
+      "Auchincloss"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jake Auchincloss",
+      "Rep. Auchincloss"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jake Auchincloss",
+      "Rep Auchincloss"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jake Auchincloss",
+      "Representative Auchincloss"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Jake Auchincloss",
+      "Representative Jake Auchincloss"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Grace Meng",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Grace Meng",
+      25.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Grace Meng",
+      "Meng"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Grace Meng",
+      "Rep. Meng"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Grace Meng",
+      "Rep Meng"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Grace Meng",
+      "Representative Meng"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Grace Meng",
+      "Representative Grace Meng"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Ashley Hinson",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Ashley Hinson",
+      14.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Ashley Hinson",
+      "Hinson"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Ashley Hinson",
+      "Rep. Hinson"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Ashley Hinson",
+      "Rep Hinson"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Ashley Hinson",
+      "Representative Hinson"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Ashley Hinson",
+      "Representative Ashley Hinson"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Thomas R. Suozzi",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Thomas R. Suozzi",
+      759.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Thomas R. Suozzi",
+      "Suozzi"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Thomas R. Suozzi",
+      "Rep. Suozzi"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Thomas R. Suozzi",
+      "Rep Suozzi"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Thomas R. Suozzi",
+      "Representative Suozzi"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Thomas R. Suozzi",
+      "Representative Thomas R. Suozzi"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Emily Randall",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Emily Randall",
+      11.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Emily Randall",
+      "Randall"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Emily Randall",
+      "Rep. Randall"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Emily Randall",
+      "Rep Randall"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Emily Randall",
+      "Representative Randall"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Emily Randall",
+      "Representative Emily Randall"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Seth Magaziner",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Seth Magaziner",
+      1.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Seth Magaziner",
+      "Magaziner"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Seth Magaziner",
+      "Rep. Magaziner"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Seth Magaziner",
+      "Rep Magaziner"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Seth Magaziner",
+      "Representative Magaziner"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Seth Magaziner",
+      "Representative Seth Magaziner"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "member:Michael K. Simpson",
+   "domain": "markets",
+   "kind": "member",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "member_trade_count",
+     [
+      "Michael K. Simpson",
+      153.0
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Michael K. Simpson",
+      "Simpson"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Michael K. Simpson",
+      "Rep. Simpson"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Michael K. Simpson",
+      "Rep Simpson"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Michael K. Simpson",
+      "Representative Simpson"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ],
+    [
+     "alias",
+     [
+      "Michael K. Simpson",
+      "Representative Michael K. Simpson"
+     ],
+     "S2 quiver_data(dataset=congress_politicians, limit=200)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2023-4966",
+   "domain": "cyber",
+   "kind": "regression",
+   "split": "dev",
+   "regression": true,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2023-4966",
+      "2023-10-10"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2023-4966",
+      9.4
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2023-4966",
+      "CRITICAL"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2023-4966",
+      "2023-10-18",
+      "2023-11-08"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2023-4966",
+      "Known"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2023-4966",
+      0.99999
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_gateway"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_gateway"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_gateway"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2024-3094",
+   "domain": "cyber",
+   "kind": "regression",
+   "split": "dev",
+   "regression": true,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2024-3094",
+      "2024-03-29"
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2024-3094",
+      10.0
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2024-3094",
+      "CRITICAL"
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2024-3094",
+      0.909
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2024-3094"
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-3094",
+      "tukaani",
+      "xz"
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-3094",
+      "tukaani",
+      "xz"
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:549300YD55O8IUMG7H12",
+   "domain": "corruption",
+   "kind": "regression",
+   "split": "dev",
+   "regression": true,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "KING.COM LIMITED"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "MT"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "created",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "2007-10-04"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "LAPSED"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "lei_issued",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "2021-06-10"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "alias",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "KING.COM OPERATIONS (MALTA) LIMITED"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "name",
+     [
+      "lei:INR2EJN1ERAN0W5ZP974",
+      "MICROSOFT CORPORATION"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "lei:INR2EJN1ERAN0W5ZP974"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "name",
+     [
+      "lei:INR2EJN1ERAN0W5ZP974",
+      "MICROSOFT CORPORATION"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "lei:INR2EJN1ERAN0W5ZP974"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ]
+   ]
+  }
+ ]
+}

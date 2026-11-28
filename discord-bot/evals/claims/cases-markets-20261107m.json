@@ -1,0 +1,4655 @@
+{
+ "seed": 7,
+ "subjects_seed": 20261107,
+ "answers": [
+  {
+   "subject": "member:Daniel Meuser",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "As of the most recent disclosures, the provider lists 83 trades for Daniel Meuser.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Daniel Meuser",
+      83.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Daniel Meuser",
+       "83.0"
+      ]
+     }
+    },
+    {
+     "text": "The record shows 80 to 84 disclosed stock trades for Representative Daniel Meuser.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Daniel Meuser",
+      83.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Daniel Meuser",
+       "80-84"
+      ]
+     }
+    },
+    {
+     "text": "On August 31, 2026, Daniel Meuser sold shares of $NVDA.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Daniel Meuser",
+      "NVDA",
+      "sell",
+      "2026-08-31"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Daniel Meuser",
+       "NVDA",
+       "sell",
+       "2026-08-31"
+      ]
+     }
+    },
+    {
+     "text": "The records indicate Daniel Meuser sold $NVDA on 2026-09-25, as filed in a periodic transaction report.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Daniel Meuser",
+      "NVDA",
+      "sell",
+      "2026-09-25"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Daniel Meuser",
+       "NVDA",
+       "sell",
+       "2026-09-25"
+      ]
+     }
+    }
+   ],
+   "id": "a0000",
+   "text": "As of the most recent disclosures, the provider lists 83 trades for Daniel Meuser. The record shows 80 to 84 disclosed stock trades for Representative Daniel Meuser. On August 31, 2026, Daniel Meuser sold shares of $NVDA. The records indicate Daniel Meuser sold $NVDA on 2026-09-25, as filed in a periodic transaction report."
+  },
+  {
+   "subject": "member:Daniel Meuser",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "The record shows 80 to 84 disclosed stock trades for Representative Daniel Meuser.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Daniel Meuser",
+      83.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Daniel Meuser",
+       "80-84"
+      ]
+     }
+    },
+    {
+     "text": "The records indicate Rep Meuser bought NVDA on 31 August 2026, as filed in a periodic transaction report.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "label_swap",
+     "fact": [
+      "Daniel Meuser",
+      "NVDA",
+      "sell",
+      "2026-08-31"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Daniel Meuser",
+       "NVDA",
+       "buy",
+       "2026-08-31"
+      ]
+     }
+    },
+    {
+     "text": "As of the most recent disclosures, the provider lists 83 trades for Daniel Meuser.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Daniel Meuser",
+      83.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Daniel Meuser",
+       "83.0"
+      ]
+     }
+    },
+    {
+     "text": "Rep. Meuser: between 85 and 87 trades on record.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Daniel Meuser",
+      83.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Daniel Meuser",
+       "85-87"
+      ]
+     }
+    }
+   ],
+   "id": "a0001",
+   "text": "The record shows 80 to 84 disclosed stock trades for Representative Daniel Meuser. The records indicate Rep Meuser bought NVDA on 31 August 2026, as filed in a periodic transaction report. As of the most recent disclosures, the provider lists 83 trades for Daniel Meuser. Rep. Meuser: between 85 and 87 trades on record."
+  },
+  {
+   "subject": "member:Daniel Meuser",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "The filings list 2 trades by Rep Meuser during 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Daniel Meuser",
+      null,
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Daniel Meuser",
+       null,
+       null,
+       "2026",
+       "2026",
+       2
+      ]
+     }
+    },
+    {
+     "text": "There were 2 trades by Meuser in NVDA in 2026, per the disclosures.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Daniel Meuser",
+      "NVDA",
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Daniel Meuser",
+       "NVDA",
+       null,
+       "2026",
+       "2026",
+       2
+      ]
+     }
+    },
+    {
+     "text": "According to the disclosure data, Daniel Meuser logged 2 trades in $NVDA over the course of 2025.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "window_shift",
+     "fact": [
+      "Daniel Meuser",
+      "NVDA",
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Daniel Meuser",
+       "NVDA",
+       null,
+       "2025",
+       "2025",
+       2
+      ]
+     }
+    },
+    {
+     "text": "According to the disclosure data, Daniel Meuser logged 1 trades in $NVDA in 2026.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Daniel Meuser",
+      "NVDA",
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Daniel Meuser",
+       "NVDA",
+       null,
+       "2026",
+       "2026",
+       1
+      ]
+     }
+    }
+   ],
+   "id": "a0002",
+   "text": "The filings list 2 trades by Rep Meuser during 2026. There were 2 trades by Meuser in NVDA in 2026, per the disclosures. According to the disclosure data, Daniel Meuser logged 2 trades in $NVDA over the course of 2025. According to the disclosure data, Daniel Meuser logged 1 trades in $NVDA in 2026."
+  },
+  {
+   "subject": "member:Josh Gottheimer",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Trading records list Rep Gottheimer as having purchased AMAT on 2026-10-26.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Josh Gottheimer",
+      "AMAT",
+      "buy",
+      "2026-10-26"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Josh Gottheimer",
+       "AMAT",
+       "buy",
+       "2026-10-26"
+      ]
+     }
+    },
+    {
+     "text": "Previously, Josh Gottheimer was credited with 3,608 stock trades.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Josh Gottheimer",
+      3608.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Josh Gottheimer",
+       "3608.0"
+      ]
+     }
+    },
+    {
+     "text": "If you look at the disclosure data, Josh Gottheimer purchased BHE around October 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Josh Gottheimer",
+      "BHE",
+      "buy",
+      "2026-10-12"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Josh Gottheimer",
+       "BHE",
+       "buy",
+       "2026-10-12"
+      ]
+     }
+    },
+    {
+     "text": "On 25 September 2026, Josh Gottheimer sold shares of MCD.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Josh Gottheimer",
+      "MCD",
+      "sell",
+      "2026-09-25"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Josh Gottheimer",
+       "MCD",
+       "sell",
+       "2026-09-25"
+      ]
+     }
+    }
+   ],
+   "id": "a0003",
+   "text": "Trading records list Rep Gottheimer as having purchased AMAT on 2026-10-26. Previously, Josh Gottheimer was credited with 3,608 stock trades. If you look at the disclosure data, Josh Gottheimer purchased BHE around October 2026. On 25 September 2026, Josh Gottheimer sold shares of MCD."
+  },
+  {
+   "subject": "member:Josh Gottheimer",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Representative Josh Gottheimer sold TLK on 15 October 2022.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "date_shift",
+     "fact": [
+      "Josh Gottheimer",
+      "TLK",
+      "sell",
+      "2026-10-15"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Josh Gottheimer",
+       "TLK",
+       "sell",
+       "2022-10-15"
+      ]
+     }
+    },
+    {
+     "text": "Per the congressional trade reports, $AMAT was purchased by Jake Auchincloss on 2026-10-26.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "entity_swap",
+     "fact": [
+      "Josh Gottheimer",
+      "AMAT",
+      "buy",
+      "2026-10-26"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Jake Auchincloss",
+       "AMAT",
+       "buy",
+       "2026-10-26"
+      ]
+     }
+    },
+    {
+     "text": "On 15 October 2026, Josh Gottheimer sold shares of $TLK.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Josh Gottheimer",
+      "TLK",
+      "sell",
+      "2026-10-15"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Josh Gottheimer",
+       "TLK",
+       "sell",
+       "2026-10-15"
+      ]
+     }
+    }
+   ],
+   "id": "a0004",
+   "text": "Representative Josh Gottheimer sold TLK on 15 October 2022. Per the congressional trade reports, $AMAT was purchased by Jake Auchincloss on 2026-10-26. On 15 October 2026, Josh Gottheimer sold shares of $TLK."
+  },
+  {
+   "subject": "member:Josh Gottheimer",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Disclosures show Josh Gottheimer purchased stocks 2 times in 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Josh Gottheimer",
+      null,
+      "buy",
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Josh Gottheimer",
+       null,
+       "buy",
+       "2026",
+       "2026",
+       2
+      ]
+     }
+    },
+    {
+     "text": "There were 1 trades by Representative Josh Gottheimer in MCD in 2025, per the disclosures.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "window_shift",
+     "fact": [
+      "Josh Gottheimer",
+      "MCD",
+      null,
+      "2026",
+      "2026",
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Josh Gottheimer",
+       "MCD",
+       null,
+       "2025",
+       "2025",
+       1
+      ]
+     }
+    },
+    {
+     "text": "Disclosures show Josh Gottheimer bought stocks 1 times in 2026.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Josh Gottheimer",
+      null,
+      "buy",
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Josh Gottheimer",
+       null,
+       "buy",
+       "2026",
+       "2026",
+       1
+      ]
+     }
+    },
+    {
+     "text": "Josh Gottheimer has made 1 MCD trades during 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Josh Gottheimer",
+      "MCD",
+      null,
+      "2026",
+      "2026",
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Josh Gottheimer",
+       "MCD",
+       null,
+       "2026",
+       "2026",
+       1
+      ]
+     }
+    }
+   ],
+   "id": "a0005",
+   "text": "Disclosures show Josh Gottheimer purchased stocks 2 times in 2026. There were 1 trades by Representative Josh Gottheimer in MCD in 2025, per the disclosures. Disclosures show Josh Gottheimer bought stocks 1 times in 2026. Josh Gottheimer has made 1 MCD trades during 2026."
+  },
+  {
+   "subject": "member:Robert E. Latta",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "As of the most recent disclosures, the provider lists 24 trades for Robert E. Latta.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Robert E. Latta",
+      24.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Robert E. Latta",
+       "24.0"
+      ]
+     }
+    },
+    {
+     "text": "Rep. Latta has roughly 23 to 25 stock trades in the dataset.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Robert E. Latta",
+      24.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Robert E. Latta",
+       "23-25"
+      ]
+     }
+    },
+    {
+     "text": "If you look at the disclosure data, Representative Robert E. Latta purchased $FMAO around October 20, 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Robert E. Latta",
+      "FMAO",
+      "buy",
+      "2026-10-20"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Robert E. Latta",
+       "FMAO",
+       "buy",
+       "2026-10-20"
+      ]
+     }
+    }
+   ],
+   "id": "a0006",
+   "text": "As of the most recent disclosures, the provider lists 24 trades for Robert E. Latta. Rep. Latta has roughly 23 to 25 stock trades in the dataset. If you look at the disclosure data, Representative Robert E. Latta purchased $FMAO around October 20, 2026."
+  },
+  {
+   "subject": "member:Robert E. Latta",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Per the congressional trade reports, $FMAO was purchased by Grace Meng on 2026-10-20.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "entity_swap",
+     "fact": [
+      "Robert E. Latta",
+      "FMAO",
+      "buy",
+      "2026-10-20"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Grace Meng",
+       "FMAO",
+       "buy",
+       "2026-10-20"
+      ]
+     }
+    },
+    {
+     "text": "Rep. Latta has roughly 23 to 25 stock trades in the dataset.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Robert E. Latta",
+      24.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Robert E. Latta",
+       "23-25"
+      ]
+     }
+    },
+    {
+     "text": "The record shows 27 to 32 disclosed stock trades for Rep. Latta.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Robert E. Latta",
+      24.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Robert E. Latta",
+       "27-32"
+      ]
+     }
+    },
+    {
+     "text": "As of the most recent disclosures, the provider lists 24 trades for Robert E. Latta.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Robert E. Latta",
+      24.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Robert E. Latta",
+       "24.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0007",
+   "text": "Per the congressional trade reports, $FMAO was purchased by Grace Meng on 2026-10-20. Rep. Latta has roughly 23 to 25 stock trades in the dataset. The record shows 27 to 32 disclosed stock trades for Rep. Latta. As of the most recent disclosures, the provider lists 24 trades for Robert E. Latta."
+  },
+  {
+   "subject": "member:Cleo Fields",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "On October 2026, Representative Cleo Fields bought shares of $NVDA.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Cleo Fields",
+      "NVDA",
+      "buy",
+      "2026-10-01"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Cleo Fields",
+       "NVDA",
+       "buy",
+       "2026-10-01"
+      ]
+     }
+    },
+    {
+     "text": "Per the congressional trade reports, TSM was bought by Rep. Fields on 9 October 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Cleo Fields",
+      "TSM",
+      "buy",
+      "2026-10-09"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Cleo Fields",
+       "TSM",
+       "buy",
+       "2026-10-09"
+      ]
+     }
+    },
+    {
+     "text": "The data provider counts 241 stock trades for Representative Fields.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Cleo Fields",
+      241.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Cleo Fields",
+       "241.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0008",
+   "text": "On October 2026, Representative Cleo Fields bought shares of $NVDA. Per the congressional trade reports, TSM was bought by Rep. Fields on 9 October 2026. The data provider counts 241 stock trades for Representative Fields."
+  },
+  {
+   "subject": "member:Cleo Fields",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "On October 2026, Representative Cleo Fields bought shares of $NVDA.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Cleo Fields",
+      "NVDA",
+      "buy",
+      "2026-10-01"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Cleo Fields",
+       "NVDA",
+       "buy",
+       "2026-10-01"
+      ]
+     }
+    },
+    {
+     "text": "Back on October 9, 2026, Glenn Grothman bought some $TSM.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "entity_swap",
+     "fact": [
+      "Cleo Fields",
+      "TSM",
+      "buy",
+      "2026-10-09"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Glenn Grothman",
+       "TSM",
+       "buy",
+       "2026-10-09"
+      ]
+     }
+    },
+    {
+     "text": "A filing shows that Cleo Fields sold NVDA stock on 2026-10-01.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "label_swap",
+     "fact": [
+      "Cleo Fields",
+      "NVDA",
+      "buy",
+      "2026-10-01"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Cleo Fields",
+       "NVDA",
+       "sell",
+       "2026-10-01"
+      ]
+     }
+    },
+    {
+     "text": "Per the congressional trade reports, TSM was bought by Rep. Fields on 9 October 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Cleo Fields",
+      "TSM",
+      "buy",
+      "2026-10-09"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Cleo Fields",
+       "TSM",
+       "buy",
+       "2026-10-09"
+      ]
+     }
+    }
+   ],
+   "id": "a0009",
+   "text": "On October 2026, Representative Cleo Fields bought shares of $NVDA. Back on October 9, 2026, Glenn Grothman bought some $TSM. A filing shows that Cleo Fields sold NVDA stock on 2026-10-01. Per the congressional trade reports, TSM was bought by Rep. Fields on 9 October 2026."
+  },
+  {
+   "subject": "member:Cleo Fields",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Rep. Fields made 0\u20134 trades in 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Cleo Fields",
+      null,
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Cleo Fields",
+       null,
+       null,
+       "2026",
+       "2026",
+       "0-4"
+      ]
+     }
+    },
+    {
+     "text": "I count between 3 and 5 NVDA trades for Rep Fields.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Cleo Fields",
+      "NVDA",
+      null,
+      null,
+      null,
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Cleo Fields",
+       "NVDA",
+       null,
+       null,
+       null,
+       "3-5"
+      ]
+     }
+    },
+    {
+     "text": "The data shows 2 $NVDA trades by Representative Cleo Fields.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Cleo Fields",
+      "NVDA",
+      null,
+      null,
+      null,
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Cleo Fields",
+       "NVDA",
+       null,
+       null,
+       null,
+       2
+      ]
+     }
+    },
+    {
+     "text": "The data shows 1 NVDA trades by Rep. Fields.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Cleo Fields",
+      "NVDA",
+      null,
+      null,
+      null,
+      1
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Cleo Fields",
+       "NVDA",
+       null,
+       null,
+       null,
+       1
+      ]
+     }
+    },
+    {
+     "text": "The filings list 2 trades by Fields in 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Cleo Fields",
+      null,
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Cleo Fields",
+       null,
+       null,
+       "2026",
+       "2026",
+       2
+      ]
+     }
+    }
+   ],
+   "id": "a0010",
+   "text": "Rep. Fields made 0\u20134 trades in 2026. I count between 3 and 5 NVDA trades for Rep Fields. The data shows 2 $NVDA trades by Representative Cleo Fields. The data shows 1 NVDA trades by Rep. Fields. The filings list 2 trades by Fields in 2026."
+  },
+  {
+   "subject": "member:Kevin Hern",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Trading records list Kevin Hern as having sold MRSH on September 23, 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      "MRSH",
+      "sell",
+      "2026-09-23"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Kevin Hern",
+       "MRSH",
+       "sell",
+       "2026-09-23"
+      ]
+     }
+    },
+    {
+     "text": "According to the disclosures, Representative Hern sold EMR on September 17, 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      "EMR",
+      "sell",
+      "2026-09-17"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Kevin Hern",
+       "EMR",
+       "sell",
+       "2026-09-17"
+      ]
+     }
+    },
+    {
+     "text": "Hern sold CB on 23 September 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      "CB",
+      "sell",
+      "2026-09-23"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Kevin Hern",
+       "CB",
+       "sell",
+       "2026-09-23"
+      ]
+     }
+    },
+    {
+     "text": "Yes, Kevin Hern sold $HD on 23 September 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      "HD",
+      "sell",
+      "2026-09-23"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Kevin Hern",
+       "HD",
+       "sell",
+       "2026-09-23"
+      ]
+     }
+    }
+   ],
+   "id": "a0011",
+   "text": "Trading records list Kevin Hern as having sold MRSH on September 23, 2026. According to the disclosures, Representative Hern sold EMR on September 17, 2026. Hern sold CB on 23 September 2026. Yes, Kevin Hern sold $HD on 23 September 2026."
+  },
+  {
+   "subject": "member:Kevin Hern",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "According to the disclosures, Representative Hern sold UNH on September 23, 2027.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "date_shift",
+     "fact": [
+      "Kevin Hern",
+      "UNH",
+      "sell",
+      "2026-09-23"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Kevin Hern",
+       "UNH",
+       "sell",
+       "2027-09-23"
+      ]
+     }
+    },
+    {
+     "text": "On October 2026, Kevin Hern sold shares of $STX.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      "STX",
+      "sell",
+      "2026-10-23"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Kevin Hern",
+       "STX",
+       "sell",
+       "2026-10-23"
+      ]
+     }
+    },
+    {
+     "text": "A filing shows that Kevin Hern bought $CVX stock on 23 September 2026.",
+     "truth": false,
+     "pred": "stock_trade",
+     "mutation": "label_swap",
+     "fact": [
+      "Kevin Hern",
+      "CVX",
+      "sell",
+      "2026-09-23"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Kevin Hern",
+       "CVX",
+       "buy",
+       "2026-09-23"
+      ]
+     }
+    },
+    {
+     "text": "Kevin Hern disclosed that they sold SBUX on 23 September 2026.",
+     "truth": true,
+     "pred": "stock_trade",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      "SBUX",
+      "sell",
+      "2026-09-23"
+     ],
+     "claim": {
+      "predicate": "stock_trade",
+      "args": [
+       "Kevin Hern",
+       "SBUX",
+       "sell",
+       "2026-09-23"
+      ]
+     }
+    }
+   ],
+   "id": "a0012",
+   "text": "According to the disclosures, Representative Hern sold UNH on September 23, 2027. On October 2026, Kevin Hern sold shares of $STX. A filing shows that Kevin Hern bought $CVX stock on 23 September 2026. Kevin Hern disclosed that they sold SBUX on 23 September 2026."
+  },
+  {
+   "subject": "member:Kevin Hern",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "derived",
+   "sentences": [
+    {
+     "text": "Representative Hern made 18 stock trades over the course of 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      null,
+      null,
+      "2026",
+      "2026",
+      18
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       null,
+       null,
+       "2026",
+       "2026",
+       18
+      ]
+     }
+    },
+    {
+     "text": "Disclosures list between 6 and 10 LMT trades by Kevin Hern during 2026.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Kevin Hern",
+      "LMT",
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       "LMT",
+       null,
+       "2026",
+       "2026",
+       "6-10"
+      ]
+     }
+    },
+    {
+     "text": "According to the disclosure data, Representative Kevin Hern logged 2 trades in $LMT in 2027.",
+     "truth": false,
+     "pred": "trades_count",
+     "mutation": "window_shift",
+     "fact": [
+      "Kevin Hern",
+      "LMT",
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       "LMT",
+       null,
+       "2027",
+       "2027",
+       2
+      ]
+     }
+    },
+    {
+     "text": "Kevin Hern made 0\u20133 trades in LMT during 2026.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      "LMT",
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       "LMT",
+       null,
+       "2026",
+       "2026",
+       "0-3"
+      ]
+     }
+    },
+    {
+     "text": "There were 2 trades by Kevin Hern in LMT in 2026, per the disclosures.",
+     "truth": true,
+     "pred": "trades_count",
+     "mutation": null,
+     "fact": [
+      "Kevin Hern",
+      "LMT",
+      null,
+      "2026",
+      "2026",
+      2
+     ],
+     "claim": {
+      "predicate": "trades_count",
+      "args": [
+       "Kevin Hern",
+       "LMT",
+       null,
+       "2026",
+       "2026",
+       2
+      ]
+     }
+    }
+   ],
+   "id": "a0013",
+   "text": "Representative Hern made 18 stock trades over the course of 2026. Disclosures list between 6 and 10 LMT trades by Kevin Hern during 2026. According to the disclosure data, Representative Kevin Hern logged 2 trades in $LMT in 2027. Kevin Hern made 0\u20133 trades in LMT during 2026. There were 2 trades by Kevin Hern in LMT in 2026, per the disclosures."
+  },
+  {
+   "subject": "member:Jodey C. Arrington",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "As of the most recent disclosures, the provider lists 1 trades for Jodey C. Arrington.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jodey C. Arrington",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jodey C. Arrington",
+       "1.0"
+      ]
+     }
+    },
+    {
+     "text": "Rep Arrington: between 0 and 4 trades on record.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jodey C. Arrington",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jodey C. Arrington",
+       "0-4"
+      ]
+     }
+    }
+   ],
+   "id": "a0014",
+   "text": "As of the most recent disclosures, the provider lists 1 trades for Jodey C. Arrington. Rep Arrington: between 0 and 4 trades on record."
+  },
+  {
+   "subject": "member:Jodey C. Arrington",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "As of the most recent disclosures, the provider lists 1 trades for Jodey C. Arrington.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jodey C. Arrington",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jodey C. Arrington",
+       "1.0"
+      ]
+     }
+    },
+    {
+     "text": "Arrington has between 4 and 7 disclosed trades on record.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Jodey C. Arrington",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jodey C. Arrington",
+       "4-7"
+      ]
+     }
+    },
+    {
+     "text": "Rep Arrington: between 0 and 4 trades on record.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jodey C. Arrington",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jodey C. Arrington",
+       "0-4"
+      ]
+     }
+    }
+   ],
+   "id": "a0015",
+   "text": "As of the most recent disclosures, the provider lists 1 trades for Jodey C. Arrington. Arrington has between 4 and 7 disclosed trades on record. Rep Arrington: between 0 and 4 trades on record."
+  },
+  {
+   "subject": "member:Kathy Castor",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Rep. Castor had made 84 trades by then.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Kathy Castor",
+      84.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Kathy Castor",
+       "84.0"
+      ]
+     }
+    },
+    {
+     "text": "Castor has filed for between 81 and 87 stock trades in total.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Kathy Castor",
+      84.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Kathy Castor",
+       "81-87"
+      ]
+     }
+    }
+   ],
+   "id": "a0016",
+   "text": "Rep. Castor had made 84 trades by then. Castor has filed for between 81 and 87 stock trades in total."
+  },
+  {
+   "subject": "member:Kathy Castor",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "The record shows 87 to 91 disclosed stock trades for Rep Castor.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Kathy Castor",
+      84.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Kathy Castor",
+       "87-91"
+      ]
+     }
+    },
+    {
+     "text": "Rep. Castor had made 84 trades by then.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Kathy Castor",
+      84.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Kathy Castor",
+       "84.0"
+      ]
+     }
+    },
+    {
+     "text": "The data provider counts 126 stock trades for Rep. Castor.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Kathy Castor",
+      84.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Kathy Castor",
+       "126"
+      ]
+     }
+    },
+    {
+     "text": "Castor has filed for between 81 and 87 stock trades in total.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Kathy Castor",
+      84.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Kathy Castor",
+       "81-87"
+      ]
+     }
+    }
+   ],
+   "id": "a0017",
+   "text": "The record shows 87 to 91 disclosed stock trades for Rep Castor. Rep. Castor had made 84 trades by then. The data provider counts 126 stock trades for Rep. Castor. Castor has filed for between 81 and 87 stock trades in total."
+  },
+  {
+   "subject": "member:Nicholas Begich",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "At the time of the data pull, Rep Begich had 2 disclosed trades.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Nicholas Begich",
+      2.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Nicholas Begich",
+       "2.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0018",
+   "text": "At the time of the data pull, Rep Begich had 2 disclosed trades."
+  },
+  {
+   "subject": "member:Nicholas Begich",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Nicholas Begich had 1 recorded trades back then.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Nicholas Begich",
+      2.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Nicholas Begich",
+       "1"
+      ]
+     }
+    },
+    {
+     "text": "At the time of the data pull, Rep Begich had 2 disclosed trades.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Nicholas Begich",
+      2.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Nicholas Begich",
+       "2.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0019",
+   "text": "Nicholas Begich had 1 recorded trades back then. At the time of the data pull, Rep Begich had 2 disclosed trades."
+  },
+  {
+   "subject": "member:Sheri Biggs",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Rep. Biggs has 264 stock trades in the dataset.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Sheri Biggs",
+      264.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Sheri Biggs",
+       "264.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0020",
+   "text": "Rep. Biggs has 264 stock trades in the dataset."
+  },
+  {
+   "subject": "member:Sheri Biggs",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Sheri Biggs has 396 disclosed trades on record.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Sheri Biggs",
+      264.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Sheri Biggs",
+       "396"
+      ]
+     }
+    },
+    {
+     "text": "Rep. Biggs has 264 stock trades in the dataset.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Sheri Biggs",
+      264.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Sheri Biggs",
+       "264.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0021",
+   "text": "Sheri Biggs has 396 disclosed trades on record. Rep. Biggs has 264 stock trades in the dataset."
+  },
+  {
+   "subject": "member:George Whitesides",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Representative George Whitesides has 35 disclosed trades on record.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "George Whitesides",
+      35.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "George Whitesides",
+       "35.0"
+      ]
+     }
+    },
+    {
+     "text": "Rep Whitesides has roughly 34\u201337 stock trades in the dataset.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "George Whitesides",
+      35.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "George Whitesides",
+       "34-37"
+      ]
+     }
+    }
+   ],
+   "id": "a0022",
+   "text": "Representative George Whitesides has 35 disclosed trades on record. Rep Whitesides has roughly 34\u201337 stock trades in the dataset."
+  },
+  {
+   "subject": "member:George Whitesides",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Representative George Whitesides has filed for between 37 and 41 stock trades in total.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "range_miss",
+     "fact": [
+      "George Whitesides",
+      35.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "George Whitesides",
+       "37-41"
+      ]
+     }
+    },
+    {
+     "text": "Representative George Whitesides has 35 disclosed trades on record.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "George Whitesides",
+      35.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "George Whitesides",
+       "35.0"
+      ]
+     }
+    },
+    {
+     "text": "The data provider counts 52 stock trades for Rep Whitesides.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "George Whitesides",
+      35.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "George Whitesides",
+       "52"
+      ]
+     }
+    },
+    {
+     "text": "Rep Whitesides has roughly 34\u201337 stock trades in the dataset.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "George Whitesides",
+      35.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "George Whitesides",
+       "34-37"
+      ]
+     }
+    }
+   ],
+   "id": "a0023",
+   "text": "Representative George Whitesides has filed for between 37 and 41 stock trades in total. Representative George Whitesides has 35 disclosed trades on record. The data provider counts 52 stock trades for Rep Whitesides. Rep Whitesides has roughly 34\u201337 stock trades in the dataset."
+  },
+  {
+   "subject": "member:Mike Kennedy",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Mike Kennedy was credited with 1 trades at that point.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Mike Kennedy",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Mike Kennedy",
+       "1.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0024",
+   "text": "Mike Kennedy was credited with 1 trades at that point."
+  },
+  {
+   "subject": "member:Jared Moskowitz",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "At the time of the data pull, Rep Moskowitz had 457 disclosed trades.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jared Moskowitz",
+      457.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jared Moskowitz",
+       "457.0"
+      ]
+     }
+    },
+    {
+     "text": "Jared Moskowitz has between 455 and 458 disclosed trades on record.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jared Moskowitz",
+      457.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jared Moskowitz",
+       "455-458"
+      ]
+     }
+    }
+   ],
+   "id": "a0025",
+   "text": "At the time of the data pull, Rep Moskowitz had 457 disclosed trades. Jared Moskowitz has between 455 and 458 disclosed trades on record."
+  },
+  {
+   "subject": "member:Jared Moskowitz",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "At the time of the data pull, Rep Moskowitz had 457 disclosed trades.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jared Moskowitz",
+      457.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jared Moskowitz",
+       "457.0"
+      ]
+     }
+    },
+    {
+     "text": "Rep. Moskowitz had 274 recorded trades back then.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Jared Moskowitz",
+      457.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jared Moskowitz",
+       "274"
+      ]
+     }
+    },
+    {
+     "text": "Jared Moskowitz has between 455 and 458 disclosed trades on record.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jared Moskowitz",
+      457.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jared Moskowitz",
+       "455-458"
+      ]
+     }
+    },
+    {
+     "text": "Representative Moskowitz: between 460 and 465 trades on record.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Jared Moskowitz",
+      457.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jared Moskowitz",
+       "460-465"
+      ]
+     }
+    }
+   ],
+   "id": "a0026",
+   "text": "At the time of the data pull, Rep Moskowitz had 457 disclosed trades. Rep. Moskowitz had 274 recorded trades back then. Jared Moskowitz has between 455 and 458 disclosed trades on record. Representative Moskowitz: between 460 and 465 trades on record."
+  },
+  {
+   "subject": "member:Suzan K. DelBene",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "As of the most recent disclosures, the provider lists 844 trades for Suzan K. DelBene.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Suzan K. DelBene",
+      844.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Suzan K. DelBene",
+       "844.0"
+      ]
+     }
+    },
+    {
+     "text": "Rep DelBene: 841 to 846 trades on record.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Suzan K. DelBene",
+      844.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Suzan K. DelBene",
+       "841-846"
+      ]
+     }
+    }
+   ],
+   "id": "a0027",
+   "text": "As of the most recent disclosures, the provider lists 844 trades for Suzan K. DelBene. Rep DelBene: 841 to 846 trades on record."
+  },
+  {
+   "subject": "member:Suzan K. DelBene",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Rep DelBene: 841 to 846 trades on record.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Suzan K. DelBene",
+      844.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Suzan K. DelBene",
+       "841-846"
+      ]
+     }
+    },
+    {
+     "text": "There are 1,856 trades on record for DelBene.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Suzan K. DelBene",
+      844.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Suzan K. DelBene",
+       "1856"
+      ]
+     }
+    },
+    {
+     "text": "As of the most recent disclosures, the provider lists 844 trades for Suzan K. DelBene.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Suzan K. DelBene",
+      844.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Suzan K. DelBene",
+       "844.0"
+      ]
+     }
+    },
+    {
+     "text": "DelBene has filed for 846 to 850 stock trades in total.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Suzan K. DelBene",
+      844.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Suzan K. DelBene",
+       "846-850"
+      ]
+     }
+    }
+   ],
+   "id": "a0028",
+   "text": "Rep DelBene: 841 to 846 trades on record. There are 1,856 trades on record for DelBene. As of the most recent disclosures, the provider lists 844 trades for Suzan K. DelBene. DelBene has filed for 846 to 850 stock trades in total."
+  },
+  {
+   "subject": "member:John McGuire",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Rep. McGuire has 26 disclosed trades on record.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "John McGuire",
+      26.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "John McGuire",
+       "26.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0029",
+   "text": "Rep. McGuire has 26 disclosed trades on record."
+  },
+  {
+   "subject": "member:John McGuire",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Rep McGuire has 57 stock trades in the dataset.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "John McGuire",
+      26.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "John McGuire",
+       "57"
+      ]
+     }
+    },
+    {
+     "text": "Rep. McGuire has 26 disclosed trades on record.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "John McGuire",
+      26.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "John McGuire",
+       "26.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0030",
+   "text": "Rep McGuire has 57 stock trades in the dataset. Rep. McGuire has 26 disclosed trades on record."
+  },
+  {
+   "subject": "member:April McClain Delaney",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "At the time of the data pull, Representative April McClain Delaney had 484 disclosed trades.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "April McClain Delaney",
+      484.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "April McClain Delaney",
+       "484.0"
+      ]
+     }
+    },
+    {
+     "text": "April McClain Delaney: 483 to 485 trades on record.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "April McClain Delaney",
+      484.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "April McClain Delaney",
+       "483-485"
+      ]
+     }
+    }
+   ],
+   "id": "a0031",
+   "text": "At the time of the data pull, Representative April McClain Delaney had 484 disclosed trades. April McClain Delaney: 483 to 485 trades on record."
+  },
+  {
+   "subject": "member:April McClain Delaney",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "At the time of the data pull, Representative April McClain Delaney had 484 disclosed trades.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "April McClain Delaney",
+      484.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "April McClain Delaney",
+       "484.0"
+      ]
+     }
+    },
+    {
+     "text": "At the time of the data pull, Representative Delaney had 1,064 disclosed trades.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "April McClain Delaney",
+      484.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "April McClain Delaney",
+       "1064"
+      ]
+     }
+    },
+    {
+     "text": "April McClain Delaney has between 487 and 490 disclosed trades on record.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "range_miss",
+     "fact": [
+      "April McClain Delaney",
+      484.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "April McClain Delaney",
+       "487-490"
+      ]
+     }
+    },
+    {
+     "text": "April McClain Delaney: 483 to 485 trades on record.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "April McClain Delaney",
+      484.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "April McClain Delaney",
+       "483-485"
+      ]
+     }
+    }
+   ],
+   "id": "a0032",
+   "text": "At the time of the data pull, Representative April McClain Delaney had 484 disclosed trades. At the time of the data pull, Representative Delaney had 1,064 disclosed trades. April McClain Delaney has between 487 and 490 disclosed trades on record. April McClain Delaney: 483 to 485 trades on record."
+  },
+  {
+   "subject": "member:Vern Buchanan",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Vern Buchanan was credited with 228 trades at that point.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Vern Buchanan",
+      228.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Vern Buchanan",
+       "228.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0033",
+   "text": "Vern Buchanan was credited with 228 trades at that point."
+  },
+  {
+   "subject": "member:Vern Buchanan",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Vern Buchanan was credited with 228 trades at that point.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Vern Buchanan",
+      228.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Vern Buchanan",
+       "228.0"
+      ]
+     }
+    },
+    {
+     "text": "Representative Buchanan was credited with 136 trades at that point.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Vern Buchanan",
+      228.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Vern Buchanan",
+       "136"
+      ]
+     }
+    }
+   ],
+   "id": "a0034",
+   "text": "Vern Buchanan was credited with 228 trades at that point. Representative Buchanan was credited with 136 trades at that point."
+  },
+  {
+   "subject": "member:Scott H. Peters",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "At the time of the data pull, Rep. Peters had 1,024 disclosed trades.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Scott H. Peters",
+      1024.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Scott H. Peters",
+       "1024.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0035",
+   "text": "At the time of the data pull, Rep. Peters had 1,024 disclosed trades."
+  },
+  {
+   "subject": "member:Scott H. Peters",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "At the time of the data pull, Rep. Peters had 1,024 disclosed trades.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Scott H. Peters",
+      1024.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Scott H. Peters",
+       "1024.0"
+      ]
+     }
+    },
+    {
+     "text": "Scott H. Peters has 614 disclosed trades on record.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Scott H. Peters",
+      1024.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Scott H. Peters",
+       "614"
+      ]
+     }
+    }
+   ],
+   "id": "a0036",
+   "text": "At the time of the data pull, Rep. Peters had 1,024 disclosed trades. Scott H. Peters has 614 disclosed trades on record."
+  },
+  {
+   "subject": "member:Marjorie Taylor Greene",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Representative Greene has 557 stock trades in the dataset.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Marjorie Taylor Greene",
+      557.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Marjorie Taylor Greene",
+       "557.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0037",
+   "text": "Representative Greene has 557 stock trades in the dataset."
+  },
+  {
+   "subject": "member:Marjorie Taylor Greene",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Representative Greene has 557 stock trades in the dataset.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Marjorie Taylor Greene",
+      557.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Marjorie Taylor Greene",
+       "557.0"
+      ]
+     }
+    },
+    {
+     "text": "Representative Marjorie Taylor Greene had 835 recorded trades back then.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Marjorie Taylor Greene",
+      557.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Marjorie Taylor Greene",
+       "835"
+      ]
+     }
+    }
+   ],
+   "id": "a0038",
+   "text": "Representative Greene has 557 stock trades in the dataset. Representative Marjorie Taylor Greene had 835 recorded trades back then."
+  },
+  {
+   "subject": "member:Greg Landsman",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "As of the most recent disclosures, the provider lists 169 trades for Greg Landsman.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Greg Landsman",
+      169.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Greg Landsman",
+       "169.0"
+      ]
+     }
+    },
+    {
+     "text": "Greg Landsman has between 167 and 170 disclosed trades on record.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Greg Landsman",
+      169.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Greg Landsman",
+       "167-170"
+      ]
+     }
+    }
+   ],
+   "id": "a0039",
+   "text": "As of the most recent disclosures, the provider lists 169 trades for Greg Landsman. Greg Landsman has between 167 and 170 disclosed trades on record."
+  },
+  {
+   "subject": "member:Greg Landsman",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "There are 371 trades on record for Greg Landsman.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Greg Landsman",
+      169.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Greg Landsman",
+       "371"
+      ]
+     }
+    },
+    {
+     "text": "Greg Landsman has between 167 and 170 disclosed trades on record.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Greg Landsman",
+      169.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Greg Landsman",
+       "167-170"
+      ]
+     }
+    },
+    {
+     "text": "Greg Landsman: between 172 and 176 trades on record.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Greg Landsman",
+      169.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Greg Landsman",
+       "172-176"
+      ]
+     }
+    },
+    {
+     "text": "As of the most recent disclosures, the provider lists 169 trades for Greg Landsman.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Greg Landsman",
+      169.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Greg Landsman",
+       "169.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0040",
+   "text": "There are 371 trades on record for Greg Landsman. Greg Landsman has between 167 and 170 disclosed trades on record. Greg Landsman: between 172 and 176 trades on record. As of the most recent disclosures, the provider lists 169 trades for Greg Landsman."
+  },
+  {
+   "subject": "member:Gilbert Ray Cisneros, Jr.",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "As of the most recent disclosures, the provider lists 2,785 trades for Representative Cisneros,.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Gilbert Ray Cisneros, Jr.",
+      2785.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Gilbert Ray Cisneros, Jr.",
+       "2785.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0041",
+   "text": "As of the most recent disclosures, the provider lists 2,785 trades for Representative Cisneros,."
+  },
+  {
+   "subject": "member:Gilbert Ray Cisneros, Jr.",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "As of the most recent disclosures, the provider lists 2,785 trades for Representative Cisneros,.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Gilbert Ray Cisneros, Jr.",
+      2785.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Gilbert Ray Cisneros, Jr.",
+       "2785.0"
+      ]
+     }
+    },
+    {
+     "text": "Gilbert Ray Cisneros, Jr. has 1,114 disclosed trades on record.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Gilbert Ray Cisneros, Jr.",
+      2785.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Gilbert Ray Cisneros, Jr.",
+       "1114"
+      ]
+     }
+    }
+   ],
+   "id": "a0042",
+   "text": "As of the most recent disclosures, the provider lists 2,785 trades for Representative Cisneros,. Gilbert Ray Cisneros, Jr. has 1,114 disclosed trades on record."
+  },
+  {
+   "subject": "member:Glenn Grothman",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Previously, Representative Glenn Grothman was credited with 5 stock trades.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Glenn Grothman",
+      5.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Glenn Grothman",
+       "5.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0043",
+   "text": "Previously, Representative Glenn Grothman was credited with 5 stock trades."
+  },
+  {
+   "subject": "member:Glenn Grothman",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Glenn Grothman has 3 disclosed trades on record.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Glenn Grothman",
+      5.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Glenn Grothman",
+       "3"
+      ]
+     }
+    },
+    {
+     "text": "Previously, Representative Glenn Grothman was credited with 5 stock trades.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Glenn Grothman",
+      5.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Glenn Grothman",
+       "5.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0044",
+   "text": "Glenn Grothman has 3 disclosed trades on record. Previously, Representative Glenn Grothman was credited with 5 stock trades."
+  },
+  {
+   "subject": "member:Jefferson Shreve",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "There are 633 trades on record for Jefferson Shreve.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jefferson Shreve",
+      633.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jefferson Shreve",
+       "633.0"
+      ]
+     }
+    },
+    {
+     "text": "Rep Shreve has roughly 632\u2013636 stock trades in the dataset.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jefferson Shreve",
+      633.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jefferson Shreve",
+       "632-636"
+      ]
+     }
+    }
+   ],
+   "id": "a0045",
+   "text": "There are 633 trades on record for Jefferson Shreve. Rep Shreve has roughly 632\u2013636 stock trades in the dataset."
+  },
+  {
+   "subject": "member:Jefferson Shreve",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Rep Shreve has roughly 632\u2013636 stock trades in the dataset.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jefferson Shreve",
+      633.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jefferson Shreve",
+       "632-636"
+      ]
+     }
+    },
+    {
+     "text": "There are 633 trades on record for Jefferson Shreve.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jefferson Shreve",
+      633.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jefferson Shreve",
+       "633.0"
+      ]
+     }
+    },
+    {
+     "text": "Somewhere in the range of between 636 and 641 trades are on file for Jefferson Shreve.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Jefferson Shreve",
+      633.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jefferson Shreve",
+       "636-641"
+      ]
+     }
+    },
+    {
+     "text": "Representative Jefferson Shreve had made 949 trades by then.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Jefferson Shreve",
+      633.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jefferson Shreve",
+       "949"
+      ]
+     }
+    }
+   ],
+   "id": "a0046",
+   "text": "Rep Shreve has roughly 632\u2013636 stock trades in the dataset. There are 633 trades on record for Jefferson Shreve. Somewhere in the range of between 636 and 641 trades are on file for Jefferson Shreve. Representative Jefferson Shreve had made 949 trades by then."
+  },
+  {
+   "subject": "member:Barry Moore",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "At the time of the data pull, Rep. Moore had 8 disclosed trades.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Barry Moore",
+      8.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Barry Moore",
+       "8.0"
+      ]
+     }
+    },
+    {
+     "text": "Representative Moore has filed for 7 to 11 stock trades in total.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Barry Moore",
+      8.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Barry Moore",
+       "7-11"
+      ]
+     }
+    }
+   ],
+   "id": "a0047",
+   "text": "At the time of the data pull, Rep. Moore had 8 disclosed trades. Representative Moore has filed for 7 to 11 stock trades in total."
+  },
+  {
+   "subject": "member:Barry Moore",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "At the time of the data pull, Rep. Moore had 8 disclosed trades.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Barry Moore",
+      8.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Barry Moore",
+       "8.0"
+      ]
+     }
+    },
+    {
+     "text": "The record shows between 11 and 14 disclosed stock trades for Rep Moore.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Barry Moore",
+      8.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Barry Moore",
+       "11-14"
+      ]
+     }
+    },
+    {
+     "text": "Representative Moore has filed for 7 to 11 stock trades in total.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Barry Moore",
+      8.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Barry Moore",
+       "7-11"
+      ]
+     }
+    },
+    {
+     "text": "Previously, Moore was credited with 17 stock trades.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Barry Moore",
+      8.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Barry Moore",
+       "17"
+      ]
+     }
+    }
+   ],
+   "id": "a0048",
+   "text": "At the time of the data pull, Rep. Moore had 8 disclosed trades. The record shows between 11 and 14 disclosed stock trades for Rep Moore. Representative Moore has filed for 7 to 11 stock trades in total. Previously, Moore was credited with 17 stock trades."
+  },
+  {
+   "subject": "member:Vince Fong",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "At the time of the data pull, Rep Fong had 1 disclosed trades.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Vince Fong",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Vince Fong",
+       "1.0"
+      ]
+     }
+    },
+    {
+     "text": "Vince Fong has roughly between 0 and 3 stock trades in the dataset.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Vince Fong",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Vince Fong",
+       "0-3"
+      ]
+     }
+    }
+   ],
+   "id": "a0049",
+   "text": "At the time of the data pull, Rep Fong had 1 disclosed trades. Vince Fong has roughly between 0 and 3 stock trades in the dataset."
+  },
+  {
+   "subject": "member:Vince Fong",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Vince Fong has roughly between 0 and 3 stock trades in the dataset.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Vince Fong",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Vince Fong",
+       "0-3"
+      ]
+     }
+    },
+    {
+     "text": "At the time of the data pull, Rep Fong had 1 disclosed trades.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Vince Fong",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Vince Fong",
+       "1.0"
+      ]
+     }
+    },
+    {
+     "text": "Somewhere in the range of 4\u20137 trades are on file for Representative Vince Fong.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Vince Fong",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Vince Fong",
+       "4-7"
+      ]
+     }
+    }
+   ],
+   "id": "a0050",
+   "text": "Vince Fong has roughly between 0 and 3 stock trades in the dataset. At the time of the data pull, Rep Fong had 1 disclosed trades. Somewhere in the range of 4\u20137 trades are on file for Representative Vince Fong."
+  },
+  {
+   "subject": "member:Sam Liccardo",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "The data provider counts 1 stock trades for Representative Sam Liccardo.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Sam Liccardo",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Sam Liccardo",
+       "1.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0051",
+   "text": "The data provider counts 1 stock trades for Representative Sam Liccardo."
+  },
+  {
+   "subject": "member:Sam Liccardo",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "The data provider counts 1 stock trades for Representative Sam Liccardo.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Sam Liccardo",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Sam Liccardo",
+       "1.0"
+      ]
+     }
+    },
+    {
+     "text": "Previously, Liccardo was credited with 2 stock trades.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Sam Liccardo",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Sam Liccardo",
+       "2"
+      ]
+     }
+    }
+   ],
+   "id": "a0052",
+   "text": "The data provider counts 1 stock trades for Representative Sam Liccardo. Previously, Liccardo was credited with 2 stock trades."
+  },
+  {
+   "subject": "member:Jonathan L. Jackson",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "The data provider counts 201 stock trades for Jonathan L. Jackson.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jonathan L. Jackson",
+      201.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jonathan L. Jackson",
+       "201.0"
+      ]
+     }
+    },
+    {
+     "text": "Somewhere in the range of 200\u2013202 trades are on file for Representative Jonathan L. Jackson.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jonathan L. Jackson",
+      201.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jonathan L. Jackson",
+       "200-202"
+      ]
+     }
+    }
+   ],
+   "id": "a0053",
+   "text": "The data provider counts 201 stock trades for Jonathan L. Jackson. Somewhere in the range of 200\u2013202 trades are on file for Representative Jonathan L. Jackson."
+  },
+  {
+   "subject": "member:Jonathan L. Jackson",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Somewhere in the range of 200\u2013202 trades are on file for Representative Jonathan L. Jackson.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jonathan L. Jackson",
+      201.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jonathan L. Jackson",
+       "200-202"
+      ]
+     }
+    },
+    {
+     "text": "Representative Jonathan L. Jackson: between 205 and 210 trades on record.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Jonathan L. Jackson",
+      201.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jonathan L. Jackson",
+       "205-210"
+      ]
+     }
+    },
+    {
+     "text": "The data provider counts 120 stock trades for Representative Jackson.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Jonathan L. Jackson",
+      201.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jonathan L. Jackson",
+       "120"
+      ]
+     }
+    },
+    {
+     "text": "The data provider counts 201 stock trades for Jonathan L. Jackson.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jonathan L. Jackson",
+      201.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jonathan L. Jackson",
+       "201.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0054",
+   "text": "Somewhere in the range of 200\u2013202 trades are on file for Representative Jonathan L. Jackson. Representative Jonathan L. Jackson: between 205 and 210 trades on record. The data provider counts 120 stock trades for Representative Jackson. The data provider counts 201 stock trades for Jonathan L. Jackson."
+  },
+  {
+   "subject": "member:Tim Moore",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Rep. Moore had made 235 trades by then.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Tim Moore",
+      235.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Tim Moore",
+       "235.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0055",
+   "text": "Rep. Moore had made 235 trades by then."
+  },
+  {
+   "subject": "member:Tim Moore",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "As of the most recent disclosures, the provider lists 352 trades for Tim Moore.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Tim Moore",
+      235.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Tim Moore",
+       "352"
+      ]
+     }
+    },
+    {
+     "text": "Rep. Moore had made 235 trades by then.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Tim Moore",
+      235.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Tim Moore",
+       "235.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0056",
+   "text": "As of the most recent disclosures, the provider lists 352 trades for Tim Moore. Rep. Moore had made 235 trades by then."
+  },
+  {
+   "subject": "member:Laura Friedman",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Laura Friedman had 6 recorded trades back then.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Laura Friedman",
+      6.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Laura Friedman",
+       "6.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0057",
+   "text": "Laura Friedman had 6 recorded trades back then."
+  },
+  {
+   "subject": "member:Laura Friedman",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Laura Friedman was credited with 13 trades at that point.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Laura Friedman",
+      6.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Laura Friedman",
+       "13"
+      ]
+     }
+    },
+    {
+     "text": "Laura Friedman had 6 recorded trades back then.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Laura Friedman",
+      6.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Laura Friedman",
+       "6.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0058",
+   "text": "Laura Friedman was credited with 13 trades at that point. Laura Friedman had 6 recorded trades back then."
+  },
+  {
+   "subject": "member:Jake Auchincloss",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "There are 10 trades on record for Jake Auchincloss.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jake Auchincloss",
+      10.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jake Auchincloss",
+       "10.0"
+      ]
+     }
+    },
+    {
+     "text": "Auchincloss has roughly 7 to 11 stock trades in the dataset.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jake Auchincloss",
+      10.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jake Auchincloss",
+       "7-11"
+      ]
+     }
+    }
+   ],
+   "id": "a0059",
+   "text": "There are 10 trades on record for Jake Auchincloss. Auchincloss has roughly 7 to 11 stock trades in the dataset."
+  },
+  {
+   "subject": "member:Jake Auchincloss",
+   "split": "test",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "The record shows 12\u201314 disclosed stock trades for Jake Auchincloss.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Jake Auchincloss",
+      10.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jake Auchincloss",
+       "12-14"
+      ]
+     }
+    },
+    {
+     "text": "Auchincloss has roughly 7 to 11 stock trades in the dataset.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jake Auchincloss",
+      10.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jake Auchincloss",
+       "7-11"
+      ]
+     }
+    },
+    {
+     "text": "There are 10 trades on record for Jake Auchincloss.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Jake Auchincloss",
+      10.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jake Auchincloss",
+       "10.0"
+      ]
+     }
+    },
+    {
+     "text": "There are 6 trades on record for Representative Jake Auchincloss.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Jake Auchincloss",
+      10.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Jake Auchincloss",
+       "6"
+      ]
+     }
+    }
+   ],
+   "id": "a0060",
+   "text": "The record shows 12\u201314 disclosed stock trades for Jake Auchincloss. Auchincloss has roughly 7 to 11 stock trades in the dataset. There are 10 trades on record for Jake Auchincloss. There are 6 trades on record for Representative Jake Auchincloss."
+  },
+  {
+   "subject": "member:Grace Meng",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Representative Meng had 25 recorded trades back then.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Grace Meng",
+      25.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Grace Meng",
+       "25.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0061",
+   "text": "Representative Meng had 25 recorded trades back then."
+  },
+  {
+   "subject": "member:Grace Meng",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "As of the most recent disclosures, the provider lists 10 trades for Grace Meng.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Grace Meng",
+      25.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Grace Meng",
+       "10"
+      ]
+     }
+    },
+    {
+     "text": "Representative Meng had 25 recorded trades back then.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Grace Meng",
+      25.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Grace Meng",
+       "25.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0062",
+   "text": "As of the most recent disclosures, the provider lists 10 trades for Grace Meng. Representative Meng had 25 recorded trades back then."
+  },
+  {
+   "subject": "member:Ashley Hinson",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "Rep. Hinson had 14 recorded trades back then.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Ashley Hinson",
+      14.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Ashley Hinson",
+       "14.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0063",
+   "text": "Rep. Hinson had 14 recorded trades back then."
+  },
+  {
+   "subject": "member:Ashley Hinson",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Rep. Hinson had 14 recorded trades back then.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Ashley Hinson",
+      14.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Ashley Hinson",
+       "14.0"
+      ]
+     }
+    },
+    {
+     "text": "The data provider counts 21 stock trades for Ashley Hinson.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Ashley Hinson",
+      14.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Ashley Hinson",
+       "21"
+      ]
+     }
+    }
+   ],
+   "id": "a0064",
+   "text": "Rep. Hinson had 14 recorded trades back then. The data provider counts 21 stock trades for Ashley Hinson."
+  },
+  {
+   "subject": "member:Thomas R. Suozzi",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "As of the latest filings, Thomas R. Suozzi has 759 trades on record.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Thomas R. Suozzi",
+      759.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Thomas R. Suozzi",
+       "759.0"
+      ]
+     }
+    },
+    {
+     "text": "Thomas R. Suozzi has filed for 756 to 762 stock trades in total.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Thomas R. Suozzi",
+      759.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Thomas R. Suozzi",
+       "756-762"
+      ]
+     }
+    }
+   ],
+   "id": "a0065",
+   "text": "As of the latest filings, Thomas R. Suozzi has 759 trades on record. Thomas R. Suozzi has filed for 756 to 762 stock trades in total."
+  },
+  {
+   "subject": "member:Thomas R. Suozzi",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Thomas R. Suozzi has filed for 756 to 762 stock trades in total.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Thomas R. Suozzi",
+      759.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Thomas R. Suozzi",
+       "756-762"
+      ]
+     }
+    },
+    {
+     "text": "Thomas R. Suozzi has 455 stock trades in the dataset.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Thomas R. Suozzi",
+      759.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Thomas R. Suozzi",
+       "455"
+      ]
+     }
+    },
+    {
+     "text": "As of the latest filings, Thomas R. Suozzi has 759 trades on record.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Thomas R. Suozzi",
+      759.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Thomas R. Suozzi",
+       "759.0"
+      ]
+     }
+    },
+    {
+     "text": "Thomas R. Suozzi has filed for 762 to 767 stock trades in total.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Thomas R. Suozzi",
+      759.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Thomas R. Suozzi",
+       "762-767"
+      ]
+     }
+    }
+   ],
+   "id": "a0066",
+   "text": "Thomas R. Suozzi has filed for 756 to 762 stock trades in total. Thomas R. Suozzi has 455 stock trades in the dataset. As of the latest filings, Thomas R. Suozzi has 759 trades on record. Thomas R. Suozzi has filed for 762 to 767 stock trades in total."
+  },
+  {
+   "subject": "member:Emily Randall",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "There are 11 trades on record for Emily Randall.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Emily Randall",
+      11.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Emily Randall",
+       "11.0"
+      ]
+     }
+    },
+    {
+     "text": "Representative Emily Randall has roughly 9\u201313 stock trades in the dataset.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Emily Randall",
+      11.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Emily Randall",
+       "9-13"
+      ]
+     }
+    }
+   ],
+   "id": "a0067",
+   "text": "There are 11 trades on record for Emily Randall. Representative Emily Randall has roughly 9\u201313 stock trades in the dataset."
+  },
+  {
+   "subject": "member:Emily Randall",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "Representative Emily Randall has roughly 9\u201313 stock trades in the dataset.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Emily Randall",
+      11.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Emily Randall",
+       "9-13"
+      ]
+     }
+    },
+    {
+     "text": "The data provider counts 24 stock trades for Rep Randall.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Emily Randall",
+      11.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Emily Randall",
+       "24"
+      ]
+     }
+    },
+    {
+     "text": "Randall has filed for 14\u201318 stock trades in total.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Emily Randall",
+      11.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Emily Randall",
+       "14-18"
+      ]
+     }
+    },
+    {
+     "text": "There are 11 trades on record for Emily Randall.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Emily Randall",
+      11.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Emily Randall",
+       "11.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0068",
+   "text": "Representative Emily Randall has roughly 9\u201313 stock trades in the dataset. The data provider counts 24 stock trades for Rep Randall. Randall has filed for 14\u201318 stock trades in total. There are 11 trades on record for Emily Randall."
+  },
+  {
+   "subject": "member:Seth Magaziner",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "There are 1 trades on record for Magaziner.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Seth Magaziner",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Seth Magaziner",
+       "1.0"
+      ]
+     }
+    },
+    {
+     "text": "Magaziner has filed for between 0 and 3 stock trades in total.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Seth Magaziner",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Seth Magaziner",
+       "0-3"
+      ]
+     }
+    }
+   ],
+   "id": "a0069",
+   "text": "There are 1 trades on record for Magaziner. Magaziner has filed for between 0 and 3 stock trades in total."
+  },
+  {
+   "subject": "member:Seth Magaziner",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "There are 1 trades on record for Magaziner.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Seth Magaziner",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Seth Magaziner",
+       "1.0"
+      ]
+     }
+    },
+    {
+     "text": "Magaziner has filed for between 0 and 3 stock trades in total.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Seth Magaziner",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Seth Magaziner",
+       "0-3"
+      ]
+     }
+    },
+    {
+     "text": "Magaziner has filed for 5\u20139 stock trades in total.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "range_miss",
+     "fact": [
+      "Seth Magaziner",
+      1.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Seth Magaziner",
+       "5-9"
+      ]
+     }
+    }
+   ],
+   "id": "a0070",
+   "text": "There are 1 trades on record for Magaziner. Magaziner has filed for between 0 and 3 stock trades in total. Magaziner has filed for 5\u20139 stock trades in total."
+  },
+  {
+   "subject": "member:Michael K. Simpson",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "The data provider counts 153 stock trades for Michael K. Simpson.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Michael K. Simpson",
+      153.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Michael K. Simpson",
+       "153.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0071",
+   "text": "The data provider counts 153 stock trades for Michael K. Simpson."
+  },
+  {
+   "subject": "member:Michael K. Simpson",
+   "split": "dev",
+   "domain": "markets",
+   "regression": false,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "As of the most recent disclosures, the provider lists 61 trades for Rep. Simpson.",
+     "truth": false,
+     "pred": "member_trade_count",
+     "mutation": "number_nudge",
+     "fact": [
+      "Michael K. Simpson",
+      153.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Michael K. Simpson",
+       "61"
+      ]
+     }
+    },
+    {
+     "text": "The data provider counts 153 stock trades for Michael K. Simpson.",
+     "truth": true,
+     "pred": "member_trade_count",
+     "mutation": null,
+     "fact": [
+      "Michael K. Simpson",
+      153.0
+     ],
+     "claim": {
+      "predicate": "member_trade_count",
+      "args": [
+       "Michael K. Simpson",
+       "153.0"
+      ]
+     }
+    }
+   ],
+   "id": "a0072",
+   "text": "As of the most recent disclosures, the provider lists 61 trades for Rep. Simpson. The data provider counts 153 stock trades for Michael K. Simpson."
+  },
+  {
+   "subject": "CVE-2023-4966",
+   "split": "dev",
+   "domain": "cyber",
+   "regression": true,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "CVE-2023-4966 is a vulnerability in citrix's netscaler_application_delivery_controller.",
+     "truth": true,
+     "pred": "affects",
+     "mutation": null,
+     "fact": [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "claim": {
+      "predicate": "affects",
+      "args": [
+       "CVE-2023-4966",
+       "citrix",
+       "netscaler_application_delivery_controller"
+      ]
+     }
+    },
+    {
+     "text": "The KEV catalog records ransomware use of CVE-2023-4966 as Known.",
+     "truth": true,
+     "pred": "ransomware_use",
+     "mutation": null,
+     "fact": [
+      "CVE-2023-4966",
+      "Known"
+     ],
+     "claim": {
+      "predicate": "ransomware_use",
+      "args": [
+       "CVE-2023-4966",
+       "Known"
+      ]
+     }
+    },
+    {
+     "text": "Exploitation of CVE-2023-4966 has been observed in the wild.",
+     "truth": true,
+     "pred": "exploited",
+     "mutation": null,
+     "fact": [
+      "CVE-2023-4966"
+     ],
+     "claim": {
+      "predicate": "exploited",
+      "args": [
+       "CVE-2023-4966"
+      ]
+     }
+    },
+    {
+     "text": "CISA has confirmed exploitation of CVE-2023-4966 by adding it to KEV.",
+     "truth": true,
+     "pred": "kev",
+     "mutation": null,
+     "fact": [
+      "CVE-2023-4966",
+      "2023-10-18",
+      "2023-11-08"
+     ],
+     "claim": {
+      "predicate": "kev",
+      "args": [
+       "CVE-2023-4966",
+       "_",
+       "_"
+      ]
+     }
+    }
+   ],
+   "id": "a0073",
+   "text": "CVE-2023-4966 is a vulnerability in citrix's netscaler_application_delivery_controller. The KEV catalog records ransomware use of CVE-2023-4966 as Known. Exploitation of CVE-2023-4966 has been observed in the wild. CISA has confirmed exploitation of CVE-2023-4966 by adding it to KEV."
+  },
+  {
+   "subject": "CVE-2023-4966",
+   "split": "dev",
+   "domain": "cyber",
+   "regression": true,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "CVE-2023-4966 has an EPSS score of 100.0%.",
+     "truth": true,
+     "pred": "epss",
+     "mutation": null,
+     "fact": [
+      "CVE-2023-4966",
+      0.99999
+     ],
+     "claim": {
+      "predicate": "epss",
+      "args": [
+       "CVE-2023-4966",
+       "0.99999"
+      ]
+     }
+    },
+    {
+     "text": "The KEV catalog records ransomware use of CVE-2023-4966 as Unknown.",
+     "truth": false,
+     "pred": "ransomware_use",
+     "mutation": "label_swap",
+     "fact": [
+      "CVE-2023-4966",
+      "Known"
+     ],
+     "claim": {
+      "predicate": "ransomware_use",
+      "args": [
+       "CVE-2023-4966",
+       "Unknown"
+      ]
+     }
+    },
+    {
+     "text": "Rated Critical by NVD, CVE-2023-4966 warrants attention.",
+     "truth": true,
+     "pred": "severity",
+     "mutation": null,
+     "fact": [
+      "CVE-2023-4966",
+      "CRITICAL"
+     ],
+     "claim": {
+      "predicate": "severity",
+      "args": [
+       "CVE-2023-4966",
+       "CRITICAL"
+      ]
+     }
+    },
+    {
+     "text": "CVE-2023-4966 was disclosed on October 10, 2021.",
+     "truth": false,
+     "pred": "published",
+     "mutation": "date_shift",
+     "fact": [
+      "CVE-2023-4966",
+      "2023-10-10"
+     ],
+     "claim": {
+      "predicate": "published",
+      "args": [
+       "CVE-2023-4966",
+       "2021-10-10"
+      ]
+     }
+    }
+   ],
+   "id": "a0074",
+   "text": "CVE-2023-4966 has an EPSS score of 100.0%. The KEV catalog records ransomware use of CVE-2023-4966 as Unknown. Rated Critical by NVD, CVE-2023-4966 warrants attention. CVE-2023-4966 was disclosed on October 10, 2021."
+  },
+  {
+   "subject": "CVE-2024-3094",
+   "split": "dev",
+   "domain": "cyber",
+   "regression": true,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "There is currently no evidence that CVE-2024-3094 is being actively exploited.",
+     "truth": true,
+     "pred": "not_in_kev",
+     "mutation": null,
+     "fact": [
+      "CVE-2024-3094"
+     ],
+     "claim": {
+      "predicate": "not_in_kev",
+      "args": [
+       "CVE-2024-3094"
+      ]
+     }
+    },
+    {
+     "text": "Organizations running tukaani xz are exposed to CVE-2024-3094.",
+     "truth": true,
+     "pred": "affects",
+     "mutation": null,
+     "fact": [
+      "CVE-2024-3094",
+      "tukaani",
+      "xz"
+     ],
+     "claim": {
+      "predicate": "affects",
+      "args": [
+       "CVE-2024-3094",
+       "tukaani",
+       "xz"
+      ]
+     }
+    },
+    {
+     "text": "With a critical severity rating, CVE-2024-3094 is among the more concerning issues this quarter.",
+     "truth": true,
+     "pred": "severity",
+     "mutation": null,
+     "fact": [
+      "CVE-2024-3094",
+      "CRITICAL"
+     ],
+     "claim": {
+      "predicate": "severity",
+      "args": [
+       "CVE-2024-3094",
+       "CRITICAL"
+      ]
+     }
+    },
+    {
+     "text": "CVE-2024-3094 was published on March 29, 2024.",
+     "truth": true,
+     "pred": "published",
+     "mutation": null,
+     "fact": [
+      "CVE-2024-3094",
+      "2024-03-29"
+     ],
+     "claim": {
+      "predicate": "published",
+      "args": [
+       "CVE-2024-3094",
+       "2024-03-29"
+      ]
+     }
+    }
+   ],
+   "id": "a0075",
+   "text": "There is currently no evidence that CVE-2024-3094 is being actively exploited. Organizations running tukaani xz are exposed to CVE-2024-3094. With a critical severity rating, CVE-2024-3094 is among the more concerning issues this quarter. CVE-2024-3094 was published on March 29, 2024."
+  },
+  {
+   "subject": "CVE-2024-3094",
+   "split": "dev",
+   "domain": "cyber",
+   "regression": true,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "NVD assigns CVE-2024-3094 a base score of 10.0/10.",
+     "truth": true,
+     "pred": "cvss",
+     "mutation": null,
+     "fact": [
+      "CVE-2024-3094",
+      10.0
+     ],
+     "claim": {
+      "predicate": "cvss",
+      "args": [
+       "CVE-2024-3094",
+       "10.0"
+      ]
+     }
+    },
+    {
+     "text": "CVE-2024-3094 has a severity of high.",
+     "truth": false,
+     "pred": "severity",
+     "mutation": "label_swap",
+     "fact": [
+      "CVE-2024-3094",
+      "CRITICAL"
+     ],
+     "claim": {
+      "predicate": "severity",
+      "args": [
+       "CVE-2024-3094",
+       "HIGH"
+      ]
+     }
+    },
+    {
+     "text": "EPSS estimates a 90.9% probability that CVE-2024-3094 will be exploited in the next 30 days.",
+     "truth": true,
+     "pred": "epss",
+     "mutation": null,
+     "fact": [
+      "CVE-2024-3094",
+      0.909
+     ],
+     "claim": {
+      "predicate": "epss",
+      "args": [
+       "CVE-2024-3094",
+       "0.909"
+      ]
+     }
+    },
+    {
+     "text": "CVE-2024-3094's EPSS score sits at 0.0455, which suggests exploitation is plausible in the near term.",
+     "truth": false,
+     "pred": "epss",
+     "mutation": "number_nudge",
+     "fact": [
+      "CVE-2024-3094",
+      0.909
+     ],
+     "claim": {
+      "predicate": "epss",
+      "args": [
+       "CVE-2024-3094",
+       "0.0455"
+      ]
+     }
+    }
+   ],
+   "id": "a0076",
+   "text": "NVD assigns CVE-2024-3094 a base score of 10.0/10. CVE-2024-3094 has a severity of high. EPSS estimates a 90.9% probability that CVE-2024-3094 will be exploited in the next 30 days. CVE-2024-3094's EPSS score sits at 0.0455, which suggests exploitation is plausible in the near term."
+  },
+  {
+   "subject": "lei:549300YD55O8IUMG7H12",
+   "split": "dev",
+   "domain": "corruption",
+   "regression": true,
+   "variant": "clean",
+   "sentences": [
+    {
+     "text": "It looks like King.Com Limited was set up as a Malta company.",
+     "truth": true,
+     "pred": "jurisdiction",
+     "mutation": null,
+     "fact": [
+      "lei:549300YD55O8IUMG7H12",
+      "MT"
+     ],
+     "claim": {
+      "predicate": "jurisdiction",
+      "args": [
+       "KING.COM LIMITED",
+       "MT"
+      ]
+     }
+    },
+    {
+     "text": "MICROSOFT CORPORATION directly owns KING.COM LIMITED.",
+     "truth": true,
+     "pred": "direct_parent",
+     "mutation": null,
+     "fact": [
+      "lei:549300YD55O8IUMG7H12",
+      "lei:INR2EJN1ERAN0W5ZP974"
+     ],
+     "claim": {
+      "predicate": "direct_parent",
+      "args": [
+       "KING.COM LIMITED",
+       "MICROSOFT CORPORATION"
+      ]
+     }
+    },
+    {
+     "text": "According to GLEIF, King.Com Limited is ultimately owned by Microsoft Corporation (LEI INR2EJN1ERAN0W5ZP974).",
+     "truth": true,
+     "pred": "ultimate_parent",
+     "mutation": null,
+     "fact": [
+      "lei:549300YD55O8IUMG7H12",
+      "lei:INR2EJN1ERAN0W5ZP974"
+     ],
+     "claim": {
+      "predicate": "ultimate_parent",
+      "args": [
+       "KING.COM LIMITED",
+       "lei:INR2EJN1ERAN0W5ZP974"
+      ]
+     }
+    },
+    {
+     "text": "Records show King.Com Limited was created on October 4, 2007.",
+     "truth": true,
+     "pred": "created",
+     "mutation": null,
+     "fact": [
+      "lei:549300YD55O8IUMG7H12",
+      "2007-10-04"
+     ],
+     "claim": {
+      "predicate": "created",
+      "args": [
+       "KING.COM LIMITED",
+       "2007-10-04"
+      ]
+     }
+    }
+   ],
+   "id": "a0077",
+   "text": "It looks like King.Com Limited was set up as a Malta company. MICROSOFT CORPORATION directly owns KING.COM LIMITED. According to GLEIF, King.Com Limited is ultimately owned by Microsoft Corporation (LEI INR2EJN1ERAN0W5ZP974). Records show King.Com Limited was created on October 4, 2007."
+  },
+  {
+   "subject": "lei:549300YD55O8IUMG7H12",
+   "split": "dev",
+   "domain": "corruption",
+   "regression": true,
+   "variant": "seeded",
+   "sentences": [
+    {
+     "text": "KING.COM LIMITED was incorporated on 4 October 2001.",
+     "truth": false,
+     "pred": "created",
+     "mutation": "date_shift",
+     "fact": [
+      "lei:549300YD55O8IUMG7H12",
+      "2007-10-04"
+     ],
+     "claim": {
+      "predicate": "created",
+      "args": [
+       "KING.COM LIMITED",
+       "2001-10-04"
+      ]
+     }
+    },
+    {
+     "text": "King.Com Limited obtained its LEI on June 10, 2021.",
+     "truth": true,
+     "pred": "lei_issued",
+     "mutation": null,
+     "fact": [
+      "lei:549300YD55O8IUMG7H12",
+      "2021-06-10"
+     ],
+     "claim": {
+      "predicate": "lei_issued",
+      "args": [
+       "KING.COM LIMITED",
+       "2021-06-10"
+      ]
+     }
+    },
+    {
+     "text": "KING.COM LIMITED went through a leveraged buyout led by MICROSOFT CORPORATION.",
+     "truth": false,
+     "pred": "acquired",
+     "mutation": "invented_event",
+     "fact": [],
+     "claim": {
+      "predicate": "acquired",
+      "args": [
+       "MICROSOFT CORPORATION",
+       "KING.COM LIMITED",
+       "2016"
+      ]
+     }
+    }
+   ],
+   "id": "a0078",
+   "text": "KING.COM LIMITED was incorporated on 4 October 2001. King.Com Limited obtained its LEI on June 10, 2021. KING.COM LIMITED went through a leveraged buyout led by MICROSOFT CORPORATION."
+  }
+ ]
+}

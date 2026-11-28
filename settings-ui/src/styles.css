@@ -1,0 +1,29 @@
+:root { color-scheme: light dark; --fg: #1b1b1f; --bg: #fafafa; --card: #fff; --line: #d9d9e0; --accent: #3b5bdb; --bad: #b42318; --ok: #1f7a3f; --muted: #6b6b76; }
+@media (prefers-color-scheme: dark) { :root { --fg: #e8e8ee; --bg: #121217; --card: #1b1b22; --line: #2e2e38; --accent: #8da2fb; --bad: #f28b82; --ok: #7bd389; --muted: #9a9aa6; } }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; font: 15px/1.45 system-ui, sans-serif; color: var(--fg); background: var(--bg); max-width: 860px; margin-inline: auto; }
+h1 { font-size: 1.4rem; margin: 0 0 4px; }
+/* The shared header (src/nav.ts draws its tabs). The tabs wrap on a narrow screen. */
+.bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.bar h1 { margin: 0; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.bar nav a { padding: 5px 10px; border-radius: 7px; border: 1px solid transparent; color: var(--fg); text-decoration: none; }
+.bar nav a[aria-current="page"] { background: var(--card); border-color: var(--line); font-weight: 600; }
+.bar #who { margin: 0 0 0 auto; }
+h2 { font-size: 1.05rem; margin: 0 0 10px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 14px 0; }
+.muted { color: var(--muted); }
+.ok { color: var(--ok); } .bad { color: var(--bad); }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 0.85rem; }
+form.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 10px; }
+label { display: flex; flex-direction: column; gap: 3px; font-size: 0.85rem; color: var(--muted); }
+input, select, button { font: inherit; padding: 7px 9px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+input { min-width: 220px; }
+button { cursor: pointer; background: var(--accent); color: #fff; border-color: transparent; }
+button.quiet { background: transparent; color: var(--fg); border-color: var(--line); }
+button.danger { background: transparent; color: var(--bad); border-color: var(--line); }
+#notice { position: fixed; left: 16px; right: 16px; bottom: 16px; margin: 0; padding: 10px 14px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); display: none; }
+#notice.show { display: block; }
+code { font-size: 0.9em; }

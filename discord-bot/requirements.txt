@@ -1,0 +1,30 @@
+# ── Orchestrator ─────────────────────────────────────────────────────────────
+openai==2.9.0
+
+# ── Discord gateway ──────────────────────────────────────────────────────────
+discord.py==2.7.1
+aiohttp==3.14.5
+
+# ── Service clients ──────────────────────────────────────────────────────────
+httpx==0.28.1                # docling-ingest, discord-link, ds-kernel, Tavily
+serpapi==1.1.2               # Google Maps, Flights and YouTube results (travel and video tools)
+huggingface_hub==1.31.0      # Dataset search, file metadata and immutable revisions
+kaggle==2.2.4               # Official Kaggle distribution
+kagglesdk==0.1.37           # Its generated API client; explicit per-request auth
+
+cedarpy==4.8.7
+z3-solver==4.15.4.0           # the numeric slice of the claim checker (app/numeric.py)
+
+neo4j==5.28.1
+psycopg[binary]==3.2.13      # the congress store, read-only (app/congress_store.py)
+pydantic-settings==2.15.0
+defusedxml==0.7.1
+fpdf2==2.9.0                 # report_publish: markdown -> PDF, pure Python, no resource fetching
+markdown==3.11.2             # report_publish: the model's markdown body to HTML
+
+strands-agents[openai]==1.54.0
+
+mcp==1.30.0
+PyJWT[crypto]==2.15.1
+uvicorn==0.53.0
+pycountry==26.2.16

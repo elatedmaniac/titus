@@ -1,0 +1,66 @@
+# Provision Grafana datasources from files.
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    uid: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    jsonData:
+      timeInterval: 15s
+
+  # Show active alerts and silences delivered by Alertmanager.
+  - name: Alertmanager
+    type: alertmanager
+    uid: alertmanager
+    access: proxy
+    url: http://alertmanager:9093
+    jsonData:
+      implementation: prometheus
+      handleGrafanaManagedAlerts: false
+
+  # Query logs and request-ID metadata through Loki.
+  - name: Loki
+    type: loki
+    uid: loki
+    access: proxy
+    url: http://loki:3100
+    jsonData:
+      maxLines: 2000
+
+  # Query the document index using a signed service identity.
+  - name: docling
+    type: yesoreyeram-infinity-datasource
+    uid: docling
+    access: proxy
+    url: http://docling-ingest:8090
+    jsonData:
+      auth_method: none
+      allowedHosts:
+        - http://docling-ingest:8090
+      customHealthCheckEnabled: true
+      customHealthCheckUrl: http://docling-ingest:8090/healthz
+      # Authenticate document-index requests.
+      httpHeaderName1: Authorization
+    secureJsonData:
+      # Read the credential from the container environment.
+      httpHeaderValue1: Bearer $DOCLING_AGENT_TOKEN
+
+  # Read authorization data through discord-link's restricted API.
+  - name: discord-link
+    type: yesoreyeram-infinity-datasource
+    uid: discord-link
+    access: proxy
+    url: http://discord-link:8110
+    jsonData:
+      auth_method: none
+      allowedHosts:
+        - http://discord-link:8110
+      customHealthCheckEnabled: true
+      customHealthCheckUrl: http://discord-link:8110/healthz
+      httpHeaderName1: Authorization
+    secureJsonData:
+      # Read the restricted API token from the container environment.
+      httpHeaderValue1: Bearer $LINK_READONLY_TOKEN

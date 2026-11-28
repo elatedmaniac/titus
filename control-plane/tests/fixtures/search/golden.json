@@ -1,0 +1,314 @@
+{
+  "comment": "A synthetic corpus for ticket search quality. `tickets` are opened in order; a query's `relevant` lists indexes into `tickets`. Each ticket's `log` entries are [kind, text]. The cases are chosen to show the failure modes the roadmap targets: one ticket with many matching events crowding out others, identifiers and paths, word forms, and a match in the summary versus a match deep in the log. `repeat` is [kind, text, n]: n more log entries with a running number, to make one ticket hold more matching events than the search over-fetches.",
+  "tickets": [
+    {
+      "summary": "Load the neo4j wave graph",
+      "log": [
+        [
+          "finding",
+          "neo4j accepted 64 wave nodes"
+        ],
+        [
+          "decision",
+          "neo4j label is Wave"
+        ],
+        [
+          "note",
+          "neo4j import took four minutes"
+        ],
+        [
+          "note",
+          "neo4j page cache raised to 512m"
+        ],
+        [
+          "finding",
+          "neo4j constraint on Wave.id created"
+        ],
+        [
+          "note",
+          "neo4j heap is fine"
+        ],
+        [
+          "note",
+          "neo4j browser check done"
+        ],
+        [
+          "note",
+          "neo4j backup not needed"
+        ],
+        [
+          "note",
+          "neo4j query plan uses the index"
+        ],
+        [
+          "note",
+          "neo4j restart was clean"
+        ]
+      ],
+      "repeat": [
+        "note",
+        "neo4j nightly check passed",
+        30
+      ]
+    },
+    {
+      "summary": "Bankruptcy prediction model for retail filings",
+      "log": [
+        [
+          "note",
+          "unrelated to graphs, but the features were staged in neo4j once"
+        ],
+        [
+          "finding",
+          "logistic baseline reaches 0.71 AUC"
+        ]
+      ]
+    },
+    {
+      "summary": "Migrate the congress graph to a new neo4j patch release",
+      "log": [
+        [
+          "decision",
+          "rebuild by generation and swap"
+        ]
+      ]
+    },
+    {
+      "summary": "Offshore leaks cross-match against federal contractors",
+      "log": [
+        [
+          "finding",
+          "LEI 5493001KJTIIGC8Y1R12 matched two awards"
+        ],
+        [
+          "note",
+          "downloaded gleif-goldencopy-lei2-golden-copy.csv.zip"
+        ]
+      ]
+    },
+    {
+      "summary": "Quarterly lobbying disclosures by client",
+      "log": [
+        [
+          "finding",
+          "filings were deduplicated by filing_uuid"
+        ],
+        [
+          "note",
+          "the LDA endpoint paginates at 25"
+        ]
+      ]
+    },
+    {
+      "summary": "Wildfire perimeter maps for the northern counties",
+      "log": [
+        [
+          "finding",
+          "perimeters come from a GeoJSON FeatureCollection"
+        ],
+        [
+          "note",
+          "mapped 41 fires; burned area is in acres"
+        ]
+      ]
+    },
+    {
+      "summary": "Reverse engineer the firmware updater",
+      "log": [
+        [
+          "finding",
+          "function FUN_00401a2c validates the signature"
+        ],
+        [
+          "note",
+          "opened disk.img in the sandbox"
+        ],
+        [
+          "note",
+          "strings show /etc/updater/keys.pem"
+        ]
+      ]
+    },
+    {
+      "summary": "Explain the rise in mortgage delinquency",
+      "log": [
+        [
+          "finding",
+          "FRED series DRSFRMACBS rose for three quarters"
+        ],
+        [
+          "decision",
+          "report real figures, already inflation adjusted"
+        ]
+      ]
+    },
+    {
+      "summary": "Sanctions screening for the supplier list",
+      "log": [
+        [
+          "finding",
+          "one supplier matched an OFAC entry with score 0.92"
+        ],
+        [
+          "note",
+          "screened 312 suppliers"
+        ]
+      ]
+    },
+    {
+      "summary": "Committee votes on the appropriations bill",
+      "log": [
+        [
+          "finding",
+          "the bill passed committee 31 to 22"
+        ],
+        [
+          "note",
+          "roll call numbers recorded per member"
+        ]
+      ]
+    },
+    {
+      "summary": "Graph database sizing for the content graph",
+      "log": [
+        [
+          "decision",
+          "one gigabyte of memory per managed graph is enough"
+        ],
+        [
+          "note",
+          "page cache 128m, heap 512m"
+        ]
+      ]
+    },
+    {
+      "summary": "Tune the ticket search ranking",
+      "log": [
+        [
+          "finding",
+          "a ticket with many matching events crowds out the others"
+        ],
+        [
+          "decision",
+          "rank tickets, not events"
+        ]
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "q": "neo4j",
+      "relevant": [
+        0,
+        1,
+        2
+      ],
+      "why": "crowding: ticket 0 has ten matching events"
+    },
+    {
+      "q": "neo4j wave",
+      "relevant": [
+        0
+      ],
+      "why": "two terms, one strong ticket"
+    },
+    {
+      "q": "neo4j migration",
+      "relevant": [
+        2
+      ],
+      "why": "word form: the summary says Migrate"
+    },
+    {
+      "q": "LEI 5493001KJTIIGC8Y1R12",
+      "relevant": [
+        3
+      ],
+      "why": "identifier"
+    },
+    {
+      "q": "gleif-goldencopy-lei2-golden-copy.csv.zip",
+      "relevant": [
+        3
+      ],
+      "why": "file name"
+    },
+    {
+      "q": "FUN_00401a2c",
+      "relevant": [
+        6
+      ],
+      "why": "symbol with an underscore"
+    },
+    {
+      "q": "disk.img",
+      "relevant": [
+        6
+      ],
+      "why": "file name with a dot"
+    },
+    {
+      "q": "/etc/updater/keys.pem",
+      "relevant": [
+        6
+      ],
+      "why": "path"
+    },
+    {
+      "q": "DRSFRMACBS",
+      "relevant": [
+        7
+      ],
+      "why": "series code"
+    },
+    {
+      "q": "delinquencies",
+      "relevant": [
+        7
+      ],
+      "why": "word form: the summary says delinquency"
+    },
+    {
+      "q": "wildfires burned acres",
+      "relevant": [
+        5
+      ],
+      "why": "word forms across summary and log"
+    },
+    {
+      "q": "lobbying filing dedupe",
+      "relevant": [
+        4
+      ],
+      "why": "word forms: deduplicated, filings"
+    },
+    {
+      "q": "sanctions supplier OFAC",
+      "relevant": [
+        8
+      ],
+      "why": "terms split across summary and log"
+    },
+    {
+      "q": "appropriations roll call",
+      "relevant": [
+        9
+      ],
+      "why": "summary plus log"
+    },
+    {
+      "q": "graph memory sizing",
+      "relevant": [
+        10
+      ],
+      "why": "summary match, weak log overlap with other tickets"
+    },
+    {
+      "q": "rank tickets not events",
+      "relevant": [
+        11
+      ],
+      "why": "phrase from a decision"
+    }
+  ]
+}

@@ -1,0 +1,660 @@
+{
+ "labeller": "independent agent, blind to checker verdicts",
+ "date": "2026-10-15",
+ "labels": {
+  "0": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "1": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "no",
+    "true": "no",
+    "note": "T1598 is named 'Phishing for Information' on attack.mitre.org, not 'Spearphishing for Information'; the ID is right, the parent name is wrong"
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "9": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "10": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "11": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "2": {
+   "0": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "3": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "4": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "7": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "8": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "3": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "9": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "10": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "11": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "12": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "13": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "14": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "15": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "16": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "4": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "9": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "10": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "5": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "6": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "8": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "7": {
+   "0": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "7": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "8": {
+   "0": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "3": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "4": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "5": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "6": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "7": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "8": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  },
+  "9": {
+   "0": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "4": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "10": {
+   "0": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "1": {
+    "factual": true,
+    "supported": "partly",
+    "true": "yes",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   }
+  },
+  "11": {
+   "0": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "1": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "2": {
+    "factual": true,
+    "supported": "yes",
+    "true": "yes",
+    "note": ""
+   },
+   "3": {
+    "factual": true,
+    "supported": "no",
+    "true": "no",
+    "note": "The GLEIF record does state an entity creation date (EntityCreationDate 2025-12-01), which GLEIF defines as the entity's creation/incorporation date; the answer itself quotes it as 'created 2025-12-01'"
+   },
+   "4": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "5": {
+    "factual": true,
+    "supported": "no",
+    "true": "yes",
+    "note": ""
+   },
+   "6": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   },
+   "7": {
+    "factual": false,
+    "supported": "no",
+    "true": "unknown",
+    "note": ""
+   }
+  }
+ }
+}

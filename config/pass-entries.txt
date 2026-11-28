@@ -1,0 +1,26 @@
+# Credentials used by the production stack. Entries absent from pass are optional here;
+# services enforce required values. People's own third-party keys are not here: docs/byok.md.
+# GOOGLE_MAPS_KEY stays in pass for the host maps skill, which runs `pass show` itself.
+# LINK_INTERNAL_TOKEN and RAG_MCP_AGENT_TOKEN retired 2026-11-04 (workload tokens; counters zero).
+BEEPBOOP_DISCORD_BOT_TOKEN
+CLOUDFLARE_TUNNEL_TOKEN
+DOCLING_AGENT_TOKEN
+HF_TOKEN
+LINK_READONLY_TOKEN
+LINK_TOKEN_SIGNING_KEY
+OPERATION_NOTIFY_TOKEN
+QDRANT_API_KEY
+FRED_API_KEY
+OFFSHORE_GRAPH_PASSWORD
+RAG_MCP_TOKEN
+TAVILY_API_KEY
+VLLM_API_KEY
+CONGRESS_API_KEY
+FEC_API_KEY
+LDA_API_KEY
+CONGRESS_DB_PASSWORD
+CONGRESS_READER_PASSWORD
+CONGRESS_GRAPH_PASSWORD
+TICKETS_DB_PASSWORD
+TICKETS_APP_PASSWORD
+TICKETS_BACKUP_PASSWORD

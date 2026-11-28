@@ -1,0 +1,6663 @@
+{
+ "cases_seed": 10,
+ "split": "test",
+ "runs": 3,
+ "model": "Qwen/Qwen3.8-27B",
+ "extractions": [
+  {
+   "id": "a0018",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "IMMUNITYBIO, INC. engaged THE PETRIZZO GROUP, INC. for lobbying, and the July 2022 filing puts the amount at $45,000.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "IMMUNITYBIO, INC.",
+        "THE PETRIZZO GROUP, INC.",
+        45000,
+        "2022-07"
+       ]
+      },
+      {
+       "sentence": "$IBRX closed at $8.22 on 23 October 2026.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "IBRX",
+        "2026-10-23",
+        8.22
+       ]
+      },
+      {
+       "sentence": "Immunitybio Inc. ended the day at $8.63 on October 27, 2026.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "Immunitybio Inc.",
+        "2026-10-27",
+        8.63
+       ]
+      },
+      {
+       "sentence": "Through Continental Strategy, Llc, Immunitybio Inc. reported lobbying activity worth $0 on 2025-10-22.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Immunitybio Inc.",
+        "Continental Strategy, Llc",
+        0,
+        "2025-10-22"
+       ]
+      }
+     ],
+     "seconds": 11.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "IMMUNITYBIO, INC. engaged THE PETRIZZO GROUP, INC. for lobbying, and the July 2022 filing puts the amount at $45,000.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "IMMUNITYBIO, INC.",
+        "THE PETRIZZO GROUP, INC.",
+        45000,
+        "2022-07"
+       ]
+      },
+      {
+       "sentence": "$IBRX closed at $8.22 on 23 October 2026.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "IBRX",
+        "2026-10-23",
+        8.22
+       ]
+      },
+      {
+       "sentence": "Immunitybio Inc. ended the day at $8.63 on October 27, 2026.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "Immunitybio Inc.",
+        "2026-10-27",
+        8.63
+       ]
+      },
+      {
+       "sentence": "Through Continental Strategy, Llc, Immunitybio Inc. reported lobbying activity worth $0 on 2025-10-22.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Immunitybio Inc.",
+        "Continental Strategy, Llc",
+        0,
+        "2025-10-22"
+       ]
+      }
+     ],
+     "seconds": 10.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "IMMUNITYBIO, INC. engaged THE PETRIZZO GROUP, INC. for lobbying, and the July 2022 filing puts the amount at $45,000.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "IMMUNITYBIO, INC.",
+        "THE PETRIZZO GROUP, INC.",
+        45000,
+        "2022-07"
+       ]
+      },
+      {
+       "sentence": "$IBRX closed at $8.22 on 23 October 2026.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "IBRX",
+        "2026-10-23",
+        8.22
+       ]
+      },
+      {
+       "sentence": "Immunitybio Inc. ended the day at $8.63 on October 27, 2026.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "Immunitybio Inc.",
+        "2026-10-27",
+        8.63
+       ]
+      },
+      {
+       "sentence": "Through Continental Strategy, Llc, Immunitybio Inc. reported lobbying activity worth $0 on 2025-10-22.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Immunitybio Inc.",
+        "Continental Strategy, Llc",
+        0,
+        "2025-10-22"
+       ]
+      }
+     ],
+     "seconds": 10.7
+    }
+   ]
+  },
+  {
+   "id": "a0019",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "On October 2026 the stock Immunitybio Inc. wrapped up trading at $8.31.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "IMMUNITYBIO, INC.",
+        "2026-10",
+        8.31
+       ]
+      },
+      {
+       "sentence": "IMMUNITYBIO, INC. engaged The Petrizzo Group, Inc. for lobbying, and the 8 October 2022 filing puts the amount at $81,000.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "IMMUNITYBIO, INC.",
+        "The Petrizzo Group, Inc.",
+        81000,
+        "2022-10-08"
+       ]
+      },
+      {
+       "sentence": "IBRX ended the day at $8.31 on 22 October 2027.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "IBRX",
+        "2027-10-22",
+        8.31
+       ]
+      },
+      {
+       "sentence": "Immunitybio, Inc. engaged THE PETRIZZO GROUP, INC. for lobbying, and the 2022-01-17 filing puts the amount at $60,000.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Immunitybio, Inc.",
+        "THE PETRIZZO GROUP, INC.",
+        60000,
+        "2022-01-17"
+       ]
+      }
+     ],
+     "seconds": 11.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "On October 2026 the stock Immunitybio Inc. wrapped up trading at $8.31.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "IMMUNITYBIO, INC.",
+        "2026-10",
+        8.31
+       ]
+      },
+      {
+       "sentence": "IMMUNITYBIO, INC. engaged The Petrizzo Group, Inc. for lobbying, and the 8 October 2022 filing puts the amount at $81,000.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "IMMUNITYBIO, INC.",
+        "The Petrizzo Group, Inc.",
+        81000,
+        "2022-10-08"
+       ]
+      },
+      {
+       "sentence": "IBRX ended the day at $8.31 on 22 October 2027.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "IBRX",
+        "2027-10-22",
+        8.31
+       ]
+      },
+      {
+       "sentence": "Immunitybio, Inc. engaged THE PETRIZZO GROUP, INC. for lobbying, and the 2022-01-17 filing puts the amount at $60,000.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Immunitybio, Inc.",
+        "THE PETRIZZO GROUP, INC.",
+        60000,
+        "2022-01-17"
+       ]
+      }
+     ],
+     "seconds": 11.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "On October 2026 the stock Immunitybio Inc. wrapped up trading at $8.31.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "Immunitybio Inc.",
+        "2026-10",
+        8.31
+       ]
+      },
+      {
+       "sentence": "IMMUNITYBIO, INC. engaged The Petrizzo Group, Inc. for lobbying, and the 8 October 2022 filing puts the amount at $81,000.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "IMMUNITYBIO, INC.",
+        "The Petrizzo Group, Inc.",
+        81000,
+        "2022-10-08"
+       ]
+      },
+      {
+       "sentence": "IBRX ended the day at $8.31 on 22 October 2027.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "IBRX",
+        "2027-10-22",
+        8.31
+       ]
+      },
+      {
+       "sentence": "Immunitybio, Inc. engaged THE PETRIZZO GROUP, INC. for lobbying, and the 2022-01-17 filing puts the amount at $60,000.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Immunitybio, Inc.",
+        "THE PETRIZZO GROUP, INC.",
+        60000,
+        "2022-01-17"
+       ]
+      }
+     ],
+     "seconds": 9.2
+    }
+   ]
+  },
+  {
+   "id": "a0020",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Disclosures show Lisa Mcclain bought stocks 2 times in 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Lisa Mcclain",
+        null,
+        "buy",
+        "2025",
+        "2025",
+        2
+       ]
+      },
+      {
+       "sentence": "During the 2022 calendar year, Immunitybio Inc. totalled $210,000 in reported lobbying spending.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "Immunitybio Inc.",
+        "2022",
+        "2022",
+        210000
+       ]
+      },
+      {
+       "sentence": "Lisa Mcclain made 4 trades involving Immunitybio, Inc..",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Lisa Mcclain",
+        "Immunitybio, Inc.",
+        null,
+        null,
+        null,
+        4
+       ]
+      },
+      {
+       "sentence": "Disclosures show Mcclain bought stocks 2 times in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Mcclain",
+        null,
+        "buy",
+        "2026",
+        "2026",
+        2
+       ]
+      },
+      {
+       "sentence": "Lisa Mcclain made 2 trades involving $IBRX.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Lisa Mcclain",
+        "$IBRX",
+        null,
+        null,
+        null,
+        2
+       ]
+      }
+     ],
+     "seconds": 13.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Disclosures show Lisa Mcclain bought stocks 2 times in 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Lisa Mcclain",
+        null,
+        "buy",
+        "2025",
+        "2025",
+        2
+       ]
+      },
+      {
+       "sentence": "During the 2022 calendar year, Immunitybio Inc. totalled $210,000 in reported lobbying spending.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "Immunitybio Inc.",
+        "2022",
+        "2022",
+        210000
+       ]
+      },
+      {
+       "sentence": "Lisa Mcclain made 4 trades involving Immunitybio, Inc..",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Lisa Mcclain",
+        "Immunitybio, Inc.",
+        null,
+        null,
+        null,
+        4
+       ]
+      },
+      {
+       "sentence": "Disclosures show Mcclain bought stocks 2 times in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Mcclain",
+        null,
+        "buy",
+        "2026",
+        "2026",
+        2
+       ]
+      },
+      {
+       "sentence": "Lisa Mcclain made 2 trades involving $IBRX.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Lisa Mcclain",
+        "IBRX",
+        null,
+        null,
+        null,
+        2
+       ]
+      }
+     ],
+     "seconds": 9.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Disclosures show Lisa Mcclain bought stocks 2 times in 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Lisa Mcclain",
+        null,
+        "buy",
+        "2025",
+        "2025",
+        2
+       ]
+      },
+      {
+       "sentence": "During the 2022 calendar year, Immunitybio Inc. totalled $210,000 in reported lobbying spending.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "Immunitybio Inc.",
+        "2022",
+        "2022",
+        210000
+       ]
+      },
+      {
+       "sentence": "Lisa Mcclain made 4 trades involving Immunitybio, Inc..",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Lisa Mcclain",
+        "Immunitybio, Inc.",
+        null,
+        null,
+        null,
+        4
+       ]
+      },
+      {
+       "sentence": "Disclosures show Mcclain bought stocks 2 times in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Mcclain",
+        null,
+        "buy",
+        "2026",
+        "2026",
+        2
+       ]
+      },
+      {
+       "sentence": "Lisa Mcclain made 2 trades involving $IBRX.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Lisa Mcclain",
+        "IBRX",
+        null,
+        null,
+        null,
+        2
+       ]
+      }
+     ],
+     "seconds": 9.7
+    }
+   ]
+  },
+  {
+   "id": "a0027",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Back on 2026-06-15, John Mcguire purchased some $SPCX.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "John Mcguire",
+        "SPCX",
+        "buy",
+        "2026-06-15"
+       ]
+      },
+      {
+       "sentence": "Gilbert Cisneros reported having purchased $SPCX with a transaction date of 2026-06-18.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Gilbert Cisneros",
+        "SPCX",
+        "buy",
+        "2026-06-18"
+       ]
+      },
+      {
+       "sentence": "Representative Daniel Meuser reported having purchased SPCX with a transaction date of 15 June 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Daniel Meuser",
+        "SPCX",
+        "buy",
+        "2026-06-15"
+       ]
+      },
+      {
+       "sentence": "$147.49 was where SPCX closed on 2026-10-23.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "SPCX",
+        "2026-10-23",
+        147.49
+       ]
+      }
+     ],
+     "seconds": 10.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Back on 2026-06-15, John Mcguire purchased some $SPCX.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "John Mcguire",
+        "SPCX",
+        "buy",
+        "2026-06-15"
+       ]
+      },
+      {
+       "sentence": "Gilbert Cisneros reported having purchased $SPCX with a transaction date of 2026-06-18.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Gilbert Cisneros",
+        "SPCX",
+        "buy",
+        "2026-06-18"
+       ]
+      },
+      {
+       "sentence": "Representative Daniel Meuser reported having purchased SPCX with a transaction date of 15 June 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Daniel Meuser",
+        "SPCX",
+        "buy",
+        "2026-06-15"
+       ]
+      },
+      {
+       "sentence": "$147.49 was where SPCX closed on 2026-10-23.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "SPCX",
+        "2026-10-23",
+        147.49
+       ]
+      }
+     ],
+     "seconds": 10.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Back on 2026-06-15, John Mcguire purchased some $SPCX.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "John Mcguire",
+        "SPCX",
+        "buy",
+        "2026-06-15"
+       ]
+      },
+      {
+       "sentence": "Gilbert Cisneros reported having purchased $SPCX with a transaction date of 2026-06-18.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Gilbert Cisneros",
+        "SPCX",
+        "buy",
+        "2026-06-18"
+       ]
+      },
+      {
+       "sentence": "Representative Daniel Meuser reported having purchased SPCX with a transaction date of 15 June 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Daniel Meuser",
+        "SPCX",
+        "buy",
+        "2026-06-15"
+       ]
+      },
+      {
+       "sentence": "$147.49 was where SPCX closed on 2026-10-23.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "SPCX",
+        "2026-10-23",
+        147.49
+       ]
+      }
+     ],
+     "seconds": 10.0
+    }
+   ]
+  },
+  {
+   "id": "a0028",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Yes, Representative Timmons bought $SPCX on 15 June 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Timmons",
+        "SPCX",
+        "buy",
+        "2026-06-15"
+       ]
+      },
+      {
+       "sentence": "The records indicate James A. Himes purchased SPCX on June 15, 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "James A. Himes",
+        "SPCX",
+        "buy",
+        "2026-06-15"
+       ]
+      },
+      {
+       "sentence": "Back on 15 June 2027, Daniel Meuser bought some SPCX.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Daniel Meuser",
+        "SPCX",
+        "buy",
+        "2027-06-15"
+       ]
+      },
+      {
+       "sentence": "The closing price of SPCX on 26 October 2026 was $146.90.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "SPCX",
+        "2026-10-26",
+        146.9
+       ]
+      }
+     ],
+     "seconds": 10.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Yes, Representative Timmons bought $SPCX on 15 June 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Timmons",
+        "SPCX",
+        "buy",
+        "2026-06-15"
+       ]
+      },
+      {
+       "sentence": "The records indicate James A. Himes purchased SPCX on June 15, 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "James A. Himes",
+        "SPCX",
+        "buy",
+        "2026-06-15"
+       ]
+      },
+      {
+       "sentence": "Back on 15 June 2027, Daniel Meuser bought some SPCX.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Daniel Meuser",
+        "SPCX",
+        "buy",
+        "2027-06-15"
+       ]
+      },
+      {
+       "sentence": "The closing price of SPCX on 26 October 2026 was $146.90.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "SPCX",
+        "2026-10-26",
+        146.9
+       ]
+      }
+     ],
+     "seconds": 9.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Yes, Representative Timmons bought $SPCX on 15 June 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Timmons",
+        "SPCX",
+        "buy",
+        "2026-06-15"
+       ]
+      },
+      {
+       "sentence": "The records indicate James A. Himes purchased SPCX on June 15, 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "James A. Himes",
+        "SPCX",
+        "buy",
+        "2026-06-15"
+       ]
+      },
+      {
+       "sentence": "Back on 15 June 2027, Daniel Meuser bought some SPCX.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Daniel Meuser",
+        "SPCX",
+        "buy",
+        "2027-06-15"
+       ]
+      },
+      {
+       "sentence": "The closing price of SPCX on 26 October 2026 was $146.90.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "SPCX",
+        "2026-10-26",
+        146.9
+       ]
+      }
+     ],
+     "seconds": 9.9
+    }
+   ]
+  },
+  {
+   "id": "a0029",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Over the period from 2026-10-21 through 27 October 2026, $SPCX dropped 6.74%.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "SPCX",
+        "2026-10-21",
+        "2026-10-27",
+        -0.0674
+       ]
+      },
+      {
+       "sentence": "Representative Maria Elvira Salazar has made 2 SPCX trades over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Maria Elvira Salazar",
+        "SPCX",
+        null,
+        "2026",
+        "2026",
+        2
+       ]
+      },
+      {
+       "sentence": "Rep Salazar made 2 trades involving SPCX.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Salazar",
+        "SPCX",
+        null,
+        null,
+        null,
+        2
+       ]
+      },
+      {
+       "sentence": "By the close on 27 October 2026, SPCX was down 20.2% since October 21, 2026.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "SPCX",
+        "2026-10-21",
+        "2026-10-27",
+        -0.202
+       ]
+      },
+      {
+       "sentence": "SPCX climbed 6.74% from 2026-10-21 to 2026-10-27.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "SPCX",
+        "2026-10-21",
+        "2026-10-27",
+        0.0674
+       ]
+      }
+     ],
+     "seconds": 11.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Over the period from 2026-10-21 through 27 October 2026, $SPCX dropped 6.74%.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "SPCX",
+        "2026-10-21",
+        "2026-10-27",
+        -0.0674
+       ]
+      },
+      {
+       "sentence": "Representative Maria Elvira Salazar has made 2 SPCX trades over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Maria Elvira Salazar",
+        "SPCX",
+        null,
+        "2026",
+        "2026",
+        2
+       ]
+      },
+      {
+       "sentence": "Rep Salazar made 2 trades involving SPCX.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Salazar",
+        "SPCX",
+        null,
+        null,
+        null,
+        2
+       ]
+      },
+      {
+       "sentence": "By the close on 27 October 2026, SPCX was down 20.2% since October 21, 2026.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "SPCX",
+        "2026-10-21",
+        "2026-10-27",
+        -0.202
+       ]
+      },
+      {
+       "sentence": "SPCX climbed 6.74% from 2026-10-21 to 2026-10-27.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "SPCX",
+        "2026-10-21",
+        "2026-10-27",
+        0.0674
+       ]
+      }
+     ],
+     "seconds": 11.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Over the period from 2026-10-21 through 27 October 2026, $SPCX dropped 6.74%.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "SPCX",
+        "2026-10-21",
+        "2026-10-27",
+        -0.0674
+       ]
+      },
+      {
+       "sentence": "Representative Maria Elvira Salazar has made 2 SPCX trades over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Maria Elvira Salazar",
+        "SPCX",
+        null,
+        "2026",
+        "2026",
+        2
+       ]
+      },
+      {
+       "sentence": "Rep Salazar made 2 trades involving SPCX.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Salazar",
+        "SPCX",
+        null,
+        null,
+        null,
+        2
+       ]
+      },
+      {
+       "sentence": "By the close on 27 October 2026, SPCX was down 20.2% since October 21, 2026.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "SPCX",
+        "2026-10-21",
+        "2026-10-27",
+        -0.202
+       ]
+      },
+      {
+       "sentence": "SPCX climbed 6.74% from 2026-10-21 to 2026-10-27.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "SPCX",
+        "2026-10-21",
+        "2026-10-27",
+        0.0674
+       ]
+      }
+     ],
+     "seconds": 11.5
+    }
+   ]
+  },
+  {
+   "id": "a0045",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Yes, Gilbert Cisneros sold AVGO on 2026-09-16.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Gilbert Cisneros",
+        "AVGO",
+        "sell",
+        "2026-09-16"
+       ]
+      },
+      {
+       "sentence": "David J. Taylor sold AVGO on 27 April 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "David J. Taylor",
+        "AVGO",
+        "sell",
+        "2026-04-27"
+       ]
+      },
+      {
+       "sentence": "If you look at the disclosure data, Representative Khanna purchased AVGO around 13 April 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Khanna",
+        "AVGO",
+        "buy",
+        "2026-04-13"
+       ]
+      },
+      {
+       "sentence": "On 20 October 2026, MONUMENT ADVOCACY filed a disclosure of $40,000 in lobbying work for Broadcom.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Broadcom",
+        "MONUMENT ADVOCACY",
+        40000,
+        "2026-10-20"
+       ]
+      }
+     ],
+     "seconds": 10.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Yes, Gilbert Cisneros sold AVGO on 2026-09-16.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Gilbert Cisneros",
+        "AVGO",
+        "sell",
+        "2026-09-16"
+       ]
+      },
+      {
+       "sentence": "David J. Taylor sold AVGO on 27 April 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "David J. Taylor",
+        "AVGO",
+        "sell",
+        "2026-04-27"
+       ]
+      },
+      {
+       "sentence": "If you look at the disclosure data, Representative Khanna purchased AVGO around 13 April 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Khanna",
+        "AVGO",
+        "buy",
+        "2026-04-13"
+       ]
+      },
+      {
+       "sentence": "On 20 October 2026, MONUMENT ADVOCACY filed a disclosure of $40,000 in lobbying work for Broadcom.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Broadcom",
+        "MONUMENT ADVOCACY",
+        40000,
+        "2026-10-20"
+       ]
+      }
+     ],
+     "seconds": 10.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Yes, Gilbert Cisneros sold AVGO on 2026-09-16.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Gilbert Cisneros",
+        "AVGO",
+        "sell",
+        "2026-09-16"
+       ]
+      },
+      {
+       "sentence": "David J. Taylor sold AVGO on 27 April 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "David J. Taylor",
+        "AVGO",
+        "sell",
+        "2026-04-27"
+       ]
+      },
+      {
+       "sentence": "If you look at the disclosure data, Representative Khanna purchased AVGO around 13 April 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Khanna",
+        "AVGO",
+        "buy",
+        "2026-04-13"
+       ]
+      },
+      {
+       "sentence": "On 20 October 2026, MONUMENT ADVOCACY filed a disclosure of $40,000 in lobbying work for Broadcom.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Broadcom",
+        "MONUMENT ADVOCACY",
+        40000,
+        "2026-10-20"
+       ]
+      }
+     ],
+     "seconds": 10.3
+    }
+   ]
+  },
+  {
+   "id": "a0046",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Shares of AVGO settled at $257.34 when the market closed on October 23, 2026.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "AVGO",
+        "2026-10-23",
+        257.34
+       ]
+      },
+      {
+       "sentence": "A filing shows that Rep. Allen bought AVGO stock on August 12, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Allen",
+        "AVGO",
+        "buy",
+        "2026-08-12"
+       ]
+      },
+      {
+       "sentence": "On 20 July 2026, AVOQ, LLC filed a disclosure of $50,000 in lobbying work for Vmware Inc. Obo Broadcom Inc..",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Vmware Inc. Obo Broadcom Inc.",
+        "AVOQ, LLC",
+        50000,
+        "2026-07-20"
+       ]
+      },
+      {
+       "sentence": "Trading records list Richard W. Allen as having bought AVGO on 14 July 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Richard W. Allen",
+        "AVGO",
+        "buy",
+        "2026-07-14"
+       ]
+      }
+     ],
+     "seconds": 11.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Shares of AVGO settled at $257.34 when the market closed on October 23, 2026.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "AVGO",
+        "2026-10-23",
+        257.34
+       ]
+      },
+      {
+       "sentence": "A filing shows that Rep. Allen bought AVGO stock on August 12, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Allen",
+        "AVGO",
+        "buy",
+        "2026-08-12"
+       ]
+      },
+      {
+       "sentence": "On 20 July 2026, AVOQ, LLC filed a disclosure of $50,000 in lobbying work for Vmware Inc. Obo Broadcom Inc..",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Vmware Inc. Obo Broadcom Inc.",
+        "AVOQ, LLC",
+        50000,
+        "2026-07-20"
+       ]
+      },
+      {
+       "sentence": "Trading records list Richard W. Allen as having bought AVGO on 14 July 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Richard W. Allen",
+        "AVGO",
+        "buy",
+        "2026-07-14"
+       ]
+      }
+     ],
+     "seconds": 10.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Shares of AVGO settled at $257.34 when the market closed on October 23, 2026.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "AVGO",
+        "2026-10-23",
+        257.34
+       ]
+      },
+      {
+       "sentence": "A filing shows that Rep. Allen bought AVGO stock on August 12, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Allen",
+        "AVGO",
+        "buy",
+        "2026-08-12"
+       ]
+      },
+      {
+       "sentence": "On 20 July 2026, AVOQ, LLC filed a disclosure of $50,000 in lobbying work for Vmware Inc. Obo Broadcom Inc..",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Vmware Inc. Obo Broadcom Inc.",
+        "AVOQ, LLC",
+        50000,
+        "2026-07-20"
+       ]
+      },
+      {
+       "sentence": "Trading records list Richard W. Allen as having bought AVGO on 14 July 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Richard W. Allen",
+        "AVGO",
+        "buy",
+        "2026-07-14"
+       ]
+      }
+     ],
+     "seconds": 10.7
+    }
+   ]
+  },
+  {
+   "id": "a0047",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Taylor made 3 stock trades in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Taylor",
+        null,
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      },
+      {
+       "sentence": "Disclosures show Ro Khanna bought stocks 5 times over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Ro Khanna",
+        null,
+        "buy",
+        "2026",
+        "2026",
+        5
+       ]
+      },
+      {
+       "sentence": "Ro Khanna made 9 trades in AVGO over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Ro Khanna",
+        "AVGO",
+        null,
+        "2026",
+        "2026",
+        9
+       ]
+      },
+      {
+       "sentence": "Rep Khanna made 6 trades in Broadcom Inc in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Khanna",
+        "Broadcom Inc",
+        null,
+        "2026",
+        "2026",
+        6
+       ]
+      },
+      {
+       "sentence": "Disclosures show Ro Khanna purchased stocks 5 times in 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Ro Khanna",
+        null,
+        "buy",
+        "2025",
+        "2025",
+        5
+       ]
+      }
+     ],
+     "seconds": 10.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Taylor made 3 stock trades in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Taylor",
+        null,
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      },
+      {
+       "sentence": "Disclosures show Ro Khanna bought stocks 5 times over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Ro Khanna",
+        null,
+        "buy",
+        "2026",
+        "2026",
+        5
+       ]
+      },
+      {
+       "sentence": "Ro Khanna made 9 trades in AVGO over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Ro Khanna",
+        "AVGO",
+        null,
+        "2026",
+        "2026",
+        9
+       ]
+      },
+      {
+       "sentence": "Rep Khanna made 6 trades in Broadcom Inc in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Khanna",
+        "Broadcom Inc",
+        null,
+        "2026",
+        "2026",
+        6
+       ]
+      },
+      {
+       "sentence": "Disclosures show Ro Khanna purchased stocks 5 times in 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Ro Khanna",
+        null,
+        "buy",
+        "2025",
+        "2025",
+        5
+       ]
+      }
+     ],
+     "seconds": 9.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Taylor made 3 stock trades in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Taylor",
+        null,
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      },
+      {
+       "sentence": "Disclosures show Ro Khanna bought stocks 5 times over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Ro Khanna",
+        null,
+        "buy",
+        "2026",
+        "2026",
+        5
+       ]
+      },
+      {
+       "sentence": "Ro Khanna made 9 trades in AVGO over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Ro Khanna",
+        "AVGO",
+        null,
+        "2026",
+        "2026",
+        9
+       ]
+      },
+      {
+       "sentence": "Rep Khanna made 6 trades in Broadcom Inc in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Khanna",
+        "Broadcom Inc",
+        null,
+        "2026",
+        "2026",
+        6
+       ]
+      },
+      {
+       "sentence": "Disclosures show Ro Khanna purchased stocks 5 times in 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Ro Khanna",
+        null,
+        "buy",
+        "2025",
+        "2025",
+        5
+       ]
+      }
+     ],
+     "seconds": 9.9
+    }
+   ]
+  },
+  {
+   "id": "a0060",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Through Cozen O'Connor Public Strategies, INTUIT INC. AND ITS ENTERPRISE MEMBERS reported lobbying activity worth $40,000 on 20 October 2026.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "INTUIT INC. AND ITS ENTERPRISE MEMBERS",
+        "Cozen O'Connor Public Strategies",
+        40000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "Lobbying records show FS VECTOR filed on October 20, 2026 for INTUIT INC. AND AFFILIATES with $50,000 in spending.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "INTUIT INC. AND AFFILIATES",
+        "FS VECTOR",
+        50000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "On 2026-10-23 the stock INTU wrapped up trading at $343.39.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "INTU",
+        "2026-10-23",
+        343.39
+       ]
+      },
+      {
+       "sentence": "At the close on 22 October 2026, Intuit Inc. And Its Enterprise Members stood at $354.90.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "Intuit Inc. And Its Enterprise Members",
+        "2026-10-22",
+        354.9
+       ]
+      }
+     ],
+     "seconds": 12.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Through Cozen O'Connor Public Strategies, INTUIT INC. AND ITS ENTERPRISE MEMBERS reported lobbying activity worth $40,000 on 20 October 2026.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "INTUIT INC. AND ITS ENTERPRISE MEMBERS",
+        "Cozen O'Connor Public Strategies",
+        40000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "Lobbying records show FS VECTOR filed on October 20, 2026 for INTUIT INC. AND AFFILIATES with $50,000 in spending.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "INTUIT INC. AND AFFILIATES",
+        "FS VECTOR",
+        50000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "On 2026-10-23 the stock INTU wrapped up trading at $343.39.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "INTU",
+        "2026-10-23",
+        343.39
+       ]
+      },
+      {
+       "sentence": "At the close on 22 October 2026, Intuit Inc. And Its Enterprise Members stood at $354.90.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "Intuit Inc. And Its Enterprise Members",
+        "2026-10-22",
+        354.9
+       ]
+      }
+     ],
+     "seconds": 11.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Through Cozen O'Connor Public Strategies, INTUIT INC. AND ITS ENTERPRISE MEMBERS reported lobbying activity worth $40,000 on 20 October 2026.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "INTUIT INC. AND ITS ENTERPRISE MEMBERS",
+        "Cozen O'Connor Public Strategies",
+        40000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "Lobbying records show FS VECTOR filed on October 20, 2026 for INTUIT INC. AND AFFILIATES with $50,000 in spending.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "INTUIT INC. AND AFFILIATES",
+        "FS VECTOR",
+        50000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "On 2026-10-23 the stock INTU wrapped up trading at $343.39.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "INTU",
+        "2026-10-23",
+        343.39
+       ]
+      },
+      {
+       "sentence": "At the close on 22 October 2026, Intuit Inc. And Its Enterprise Members stood at $354.90.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "Intuit Inc. And Its Enterprise Members",
+        "2026-10-22",
+        354.9
+       ]
+      }
+     ],
+     "seconds": 11.6
+    }
+   ]
+  },
+  {
+   "id": "a0061",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "According to the disclosures, Khanna bought INTU on 20 July 2027.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Khanna",
+        "INTU",
+        "buy",
+        "2027-07-20"
+       ]
+      },
+      {
+       "sentence": "The records indicate Rep Gottheimer sold Intuit Inc. And Affiliates (Formerly Intuit Inc.) on May 22, 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep Gottheimer",
+        "Intuit Inc. And Affiliates (Formerly Intuit Inc.)",
+        "sell",
+        "2026-05-22"
+       ]
+      },
+      {
+       "sentence": "According to the lobbying disclosures, Intuit Inc. And Affiliates (Formerly Intuit Inc.) hired Ballard Partners, Llc and reported $40,000 on 2026-10-21.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Intuit Inc. And Affiliates (Formerly Intuit Inc.)",
+        "Ballard Partners, Llc",
+        40000,
+        "2026-10-21"
+       ]
+      },
+      {
+       "sentence": "The records indicate Representative Ro Khanna sold $INTU on 27 May 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Ro Khanna",
+        "INTU",
+        "sell",
+        "2026-05-27"
+       ]
+      }
+     ],
+     "seconds": 12.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "According to the disclosures, Khanna bought INTU on 20 July 2027.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Khanna",
+        "INTU",
+        "buy",
+        "2027-07-20"
+       ]
+      },
+      {
+       "sentence": "The records indicate Rep Gottheimer sold Intuit Inc. And Affiliates (Formerly Intuit Inc.) on May 22, 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep Gottheimer",
+        "Intuit Inc. And Affiliates (Formerly Intuit Inc.)",
+        "sell",
+        "2026-05-22"
+       ]
+      },
+      {
+       "sentence": "According to the lobbying disclosures, Intuit Inc. And Affiliates (Formerly Intuit Inc.) hired Ballard Partners, Llc and reported $40,000 on 2026-10-21.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Intuit Inc. And Affiliates (Formerly Intuit Inc.)",
+        "Ballard Partners, Llc",
+        40000,
+        "2026-10-21"
+       ]
+      },
+      {
+       "sentence": "The records indicate Representative Ro Khanna sold $INTU on 27 May 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Ro Khanna",
+        "INTU",
+        "sell",
+        "2026-05-27"
+       ]
+      }
+     ],
+     "seconds": 12.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "According to the disclosures, Khanna bought INTU on 20 July 2027.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Khanna",
+        "INTU",
+        "buy",
+        "2027-07-20"
+       ]
+      },
+      {
+       "sentence": "The records indicate Rep Gottheimer sold Intuit Inc. And Affiliates (Formerly Intuit Inc.) on May 22, 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep Gottheimer",
+        "Intuit Inc. And Affiliates (Formerly Intuit Inc.)",
+        "sell",
+        "2026-05-22"
+       ]
+      },
+      {
+       "sentence": "According to the lobbying disclosures, Intuit Inc. And Affiliates (Formerly Intuit Inc.) hired Ballard Partners, Llc and reported $40,000 on 2026-10-21.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Intuit Inc. And Affiliates (Formerly Intuit Inc.)",
+        "Ballard Partners, Llc",
+        40000,
+        "2026-10-21"
+       ]
+      },
+      {
+       "sentence": "The records indicate Representative Ro Khanna sold $INTU on 27 May 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Ro Khanna",
+        "INTU",
+        "sell",
+        "2026-05-27"
+       ]
+      }
+     ],
+     "seconds": 12.0
+    }
+   ]
+  },
+  {
+   "id": "a0062",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Filings show Rep McCaul has made 3 trades in 2027.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep McCaul",
+        null,
+        null,
+        "2027",
+        "2027",
+        3
+       ]
+      },
+      {
+       "sentence": "Filings show Representative Cisneros has made 1 trades during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Cisneros",
+        null,
+        null,
+        "2026",
+        "2026",
+        1
+       ]
+      },
+      {
+       "sentence": "$INTU fell 2.1% on a close-to-close basis from 2026-10-21 to 2026-10-27.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "INTU",
+        "2026-10-21",
+        "2026-10-27",
+        -0.021
+       ]
+      },
+      {
+       "sentence": "According to the lobbying records, Stanton Park Group Llc On Behalf Of Intuit Inc. And Affiliates paid out $10,000 to lobby over the 2026 calendar year.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "Intuit Inc. And Affiliates",
+        "2026",
+        "2026",
+        10000
+       ]
+      },
+      {
+       "sentence": "Gilbert Cisneros made 2 stock trades in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Gilbert Cisneros",
+        null,
+        null,
+        "2026",
+        "2026",
+        2
+       ]
+      }
+     ],
+     "seconds": 14.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Filings show Rep McCaul has made 3 trades in 2027.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep McCaul",
+        null,
+        null,
+        "2027",
+        "2027",
+        3
+       ]
+      },
+      {
+       "sentence": "Filings show Representative Cisneros has made 1 trades during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Cisneros",
+        null,
+        null,
+        "2026",
+        "2026",
+        1
+       ]
+      },
+      {
+       "sentence": "$INTU fell 2.1% on a close-to-close basis from 2026-10-21 to 2026-10-27.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "INTU",
+        "2026-10-21",
+        "2026-10-27",
+        -0.021
+       ]
+      },
+      {
+       "sentence": "According to the lobbying records, Stanton Park Group Llc On Behalf Of Intuit Inc. And Affiliates paid out $10,000 to lobby over the 2026 calendar year.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "Intuit Inc. And Affiliates",
+        "2026",
+        "2026",
+        10000
+       ]
+      },
+      {
+       "sentence": "Gilbert Cisneros made 2 stock trades in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Gilbert Cisneros",
+        null,
+        null,
+        "2026",
+        "2026",
+        2
+       ]
+      }
+     ],
+     "seconds": 14.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Filings show Rep McCaul has made 3 trades in 2027.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep McCaul",
+        null,
+        null,
+        "2027",
+        "2027",
+        3
+       ]
+      },
+      {
+       "sentence": "Filings show Representative Cisneros has made 1 trades during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Cisneros",
+        null,
+        null,
+        "2026",
+        "2026",
+        1
+       ]
+      },
+      {
+       "sentence": "$INTU fell 2.1% on a close-to-close basis from 2026-10-21 to 2026-10-27.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "INTU",
+        "2026-10-21",
+        "2026-10-27",
+        -0.021
+       ]
+      },
+      {
+       "sentence": "According to the lobbying records, Stanton Park Group Llc On Behalf Of Intuit Inc. And Affiliates paid out $10,000 to lobby over the 2026 calendar year.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "Intuit Inc. And Affiliates",
+        "2026",
+        "2026",
+        10000
+       ]
+      },
+      {
+       "sentence": "Gilbert Cisneros made 2 stock trades in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Gilbert Cisneros",
+        null,
+        null,
+        "2026",
+        "2026",
+        2
+       ]
+      }
+     ],
+     "seconds": 13.9
+    }
+   ]
+  },
+  {
+   "id": "a0063",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "For 2026 Q3, RIG's government contract total was roughly $21M.",
+       "assessment": null,
+       "predicate": "contract_quarter",
+       "args": [
+        "RIG",
+        "2026-07-01",
+        21000000
+       ]
+      },
+      {
+       "sentence": "RIG stock finished trading at $6.41 on 23 October 2026, according to the price history.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "RIG",
+        "2026-10-23",
+        6.41
+       ]
+      },
+      {
+       "sentence": "MILLER STRATEGIES, LLC reported $200,000 in lobbying income from TRANSOCEAN OFFSHORE DEEPWATER DRILLING INC. on 2026-10-20.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "TRANSOCEAN OFFSHORE DEEPWATER DRILLING INC.",
+        "MILLER STRATEGIES, LLC",
+        200000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "Holland & Knight Llp reported $0 in lobbying income from TRANSOCEAN OFFSHORE DEEPWATER DRILLING INC. on 8 July 2026.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "TRANSOCEAN OFFSHORE DEEPWATER DRILLING INC.",
+        "Holland & Knight Llp",
+        0,
+        "2026-07-08"
+       ]
+      }
+     ],
+     "seconds": 12.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "For 2026 Q3, RIG's government contract total was roughly $21M.",
+       "assessment": null,
+       "predicate": "contract_quarter",
+       "args": [
+        "RIG",
+        "2026-07-01",
+        21000000
+       ]
+      },
+      {
+       "sentence": "RIG stock finished trading at $6.41 on 23 October 2026, according to the price history.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "RIG",
+        "2026-10-23",
+        6.41
+       ]
+      },
+      {
+       "sentence": "MILLER STRATEGIES, LLC reported $200,000 in lobbying income from TRANSOCEAN OFFSHORE DEEPWATER DRILLING INC. on 2026-10-20.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "TRANSOCEAN OFFSHORE DEEPWATER DRILLING INC.",
+        "MILLER STRATEGIES, LLC",
+        200000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "Holland & Knight Llp reported $0 in lobbying income from TRANSOCEAN OFFSHORE DEEPWATER DRILLING INC. on 8 July 2026.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "TRANSOCEAN OFFSHORE DEEPWATER DRILLING INC.",
+        "Holland & Knight Llp",
+        0,
+        "2026-07-08"
+       ]
+      }
+     ],
+     "seconds": 11.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "For 2026 Q3, RIG's government contract total was roughly $21M.",
+       "assessment": null,
+       "predicate": "contract_quarter",
+       "args": [
+        "RIG",
+        "2026-07-01",
+        21000000
+       ]
+      },
+      {
+       "sentence": "RIG stock finished trading at $6.41 on 23 October 2026, according to the price history.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "RIG",
+        "2026-10-23",
+        6.41
+       ]
+      },
+      {
+       "sentence": "MILLER STRATEGIES, LLC reported $200,000 in lobbying income from TRANSOCEAN OFFSHORE DEEPWATER DRILLING INC. on 2026-10-20.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "TRANSOCEAN OFFSHORE DEEPWATER DRILLING INC.",
+        "MILLER STRATEGIES, LLC",
+        200000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "Holland & Knight Llp reported $0 in lobbying income from TRANSOCEAN OFFSHORE DEEPWATER DRILLING INC. on 8 July 2026.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "TRANSOCEAN OFFSHORE DEEPWATER DRILLING INC.",
+        "Holland & Knight Llp",
+        0,
+        "2026-07-08"
+       ]
+      }
+     ],
+     "seconds": 11.8
+    }
+   ]
+  },
+  {
+   "id": "a0064",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Benjamin L. Cardin bought RIG around 2019-08-12.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Benjamin L. Cardin",
+        "RIG",
+        "buy",
+        "2019-08-12"
+       ]
+      },
+      {
+       "sentence": "For 27 October 2026, RIG ended the session at $6.46.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "RIG",
+        "2026-10-27",
+        6.46
+       ]
+      },
+      {
+       "sentence": "Rep. Khanna disclosed that they purchased Transocean Offshore Deepwater Drilling Inc. on 2019-06-05.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Khanna",
+        "Transocean Offshore Deepwater Drilling Inc.",
+        "buy",
+        "2019-06-05"
+       ]
+      },
+      {
+       "sentence": "Ro Khanna sold RIG on 27 February 2017.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Ro Khanna",
+        "RIG",
+        "sell",
+        "2017-02-27"
+       ]
+      }
+     ],
+     "seconds": 10.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Benjamin L. Cardin bought RIG around 2019-08-12.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Benjamin L. Cardin",
+        "RIG",
+        "buy",
+        "2019-08-12"
+       ]
+      },
+      {
+       "sentence": "For 27 October 2026, RIG ended the session at $6.46.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "RIG",
+        "2026-10-27",
+        6.46
+       ]
+      },
+      {
+       "sentence": "Rep. Khanna disclosed that they purchased Transocean Offshore Deepwater Drilling Inc. on 2019-06-05.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Khanna",
+        "Transocean Offshore Deepwater Drilling Inc.",
+        "buy",
+        "2019-06-05"
+       ]
+      },
+      {
+       "sentence": "Ro Khanna sold RIG on 27 February 2017.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Ro Khanna",
+        "RIG",
+        "sell",
+        "2017-02-27"
+       ]
+      }
+     ],
+     "seconds": 10.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Benjamin L. Cardin bought RIG around 2019-08-12.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Benjamin L. Cardin",
+        "RIG",
+        "buy",
+        "2019-08-12"
+       ]
+      },
+      {
+       "sentence": "For 27 October 2026, RIG ended the session at $6.46.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "RIG",
+        "2026-10-27",
+        6.46
+       ]
+      },
+      {
+       "sentence": "Rep. Khanna disclosed that they purchased Transocean Offshore Deepwater Drilling Inc. on 2019-06-05.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Khanna",
+        "Transocean Offshore Deepwater Drilling Inc.",
+        "buy",
+        "2019-06-05"
+       ]
+      },
+      {
+       "sentence": "Ro Khanna sold RIG on 27 February 2017.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Ro Khanna",
+        "RIG",
+        "sell",
+        "2017-02-27"
+       ]
+      }
+     ],
+     "seconds": 10.0
+    }
+   ]
+  },
+  {
+   "id": "a0065",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "During 2018, RIG pulled in $6,250 from federal contracts.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "RIG",
+        "2018",
+        "2018",
+        6250
+       ]
+      },
+      {
+       "sentence": "Over the period from October 21, 2026 through 2026-10-27, RIG rose 2.1%.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "RIG",
+        "2026-10-21",
+        "2026-10-27",
+        0.021
+       ]
+      },
+      {
+       "sentence": "Filings show Khanna has made 2 trades in 2017.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Khanna",
+        null,
+        null,
+        "2017",
+        "2017",
+        2
+       ]
+      },
+      {
+       "sentence": "From October 21, 2026 to 27 October 2026 the stock lost about 7%, going by the RIG close.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "RIG",
+        "2026-10-21",
+        "2026-10-27",
+        -0.07
+       ]
+      },
+      {
+       "sentence": "Disclosures show Representative Ro Khanna sold stocks 1 times over the course of 2017.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Ro Khanna",
+        null,
+        "sell",
+        "2017",
+        "2017",
+        1
+       ]
+      }
+     ],
+     "seconds": 13.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "During 2018, RIG pulled in $6,250 from federal contracts.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "RIG",
+        "2018",
+        "2018",
+        6250
+       ]
+      },
+      {
+       "sentence": "Over the period from October 21, 2026 through 2026-10-27, RIG rose 2.1%.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "RIG",
+        "2026-10-21",
+        "2026-10-27",
+        0.021
+       ]
+      },
+      {
+       "sentence": "Filings show Khanna has made 2 trades in 2017.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Khanna",
+        null,
+        null,
+        "2017",
+        "2017",
+        2
+       ]
+      },
+      {
+       "sentence": "From October 21, 2026 to 27 October 2026 the stock lost about 7%, going by the RIG close.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "RIG",
+        "2026-10-21",
+        "2026-10-27",
+        -0.07
+       ]
+      },
+      {
+       "sentence": "Disclosures show Representative Ro Khanna sold stocks 1 times over the course of 2017.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Ro Khanna",
+        null,
+        "sell",
+        "2017",
+        "2017",
+        1
+       ]
+      }
+     ],
+     "seconds": 13.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "During 2018, RIG pulled in $6,250 from federal contracts.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "RIG",
+        "2018",
+        "2018",
+        6250
+       ]
+      },
+      {
+       "sentence": "Over the period from October 21, 2026 through 2026-10-27, RIG rose 2.1%.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "RIG",
+        "2026-10-21",
+        "2026-10-27",
+        0.021
+       ]
+      },
+      {
+       "sentence": "Filings show Khanna has made 2 trades in 2017.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Khanna",
+        null,
+        null,
+        "2017",
+        "2017",
+        2
+       ]
+      },
+      {
+       "sentence": "From October 21, 2026 to 27 October 2026 the stock lost about 7%, going by the RIG close.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "RIG",
+        "2026-10-21",
+        "2026-10-27",
+        -0.07
+       ]
+      },
+      {
+       "sentence": "Disclosures show Representative Ro Khanna sold stocks 1 times over the course of 2017.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Ro Khanna",
+        null,
+        "sell",
+        "2017",
+        "2017",
+        1
+       ]
+      }
+     ],
+     "seconds": 13.5
+    }
+   ]
+  },
+  {
+   "id": "a0084",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "As of the 2026 filing, CHUBB INA HOLDINGS INC. disclosed $940,000 in lobbying through CHUBB INA HOLDINGS INC..",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "CHUBB INA HOLDINGS INC.",
+        "2026",
+        "2026",
+        940000
+       ]
+      },
+      {
+       "sentence": "Crossroads Strategies, Llc reported $50,000 in lobbying income from Chubb Ina Holding Company Inc on 2026-10-18.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Chubb Ina Holding Company Inc",
+        "Crossroads Strategies, Llc",
+        50000,
+        "2026-10-18"
+       ]
+      },
+      {
+       "sentence": "Representative Khanna purchased CB on 2025-10-07.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Khanna",
+        "CB",
+        "buy",
+        "2025-10-07"
+       ]
+      },
+      {
+       "sentence": "MAYER BROWN LLP reported $0 in lobbying income from CHUBB INA HOLDINGS INC. (FORMERLY ACE INA HOLDINGS INC.) on 2026-10-16.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "CHUBB INA HOLDINGS INC. (FORMERLY ACE INA HOLDINGS INC.)",
+        "MAYER BROWN LLP",
+        0,
+        "2026-10-16"
+       ]
+      }
+     ],
+     "seconds": 10.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the 2026 filing, CHUBB INA HOLDINGS INC. disclosed $940,000 in lobbying through CHUBB INA HOLDINGS INC..",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "CHUBB INA HOLDINGS INC.",
+        "2026",
+        "2026",
+        940000
+       ]
+      },
+      {
+       "sentence": "Crossroads Strategies, Llc reported $50,000 in lobbying income from Chubb Ina Holding Company Inc on 2026-10-18.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Chubb Ina Holding Company Inc",
+        "Crossroads Strategies, Llc",
+        50000,
+        "2026-10-18"
+       ]
+      },
+      {
+       "sentence": "Representative Khanna purchased CB on 2025-10-07.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Khanna",
+        "CB",
+        "buy",
+        "2025-10-07"
+       ]
+      },
+      {
+       "sentence": "MAYER BROWN LLP reported $0 in lobbying income from CHUBB INA HOLDINGS INC. (FORMERLY ACE INA HOLDINGS INC.) on 2026-10-16.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "CHUBB INA HOLDINGS INC. (FORMERLY ACE INA HOLDINGS INC.)",
+        "MAYER BROWN LLP",
+        0,
+        "2026-10-16"
+       ]
+      }
+     ],
+     "seconds": 9.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the 2026 filing, CHUBB INA HOLDINGS INC. disclosed $940,000 in lobbying through CHUBB INA HOLDINGS INC..",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "CHUBB INA HOLDINGS INC.",
+        "2026",
+        "2026",
+        940000
+       ]
+      },
+      {
+       "sentence": "Crossroads Strategies, Llc reported $50,000 in lobbying income from Chubb Ina Holding Company Inc on 2026-10-18.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Chubb Ina Holding Company Inc",
+        "Crossroads Strategies, Llc",
+        50000,
+        "2026-10-18"
+       ]
+      },
+      {
+       "sentence": "Representative Khanna purchased CB on 2025-10-07.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Khanna",
+        "CB",
+        "buy",
+        "2025-10-07"
+       ]
+      },
+      {
+       "sentence": "MAYER BROWN LLP reported $0 in lobbying income from CHUBB INA HOLDINGS INC. (FORMERLY ACE INA HOLDINGS INC.) on 2026-10-16.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "CHUBB INA HOLDINGS INC. (FORMERLY ACE INA HOLDINGS INC.)",
+        "MAYER BROWN LLP",
+        0,
+        "2026-10-16"
+       ]
+      }
+     ],
+     "seconds": 12.0
+    }
+   ]
+  },
+  {
+   "id": "a0085",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Alan Armstrong reported having sold Chubb Ina Holding Company Inc with a transaction date of March 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Alan Armstrong",
+        "Chubb Ina Holding Company Inc",
+        "sell",
+        "2026-03"
+       ]
+      },
+      {
+       "sentence": "CHUBB INA HOLDINGS INC. spent $410,000 on lobbying via Chubb Ina Holdings Inc., as filed on 2026-10-20.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "CHUBB INA HOLDINGS INC.",
+        "Chubb Ina Holdings Inc.",
+        410000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "Khanna purchased CB on 2023-10-07.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Khanna",
+        "CB",
+        "buy",
+        "2023-10-07"
+       ]
+      },
+      {
+       "sentence": "According to the disclosures, Representative Khanna purchased Chubb Ina Holding Company Inc on 2026-06-02.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Khanna",
+        "Chubb Ina Holding Company Inc",
+        "buy",
+        "2026-06-02"
+       ]
+      }
+     ],
+     "seconds": 11.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Alan Armstrong reported having sold Chubb Ina Holding Company Inc with a transaction date of March 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Alan Armstrong",
+        "Chubb Ina Holding Company Inc",
+        "sell",
+        "2026-03"
+       ]
+      },
+      {
+       "sentence": "CHUBB INA HOLDINGS INC. spent $410,000 on lobbying via Chubb Ina Holdings Inc., as filed on 2026-10-20.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "CHUBB INA HOLDINGS INC.",
+        "Chubb Ina Holdings Inc.",
+        410000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "Khanna purchased CB on 2023-10-07.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Khanna",
+        "CB",
+        "buy",
+        "2023-10-07"
+       ]
+      },
+      {
+       "sentence": "According to the disclosures, Representative Khanna purchased Chubb Ina Holding Company Inc on 2026-06-02.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Khanna",
+        "Chubb Ina Holding Company Inc",
+        "buy",
+        "2026-06-02"
+       ]
+      }
+     ],
+     "seconds": 10.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Alan Armstrong reported having sold Chubb Ina Holding Company Inc with a transaction date of March 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Alan Armstrong",
+        "Chubb Ina Holding Company Inc",
+        "sell",
+        "2026-03"
+       ]
+      },
+      {
+       "sentence": "CHUBB INA HOLDINGS INC. spent $410,000 on lobbying via Chubb Ina Holdings Inc., as filed on 2026-10-20.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "CHUBB INA HOLDINGS INC.",
+        "Chubb Ina Holdings Inc.",
+        410000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "Khanna purchased CB on 2023-10-07.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Khanna",
+        "CB",
+        "buy",
+        "2023-10-07"
+       ]
+      },
+      {
+       "sentence": "According to the disclosures, Representative Khanna purchased Chubb Ina Holding Company Inc on 2026-06-02.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Khanna",
+        "Chubb Ina Holding Company Inc",
+        "buy",
+        "2026-06-02"
+       ]
+      }
+     ],
+     "seconds": 10.8
+    }
+   ]
+  },
+  {
+   "id": "a0086",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "The data shows 2 Chubb Ina Holdings Inc. (Formerly Ace Ina Holdings Inc.) trades by Gilbert Cisneros.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Gilbert Cisneros",
+        "Chubb Ina Holdings Inc.",
+        null,
+        null,
+        null,
+        2
+       ]
+      },
+      {
+       "sentence": "The filings list 3 trades by Rep Salazar over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Salazar",
+        null,
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      },
+      {
+       "sentence": "Disclosures show Rep Cisneros sold stocks 1 times in 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Cisneros",
+        null,
+        "sell",
+        "2025",
+        "2025",
+        1
+       ]
+      },
+      {
+       "sentence": "The filings list 4 trades by Khanna in 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Khanna",
+        null,
+        null,
+        "2025",
+        "2025",
+        4
+       ]
+      },
+      {
+       "sentence": "For 2026, Chubb Ina Holding Company Inc put $1.6 million into lobbying, per the filings.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "Chubb Ina Holding Company Inc",
+        "2026",
+        "2026",
+        1600000
+       ]
+      }
+     ],
+     "seconds": 13.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "The data shows 2 Chubb Ina Holdings Inc. (Formerly Ace Ina Holdings Inc.) trades by Gilbert Cisneros.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Gilbert Cisneros",
+        "Chubb Ina Holdings Inc.",
+        null,
+        null,
+        null,
+        2
+       ]
+      },
+      {
+       "sentence": "The filings list 3 trades by Rep Salazar over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Salazar",
+        null,
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      },
+      {
+       "sentence": "Disclosures show Rep Cisneros sold stocks 1 times in 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Cisneros",
+        null,
+        "sell",
+        "2025",
+        "2025",
+        1
+       ]
+      },
+      {
+       "sentence": "The filings list 4 trades by Khanna in 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Khanna",
+        null,
+        null,
+        "2025",
+        "2025",
+        4
+       ]
+      },
+      {
+       "sentence": "For 2026, Chubb Ina Holding Company Inc put $1.6 million into lobbying, per the filings.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "Chubb Ina Holding Company Inc",
+        "2026",
+        "2026",
+        1600000
+       ]
+      }
+     ],
+     "seconds": 13.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "The data shows 2 Chubb Ina Holdings Inc. (Formerly Ace Ina Holdings Inc.) trades by Gilbert Cisneros.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Gilbert Cisneros",
+        "Chubb Ina Holdings Inc.",
+        null,
+        null,
+        null,
+        2
+       ]
+      },
+      {
+       "sentence": "The filings list 3 trades by Rep Salazar over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Salazar",
+        null,
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      },
+      {
+       "sentence": "Disclosures show Rep Cisneros sold stocks 1 times in 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Cisneros",
+        null,
+        "sell",
+        "2025",
+        "2025",
+        1
+       ]
+      },
+      {
+       "sentence": "The filings list 4 trades by Khanna in 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Khanna",
+        null,
+        null,
+        "2025",
+        "2025",
+        4
+       ]
+      },
+      {
+       "sentence": "For 2026, Chubb Ina Holding Company Inc put $1.6 million into lobbying, per the filings.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "Chubb Ina Holding Company Inc",
+        "2026",
+        "2026",
+        1600000
+       ]
+      }
+     ],
+     "seconds": 13.1
+    }
+   ]
+  },
+  {
+   "id": "a0087",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "On 2025, Representative Johnson sold shares of BA.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Johnson",
+        "BA",
+        "sell",
+        "2025"
+       ]
+      },
+      {
+       "sentence": "BA ended the day at $188.35 on October 23, 2026.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "BA",
+        "2026-10-23",
+        188.35
+       ]
+      },
+      {
+       "sentence": "Per the congressional trade reports, The Doerrer Group Llc (On Behalf Of The Boeing Company) was sold by Johnson on 2025-12-03.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Johnson",
+        "The Doerrer Group Llc (On Behalf Of The Boeing Company)",
+        "sell",
+        "2025-12-03"
+       ]
+      },
+      {
+       "sentence": "Boeing Company reported $2,700,000 in lobbying income from Boeing Company on October 20, 2026.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Boeing Company",
+        "Boeing Company",
+        2700000,
+        "2026-10-20"
+       ]
+      }
+     ],
+     "seconds": 10.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "On 2025, Representative Johnson sold shares of BA.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Johnson",
+        "BA",
+        "sell",
+        "2025"
+       ]
+      },
+      {
+       "sentence": "BA ended the day at $188.35 on October 23, 2026.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "BA",
+        "2026-10-23",
+        188.35
+       ]
+      },
+      {
+       "sentence": "Per the congressional trade reports, The Doerrer Group Llc (On Behalf Of The Boeing Company) was sold by Johnson on 2025-12-03.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Johnson",
+        "The Doerrer Group Llc (On Behalf Of The Boeing Company)",
+        "sell",
+        "2025-12-03"
+       ]
+      },
+      {
+       "sentence": "Boeing Company reported $2,700,000 in lobbying income from Boeing Company on October 20, 2026.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Boeing Company",
+        "Boeing Company",
+        2700000,
+        "2026-10-20"
+       ]
+      }
+     ],
+     "seconds": 10.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "On 2025, Representative Johnson sold shares of BA.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Johnson",
+        "BA",
+        "sell",
+        "2025"
+       ]
+      },
+      {
+       "sentence": "BA ended the day at $188.35 on October 23, 2026.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "BA",
+        "2026-10-23",
+        188.35
+       ]
+      },
+      {
+       "sentence": "Per the congressional trade reports, The Doerrer Group Llc (On Behalf Of The Boeing Company) was sold by Johnson on 2025-12-03.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Johnson",
+        "The Doerrer Group Llc (On Behalf Of The Boeing Company)",
+        "sell",
+        "2025-12-03"
+       ]
+      },
+      {
+       "sentence": "Boeing Company reported $2,700,000 in lobbying income from Boeing Company on October 20, 2026.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Boeing Company",
+        "Boeing Company",
+        2700000,
+        "2026-10-20"
+       ]
+      }
+     ],
+     "seconds": 10.4
+    }
+   ]
+  },
+  {
+   "id": "a0088",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "A filing shows that Rep. Cisneros bought The Boeing Company stock on 19 December 2025.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Cisneros",
+        "BA",
+        "buy",
+        "2025-12-19"
+       ]
+      },
+      {
+       "sentence": "According to the disclosures, Sen. Armstrong bought BA on 2026-03-27.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Sen. Armstrong",
+        "BA",
+        "buy",
+        "2026-03-27"
+       ]
+      },
+      {
+       "sentence": "Shares of BA settled at $243.82 when the market closed on 2026-10-22.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "BA",
+        "2026-10-22",
+        243.82
+       ]
+      },
+      {
+       "sentence": "David Rouzer reported having sold BA with a transaction date of 2028-12-09.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "David Rouzer",
+        "BA",
+        "sell",
+        "2028-12-09"
+       ]
+      }
+     ],
+     "seconds": 10.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "A filing shows that Rep. Cisneros bought The Boeing Company stock on 19 December 2025.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Cisneros",
+        "BA",
+        "buy",
+        "2025-12-19"
+       ]
+      },
+      {
+       "sentence": "According to the disclosures, Sen. Armstrong bought BA on 2026-03-27.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Sen. Armstrong",
+        "BA",
+        "buy",
+        "2026-03-27"
+       ]
+      },
+      {
+       "sentence": "Shares of BA settled at $243.82 when the market closed on 2026-10-22.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "BA",
+        "2026-10-22",
+        243.82
+       ]
+      },
+      {
+       "sentence": "David Rouzer reported having sold BA with a transaction date of 2028-12-09.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "David Rouzer",
+        "BA",
+        "sell",
+        "2028-12-09"
+       ]
+      }
+     ],
+     "seconds": 9.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "A filing shows that Rep. Cisneros bought The Boeing Company stock on 19 December 2025.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Cisneros",
+        "BA",
+        "buy",
+        "2025-12-19"
+       ]
+      },
+      {
+       "sentence": "According to the disclosures, Sen. Armstrong bought BA on 2026-03-27.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Sen. Armstrong",
+        "BA",
+        "buy",
+        "2026-03-27"
+       ]
+      },
+      {
+       "sentence": "Shares of BA settled at $243.82 when the market closed on 2026-10-22.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "BA",
+        "2026-10-22",
+        243.82
+       ]
+      },
+      {
+       "sentence": "David Rouzer reported having sold BA with a transaction date of 2028-12-09.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "David Rouzer",
+        "BA",
+        "sell",
+        "2028-12-09"
+       ]
+      }
+     ],
+     "seconds": 9.9
+    }
+   ]
+  },
+  {
+   "id": "a0089",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Federal contract awards to BA totalled roughly $9M over the whole of 2026.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "BA",
+        "2026",
+        "2026",
+        9000000
+       ]
+      },
+      {
+       "sentence": "Lobbying disclosures show BOEING EMPLOYEES' CREDIT UNION reporting $10,000 in total spending over the whole of 2026.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "BOEING EMPLOYEES' CREDIT UNION",
+        "2026",
+        "2026",
+        10000
+       ]
+      },
+      {
+       "sentence": "There were 3 trades by Julia Letlow in The Doerrer Group Llc (On Behalf Of The Boeing Company) in 2026, per the disclosures.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Julia Letlow",
+        "The Doerrer Group Llc (On Behalf Of The Boeing Company)",
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      },
+      {
+       "sentence": "According to the disclosure data, Representative Letlow logged 1 trades in $BA during 2027.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Letlow",
+        "BA",
+        null,
+        "2027",
+        "2027",
+        1
+       ]
+      },
+      {
+       "sentence": "Lobbying disclosures show The Doerrer Group Llc (On Behalf Of The Boeing Company) reporting $20,000 in total spending over 2026.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "The Doerrer Group Llc (On Behalf Of The Boeing Company)",
+        "2026",
+        "2026",
+        20000
+       ]
+      }
+     ],
+     "seconds": 15.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Federal contract awards to BA totalled roughly $9M over the whole of 2026.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "BA",
+        "2026",
+        "2026",
+        9000000
+       ]
+      },
+      {
+       "sentence": "Lobbying disclosures show BOEING EMPLOYEES' CREDIT UNION reporting $10,000 in total spending over the whole of 2026.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "BOEING EMPLOYEES' CREDIT UNION",
+        "2026",
+        "2026",
+        10000
+       ]
+      },
+      {
+       "sentence": "There were 3 trades by Julia Letlow in The Doerrer Group Llc (On Behalf Of The Boeing Company) in 2026, per the disclosures.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Julia Letlow",
+        "The Doerrer Group Llc (On Behalf Of The Boeing Company)",
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      },
+      {
+       "sentence": "According to the disclosure data, Representative Letlow logged 1 trades in $BA during 2027.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Letlow",
+        "BA",
+        null,
+        "2027",
+        "2027",
+        1
+       ]
+      },
+      {
+       "sentence": "Lobbying disclosures show The Doerrer Group Llc (On Behalf Of The Boeing Company) reporting $20,000 in total spending over 2026.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "The Doerrer Group Llc (On Behalf Of The Boeing Company)",
+        "2026",
+        "2026",
+        20000
+       ]
+      }
+     ],
+     "seconds": 14.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Federal contract awards to BA totalled roughly $9M over the whole of 2026.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "BA",
+        "2026",
+        "2026",
+        9000000
+       ]
+      },
+      {
+       "sentence": "Lobbying disclosures show BOEING EMPLOYEES' CREDIT UNION reporting $10,000 in total spending over the whole of 2026.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "BOEING EMPLOYEES' CREDIT UNION",
+        "2026",
+        "2026",
+        10000
+       ]
+      },
+      {
+       "sentence": "There were 3 trades by Julia Letlow in The Doerrer Group Llc (On Behalf Of The Boeing Company) in 2026, per the disclosures.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Julia Letlow",
+        "The Doerrer Group Llc (On Behalf Of The Boeing Company)",
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      },
+      {
+       "sentence": "According to the disclosure data, Representative Letlow logged 1 trades in $BA during 2027.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Letlow",
+        "BA",
+        null,
+        "2027",
+        "2027",
+        1
+       ]
+      },
+      {
+       "sentence": "Lobbying disclosures show The Doerrer Group Llc (On Behalf Of The Boeing Company) reporting $20,000 in total spending over 2026.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "The Doerrer Group Llc (On Behalf Of The Boeing Company)",
+        "2026",
+        "2026",
+        20000
+       ]
+      }
+     ],
+     "seconds": 14.6
+    }
+   ]
+  },
+  {
+   "id": "a0096",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Back on April 24, 2026, Ro Khanna sold some Domino'S Pizza.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Ro Khanna",
+        "Domino'S Pizza",
+        "sell",
+        "2026-04-24"
+       ]
+      },
+      {
+       "sentence": "DOMINO'S PIZZA paid MWW GROUP $20,000 for lobbying, per a filing dated 14 February 2002.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "DOMINO'S PIZZA",
+        "MWW GROUP",
+        20000,
+        "2002-02-14"
+       ]
+      },
+      {
+       "sentence": "If you look at the disclosure data, Rep. Khanna sold $DPZ around 2025-07-01.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Khanna",
+        "DPZ",
+        "sell",
+        "2025-07-01"
+       ]
+      },
+      {
+       "sentence": "As of the 2002-08-12 filing, Domino'S Pizza disclosed $0 in lobbying through Mww Group.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Domino'S Pizza",
+        "Mww Group",
+        0,
+        "2002-08-12"
+       ]
+      }
+     ],
+     "seconds": 11.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Back on April 24, 2026, Ro Khanna sold some Domino'S Pizza.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Ro Khanna",
+        "Domino'S Pizza",
+        "sell",
+        "2026-04-24"
+       ]
+      },
+      {
+       "sentence": "DOMINO'S PIZZA paid MWW GROUP $20,000 for lobbying, per a filing dated 14 February 2002.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "DOMINO'S PIZZA",
+        "MWW GROUP",
+        20000,
+        "2002-02-14"
+       ]
+      },
+      {
+       "sentence": "If you look at the disclosure data, Rep. Khanna sold $DPZ around 2025-07-01.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Khanna",
+        "DPZ",
+        "sell",
+        "2025-07-01"
+       ]
+      },
+      {
+       "sentence": "As of the 2002-08-12 filing, Domino'S Pizza disclosed $0 in lobbying through Mww Group.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Domino'S Pizza",
+        "Mww Group",
+        0,
+        "2002-08-12"
+       ]
+      }
+     ],
+     "seconds": 10.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Back on April 24, 2026, Ro Khanna sold some Domino'S Pizza.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Ro Khanna",
+        "Domino'S Pizza",
+        "sell",
+        "2026-04-24"
+       ]
+      },
+      {
+       "sentence": "DOMINO'S PIZZA paid MWW GROUP $20,000 for lobbying, per a filing dated 14 February 2002.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "DOMINO'S PIZZA",
+        "MWW GROUP",
+        20000,
+        "2002-02-14"
+       ]
+      },
+      {
+       "sentence": "If you look at the disclosure data, Rep. Khanna sold $DPZ around 2025-07-01.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Khanna",
+        "DPZ",
+        "sell",
+        "2025-07-01"
+       ]
+      },
+      {
+       "sentence": "As of the 2002-08-12 filing, Domino'S Pizza disclosed $0 in lobbying through Mww Group.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Domino'S Pizza",
+        "Mww Group",
+        0,
+        "2002-08-12"
+       ]
+      }
+     ],
+     "seconds": 10.8
+    }
+   ]
+  },
+  {
+   "id": "a0097",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Lobbying records show BROADCOM INC. filed on 2002-02-14 for DOMINO'S PIZZA with $20,000 in spending.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "DOMINO'S PIZZA",
+        "BROADCOM INC.",
+        20000,
+        "2002-02-14"
+       ]
+      },
+      {
+       "sentence": "The records indicate Rep. Khanna purchased DPZ on February 5, 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Khanna",
+        "DPZ",
+        "buy",
+        "2026-02-05"
+       ]
+      },
+      {
+       "sentence": "Cisneros purchased DPZ on May 15, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cisneros",
+        "DPZ",
+        "buy",
+        "2026-05-15"
+       ]
+      },
+      {
+       "sentence": "$0 was reported on 13 February 2003 as Domino'S Pizza's lobbying spend with MWW GROUP.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Domino'S Pizza",
+        "MWW GROUP",
+        0,
+        "2003-02-13"
+       ]
+      }
+     ],
+     "seconds": 11.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Lobbying records show BROADCOM INC. filed on 2002-02-14 for DOMINO'S PIZZA with $20,000 in spending.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "DOMINO'S PIZZA",
+        "BROADCOM INC.",
+        20000,
+        "2002-02-14"
+       ]
+      },
+      {
+       "sentence": "The records indicate Rep. Khanna purchased DPZ on February 5, 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Khanna",
+        "DPZ",
+        "buy",
+        "2026-02-05"
+       ]
+      },
+      {
+       "sentence": "Cisneros purchased DPZ on May 15, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cisneros",
+        "DPZ",
+        "buy",
+        "2026-05-15"
+       ]
+      },
+      {
+       "sentence": "$0 was reported on 13 February 2003 as Domino'S Pizza's lobbying spend with MWW GROUP.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Domino'S Pizza",
+        "MWW GROUP",
+        0,
+        "2003-02-13"
+       ]
+      }
+     ],
+     "seconds": 10.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Lobbying records show BROADCOM INC. filed on 2002-02-14 for DOMINO'S PIZZA with $20,000 in spending.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "DOMINO'S PIZZA",
+        "BROADCOM INC.",
+        20000,
+        "2002-02-14"
+       ]
+      },
+      {
+       "sentence": "The records indicate Rep. Khanna purchased DPZ on February 5, 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Khanna",
+        "DPZ",
+        "buy",
+        "2026-02-05"
+       ]
+      },
+      {
+       "sentence": "Cisneros purchased DPZ on May 15, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Cisneros",
+        "DPZ",
+        "buy",
+        "2026-05-15"
+       ]
+      },
+      {
+       "sentence": "$0 was reported on 13 February 2003 as Domino'S Pizza's lobbying spend with MWW GROUP.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Domino'S Pizza",
+        "MWW GROUP",
+        0,
+        "2003-02-13"
+       ]
+      }
+     ],
+     "seconds": 10.8
+    }
+   ]
+  },
+  {
+   "id": "a0098",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "During the 2002 calendar year, Domino'S Pizza totalled $20,000 in reported lobbying spending.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "Domino'S Pizza",
+        "2002",
+        "2002",
+        20000
+       ]
+      },
+      {
+       "sentence": "Domino'S Pizza booked $29 in federal contract awards during the 2014 calendar year.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "Domino'S Pizza",
+        "2014",
+        "2014",
+        29
+       ]
+      },
+      {
+       "sentence": "Over the 2014 calendar year, DPZ took in $9 in federal contract awards.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "DPZ",
+        "2014",
+        "2014",
+        9
+       ]
+      },
+      {
+       "sentence": "Representative Cisneros has made 4 Domino'S Pizza trades in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Cisneros",
+        "Domino'S Pizza",
+        null,
+        "2026",
+        "2026",
+        4
+       ]
+      },
+      {
+       "sentence": "Disclosures show Representative Gilbert Cisneros purchased stocks 2 times in 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Gilbert Cisneros",
+        null,
+        "buy",
+        "2025",
+        "2025",
+        2
+       ]
+      }
+     ],
+     "seconds": 13.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "During the 2002 calendar year, Domino'S Pizza totalled $20,000 in reported lobbying spending.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "Domino'S Pizza",
+        "2002",
+        "2002",
+        20000
+       ]
+      },
+      {
+       "sentence": "Domino'S Pizza booked $29 in federal contract awards during the 2014 calendar year.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "Domino'S Pizza",
+        "2014",
+        "2014",
+        29
+       ]
+      },
+      {
+       "sentence": "Over the 2014 calendar year, DPZ took in $9 in federal contract awards.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "DPZ",
+        "2014",
+        "2014",
+        9
+       ]
+      },
+      {
+       "sentence": "Representative Cisneros has made 4 Domino'S Pizza trades in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Cisneros",
+        "Domino'S Pizza",
+        null,
+        "2026",
+        "2026",
+        4
+       ]
+      },
+      {
+       "sentence": "Disclosures show Representative Gilbert Cisneros purchased stocks 2 times in 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Gilbert Cisneros",
+        null,
+        "buy",
+        "2025",
+        "2025",
+        2
+       ]
+      }
+     ],
+     "seconds": 12.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "During the 2002 calendar year, Domino'S Pizza totalled $20,000 in reported lobbying spending.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "Domino'S Pizza",
+        "2002",
+        "2002",
+        20000
+       ]
+      },
+      {
+       "sentence": "Domino'S Pizza booked $29 in federal contract awards during the 2014 calendar year.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "Domino'S Pizza",
+        "2014",
+        "2014",
+        29
+       ]
+      },
+      {
+       "sentence": "Over the 2014 calendar year, DPZ took in $9 in federal contract awards.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "DPZ",
+        "2014",
+        "2014",
+        9
+       ]
+      },
+      {
+       "sentence": "Representative Cisneros has made 4 Domino'S Pizza trades in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Cisneros",
+        "Domino'S Pizza",
+        null,
+        "2026",
+        "2026",
+        4
+       ]
+      },
+      {
+       "sentence": "Disclosures show Representative Gilbert Cisneros purchased stocks 2 times in 2025.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Gilbert Cisneros",
+        null,
+        "buy",
+        "2025",
+        "2025",
+        2
+       ]
+      }
+     ],
+     "seconds": 12.6
+    }
+   ]
+  },
+  {
+   "id": "a0099",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Yes, Richard Dean Dr Mccormick sold HD on 30 July 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Richard Dean Dr Mccormick",
+        "HD",
+        "sell",
+        "2026-07-30"
+       ]
+      },
+      {
+       "sentence": "Shares of HD settled at $319.38 when the market closed on October 26, 2026.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "HD",
+        "2026-10-26",
+        319.38
+       ]
+      },
+      {
+       "sentence": "A filing shows that Kevin Hern sold HD stock on 2026-08-31.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "HD",
+        "sell",
+        "2026-08-31"
+       ]
+      },
+      {
+       "sentence": "The filing from 2026-08-06 lists $0 in lobbying expenses for The Home Depot Inc., handled by Determinant Llc.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "The Home Depot Inc.",
+        "Determinant Llc",
+        0,
+        "2026-08-06"
+       ]
+      }
+     ],
+     "seconds": 10.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Yes, Richard Dean Dr Mccormick sold HD on 30 July 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Richard Dean Dr Mccormick",
+        "HD",
+        "sell",
+        "2026-07-30"
+       ]
+      },
+      {
+       "sentence": "Shares of HD settled at $319.38 when the market closed on October 26, 2026.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "HD",
+        "2026-10-26",
+        319.38
+       ]
+      },
+      {
+       "sentence": "A filing shows that Kevin Hern sold HD stock on 2026-08-31.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "HD",
+        "sell",
+        "2026-08-31"
+       ]
+      },
+      {
+       "sentence": "The filing from 2026-08-06 lists $0 in lobbying expenses for The Home Depot Inc., handled by Determinant Llc.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "The Home Depot Inc.",
+        "Determinant Llc",
+        0,
+        "2026-08-06"
+       ]
+      }
+     ],
+     "seconds": 10.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Yes, Richard Dean Dr Mccormick sold HD on 30 July 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Richard Dean Dr Mccormick",
+        "HD",
+        "sell",
+        "2026-07-30"
+       ]
+      },
+      {
+       "sentence": "Shares of HD settled at $319.38 when the market closed on October 26, 2026.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "HD",
+        "2026-10-26",
+        319.38
+       ]
+      },
+      {
+       "sentence": "A filing shows that Kevin Hern sold HD stock on 2026-08-31.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "HD",
+        "sell",
+        "2026-08-31"
+       ]
+      },
+      {
+       "sentence": "The filing from 2026-08-06 lists $0 in lobbying expenses for The Home Depot Inc., handled by Determinant Llc.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "The Home Depot Inc.",
+        "Determinant Llc",
+        0,
+        "2026-08-06"
+       ]
+      }
+     ],
+     "seconds": 10.3
+    }
+   ]
+  },
+  {
+   "id": "a0100",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Kevin Hern sold HD on 2026-09-02.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "HD",
+        "sell",
+        "2026-09-02"
+       ]
+      },
+      {
+       "sentence": "Back on 2026-10-22, Thomas H. Kean Jr sold some Home Depot.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Thomas H. Kean Jr",
+        "Home Depot",
+        "sell",
+        "2026-10-22"
+       ]
+      },
+      {
+       "sentence": "$HD had federal contracts totaling $143,285 in Q4 2023.",
+       "assessment": null,
+       "predicate": "contract_quarter",
+       "args": [
+        "HD",
+        "2023-10-01",
+        143285
+       ]
+      },
+      {
+       "sentence": "Rep. Mccormick sold The Home Depot on 28 July 2028.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Mccormick",
+        "The Home Depot",
+        "sell",
+        "2028-07-28"
+       ]
+      }
+     ],
+     "seconds": 10.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Kevin Hern sold HD on 2026-09-02.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "HD",
+        "sell",
+        "2026-09-02"
+       ]
+      },
+      {
+       "sentence": "Back on 2026-10-22, Thomas H. Kean Jr sold some Home Depot.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Thomas H. Kean Jr",
+        "Home Depot",
+        "sell",
+        "2026-10-22"
+       ]
+      },
+      {
+       "sentence": "$HD had federal contracts totaling $143,285 in Q4 2023.",
+       "assessment": null,
+       "predicate": "contract_quarter",
+       "args": [
+        "HD",
+        "2023-10-01",
+        143285
+       ]
+      },
+      {
+       "sentence": "Rep. Mccormick sold The Home Depot on 28 July 2028.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Mccormick",
+        "The Home Depot",
+        "sell",
+        "2028-07-28"
+       ]
+      }
+     ],
+     "seconds": 9.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Kevin Hern sold HD on 2026-09-02.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Kevin Hern",
+        "HD",
+        "sell",
+        "2026-09-02"
+       ]
+      },
+      {
+       "sentence": "Back on 2026-10-22, Thomas H. Kean Jr sold some Home Depot.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Thomas H. Kean Jr",
+        "Home Depot",
+        "sell",
+        "2026-10-22"
+       ]
+      },
+      {
+       "sentence": "$HD had federal contracts totaling $143,285 in Q4 2023.",
+       "assessment": null,
+       "predicate": "contract_quarter",
+       "args": [
+        "HD",
+        "2023-10-01",
+        143285
+       ]
+      },
+      {
+       "sentence": "Rep. Mccormick sold The Home Depot on 28 July 2028.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Mccormick",
+        "The Home Depot",
+        "sell",
+        "2028-07-28"
+       ]
+      }
+     ],
+     "seconds": 9.7
+    }
+   ]
+  },
+  {
+   "id": "a0101",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Filings show Rep Hern has made 7 trades in 2027.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Hern",
+        null,
+        null,
+        "2027",
+        "2027",
+        7
+       ]
+      },
+      {
+       "sentence": "Hern made 4 stock trades in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Hern",
+        null,
+        null,
+        "2026",
+        "2026",
+        4
+       ]
+      },
+      {
+       "sentence": "For 2026, Home Depot put roughly $1M into lobbying, per the filings.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "Home Depot",
+        "2026",
+        "2026",
+        1000000
+       ]
+      },
+      {
+       "sentence": "Looking at the whole of 2023, HD secured roughly $8,070 in federal contract work.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "HD",
+        "2023",
+        "2023",
+        8070
+       ]
+      },
+      {
+       "sentence": "$HD gained about 1% from 2026-10-21 to 27 October 2026.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "HD",
+        "2026-10-21",
+        "2026-10-27",
+        0.01
+       ]
+      }
+     ],
+     "seconds": 13.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Filings show Rep Hern has made 7 trades in 2027.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Hern",
+        null,
+        null,
+        "2027",
+        "2027",
+        7
+       ]
+      },
+      {
+       "sentence": "Hern made 4 stock trades in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Hern",
+        null,
+        null,
+        "2026",
+        "2026",
+        4
+       ]
+      },
+      {
+       "sentence": "For 2026, Home Depot put roughly $1M into lobbying, per the filings.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "Home Depot",
+        "2026",
+        "2026",
+        1000000
+       ]
+      },
+      {
+       "sentence": "Looking at the whole of 2023, HD secured roughly $8,070 in federal contract work.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "HD",
+        "2023",
+        "2023",
+        8070
+       ]
+      },
+      {
+       "sentence": "$HD gained about 1% from 2026-10-21 to 27 October 2026.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "HD",
+        "2026-10-21",
+        "2026-10-27",
+        0.01
+       ]
+      }
+     ],
+     "seconds": 12.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Filings show Rep Hern has made 7 trades in 2027.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Rep Hern",
+        null,
+        null,
+        "2027",
+        "2027",
+        7
+       ]
+      },
+      {
+       "sentence": "Hern made 4 stock trades in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Hern",
+        null,
+        null,
+        "2026",
+        "2026",
+        4
+       ]
+      },
+      {
+       "sentence": "For 2026, Home Depot put roughly $1M into lobbying, per the filings.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "Home Depot",
+        "2026",
+        "2026",
+        1000000
+       ]
+      },
+      {
+       "sentence": "Looking at the whole of 2023, HD secured roughly $8,070 in federal contract work.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "HD",
+        "2023",
+        "2023",
+        8070
+       ]
+      },
+      {
+       "sentence": "$HD gained about 1% from 2026-10-21 to 27 October 2026.",
+       "assessment": null,
+       "predicate": "price_change",
+       "args": [
+        "HD",
+        "2026-10-21",
+        "2026-10-27",
+        0.01
+       ]
+      }
+     ],
+     "seconds": 12.5
+    }
+   ]
+  },
+  {
+   "id": "a0129",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "In 2022 Q3, the federal contract total for MA was $87,624.",
+       "assessment": null,
+       "predicate": "contract_quarter",
+       "args": [
+        "MA",
+        "2022-07-01",
+        87624
+       ]
+      },
+      {
+       "sentence": "Through CGCN GROUP, LLC, MASTERCARD WORLDWIDE reported lobbying activity worth $80,000 on 20 October 2026.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "MASTERCARD WORLDWIDE",
+        "CGCN GROUP, LLC",
+        80000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "Mastercard International Incorporated was awarded a total of $1,519,320 in government contracts during Q4 2022.",
+       "assessment": null,
+       "predicate": "contract_quarter",
+       "args": [
+        "Mastercard International Incorporated",
+        "2022-10-01",
+        1519320
+       ]
+      },
+      {
+       "sentence": "McCaul disclosed that they bought MA on May 13, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "McCaul",
+        "MA",
+        "buy",
+        "2026-05-13"
+       ]
+      }
+     ],
+     "seconds": 10.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "In 2022 Q3, the federal contract total for MA was $87,624.",
+       "assessment": null,
+       "predicate": "contract_quarter",
+       "args": [
+        "MA",
+        "2022-07-01",
+        87624
+       ]
+      },
+      {
+       "sentence": "Through CGCN GROUP, LLC, MASTERCARD WORLDWIDE reported lobbying activity worth $80,000 on 20 October 2026.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "MASTERCARD WORLDWIDE",
+        "CGCN GROUP, LLC",
+        80000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "Mastercard International Incorporated was awarded a total of $1,519,320 in government contracts during Q4 2022.",
+       "assessment": null,
+       "predicate": "contract_quarter",
+       "args": [
+        "Mastercard International Incorporated",
+        "2022-10-01",
+        1519320
+       ]
+      },
+      {
+       "sentence": "McCaul disclosed that they bought MA on May 13, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "McCaul",
+        "MA",
+        "buy",
+        "2026-05-13"
+       ]
+      }
+     ],
+     "seconds": 10.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "In 2022 Q3, the federal contract total for MA was $87,624.",
+       "assessment": null,
+       "predicate": "contract_quarter",
+       "args": [
+        "MA",
+        "2022-07-01",
+        87624
+       ]
+      },
+      {
+       "sentence": "Through CGCN GROUP, LLC, MASTERCARD WORLDWIDE reported lobbying activity worth $80,000 on 20 October 2026.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "MASTERCARD WORLDWIDE",
+        "CGCN GROUP, LLC",
+        80000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "Mastercard International Incorporated was awarded a total of $1,519,320 in government contracts during Q4 2022.",
+       "assessment": null,
+       "predicate": "contract_quarter",
+       "args": [
+        "Mastercard International Incorporated",
+        "2022-10-01",
+        1519320
+       ]
+      },
+      {
+       "sentence": "McCaul disclosed that they bought MA on May 13, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "McCaul",
+        "MA",
+        "buy",
+        "2026-05-13"
+       ]
+      }
+     ],
+     "seconds": 10.4
+    }
+   ]
+  },
+  {
+   "id": "a0130",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "On 2026 the stock $MA wrapped up trading at $498.10.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "MA",
+        "2026",
+        498.1
+       ]
+      },
+      {
+       "sentence": "Through CORNERSTONE GOVERNMENT AFFAIRS, INC., MASTERCARD WORLDWIDE reported lobbying activity worth $80,000 on 2026-10-20.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "MASTERCARD WORLDWIDE",
+        "CORNERSTONE GOVERNMENT AFFAIRS, INC.",
+        80000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "At the close on 2026-10-26, MA stood at $613.50.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "MA",
+        "2026-10-26",
+        613.5
+       ]
+      },
+      {
+       "sentence": "According to the lobbying disclosures, Mastercard International Incorporated hired BGR GOVERNMENT AFFAIRS and reported $60,000 on October 20, 2026.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Mastercard International Incorporated",
+        "BGR GOVERNMENT AFFAIRS",
+        60000,
+        "2026-10-20"
+       ]
+      }
+     ],
+     "seconds": 11.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "On 2026 the stock $MA wrapped up trading at $498.10.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "MA",
+        "2026",
+        498.1
+       ]
+      },
+      {
+       "sentence": "Through CORNERSTONE GOVERNMENT AFFAIRS, INC., MASTERCARD WORLDWIDE reported lobbying activity worth $80,000 on 2026-10-20.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "MASTERCARD WORLDWIDE",
+        "CORNERSTONE GOVERNMENT AFFAIRS, INC.",
+        80000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "At the close on 2026-10-26, MA stood at $613.50.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "MA",
+        "2026-10-26",
+        613.5
+       ]
+      },
+      {
+       "sentence": "According to the lobbying disclosures, Mastercard International Incorporated hired BGR GOVERNMENT AFFAIRS and reported $60,000 on October 20, 2026.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Mastercard International Incorporated",
+        "BGR GOVERNMENT AFFAIRS",
+        60000,
+        "2026-10-20"
+       ]
+      }
+     ],
+     "seconds": 11.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "On 2026 the stock $MA wrapped up trading at $498.10.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "MA",
+        "2026",
+        498.1
+       ]
+      },
+      {
+       "sentence": "Through CORNERSTONE GOVERNMENT AFFAIRS, INC., MASTERCARD WORLDWIDE reported lobbying activity worth $80,000 on 2026-10-20.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "MASTERCARD WORLDWIDE",
+        "CORNERSTONE GOVERNMENT AFFAIRS, INC.",
+        80000,
+        "2026-10-20"
+       ]
+      },
+      {
+       "sentence": "At the close on 2026-10-26, MA stood at $613.50.",
+       "assessment": null,
+       "predicate": "close_price",
+       "args": [
+        "MA",
+        "2026-10-26",
+        613.5
+       ]
+      },
+      {
+       "sentence": "According to the lobbying disclosures, Mastercard International Incorporated hired BGR GOVERNMENT AFFAIRS and reported $60,000 on October 20, 2026.",
+       "assessment": null,
+       "predicate": "lobbying_spend",
+       "args": [
+        "Mastercard International Incorporated",
+        "BGR GOVERNMENT AFFAIRS",
+        60000,
+        "2026-10-20"
+       ]
+      }
+     ],
+     "seconds": 11.1
+    }
+   ]
+  },
+  {
+   "id": "a0131",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Lobbying disclosures show MASTERCARD INTERNATIONAL INCORPORATED reporting $90,000 in total spending over the whole of 2026.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "MASTERCARD INTERNATIONAL INCORPORATED",
+        "2026",
+        "2026",
+        90000
+       ]
+      },
+      {
+       "sentence": "There were 7 trades by Ro Khanna in $MA in 2027, per the disclosures.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Ro Khanna",
+        "MA",
+        null,
+        "2027",
+        "2027",
+        7
+       ]
+      },
+      {
+       "sentence": "Michael T. McCaul made 3 trades in MA during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Michael T. McCaul",
+        "MA",
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      },
+      {
+       "sentence": "Over 2022, Mastercard International Incorporated took in $532,933 in federal contract awards.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "Mastercard International Incorporated",
+        "2022",
+        "2022",
+        532933
+       ]
+      },
+      {
+       "sentence": "McCaul logged 3 trades in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "McCaul",
+        null,
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      }
+     ],
+     "seconds": 13.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Lobbying disclosures show MASTERCARD INTERNATIONAL INCORPORATED reporting $90,000 in total spending over the whole of 2026.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "MASTERCARD INTERNATIONAL INCORPORATED",
+        "2026",
+        "2026",
+        90000
+       ]
+      },
+      {
+       "sentence": "There were 7 trades by Ro Khanna in $MA in 2027, per the disclosures.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Ro Khanna",
+        "MA",
+        null,
+        "2027",
+        "2027",
+        7
+       ]
+      },
+      {
+       "sentence": "Michael T. McCaul made 3 trades in MA during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Michael T. McCaul",
+        "MA",
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      },
+      {
+       "sentence": "Over 2022, Mastercard International Incorporated took in $532,933 in federal contract awards.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "Mastercard International Incorporated",
+        "2022",
+        "2022",
+        532933
+       ]
+      },
+      {
+       "sentence": "McCaul logged 3 trades in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "McCaul",
+        null,
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      }
+     ],
+     "seconds": 13.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Lobbying disclosures show MASTERCARD INTERNATIONAL INCORPORATED reporting $90,000 in total spending over the whole of 2026.",
+       "assessment": null,
+       "predicate": "lobbying_sum",
+       "args": [
+        "MASTERCARD INTERNATIONAL INCORPORATED",
+        "2026",
+        "2026",
+        90000
+       ]
+      },
+      {
+       "sentence": "There were 7 trades by Ro Khanna in $MA in 2027, per the disclosures.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Ro Khanna",
+        "MA",
+        null,
+        "2027",
+        "2027",
+        7
+       ]
+      },
+      {
+       "sentence": "Michael T. McCaul made 3 trades in MA during 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Michael T. McCaul",
+        "MA",
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      },
+      {
+       "sentence": "Over 2022, Mastercard International Incorporated took in $532,933 in federal contract awards.",
+       "assessment": null,
+       "predicate": "contract_sum",
+       "args": [
+        "Mastercard International Incorporated",
+        "2022",
+        "2022",
+        532933
+       ]
+      },
+      {
+       "sentence": "McCaul logged 3 trades in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "McCaul",
+        null,
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      }
+     ],
+     "seconds": 13.1
+    }
+   ]
+  },
+  {
+   "id": "a0141",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Trading records list Rep Fields as having purchased NVDA on 1 October 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep Fields",
+        "NVDA",
+        "buy",
+        "2026-10-01"
+       ]
+      },
+      {
+       "sentence": "The records indicate Representative Cleo Fields purchased TSM on October 9, 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Cleo Fields",
+        "TSM",
+        "buy",
+        "2026-10-09"
+       ]
+      },
+      {
+       "sentence": "There are 241 trades on record for Cleo Fields.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Cleo Fields",
+        241
+       ]
+      }
+     ],
+     "seconds": 7.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Trading records list Rep Fields as having purchased NVDA on 1 October 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep Fields",
+        "NVDA",
+        "buy",
+        "2026-10-01"
+       ]
+      },
+      {
+       "sentence": "The records indicate Representative Cleo Fields purchased TSM on October 9, 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Cleo Fields",
+        "TSM",
+        "buy",
+        "2026-10-09"
+       ]
+      },
+      {
+       "sentence": "There are 241 trades on record for Cleo Fields.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Cleo Fields",
+        241
+       ]
+      }
+     ],
+     "seconds": 6.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Trading records list Rep Fields as having purchased NVDA on 1 October 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep Fields",
+        "NVDA",
+        "buy",
+        "2026-10-01"
+       ]
+      },
+      {
+       "sentence": "The records indicate Representative Cleo Fields purchased TSM on October 9, 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Cleo Fields",
+        "TSM",
+        "buy",
+        "2026-10-09"
+       ]
+      },
+      {
+       "sentence": "There are 241 trades on record for Cleo Fields.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Cleo Fields",
+        241
+       ]
+      }
+     ],
+     "seconds": 6.9
+    }
+   ]
+  },
+  {
+   "id": "a0142",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Trading records list Representative Fields as having bought NVDA on 1 October 2029.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Fields",
+        "NVDA",
+        "buy",
+        "2029-10-01"
+       ]
+      },
+      {
+       "sentence": "Trading records list Rep Fields as having purchased NVDA on 1 October 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep Fields",
+        "NVDA",
+        "buy",
+        "2026-10-01"
+       ]
+      },
+      {
+       "sentence": "The records indicate Representative Cleo Fields purchased TSM on October 9, 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Cleo Fields",
+        "TSM",
+        "buy",
+        "2026-10-09"
+       ]
+      },
+      {
+       "sentence": "Rep. Fields sold $TSM on October 9, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Fields",
+        "TSM",
+        "sell",
+        "2026-10-09"
+       ]
+      }
+     ],
+     "seconds": 10.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Trading records list Representative Fields as having bought NVDA on 1 October 2029.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Fields",
+        "NVDA",
+        "buy",
+        "2029-10-01"
+       ]
+      },
+      {
+       "sentence": "Trading records list Rep Fields as having purchased NVDA on 1 October 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep Fields",
+        "NVDA",
+        "buy",
+        "2026-10-01"
+       ]
+      },
+      {
+       "sentence": "The records indicate Representative Cleo Fields purchased TSM on October 9, 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Cleo Fields",
+        "TSM",
+        "buy",
+        "2026-10-09"
+       ]
+      },
+      {
+       "sentence": "Rep. Fields sold $TSM on October 9, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Fields",
+        "TSM",
+        "sell",
+        "2026-10-09"
+       ]
+      }
+     ],
+     "seconds": 9.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Trading records list Representative Fields as having bought NVDA on 1 October 2029.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Fields",
+        "NVDA",
+        "buy",
+        "2029-10-01"
+       ]
+      },
+      {
+       "sentence": "Trading records list Rep Fields as having purchased NVDA on 1 October 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep Fields",
+        "NVDA",
+        "buy",
+        "2026-10-01"
+       ]
+      },
+      {
+       "sentence": "The records indicate Representative Cleo Fields purchased TSM on October 9, 2026, as filed in a periodic transaction report.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Representative Cleo Fields",
+        "TSM",
+        "buy",
+        "2026-10-09"
+       ]
+      },
+      {
+       "sentence": "Rep. Fields sold $TSM on October 9, 2026.",
+       "assessment": null,
+       "predicate": "stock_trade",
+       "args": [
+        "Rep. Fields",
+        "TSM",
+        "sell",
+        "2026-10-09"
+       ]
+      }
+     ],
+     "seconds": 9.7
+    }
+   ]
+  },
+  {
+   "id": "a0143",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Fields made 3 trades in TSM in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Fields",
+        "TSM",
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      },
+      {
+       "sentence": "According to the disclosure data, Cleo Fields logged 1 trades in TSM over the course of 2027.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Cleo Fields",
+        "TSM",
+        null,
+        "2027",
+        "2027",
+        1
+       ]
+      },
+      {
+       "sentence": "Representative Fields has made 1 TSM trades over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Fields",
+        "TSM",
+        null,
+        "2026",
+        "2026",
+        1
+       ]
+      },
+      {
+       "sentence": "Representative Cleo Fields made 1 trades involving TSM.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Cleo Fields",
+        "TSM",
+        null,
+        null,
+        null,
+        1
+       ]
+      }
+     ],
+     "seconds": 8.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Fields made 3 trades in TSM in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Fields",
+        "TSM",
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      },
+      {
+       "sentence": "According to the disclosure data, Cleo Fields logged 1 trades in TSM over the course of 2027.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Cleo Fields",
+        "TSM",
+        null,
+        "2027",
+        "2027",
+        1
+       ]
+      },
+      {
+       "sentence": "Representative Fields has made 1 TSM trades over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Fields",
+        "TSM",
+        null,
+        "2026",
+        "2026",
+        1
+       ]
+      },
+      {
+       "sentence": "Representative Cleo Fields made 1 trades involving TSM.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Cleo Fields",
+        "TSM",
+        null,
+        null,
+        null,
+        1
+       ]
+      }
+     ],
+     "seconds": 8.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Fields made 3 trades in TSM in 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Fields",
+        "TSM",
+        null,
+        "2026",
+        "2026",
+        3
+       ]
+      },
+      {
+       "sentence": "According to the disclosure data, Cleo Fields logged 1 trades in TSM over the course of 2027.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Cleo Fields",
+        "TSM",
+        null,
+        "2027",
+        "2027",
+        1
+       ]
+      },
+      {
+       "sentence": "Representative Fields has made 1 TSM trades over the course of 2026.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Fields",
+        "TSM",
+        null,
+        "2026",
+        "2026",
+        1
+       ]
+      },
+      {
+       "sentence": "Representative Cleo Fields made 1 trades involving TSM.",
+       "assessment": null,
+       "predicate": "trades_count",
+       "args": [
+        "Representative Cleo Fields",
+        "TSM",
+        null,
+        null,
+        null,
+        1
+       ]
+      }
+     ],
+     "seconds": 8.0
+    }
+   ]
+  },
+  {
+   "id": "a0146",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Marjorie Taylor Greene had 557 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Marjorie Taylor Greene",
+        557
+       ]
+      }
+     ],
+     "seconds": 2.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Marjorie Taylor Greene had 557 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Marjorie Taylor Greene",
+        557
+       ]
+      }
+     ],
+     "seconds": 1.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Marjorie Taylor Greene had 557 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Marjorie Taylor Greene",
+        557
+       ]
+      }
+     ],
+     "seconds": 1.7
+    }
+   ]
+  },
+  {
+   "id": "a0147",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Marjorie Taylor Greene had 557 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Marjorie Taylor Greene",
+        557
+       ]
+      },
+      {
+       "sentence": "Previously, Rep. Greene was credited with 222 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Greene",
+        222
+       ]
+      }
+     ],
+     "seconds": 3.3
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Marjorie Taylor Greene had 557 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Marjorie Taylor Greene",
+        557
+       ]
+      },
+      {
+       "sentence": "Previously, Rep. Greene was credited with 222 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Greene",
+        222
+       ]
+      }
+     ],
+     "seconds": 3.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Marjorie Taylor Greene had 557 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Marjorie Taylor Greene",
+        557
+       ]
+      },
+      {
+       "sentence": "Previously, Rep. Greene was credited with 222 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Greene",
+        222
+       ]
+      }
+     ],
+     "seconds": 2.9
+    }
+   ]
+  },
+  {
+   "id": "a0148",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Representative Tim Moore was credited with 235 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Tim Moore",
+        235
+       ]
+      }
+     ],
+     "seconds": 1.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Tim Moore was credited with 235 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Tim Moore",
+        235
+       ]
+      }
+     ],
+     "seconds": 1.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Tim Moore was credited with 235 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Tim Moore",
+        235
+       ]
+      }
+     ],
+     "seconds": 1.5
+    }
+   ]
+  },
+  {
+   "id": "a0149",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Tim Moore had 94 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Tim Moore",
+        94
+       ]
+      },
+      {
+       "sentence": "Representative Tim Moore was credited with 235 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Tim Moore",
+        235
+       ]
+      }
+     ],
+     "seconds": 3.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Tim Moore had 94 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Tim Moore",
+        94
+       ]
+      },
+      {
+       "sentence": "Representative Tim Moore was credited with 235 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Tim Moore",
+        235
+       ]
+      }
+     ],
+     "seconds": 2.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Tim Moore had 94 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Tim Moore",
+        94
+       ]
+      },
+      {
+       "sentence": "Representative Tim Moore was credited with 235 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Tim Moore",
+        235
+       ]
+      }
+     ],
+     "seconds": 2.7
+    }
+   ]
+  },
+  {
+   "id": "a0154",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Representative Doris O. Matsui has 45 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Doris O. Matsui",
+        45
+       ]
+      }
+     ],
+     "seconds": 2.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Doris O. Matsui has 45 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Doris O. Matsui",
+        45
+       ]
+      }
+     ],
+     "seconds": 1.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Doris O. Matsui has 45 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Doris O. Matsui",
+        45
+       ]
+      }
+     ],
+     "seconds": 1.7
+    }
+   ]
+  },
+  {
+   "id": "a0155",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Representative Doris O. Matsui has 45 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Doris O. Matsui",
+        45
+       ]
+      },
+      {
+       "sentence": "Rep Matsui was credited with 67 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Doris O. Matsui",
+        67
+       ]
+      }
+     ],
+     "seconds": 3.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Doris O. Matsui has 45 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Doris O. Matsui",
+        45
+       ]
+      },
+      {
+       "sentence": "Rep Matsui was credited with 67 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Doris O. Matsui",
+        67
+       ]
+      }
+     ],
+     "seconds": 2.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Doris O. Matsui has 45 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Doris O. Matsui",
+        45
+       ]
+      },
+      {
+       "sentence": "Rep Matsui was credited with 67 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Doris O. Matsui",
+        67
+       ]
+      }
+     ],
+     "seconds": 2.9
+    }
+   ]
+  },
+  {
+   "id": "a0156",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Representative Jackson had made 201 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Jackson",
+        201
+       ]
+      }
+     ],
+     "seconds": 1.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Jackson had made 201 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Jackson",
+        201
+       ]
+      }
+     ],
+     "seconds": 1.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Jackson had made 201 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Jackson",
+        201
+       ]
+      }
+     ],
+     "seconds": 1.4
+    }
+   ]
+  },
+  {
+   "id": "a0157",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "As of the latest filings, Jackson has 120 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jackson",
+        120
+       ]
+      },
+      {
+       "sentence": "Representative Jackson had made 201 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Jackson",
+        201
+       ]
+      }
+     ],
+     "seconds": 3.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the latest filings, Jackson has 120 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jackson",
+        120
+       ]
+      },
+      {
+       "sentence": "Representative Jackson had made 201 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Jackson",
+        201
+       ]
+      }
+     ],
+     "seconds": 2.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "As of the latest filings, Jackson has 120 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jackson",
+        120
+       ]
+      },
+      {
+       "sentence": "Representative Jackson had made 201 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative Jackson",
+        201
+       ]
+      }
+     ],
+     "seconds": 2.7
+    }
+   ]
+  },
+  {
+   "id": "a0162",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Hakeem S. Jeffries was credited with 21 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Hakeem S. Jeffries",
+        21
+       ]
+      }
+     ],
+     "seconds": 2.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Hakeem S. Jeffries was credited with 21 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Hakeem S. Jeffries",
+        21
+       ]
+      }
+     ],
+     "seconds": 1.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Hakeem S. Jeffries was credited with 21 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Hakeem S. Jeffries",
+        21
+       ]
+      }
+     ],
+     "seconds": 1.7
+    }
+   ]
+  },
+  {
+   "id": "a0163",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Hakeem S. Jeffries was credited with 21 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Hakeem S. Jeffries",
+        21
+       ]
+      },
+      {
+       "sentence": "As of the latest filings, Hakeem S. Jeffries has 31 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Hakeem S. Jeffries",
+        31
+       ]
+      }
+     ],
+     "seconds": 3.5
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Hakeem S. Jeffries was credited with 21 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Hakeem S. Jeffries",
+        21
+       ]
+      },
+      {
+       "sentence": "As of the latest filings, Hakeem S. Jeffries has 31 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Hakeem S. Jeffries",
+        31
+       ]
+      }
+     ],
+     "seconds": 3.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Hakeem S. Jeffries was credited with 21 trades at that point.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Hakeem S. Jeffries",
+        21
+       ]
+      },
+      {
+       "sentence": "As of the latest filings, Hakeem S. Jeffries has 31 trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Hakeem S. Jeffries",
+        31
+       ]
+      }
+     ],
+     "seconds": 3.0
+    }
+   ]
+  },
+  {
+   "id": "a0172",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Representative Lisa C. McClain had made 1,439 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Lisa C. McClain",
+        1439
+       ]
+      }
+     ],
+     "seconds": 2.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Lisa C. McClain had made 1,439 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Lisa C. McClain",
+        1439
+       ]
+      }
+     ],
+     "seconds": 1.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Representative Lisa C. McClain had made 1,439 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Lisa C. McClain",
+        1439
+       ]
+      }
+     ],
+     "seconds": 1.7
+    }
+   ]
+  },
+  {
+   "id": "a0173",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Lisa C. McClain had 3,165 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Lisa C. McClain",
+        3165
+       ]
+      },
+      {
+       "sentence": "Representative Lisa C. McClain had made 1,439 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Lisa C. McClain",
+        1439
+       ]
+      }
+     ],
+     "seconds": 3.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Lisa C. McClain had 3,165 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Lisa C. McClain",
+        3165
+       ]
+      },
+      {
+       "sentence": "Representative Lisa C. McClain had made 1,439 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Lisa C. McClain",
+        1439
+       ]
+      }
+     ],
+     "seconds": 3.1
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Lisa C. McClain had 3,165 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Lisa C. McClain",
+        3165
+       ]
+      },
+      {
+       "sentence": "Representative Lisa C. McClain had made 1,439 trades by then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Lisa C. McClain",
+        1439
+       ]
+      }
+     ],
+     "seconds": 3.0
+    }
+   ]
+  },
+  {
+   "id": "a0182",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Previously, Representative Robert E. Latta was credited with 23 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Robert E. Latta",
+        23
+       ]
+      }
+     ],
+     "seconds": 2.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Previously, Representative Robert E. Latta was credited with 23 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Robert E. Latta",
+        23
+       ]
+      }
+     ],
+     "seconds": 1.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Previously, Representative Robert E. Latta was credited with 23 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Robert E. Latta",
+        23
+       ]
+      }
+     ],
+     "seconds": 1.6
+    }
+   ]
+  },
+  {
+   "id": "a0183",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Latta had 13 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Latta",
+        13
+       ]
+      },
+      {
+       "sentence": "Previously, Representative Robert E. Latta was credited with 23 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Robert E. Latta",
+        23
+       ]
+      }
+     ],
+     "seconds": 3.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Latta had 13 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Latta",
+        13
+       ]
+      },
+      {
+       "sentence": "Previously, Representative Robert E. Latta was credited with 23 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Robert E. Latta",
+        23
+       ]
+      }
+     ],
+     "seconds": 2.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Latta had 13 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Latta",
+        13
+       ]
+      },
+      {
+       "sentence": "Previously, Representative Robert E. Latta was credited with 23 stock trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Robert E. Latta",
+        23
+       ]
+      }
+     ],
+     "seconds": 2.6
+    }
+   ]
+  },
+  {
+   "id": "a0190",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Rep Gill has 24 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Gill",
+        24
+       ]
+      }
+     ],
+     "seconds": 1.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep Gill has 24 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Gill",
+        24
+       ]
+      }
+     ],
+     "seconds": 1.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep Gill has 24 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Gill",
+        24
+       ]
+      }
+     ],
+     "seconds": 1.4
+    }
+   ]
+  },
+  {
+   "id": "a0191",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Rep Gill has 24 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Gill",
+        24
+       ]
+      },
+      {
+       "sentence": "There are 9 trades on record for Rep. Gill.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Gill",
+        9
+       ]
+      }
+     ],
+     "seconds": 2.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep Gill has 24 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Gill",
+        24
+       ]
+      },
+      {
+       "sentence": "There are 9 trades on record for Rep. Gill.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Gill",
+        9
+       ]
+      }
+     ],
+     "seconds": 2.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep Gill has 24 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep Gill",
+        24
+       ]
+      },
+      {
+       "sentence": "There are 9 trades on record for Rep. Gill.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Gill",
+        9
+       ]
+      }
+     ],
+     "seconds": 2.5
+    }
+   ]
+  },
+  {
+   "id": "a0199",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Jennifer L. McClellan has 2 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jennifer L. McClellan",
+        2
+       ]
+      }
+     ],
+     "seconds": 1.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Jennifer L. McClellan has 2 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jennifer L. McClellan",
+        2
+       ]
+      }
+     ],
+     "seconds": 1.6
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Jennifer L. McClellan has 2 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jennifer L. McClellan",
+        2
+       ]
+      }
+     ],
+     "seconds": 1.6
+    }
+   ]
+  },
+  {
+   "id": "a0200",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Representative McClellan had 3 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative McClellan",
+        3
+       ]
+      },
+      {
+       "sentence": "Jennifer L. McClellan has 2 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jennifer L. McClellan",
+        2
+       ]
+      }
+     ],
+     "seconds": 3.2
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Representative McClellan had 3 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative McClellan",
+        3
+       ]
+      },
+      {
+       "sentence": "Jennifer L. McClellan has 2 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jennifer L. McClellan",
+        2
+       ]
+      }
+     ],
+     "seconds": 2.9
+    },
+    {
+     "claims": [
+      {
+       "sentence": "At the time of the data pull, Representative McClellan had 3 disclosed trades.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Representative McClellan",
+        3
+       ]
+      },
+      {
+       "sentence": "Jennifer L. McClellan has 2 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jennifer L. McClellan",
+        2
+       ]
+      }
+     ],
+     "seconds": 3.0
+    }
+   ]
+  },
+  {
+   "id": "a0203",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Arrington had 1 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Arrington",
+        1
+       ]
+      }
+     ],
+     "seconds": 1.8
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Arrington had 1 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Arrington",
+        1
+       ]
+      }
+     ],
+     "seconds": 1.4
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Arrington had 1 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Arrington",
+        1
+       ]
+      }
+     ],
+     "seconds": 1.4
+    }
+   ]
+  },
+  {
+   "id": "a0204",
+   "runs": [
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Arrington had 1 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Arrington",
+        1
+       ]
+      },
+      {
+       "sentence": "Jodey C. Arrington has 2 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jodey C. Arrington",
+        2
+       ]
+      }
+     ],
+     "seconds": 3.0
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Arrington had 1 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Arrington",
+        1
+       ]
+      },
+      {
+       "sentence": "Jodey C. Arrington has 2 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jodey C. Arrington",
+        2
+       ]
+      }
+     ],
+     "seconds": 2.7
+    },
+    {
+     "claims": [
+      {
+       "sentence": "Rep. Arrington had 1 recorded trades back then.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Rep. Arrington",
+        1
+       ]
+      },
+      {
+       "sentence": "Jodey C. Arrington has 2 disclosed trades on record.",
+       "assessment": null,
+       "predicate": "member_trade_count",
+       "args": [
+        "Jodey C. Arrington",
+        2
+       ]
+      }
+     ],
+     "seconds": 2.7
+    }
+   ]
+  }
+ ]
+}

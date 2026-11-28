@@ -1,0 +1,54 @@
+rules:
+- id: httpx-url-not-fixed
+  message: >-
+    This request's URL is not a fixed path or a fixed https host. If any part of it can come
+    from a tool argument, a model's output or a remote response, send it through
+    shared/public_http.py (`_checked_addresses` then `_pinned_request`), which refuses
+    private addresses and pins the address it checked. Otherwise say on the line above where
+    the URL comes from. ruff's S310 sees only urllib; this is the same question for httpx.
+  severity: WARNING
+  languages: [python]
+  metadata:
+    category: security
+    cwe: "CWE-918: Server-Side Request Forgery (SSRF)"
+    confidence: LOW
+  paths:
+    include: ["*/app/*.py", "shared/*.py", "congress/sync/congress_sync/*.py"]
+  patterns:
+  - pattern-either:
+    # Awaited: an httpx client by the names this repo gives one (`client`, `client()`,
+    # `self._client`, `http`, `c`, module-level `_docling`-style clients). Not a queue, a
+    # cache or this repo's wrapper modules (ticket_client, resources), which are checked
+    # where they call httpx.
+    - patterns:
+      - pattern-either:
+        - patterns:
+          - pattern: await $C.$M($URL, ...)
+          - metavariable-regex:
+              metavariable: $M
+              regex: ^(get|post|put|patch|delete|head)$
+        - pattern: await $C.request($METHOD, $URL, ...)
+        - pattern: $C.stream($METHOD, $URL, ...)
+      - metavariable-regex:
+          metavariable: $C
+          regex: ^(?!.*(queue|cache|workspaces|lock|jobs|index|inflight|reading|contexts))((.*\.)?_?(client|http)(\(\))?|c|httpx|(tools\.)?_[a-z0-9]+)$
+    # Not awaited (a sync client): only names that say client, so a dict's .get is not read
+    # as a request.
+    - patterns:
+      - pattern-either:
+        - patterns:
+          - pattern: $C.$M($URL, ...)
+          - metavariable-regex:
+              metavariable: $M
+              regex: ^(get|post|put|patch|delete|head)$
+        - pattern: $C.request($METHOD, $URL, ...)
+      - pattern-not-inside: await $ANYTHING
+      - metavariable-regex:
+          metavariable: $C
+          regex: ^((.*\.)?_?(client|http)(\(\))?|httpx)$
+  # Fixed, so not reported: a plain literal; an f-string that starts with a path, with
+  # scheme://host/ (the host literal or a setting), with a module constant or with a
+  # setting; a module constant; a setting.
+  - metavariable-regex:
+      metavariable: $URL
+      regex: (?s)^(?!["'][^"'{}]*["']$|f["'](/|https?://[A-Za-z0-9.:-]+/|https?://\{settings\.|\{[A-Z][A-Z0-9_]*\}|\{settings\.)|[A-Z][A-Z0-9_]*$|settings\.).*

@@ -1,0 +1,338 @@
+{
+  "name": "titus-agent",
+  "displayName": "Titus Agent",
+  "description": "Debug the Titus research agent from VS Code: logs, per-request traces, sessions and approvals, through the agent's own OAuth-gated API.",
+  "version": "0.4.0",
+  "publisher": "elatedmaniac",
+  "repository": { "type": "git", "url": "https://github.com/elatedmaniac/titus.git", "directory": "vscode-extension" },
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.95.0",
+    "node": ">=22"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onCommand:titusAgent.openChat",
+    "onCommand:titusAgent.signIn",
+    "onCommand:titusAgent.setBaseUrl",
+    "onView:titusAgent.sessions",
+    "onCommand:titusAgent.openRules",
+    "onCommand:titusAgent.rerunUnderRules",
+    "onLanguage:mangle",
+    "onView:titusAgent.rules"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "titusAgent",
+          "title": "Titus Agent",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "titusAgent": [
+        {
+          "id": "titusAgent.sessions",
+          "name": "Sessions"
+        },
+        {
+          "id": "titusAgent.requests",
+          "name": "Requests"
+        },
+        {
+          "id": "titusAgent.logFilters",
+          "name": "Log filters"
+        },
+        {
+          "id": "titusAgent.rules",
+          "name": "Mangle rules"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "titusAgent.signIn",
+        "title": "Titus Agent: Sign in",
+        "icon": "$(sign-in)"
+      },
+      {
+        "command": "titusAgent.setBaseUrl",
+        "title": "Titus Agent: Set the base URL…"
+      },
+      {
+        "command": "titusAgent.signOut",
+        "title": "Titus Agent: Sign out"
+      },
+      {
+        "command": "titusAgent.openChat",
+        "title": "Titus Agent: Open chat",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "titusAgent.askAgent",
+        "title": "Titus Agent: New chat",
+        "icon": "$(add)"
+      },
+      {
+        "command": "titusAgent.answerApproval",
+        "title": "Titus Agent: Answer an approval"
+      },
+      {
+        "command": "titusAgent.approve",
+        "title": "Approve",
+        "icon": "$(check)"
+      },
+      {
+        "command": "titusAgent.decline",
+        "title": "Decline",
+        "icon": "$(close)"
+      },
+      {
+        "command": "titusAgent.openTrace",
+        "title": "Titus Agent: Open trace",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "titusAgent.openTraceByRid",
+        "title": "Titus Agent: Open trace by request id…"
+      },
+      {
+        "command": "titusAgent.cancelTurn",
+        "title": "Titus Agent: Cancel the turn",
+        "icon": "$(stop-circle)"
+      },
+      {
+        "command": "titusAgent.setLogFilter",
+        "title": "Titus Agent: Set a log filter"
+      },
+      {
+        "command": "titusAgent.clearLogFilters",
+        "title": "Titus Agent: Clear log filters",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "titusAgent.fetchLogs",
+        "title": "Titus Agent: Fetch logs",
+        "icon": "$(output)"
+      },
+      {
+        "command": "titusAgent.tailLogs",
+        "title": "Titus Agent: Tail logs (toggle)",
+        "icon": "$(debug-continue)"
+      },
+      {
+        "command": "titusAgent.refresh",
+        "title": "Titus Agent: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "titusAgent.setApiKey",
+        "title": "Titus Agent: Set an API key…",
+        "icon": "$(key)"
+      },
+      {
+        "command": "titusAgent.clearApiKey",
+        "title": "Titus Agent: Remove an API key…"
+      },
+      {
+        "command": "titusAgent.openRules",
+        "title": "Titus Agent: Open rules workbench",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "titusAgent.rerunUnderRules",
+        "title": "Titus Agent: Re-run under rules",
+        "icon": "$(beaker)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "titusAgent.askAgent",
+          "when": "view == titusAgent.sessions",
+          "group": "navigation@1"
+        },
+        {
+          "command": "titusAgent.refresh",
+          "when": "view == titusAgent.sessions || view == titusAgent.requests",
+          "group": "navigation@2"
+        },
+        {
+          "command": "titusAgent.fetchLogs",
+          "when": "view == titusAgent.logFilters",
+          "group": "navigation@1"
+        },
+        {
+          "command": "titusAgent.tailLogs",
+          "when": "view == titusAgent.logFilters",
+          "group": "navigation@2"
+        },
+        {
+          "command": "titusAgent.clearLogFilters",
+          "when": "view == titusAgent.logFilters",
+          "group": "navigation@3"
+        },
+        {
+          "command": "titusAgent.openRules",
+          "when": "view == titusAgent.requests",
+          "group": "navigation@3"
+        },
+        {
+          "command": "titusAgent.openRules",
+          "when": "view == titusAgent.rules",
+          "group": "navigation@1"
+        },
+        {
+          "command": "titusAgent.refresh",
+          "when": "view == titusAgent.rules",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "titusAgent.openChat",
+          "when": "view == titusAgent.sessions && (viewItem == session || viewItem == session-busy)",
+          "group": "inline@0"
+        },
+        {
+          "command": "titusAgent.approve",
+          "when": "view == titusAgent.sessions && viewItem == approval",
+          "group": "inline@1"
+        },
+        {
+          "command": "titusAgent.decline",
+          "when": "view == titusAgent.sessions && viewItem == approval",
+          "group": "inline@2"
+        },
+        {
+          "command": "titusAgent.openTrace",
+          "when": "view == titusAgent.sessions && (viewItem == session || viewItem == turn)",
+          "group": "inline@1"
+        },
+        {
+          "command": "titusAgent.cancelTurn",
+          "when": "view == titusAgent.sessions && viewItem == session-busy",
+          "group": "inline@2"
+        },
+        {
+          "command": "titusAgent.openTrace",
+          "when": "view == titusAgent.requests && viewItem == request",
+          "group": "inline@1"
+        },
+        {
+          "command": "titusAgent.rerunUnderRules",
+          "when": "view == titusAgent.requests && viewItem == request",
+          "group": "inline@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "titusAgent.approve",
+          "when": "false"
+        },
+        {
+          "command": "titusAgent.decline",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Titus Agent",
+      "properties": {
+        "titusAgent.baseUrl": {
+          "type": "string",
+          "default": "",
+          "pattern": "^(https://\\S+)?$",
+          "patternErrorMessage": "An https:// URL, or empty.",
+          "description": "The https URL of the agent's gated HTTP API, for example https://agent.example.com. There is no default: sign-in asks for it when it is empty. The OAuth sign-in and every request go here and nowhere else."
+        },
+        "titusAgent.pollSeconds": {
+          "type": "number",
+          "default": 25,
+          "minimum": 1,
+          "maximum": 25,
+          "description": "How long one event long-poll may wait (the API caps it at 25)."
+        },
+        "titusAgent.logWindow": {
+          "type": "string",
+          "default": "15m",
+          "description": "The default `since` for a log fetch: 15m, 2h, 3d or an ISO-8601 time."
+        },
+        "titusAgent.logTailSeconds": {
+          "type": "number",
+          "default": 5,
+          "minimum": 2,
+          "maximum": 60,
+          "description": "Seconds between fetches while tailing logs."
+        },
+        "titusAgent.tracePollSeconds": {
+          "type": "number",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 30,
+          "description": "Seconds between trace refreshes while a turn is running."
+        },
+        "titusAgent.theme": {
+          "type": "string",
+          "enum": [
+            "cyberpunk",
+            "vscode"
+          ],
+          "enumDescriptions": [
+            "Neon on near-black, scanlines and angled panels",
+            "The same layout in your editor theme's colours"
+          ],
+          "default": "cyberpunk",
+          "description": "The look of the chat and trace panels."
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "mangle",
+        "aliases": [
+          "Mangle",
+          "mangle"
+        ],
+        "extensions": [
+          ".mg"
+        ],
+        "configuration": "./syntaxes/mangle.language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "mangle",
+        "scopeName": "source.mangle",
+        "path": "./syntaxes/mangle.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke.mjs",
+    "package": "npm run lint && npm run build && npm test && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "22.9.0",
+    "@types/vscode": "1.95.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.25.12",
+    "typescript": "5.6.3",
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "11.0.8"
+    }
+  }
+}

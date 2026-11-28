@@ -1,0 +1,77 @@
+{
+ "WI-0001": {
+  "category": "operational-excellence",
+  "checkpoint": "",
+  "close_proposal": "",
+  "commits": [
+   "0a68a94"
+  ],
+  "constraints": [
+   "no new container"
+  ],
+  "digest": "WI-0001 [done]\nno checkpoint yet\nsummary: Fold dcgm into docker-exporter\ndone when: prometheus serves the metric from the containers job and dcgm-exporter is gone\nconstraints: no new container\nsuccess: both GPU alert rules evaluate health=ok",
+  "exit_criteria": "prometheus serves the metric from the containers job and dcgm-exporter is gone",
+  "hints": {
+   "effort": {
+    "turns": 8
+   },
+   "languages": [
+    "python",
+    "yaml"
+   ],
+   "severity": 3
+  },
+  "id": "WI-0001",
+  "opened": "2026-09-07T15:00:00+00:00",
+  "recent_notes": [],
+  "requester": "owner@example.com",
+  "status": "done",
+  "success_definition": "both GPU alert rules evaluate health=ok",
+  "summary": "Fold dcgm into docker-exporter",
+  "thread": "1000000000000000001"
+ },
+ "WI-0002": {
+  "category": "feature",
+  "checkpoint": "- Completed: Graph loaded (64 Wave nodes, validated).\n- Current state: Graph: 64 Wave nodes.\n- Next step: Render the map.",
+  "close_proposal": "",
+  "commits": [],
+  "constraints": [],
+  "digest": "WI-0002 [open]\ncurrent checkpoint:\n- Completed: Graph loaded (64 Wave nodes, validated).\n- Current state: Graph: 64 Wave nodes.\n- Next step: Render the map.\nsince the last checkpoint, these tools ran: Successful tools this turn: run_python — run_python: [1 chart(s) shown to the user] (2026-09-13T19:36:47+00:00 owner@example.com)\nrecent notes (newest first):\n- 2026-09-13T17:20:00+00:00 owner@example.com: BLOCKERS: graph is still EMPTY\nsummary: Load waves\ndone when: Graph loaded and map rendered",
+  "exit_criteria": "Graph loaded and map rendered",
+  "hints": {},
+  "id": "WI-0002",
+  "opened": "2026-09-13T17:00:00+00:00",
+  "recent_notes": [
+   "2026-09-13T17:20:00+00:00 owner@example.com: BLOCKERS: graph is still EMPTY"
+  ],
+  "requester": "owner@example.com",
+  "status": "open",
+  "success_definition": "",
+  "summary": "Load waves",
+  "thread": "42"
+ },
+ "WI-0003": {
+  "category": "bug",
+  "checkpoint": "",
+  "close_proposal": "_2026-10-01T09:30:00+00:00 other@example.com_\n- Outcome: Looks done\n- Evidence: proof.txt",
+  "close_proposed_at": "2026-10-01T09:30:00+00:00",
+  "close_proposed_by": "other@example.com",
+  "commits": [],
+  "constraints": [
+   "quoted: with colon"
+  ],
+  "digest": "WI-0003 [open] — close proposed, awaiting the owner or an admin\nno checkpoint yet\nrecent notes (newest first):\n- 2026-10-01T09:10:00+00:00 other@example.com: \\# escaped heading in a note\nsummary: A proposal is pending\ndone when: The owner confirms\nconstraints: quoted: with colon",
+  "exit_criteria": "The owner confirms",
+  "hints": {},
+  "id": "WI-0003",
+  "opened": "2026-10-01T09:00:00+00:00",
+  "recent_notes": [
+   "2026-10-01T09:10:00+00:00 other@example.com: \\# escaped heading in a note"
+  ],
+  "requester": "owner@example.com",
+  "status": "open",
+  "success_definition": "",
+  "summary": "A proposal is pending",
+  "thread": "local-abc"
+ }
+}

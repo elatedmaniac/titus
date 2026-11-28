@@ -1,0 +1,27 @@
+{
+  "rid": "abcdef1234567890abcdef1234567890",
+  "origin": "api",
+  "session": "dbg",
+  "email": "owner@example.com",
+  "thread": "local-0123456789abcdef01234567",
+  "started": "2026-11-02T03:36:40+00:00",
+  "finished": null,
+  "state": "awaiting_approval",
+  "stop_reason": null,
+  "tools": [
+    { "seq": 1, "name": "threat_lookup", "args": "query=CVE-2024-3094", "outcome": "ok", "ms": 812, "finished": "2026-11-02T03:36:41+00:00" },
+    { "seq": 2, "name": "research_brief", "args": "", "outcome": "ok", "ms": 12300, "finished": "2026-11-02T03:36:53+00:00" },
+    { "seq": 3, "name": "run_python", "args": "code=print(1)", "outcome": "ok", "ms": 65000, "finished": "2026-11-02T03:37:58+00:00" }
+  ],
+  "approvals": [
+    { "id": "int-1", "title": "Run Python in the sandbox", "detail": "print(1)", "kind": "tool", "record": null, "asked": "2026-11-02T03:36:54+00:00", "answer": true, "answered": "2026-11-02T03:36:58+00:00", "source": "api" },
+    { "id": "int-2", "title": "Delete this?", "detail": "doc-1", "kind": "tool", "record": "APR-1a2b3c4d5e6f", "asked": "2026-11-02T03:38:00+00:00", "answer": null, "answered": null, "source": null }
+  ],
+  "review": { "claims": 5, "proved": 3, "contradicted": 1, "unsupported": 1, "stale": 0, "mistranslated": 0, "failed": [ { "sentence": "CVE-2024-3094 scores 7.0.", "verdict": "contradicted", "because": "source says cvss(CVE-2024-3094, 10) — S1 threat_lookup(query=CVE-2024-3094)" } ], "timed_out": false, "feedback": false, "revised": true },
+  "verdicts": [
+    { "claim": "c0", "sentence": "CVE-2024-3094 is in KEV.", "predicate": "kev", "verdict": "proved", "rule": "something on file supports the claim", "derived_by": [], "sources": ["S1 threat_lookup(query=CVE-2024-3094)"], "because": "S1 threat_lookup(query=CVE-2024-3094)" }
+  ],
+  "facts_count": 7,
+  "source": "memory",
+  "history": ["abcdef1234567890abcdef1234567890"]
+}

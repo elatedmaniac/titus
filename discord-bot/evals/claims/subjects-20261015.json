@@ -1,0 +1,8634 @@
+{
+ "seed": 20261015,
+ "drawn_on": "2026-10-14",
+ "subjects": [
+  {
+   "key": "CVE-2017-0143",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2017-0143",
+      "2017-03-17"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2017-0143",
+      8.8
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2017-0143",
+      "HIGH"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2017-0143",
+      0.9331
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2017-0143",
+      "2021-11-03",
+      "2022-05-03"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2017-0143",
+      "Known"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "microsoft",
+      "server_message_block"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "philips",
+      "intellispace_portal"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "philips",
+      "intellispace_portal"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "siemens",
+      "acuson_p300_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "siemens",
+      "acuson_p300_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "siemens",
+      "acuson_p300_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "siemens",
+      "acuson_p300_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "siemens",
+      "acuson_p500_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "siemens",
+      "acuson_p500_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "siemens",
+      "acuson_sc2000_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "siemens",
+      "acuson_sc2000_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "siemens",
+      "acuson_x700_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "siemens",
+      "acuson_x700_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "siemens",
+      "syngo_sc2000_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "siemens",
+      "syngo_sc2000_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "siemens",
+      "tissue_preparation_system_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "siemens",
+      "versant_kpcr_molecular_system_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-0143",
+      "siemens",
+      "versant_kpcr_sample_prep_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2017-0143)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2018-99326"
+     ],
+     "S9 threat_lookup(query=CVE-2018-99326)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2020-10199",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2020-10199",
+      "2020-04-01"
+     ],
+     "S2 threat_lookup(query=CVE-2020-10199)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2020-10199",
+      8.8
+     ],
+     "S2 threat_lookup(query=CVE-2020-10199)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2020-10199",
+      "HIGH"
+     ],
+     "S2 threat_lookup(query=CVE-2020-10199)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2020-10199",
+      0.9906
+     ],
+     "S2 threat_lookup(query=CVE-2020-10199)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2020-10199",
+      "2021-11-03",
+      "2022-05-03"
+     ],
+     "S2 threat_lookup(query=CVE-2020-10199)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2020-10199",
+      "Unknown"
+     ],
+     "S2 threat_lookup(query=CVE-2020-10199)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-10199",
+      "sonatype",
+      "nexus"
+     ],
+     "S2 threat_lookup(query=CVE-2020-10199)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2016-98383"
+     ],
+     "S9 threat_lookup(query=CVE-2016-98383)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2024-56145",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2024-56145",
+      "2024-12-18"
+     ],
+     "S3 threat_lookup(query=CVE-2024-56145)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2024-56145",
+      9.3
+     ],
+     "S3 threat_lookup(query=CVE-2024-56145)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2024-56145",
+      "CRITICAL"
+     ],
+     "S3 threat_lookup(query=CVE-2024-56145)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2024-56145",
+      0.974
+     ],
+     "S3 threat_lookup(query=CVE-2024-56145)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2024-56145",
+      "2025-06-02",
+      "2025-06-23"
+     ],
+     "S3 threat_lookup(query=CVE-2024-56145)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2024-56145",
+      "Unknown"
+     ],
+     "S3 threat_lookup(query=CVE-2024-56145)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-56145",
+      "craftcms",
+      "craft_cms"
+     ],
+     "S3 threat_lookup(query=CVE-2024-56145)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-56145",
+      "craftcms",
+      "craft_cms"
+     ],
+     "S3 threat_lookup(query=CVE-2024-56145)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-56145",
+      "craftcms",
+      "craft_cms"
+     ],
+     "S3 threat_lookup(query=CVE-2024-56145)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2021-97420"
+     ],
+     "S9 threat_lookup(query=CVE-2021-97420)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2016-7262",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2016-7262",
+      "2016-12-20"
+     ],
+     "S4 threat_lookup(query=CVE-2016-7262)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2016-7262",
+      7.8
+     ],
+     "S4 threat_lookup(query=CVE-2016-7262)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2016-7262",
+      "HIGH"
+     ],
+     "S4 threat_lookup(query=CVE-2016-7262)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2016-7262",
+      0.5773
+     ],
+     "S4 threat_lookup(query=CVE-2016-7262)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2016-7262",
+      "2022-03-03",
+      "2022-03-24"
+     ],
+     "S4 threat_lookup(query=CVE-2016-7262)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2016-7262",
+      "Unknown"
+     ],
+     "S4 threat_lookup(query=CVE-2016-7262)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-7262",
+      "microsoft",
+      "excel"
+     ],
+     "S4 threat_lookup(query=CVE-2016-7262)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-7262",
+      "microsoft",
+      "excel"
+     ],
+     "S4 threat_lookup(query=CVE-2016-7262)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-7262",
+      "microsoft",
+      "excel"
+     ],
+     "S4 threat_lookup(query=CVE-2016-7262)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-7262",
+      "microsoft",
+      "excel"
+     ],
+     "S4 threat_lookup(query=CVE-2016-7262)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-7262",
+      "microsoft",
+      "excel"
+     ],
+     "S4 threat_lookup(query=CVE-2016-7262)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-7262",
+      "microsoft",
+      "excel_viewer"
+     ],
+     "S4 threat_lookup(query=CVE-2016-7262)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-7262",
+      "microsoft",
+      "office_compatibility_pack"
+     ],
+     "S4 threat_lookup(query=CVE-2016-7262)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2018-97507"
+     ],
+     "S9 threat_lookup(query=CVE-2018-97507)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2015-8651",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2015-8651",
+      "2015-12-28"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2015-8651",
+      8.8
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2015-8651",
+      "HIGH"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2015-8651",
+      0.677
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2015-8651",
+      "2022-05-25",
+      "2022-06-15"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2015-8651",
+      "Unknown"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "adobe",
+      "air_sdk"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "adobe",
+      "air_sdk_\\&_compiler"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "adobe",
+      "flash_player"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "adobe",
+      "air"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "adobe",
+      "flash_player"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "adobe",
+      "flash_player"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "redhat",
+      "enterprise_linux_desktop"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "redhat",
+      "enterprise_linux_desktop"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "redhat",
+      "enterprise_linux_server"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "redhat",
+      "enterprise_linux_server"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "redhat",
+      "enterprise_linux_workstation"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "redhat",
+      "enterprise_linux_workstation"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "opensuse",
+      "evergreen"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "opensuse",
+      "opensuse"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "opensuse",
+      "opensuse"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "suse",
+      "linux_enterprise_desktop"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "suse",
+      "linux_enterprise_desktop"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "suse",
+      "linux_enterprise_desktop"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "suse",
+      "linux_enterprise_desktop"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "suse",
+      "linux_enterprise_workstation_extension"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "suse",
+      "linux_enterprise_workstation_extension"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "hp",
+      "insight_control"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "hp",
+      "insight_control_server_provisioning"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "hp",
+      "matrix_operating_environment"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "hp",
+      "system_management_homepage"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "hp",
+      "systems_insight_manager"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-8651",
+      "hp",
+      "version_control_repository_manager"
+     ],
+     "S5 threat_lookup(query=CVE-2015-8651)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2023-99306"
+     ],
+     "S9 threat_lookup(query=CVE-2023-99306)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2023-20269",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2023-20269",
+      "2023-09-06"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2023-20269",
+      5.0
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2023-20269",
+      "MEDIUM"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2023-20269",
+      0.2545
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2023-20269",
+      "2023-09-13",
+      "2023-10-04"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2023-20269",
+      "Known"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "adaptive_security_appliance_software"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-20269",
+      "cisco",
+      "secure_firewall_threat_defense"
+     ],
+     "S6 threat_lookup(query=CVE-2023-20269)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2020-97573"
+     ],
+     "S9 threat_lookup(query=CVE-2020-97573)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2015-4068",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2015-4068",
+      "2015-05-29"
+     ],
+     "S7 threat_lookup(query=CVE-2015-4068)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2015-4068",
+      9.1
+     ],
+     "S7 threat_lookup(query=CVE-2015-4068)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2015-4068",
+      "CRITICAL"
+     ],
+     "S7 threat_lookup(query=CVE-2015-4068)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2015-4068",
+      0.6364
+     ],
+     "S7 threat_lookup(query=CVE-2015-4068)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2015-4068",
+      "2022-03-25",
+      "2022-04-15"
+     ],
+     "S7 threat_lookup(query=CVE-2015-4068)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2015-4068",
+      "Unknown"
+     ],
+     "S7 threat_lookup(query=CVE-2015-4068)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-4068",
+      "arcserve",
+      "udp"
+     ],
+     "S7 threat_lookup(query=CVE-2015-4068)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2015-4068",
+      "arcserve",
+      "udp"
+     ],
+     "S7 threat_lookup(query=CVE-2015-4068)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2018-98483"
+     ],
+     "S9 threat_lookup(query=CVE-2018-98483)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2024-12686",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2024-12686",
+      "2024-12-18"
+     ],
+     "S8 threat_lookup(query=CVE-2024-12686)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2024-12686",
+      6.6
+     ],
+     "S8 threat_lookup(query=CVE-2024-12686)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2024-12686",
+      "MEDIUM"
+     ],
+     "S8 threat_lookup(query=CVE-2024-12686)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2024-12686",
+      0.137
+     ],
+     "S8 threat_lookup(query=CVE-2024-12686)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2024-12686",
+      "2025-01-13",
+      "2025-02-03"
+     ],
+     "S8 threat_lookup(query=CVE-2024-12686)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2024-12686",
+      "Unknown"
+     ],
+     "S8 threat_lookup(query=CVE-2024-12686)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-12686",
+      "beyondtrust",
+      "privileged_remote_access"
+     ],
+     "S8 threat_lookup(query=CVE-2024-12686)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-12686",
+      "beyondtrust",
+      "remote_support"
+     ],
+     "S8 threat_lookup(query=CVE-2024-12686)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2017-98751"
+     ],
+     "S9 threat_lookup(query=CVE-2017-98751)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2025-59718",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2025-59718",
+      "2025-12-09"
+     ],
+     "S9 threat_lookup(query=CVE-2025-59718)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2025-59718",
+      9.8
+     ],
+     "S9 threat_lookup(query=CVE-2025-59718)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2025-59718",
+      "CRITICAL"
+     ],
+     "S9 threat_lookup(query=CVE-2025-59718)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2025-59718",
+      0.6829
+     ],
+     "S9 threat_lookup(query=CVE-2025-59718)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2025-59718",
+      "2025-12-16",
+      "2025-12-23"
+     ],
+     "S9 threat_lookup(query=CVE-2025-59718)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2025-59718",
+      "Unknown"
+     ],
+     "S9 threat_lookup(query=CVE-2025-59718)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-59718",
+      "fortinet",
+      "fortiproxy"
+     ],
+     "S9 threat_lookup(query=CVE-2025-59718)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-59718",
+      "fortinet",
+      "fortiproxy"
+     ],
+     "S9 threat_lookup(query=CVE-2025-59718)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-59718",
+      "fortinet",
+      "fortiproxy"
+     ],
+     "S9 threat_lookup(query=CVE-2025-59718)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-59718",
+      "fortinet",
+      "fortiproxy"
+     ],
+     "S9 threat_lookup(query=CVE-2025-59718)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-59718",
+      "fortinet",
+      "fortiswitchmanager"
+     ],
+     "S9 threat_lookup(query=CVE-2025-59718)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-59718",
+      "fortinet",
+      "fortiswitchmanager"
+     ],
+     "S9 threat_lookup(query=CVE-2025-59718)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-59718",
+      "fortinet",
+      "fortios"
+     ],
+     "S9 threat_lookup(query=CVE-2025-59718)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-59718",
+      "fortinet",
+      "fortios"
+     ],
+     "S9 threat_lookup(query=CVE-2025-59718)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-59718",
+      "fortinet",
+      "fortios"
+     ],
+     "S9 threat_lookup(query=CVE-2025-59718)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-59718",
+      "fortinet",
+      "fortios"
+     ],
+     "S9 threat_lookup(query=CVE-2025-59718)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2025-59718",
+      "siemens",
+      "ruggedcom_ape1808_firmware"
+     ],
+     "S9 threat_lookup(query=CVE-2025-59718)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2019-97232"
+     ],
+     "S9 threat_lookup(query=CVE-2019-97232)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2023-4346",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2023-4346",
+      "2023-08-29"
+     ],
+     "S12 threat_lookup(query=CVE-2023-4346)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2023-4346",
+      7.5
+     ],
+     "S12 threat_lookup(query=CVE-2023-4346)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2023-4346",
+      "HIGH"
+     ],
+     "S12 threat_lookup(query=CVE-2023-4346)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2023-4346",
+      0.0129
+     ],
+     "S12 threat_lookup(query=CVE-2023-4346)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2023-4346",
+      "2026-07-15",
+      "2026-07-29"
+     ],
+     "S12 threat_lookup(query=CVE-2023-4346)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2023-4346",
+      "Unknown"
+     ],
+     "S12 threat_lookup(query=CVE-2023-4346)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4346",
+      "knx",
+      "connection_authorization"
+     ],
+     "S12 threat_lookup(query=CVE-2023-4346)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2023-97685"
+     ],
+     "S9 threat_lookup(query=CVE-2023-97685)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2010-3765",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2010-3765",
+      "2010-10-28"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2010-3765",
+      9.8
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2010-3765",
+      "CRITICAL"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2010-3765",
+      0.8316
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2010-3765",
+      "2025-10-06",
+      "2025-10-27"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2010-3765",
+      "Unknown"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "firefox"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "thunderbird"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "thunderbird"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "thunderbird"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "thunderbird"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "thunderbird"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "thunderbird"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "thunderbird"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "thunderbird"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "thunderbird"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "thunderbird"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "thunderbird"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "thunderbird"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "thunderbird"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "thunderbird"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "seamonkey"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "seamonkey"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "seamonkey"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "seamonkey"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "seamonkey"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "seamonkey"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "seamonkey"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "seamonkey"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "seamonkey"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "seamonkey"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "seamonkey"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "seamonkey"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "seamonkey"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "seamonkey"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "seamonkey"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "seamonkey"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2010-3765",
+      "mozilla",
+      "seamonkey"
+     ],
+     "S13 threat_lookup(query=CVE-2010-3765)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2018-97861"
+     ],
+     "S9 threat_lookup(query=CVE-2018-97861)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2023-23376",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2023-23376",
+      "2023-02-14"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2023-23376",
+      7.8
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2023-23376",
+      "HIGH"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2023-23376",
+      0.1085
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2023-23376",
+      "2023-02-14",
+      "2023-03-07"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2023-23376",
+      "Known"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-23376",
+      "microsoft",
+      "windows_10_1507"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-23376",
+      "microsoft",
+      "windows_10_1607"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-23376",
+      "microsoft",
+      "windows_10_1809"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-23376",
+      "microsoft",
+      "windows_10_20h2"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-23376",
+      "microsoft",
+      "windows_10_21h2"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-23376",
+      "microsoft",
+      "windows_10_22h2"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-23376",
+      "microsoft",
+      "windows_11_21h2"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-23376",
+      "microsoft",
+      "windows_11_22h2"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-23376",
+      "microsoft",
+      "windows_server_2008"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-23376",
+      "microsoft",
+      "windows_server_2008"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-23376",
+      "microsoft",
+      "windows_server_2012"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-23376",
+      "microsoft",
+      "windows_server_2012"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-23376",
+      "microsoft",
+      "windows_server_2016"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-23376",
+      "microsoft",
+      "windows_server_2019"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-23376",
+      "microsoft",
+      "windows_server_2022"
+     ],
+     "S14 threat_lookup(query=CVE-2023-23376)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2019-98433"
+     ],
+     "S9 threat_lookup(query=CVE-2019-98433)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2024-35250",
+   "domain": "cyber",
+   "kind": "cve-kev",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2024-35250",
+      "2024-06-11"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2024-35250",
+      7.8
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2024-35250",
+      "HIGH"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2024-35250",
+      0.2522
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2024-35250",
+      "2024-12-16",
+      "2025-01-06"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2024-35250",
+      "Unknown"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_10_1507"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_10_1607"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_10_1809"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_10_21h2"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_10_22h2"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_11_21h2"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_11_22h2"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_11_23h2"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2008"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2008"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2008"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2012"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2012"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2016"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2019"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2022"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-35250",
+      "microsoft",
+      "windows_server_2022_23h2"
+     ],
+     "S15 threat_lookup(query=CVE-2024-35250)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2023-97160"
+     ],
+     "S9 threat_lookup(query=CVE-2023-97160)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2023-0639",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2023-0639",
+      "2023-02-02"
+     ],
+     "S1 threat_lookup(query=CVE-2023-0639)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2023-0639",
+      2.4
+     ],
+     "S1 threat_lookup(query=CVE-2023-0639)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2023-0639",
+      "LOW"
+     ],
+     "S1 threat_lookup(query=CVE-2023-0639)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2023-0639",
+      0.0036
+     ],
+     "S1 threat_lookup(query=CVE-2023-0639)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2023-0639"
+     ],
+     "S1 threat_lookup(query=CVE-2023-0639)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-0639",
+      "trendnet",
+      "tew-652brp_firmware"
+     ],
+     "S1 threat_lookup(query=CVE-2023-0639)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2016-98426"
+     ],
+     "S9 threat_lookup(query=CVE-2016-98426)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2023-42770",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2023-42770",
+      "2023-11-21"
+     ],
+     "S2 threat_lookup(query=CVE-2023-42770)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2023-42770",
+      10.0
+     ],
+     "S2 threat_lookup(query=CVE-2023-42770)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2023-42770",
+      "CRITICAL"
+     ],
+     "S2 threat_lookup(query=CVE-2023-42770)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2023-42770",
+      0.0088
+     ],
+     "S2 threat_lookup(query=CVE-2023-42770)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2023-42770"
+     ],
+     "S2 threat_lookup(query=CVE-2023-42770)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-42770",
+      "redlioncontrols",
+      "st-ipm-6350_firmware"
+     ],
+     "S2 threat_lookup(query=CVE-2023-42770)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-42770",
+      "redlioncontrols",
+      "st-ipm-8460_firmware"
+     ],
+     "S2 threat_lookup(query=CVE-2023-42770)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-42770",
+      "redlioncontrols",
+      "vt-mipm-135-d_firmware"
+     ],
+     "S2 threat_lookup(query=CVE-2023-42770)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-42770",
+      "redlioncontrols",
+      "vt-mipm-245-d_firmware"
+     ],
+     "S2 threat_lookup(query=CVE-2023-42770)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-42770",
+      "redlioncontrols",
+      "vt-ipm2m-213-d_firmware"
+     ],
+     "S2 threat_lookup(query=CVE-2023-42770)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-42770",
+      "redlioncontrols",
+      "vt-ipm2m-113-d_firmware"
+     ],
+     "S2 threat_lookup(query=CVE-2023-42770)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2017-99431"
+     ],
+     "S9 threat_lookup(query=CVE-2017-99431)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2022-31014",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2022-31014",
+      "2022-07-05"
+     ],
+     "S3 threat_lookup(query=CVE-2022-31014)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2022-31014",
+      5.4
+     ],
+     "S3 threat_lookup(query=CVE-2022-31014)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2022-31014",
+      "MEDIUM"
+     ],
+     "S3 threat_lookup(query=CVE-2022-31014)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2022-31014",
+      0.0251
+     ],
+     "S3 threat_lookup(query=CVE-2022-31014)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2022-31014"
+     ],
+     "S3 threat_lookup(query=CVE-2022-31014)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-31014",
+      "nextcloud",
+      "nextcloud_server"
+     ],
+     "S3 threat_lookup(query=CVE-2022-31014)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-31014",
+      "nextcloud",
+      "nextcloud_server"
+     ],
+     "S3 threat_lookup(query=CVE-2022-31014)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-31014",
+      "nextcloud",
+      "nextcloud_server"
+     ],
+     "S3 threat_lookup(query=CVE-2022-31014)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-31014",
+      "nextcloud",
+      "nextcloud_server"
+     ],
+     "S3 threat_lookup(query=CVE-2022-31014)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-31014",
+      "nextcloud",
+      "nextcloud_server"
+     ],
+     "S3 threat_lookup(query=CVE-2022-31014)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-31014",
+      "nextcloud",
+      "nextcloud_server"
+     ],
+     "S3 threat_lookup(query=CVE-2022-31014)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-31014",
+      "nextcloud",
+      "nextcloud_server"
+     ],
+     "S3 threat_lookup(query=CVE-2022-31014)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-31014",
+      "nextcloud",
+      "nextcloud_server"
+     ],
+     "S3 threat_lookup(query=CVE-2022-31014)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-31014",
+      "nextcloud",
+      "nextcloud_server"
+     ],
+     "S3 threat_lookup(query=CVE-2022-31014)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-31014",
+      "nextcloud",
+      "nextcloud_server"
+     ],
+     "S3 threat_lookup(query=CVE-2022-31014)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-31014",
+      "nextcloud",
+      "nextcloud_server"
+     ],
+     "S3 threat_lookup(query=CVE-2022-31014)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-31014",
+      "nextcloud",
+      "nextcloud_server"
+     ],
+     "S3 threat_lookup(query=CVE-2022-31014)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2023-98855"
+     ],
+     "S9 threat_lookup(query=CVE-2023-98855)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2022-28291",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2022-28291",
+      "2022-10-17"
+     ],
+     "S4 threat_lookup(query=CVE-2022-28291)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2022-28291",
+      6.5
+     ],
+     "S4 threat_lookup(query=CVE-2022-28291)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2022-28291",
+      "MEDIUM"
+     ],
+     "S4 threat_lookup(query=CVE-2022-28291)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2022-28291",
+      0.0077
+     ],
+     "S4 threat_lookup(query=CVE-2022-28291)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2022-28291"
+     ],
+     "S4 threat_lookup(query=CVE-2022-28291)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-28291",
+      "tenable",
+      "nessus"
+     ],
+     "S4 threat_lookup(query=CVE-2022-28291)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2019-97920"
+     ],
+     "S9 threat_lookup(query=CVE-2019-97920)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2022-3055",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2022-3055",
+      "2022-09-26"
+     ],
+     "S5 threat_lookup(query=CVE-2022-3055)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2022-3055",
+      8.8
+     ],
+     "S5 threat_lookup(query=CVE-2022-3055)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2022-3055",
+      "HIGH"
+     ],
+     "S5 threat_lookup(query=CVE-2022-3055)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2022-3055",
+      0.0083
+     ],
+     "S5 threat_lookup(query=CVE-2022-3055)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2022-3055"
+     ],
+     "S5 threat_lookup(query=CVE-2022-3055)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-3055",
+      "google",
+      "chrome"
+     ],
+     "S5 threat_lookup(query=CVE-2022-3055)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-3055",
+      "fedoraproject",
+      "fedora"
+     ],
+     "S5 threat_lookup(query=CVE-2022-3055)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2017-97952"
+     ],
+     "S9 threat_lookup(query=CVE-2017-97952)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2017-9937",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2017-9937",
+      "2017-06-26"
+     ],
+     "S6 threat_lookup(query=CVE-2017-9937)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2017-9937",
+      6.5
+     ],
+     "S6 threat_lookup(query=CVE-2017-9937)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2017-9937",
+      "MEDIUM"
+     ],
+     "S6 threat_lookup(query=CVE-2017-9937)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2017-9937",
+      0.0296
+     ],
+     "S6 threat_lookup(query=CVE-2017-9937)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2017-9937"
+     ],
+     "S6 threat_lookup(query=CVE-2017-9937)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2017-9937",
+      "libtiff",
+      "libtiff"
+     ],
+     "S6 threat_lookup(query=CVE-2017-9937)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2021-99151"
+     ],
+     "S9 threat_lookup(query=CVE-2021-99151)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2016-2554",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2016-2554",
+      "2016-05-16"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2016-2554",
+      9.8
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2016-2554",
+      "CRITICAL"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2016-2554",
+      0.11
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2016-2554"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-2554",
+      "php",
+      "php"
+     ],
+     "S7 threat_lookup(query=CVE-2016-2554)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2019-99573"
+     ],
+     "S9 threat_lookup(query=CVE-2019-99573)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2020-27232",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2020-27232",
+      "2021-05-10"
+     ],
+     "S8 threat_lookup(query=CVE-2020-27232)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2020-27232",
+      8.8
+     ],
+     "S8 threat_lookup(query=CVE-2020-27232)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2020-27232",
+      "HIGH"
+     ],
+     "S8 threat_lookup(query=CVE-2020-27232)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2020-27232",
+      0.0104
+     ],
+     "S8 threat_lookup(query=CVE-2020-27232)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2020-27232"
+     ],
+     "S8 threat_lookup(query=CVE-2020-27232)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2020-27232",
+      "openclinic_ga_project",
+      "openclinic_ga"
+     ],
+     "S8 threat_lookup(query=CVE-2020-27232)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2018-98904"
+     ],
+     "S9 threat_lookup(query=CVE-2018-98904)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2018-18659",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2018-18659",
+      "2018-10-26"
+     ],
+     "S9 threat_lookup(query=CVE-2018-18659)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2018-18659",
+      7.5
+     ],
+     "S9 threat_lookup(query=CVE-2018-18659)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2018-18659",
+      "HIGH"
+     ],
+     "S9 threat_lookup(query=CVE-2018-18659)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2018-18659",
+      0.0183
+     ],
+     "S9 threat_lookup(query=CVE-2018-18659)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2018-18659"
+     ],
+     "S9 threat_lookup(query=CVE-2018-18659)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-18659",
+      "arcserve",
+      "udp"
+     ],
+     "S9 threat_lookup(query=CVE-2018-18659)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-18659",
+      "arcserve",
+      "udp"
+     ],
+     "S9 threat_lookup(query=CVE-2018-18659)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-18659",
+      "arcserve",
+      "udp"
+     ],
+     "S9 threat_lookup(query=CVE-2018-18659)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-18659",
+      "arcserve",
+      "udp"
+     ],
+     "S9 threat_lookup(query=CVE-2018-18659)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-18659",
+      "arcserve",
+      "udp"
+     ],
+     "S9 threat_lookup(query=CVE-2018-18659)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-18659",
+      "arcserve",
+      "udp"
+     ],
+     "S9 threat_lookup(query=CVE-2018-18659)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-18659",
+      "arcserve",
+      "udp"
+     ],
+     "S9 threat_lookup(query=CVE-2018-18659)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-18659",
+      "arcserve",
+      "udp"
+     ],
+     "S9 threat_lookup(query=CVE-2018-18659)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-18659",
+      "arcserve",
+      "udp"
+     ],
+     "S9 threat_lookup(query=CVE-2018-18659)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2016-99039"
+     ],
+     "S9 threat_lookup(query=CVE-2016-99039)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2019-1966",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2019-1966",
+      "2019-08-30"
+     ],
+     "S10 threat_lookup(query=CVE-2019-1966)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2019-1966",
+      7.8
+     ],
+     "S10 threat_lookup(query=CVE-2019-1966)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2019-1966",
+      "HIGH"
+     ],
+     "S10 threat_lookup(query=CVE-2019-1966)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2019-1966",
+      0.0036
+     ],
+     "S10 threat_lookup(query=CVE-2019-1966)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2019-1966"
+     ],
+     "S10 threat_lookup(query=CVE-2019-1966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-1966",
+      "cisco",
+      "nx-os"
+     ],
+     "S10 threat_lookup(query=CVE-2019-1966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-1966",
+      "cisco",
+      "nx-os"
+     ],
+     "S10 threat_lookup(query=CVE-2019-1966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-1966",
+      "cisco",
+      "unified_computing_system"
+     ],
+     "S10 threat_lookup(query=CVE-2019-1966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-1966",
+      "cisco",
+      "unified_computing_system"
+     ],
+     "S10 threat_lookup(query=CVE-2019-1966)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2017-97762"
+     ],
+     "S9 threat_lookup(query=CVE-2017-97762)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2022-3446",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2022-3446",
+      "2022-11-09"
+     ],
+     "S11 threat_lookup(query=CVE-2022-3446)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2022-3446",
+      8.8
+     ],
+     "S11 threat_lookup(query=CVE-2022-3446)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2022-3446",
+      "HIGH"
+     ],
+     "S11 threat_lookup(query=CVE-2022-3446)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2022-3446",
+      0.0086
+     ],
+     "S11 threat_lookup(query=CVE-2022-3446)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2022-3446"
+     ],
+     "S11 threat_lookup(query=CVE-2022-3446)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2022-3446",
+      "google",
+      "chrome"
+     ],
+     "S11 threat_lookup(query=CVE-2022-3446)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2023-98421"
+     ],
+     "S9 threat_lookup(query=CVE-2023-98421)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2018-3705",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2018-3705",
+      "2018-12-14"
+     ],
+     "S12 threat_lookup(query=CVE-2018-3705)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2018-3705",
+      5.5
+     ],
+     "S12 threat_lookup(query=CVE-2018-3705)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2018-3705",
+      "MEDIUM"
+     ],
+     "S12 threat_lookup(query=CVE-2018-3705)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2018-3705",
+      0.0026
+     ],
+     "S12 threat_lookup(query=CVE-2018-3705)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2018-3705"
+     ],
+     "S12 threat_lookup(query=CVE-2018-3705)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2018-3705",
+      "intel",
+      "system_defense_utility"
+     ],
+     "S12 threat_lookup(query=CVE-2018-3705)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2016-99031"
+     ],
+     "S9 threat_lookup(query=CVE-2016-99031)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2019-19284",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2019-19284",
+      "2020-12-14"
+     ],
+     "S13 threat_lookup(query=CVE-2019-19284)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2019-19284",
+      5.4
+     ],
+     "S13 threat_lookup(query=CVE-2019-19284)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2019-19284",
+      "MEDIUM"
+     ],
+     "S13 threat_lookup(query=CVE-2019-19284)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2019-19284",
+      0.0052
+     ],
+     "S13 threat_lookup(query=CVE-2019-19284)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2019-19284"
+     ],
+     "S13 threat_lookup(query=CVE-2019-19284)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2019-19284",
+      "siemens",
+      "xhq"
+     ],
+     "S13 threat_lookup(query=CVE-2019-19284)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2021-97076"
+     ],
+     "S9 threat_lookup(query=CVE-2021-97076)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2016-6327",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2016-6327",
+      "2016-10-16"
+     ],
+     "S14 threat_lookup(query=CVE-2016-6327)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2016-6327",
+      5.5
+     ],
+     "S14 threat_lookup(query=CVE-2016-6327)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2016-6327",
+      "MEDIUM"
+     ],
+     "S14 threat_lookup(query=CVE-2016-6327)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2016-6327",
+      0.0039
+     ],
+     "S14 threat_lookup(query=CVE-2016-6327)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2016-6327"
+     ],
+     "S14 threat_lookup(query=CVE-2016-6327)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2016-6327",
+      "linux",
+      "linux_kernel"
+     ],
+     "S14 threat_lookup(query=CVE-2016-6327)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2016-97728"
+     ],
+     "S9 threat_lookup(query=CVE-2016-97728)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2023-49328",
+   "domain": "cyber",
+   "kind": "cve-other",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2023-49328",
+      "2023-12-25"
+     ],
+     "S15 threat_lookup(query=CVE-2023-49328)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2023-49328",
+      7.2
+     ],
+     "S15 threat_lookup(query=CVE-2023-49328)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2023-49328",
+      "HIGH"
+     ],
+     "S15 threat_lookup(query=CVE-2023-49328)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2023-49328",
+      0.0096
+     ],
+     "S15 threat_lookup(query=CVE-2023-49328)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2023-49328"
+     ],
+     "S15 threat_lookup(query=CVE-2023-49328)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-49328",
+      "wolterskluwer",
+      "b.point"
+     ],
+     "S15 threat_lookup(query=CVE-2023-49328)"
+    ],
+    [
+     "no_match",
+     [
+      "nvd",
+      "CVE-2020-98293"
+     ],
+     "S9 threat_lookup(query=CVE-2020-98293)"
+    ]
+   ]
+  },
+  {
+   "key": "T1584",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1584",
+      "attack-pattern"
+     ],
+     "S1 threat_lookup(query=T1584)"
+    ],
+    [
+     "name",
+     [
+      "T1584",
+      "Compromise Infrastructure"
+     ],
+     "S1 threat_lookup(query=T1584)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0042",
+      "x-mitre-tactic"
+     ],
+     "S1 threat_lookup(query=T1584)"
+    ],
+    [
+     "name",
+     [
+      "TA0042",
+      "Resource Development"
+     ],
+     "S1 threat_lookup(query=T1584)"
+    ],
+    [
+     "alias",
+     [
+      "TA0042",
+      "resource-development"
+     ],
+     "S1 threat_lookup(query=T1584)"
+    ],
+    [
+     "tactic",
+     [
+      "T1584",
+      "TA0042"
+     ],
+     "S1 threat_lookup(query=T1584)"
+    ]
+   ]
+  },
+  {
+   "key": "T1027.010",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1027.010",
+      "attack-pattern"
+     ],
+     "S2 threat_lookup(query=T1027.010)"
+    ],
+    [
+     "name",
+     [
+      "T1027.010",
+      "Command Obfuscation"
+     ],
+     "S2 threat_lookup(query=T1027.010)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0005",
+      "x-mitre-tactic"
+     ],
+     "S2 threat_lookup(query=T1027.010)"
+    ],
+    [
+     "name",
+     [
+      "TA0005",
+      "Stealth"
+     ],
+     "S2 threat_lookup(query=T1027.010)"
+    ],
+    [
+     "alias",
+     [
+      "TA0005",
+      "stealth"
+     ],
+     "S2 threat_lookup(query=T1027.010)"
+    ],
+    [
+     "tactic",
+     [
+      "T1027.010",
+      "TA0005"
+     ],
+     "S2 threat_lookup(query=T1027.010)"
+    ]
+   ]
+  },
+  {
+   "key": "T1199",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1199",
+      "attack-pattern"
+     ],
+     "S3 threat_lookup(query=T1199)"
+    ],
+    [
+     "name",
+     [
+      "T1199",
+      "Trusted Relationship"
+     ],
+     "S3 threat_lookup(query=T1199)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0001",
+      "x-mitre-tactic"
+     ],
+     "S3 threat_lookup(query=T1199)"
+    ],
+    [
+     "name",
+     [
+      "TA0001",
+      "Initial Access"
+     ],
+     "S3 threat_lookup(query=T1199)"
+    ],
+    [
+     "alias",
+     [
+      "TA0001",
+      "initial-access"
+     ],
+     "S3 threat_lookup(query=T1199)"
+    ],
+    [
+     "tactic",
+     [
+      "T1199",
+      "TA0001"
+     ],
+     "S3 threat_lookup(query=T1199)"
+    ]
+   ]
+  },
+  {
+   "key": "T1218.003",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1218.003",
+      "attack-pattern"
+     ],
+     "S4 threat_lookup(query=T1218.003)"
+    ],
+    [
+     "name",
+     [
+      "T1218.003",
+      "CMSTP"
+     ],
+     "S4 threat_lookup(query=T1218.003)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0005",
+      "x-mitre-tactic"
+     ],
+     "S4 threat_lookup(query=T1218.003)"
+    ],
+    [
+     "name",
+     [
+      "TA0005",
+      "Stealth"
+     ],
+     "S4 threat_lookup(query=T1218.003)"
+    ],
+    [
+     "alias",
+     [
+      "TA0005",
+      "stealth"
+     ],
+     "S4 threat_lookup(query=T1218.003)"
+    ],
+    [
+     "tactic",
+     [
+      "T1218.003",
+      "TA0005"
+     ],
+     "S4 threat_lookup(query=T1218.003)"
+    ]
+   ]
+  },
+  {
+   "key": "T1137.001",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1137.001",
+      "attack-pattern"
+     ],
+     "S5 threat_lookup(query=T1137.001)"
+    ],
+    [
+     "name",
+     [
+      "T1137.001",
+      "Office Template Macros"
+     ],
+     "S5 threat_lookup(query=T1137.001)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0003",
+      "x-mitre-tactic"
+     ],
+     "S5 threat_lookup(query=T1137.001)"
+    ],
+    [
+     "name",
+     [
+      "TA0003",
+      "Persistence"
+     ],
+     "S5 threat_lookup(query=T1137.001)"
+    ],
+    [
+     "alias",
+     [
+      "TA0003",
+      "persistence"
+     ],
+     "S5 threat_lookup(query=T1137.001)"
+    ],
+    [
+     "tactic",
+     [
+      "T1137.001",
+      "TA0003"
+     ],
+     "S5 threat_lookup(query=T1137.001)"
+    ]
+   ]
+  },
+  {
+   "key": "T1586.003",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1586.003",
+      "attack-pattern"
+     ],
+     "S6 threat_lookup(query=T1586.003)"
+    ],
+    [
+     "name",
+     [
+      "T1586.003",
+      "Cloud Accounts"
+     ],
+     "S6 threat_lookup(query=T1586.003)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0042",
+      "x-mitre-tactic"
+     ],
+     "S6 threat_lookup(query=T1586.003)"
+    ],
+    [
+     "name",
+     [
+      "TA0042",
+      "Resource Development"
+     ],
+     "S6 threat_lookup(query=T1586.003)"
+    ],
+    [
+     "alias",
+     [
+      "TA0042",
+      "resource-development"
+     ],
+     "S6 threat_lookup(query=T1586.003)"
+    ],
+    [
+     "tactic",
+     [
+      "T1586.003",
+      "TA0042"
+     ],
+     "S6 threat_lookup(query=T1586.003)"
+    ]
+   ]
+  },
+  {
+   "key": "T1496",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1496",
+      "attack-pattern"
+     ],
+     "S7 threat_lookup(query=T1496)"
+    ],
+    [
+     "name",
+     [
+      "T1496",
+      "Resource Hijacking"
+     ],
+     "S7 threat_lookup(query=T1496)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0040",
+      "x-mitre-tactic"
+     ],
+     "S7 threat_lookup(query=T1496)"
+    ],
+    [
+     "name",
+     [
+      "TA0040",
+      "Impact"
+     ],
+     "S7 threat_lookup(query=T1496)"
+    ],
+    [
+     "alias",
+     [
+      "TA0040",
+      "impact"
+     ],
+     "S7 threat_lookup(query=T1496)"
+    ],
+    [
+     "tactic",
+     [
+      "T1496",
+      "TA0040"
+     ],
+     "S7 threat_lookup(query=T1496)"
+    ]
+   ]
+  },
+  {
+   "key": "T1592.004",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1592.004",
+      "attack-pattern"
+     ],
+     "S8 threat_lookup(query=T1592.004)"
+    ],
+    [
+     "name",
+     [
+      "T1592.004",
+      "Client Configurations"
+     ],
+     "S8 threat_lookup(query=T1592.004)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0043",
+      "x-mitre-tactic"
+     ],
+     "S8 threat_lookup(query=T1592.004)"
+    ],
+    [
+     "name",
+     [
+      "TA0043",
+      "Reconnaissance"
+     ],
+     "S8 threat_lookup(query=T1592.004)"
+    ],
+    [
+     "alias",
+     [
+      "TA0043",
+      "reconnaissance"
+     ],
+     "S8 threat_lookup(query=T1592.004)"
+    ],
+    [
+     "tactic",
+     [
+      "T1592.004",
+      "TA0043"
+     ],
+     "S8 threat_lookup(query=T1592.004)"
+    ]
+   ]
+  },
+  {
+   "key": "T1217",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1217",
+      "attack-pattern"
+     ],
+     "S9 threat_lookup(query=T1217)"
+    ],
+    [
+     "name",
+     [
+      "T1217",
+      "Browser Information Discovery"
+     ],
+     "S9 threat_lookup(query=T1217)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0007",
+      "x-mitre-tactic"
+     ],
+     "S9 threat_lookup(query=T1217)"
+    ],
+    [
+     "name",
+     [
+      "TA0007",
+      "Discovery"
+     ],
+     "S9 threat_lookup(query=T1217)"
+    ],
+    [
+     "alias",
+     [
+      "TA0007",
+      "discovery"
+     ],
+     "S9 threat_lookup(query=T1217)"
+    ],
+    [
+     "tactic",
+     [
+      "T1217",
+      "TA0007"
+     ],
+     "S9 threat_lookup(query=T1217)"
+    ]
+   ]
+  },
+  {
+   "key": "T1074.001",
+   "domain": "cyber",
+   "kind": "attack",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "attack_object",
+     [
+      "T1074.001",
+      "attack-pattern"
+     ],
+     "S10 threat_lookup(query=T1074.001)"
+    ],
+    [
+     "name",
+     [
+      "T1074.001",
+      "Local Data Staging"
+     ],
+     "S10 threat_lookup(query=T1074.001)"
+    ],
+    [
+     "attack_object",
+     [
+      "TA0009",
+      "x-mitre-tactic"
+     ],
+     "S10 threat_lookup(query=T1074.001)"
+    ],
+    [
+     "name",
+     [
+      "TA0009",
+      "Collection"
+     ],
+     "S10 threat_lookup(query=T1074.001)"
+    ],
+    [
+     "alias",
+     [
+      "TA0009",
+      "collection"
+     ],
+     "S10 threat_lookup(query=T1074.001)"
+    ],
+    [
+     "tactic",
+     [
+      "T1074.001",
+      "TA0009"
+     ],
+     "S10 threat_lookup(query=T1074.001)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:9845006X4Z6AF1D1R635",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:529900JP6PZ9YHF25852",
+      "Flottweg SE"
+     ],
+     "S1 lei_lookup(lei=9845006X4Z6AF1D1R635)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:9845006X4Z6AF1D1R635",
+      "lei:529900JP6PZ9YHF25852"
+     ],
+     "S1 lei_lookup(lei=9845006X4Z6AF1D1R635)"
+    ],
+    [
+     "name",
+     [
+      "lei:529900JP6PZ9YHF25852",
+      "Flottweg SE"
+     ],
+     "S1 lei_lookup(lei=9845006X4Z6AF1D1R635)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:9845006X4Z6AF1D1R635",
+      "lei:529900JP6PZ9YHF25852"
+     ],
+     "S1 lei_lookup(lei=9845006X4Z6AF1D1R635)"
+    ],
+    [
+     "name",
+     [
+      "lei:9845006X4Z6AF1D1R635",
+      "FLOTTWEG AUSTRALIA PTY LTD"
+     ],
+     "S1 lei_lookup(lei=9845006X4Z6AF1D1R635)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:9845006X4Z6AF1D1R635",
+      "AU"
+     ],
+     "S1 lei_lookup(lei=9845006X4Z6AF1D1R635)"
+    ],
+    [
+     "created",
+     [
+      "lei:9845006X4Z6AF1D1R635",
+      "2010-12-07"
+     ],
+     "S1 lei_lookup(lei=9845006X4Z6AF1D1R635)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:9845006X4Z6AF1D1R635",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=9845006X4Z6AF1D1R635)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:9845006X4Z6AF1D1R635",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=9845006X4Z6AF1D1R635)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Diomaistos Stiquyn Capital Inc."
+     ],
+     "S9 lei_lookup(query=Diomaistos Stiquyn Capital Inc.)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:254900KDFYTLK6EEE561",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:254900HAG3MJ28LLYH34",
+      "EVERSTAKE, INC."
+     ],
+     "S1 lei_lookup(lei=254900KDFYTLK6EEE561)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:254900KDFYTLK6EEE561",
+      "lei:254900HAG3MJ28LLYH34"
+     ],
+     "S1 lei_lookup(lei=254900KDFYTLK6EEE561)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900HAG3MJ28LLYH34",
+      "EVERSTAKE, INC."
+     ],
+     "S1 lei_lookup(lei=254900KDFYTLK6EEE561)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:254900KDFYTLK6EEE561",
+      "lei:254900HAG3MJ28LLYH34"
+     ],
+     "S1 lei_lookup(lei=254900KDFYTLK6EEE561)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900KDFYTLK6EEE561",
+      "Everstake Validation Services LLC"
+     ],
+     "S1 lei_lookup(lei=254900KDFYTLK6EEE561)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900KDFYTLK6EEE561",
+      "KY"
+     ],
+     "S1 lei_lookup(lei=254900KDFYTLK6EEE561)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900KDFYTLK6EEE561",
+      "2022-02-04"
+     ],
+     "S1 lei_lookup(lei=254900KDFYTLK6EEE561)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:254900KDFYTLK6EEE561",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=254900KDFYTLK6EEE561)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:254900KDFYTLK6EEE561",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=254900KDFYTLK6EEE561)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Nadiox Quedydynd Ventures Ltd"
+     ],
+     "S9 lei_lookup(query=Nadiox Quedydynd Ventures Ltd)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:894500V17TFW8KB5O728",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:529900H2BDVJK7VFU363",
+      "Diversified Royalty Corp."
+     ],
+     "S1 lei_lookup(lei=894500V17TFW8KB5O728)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:894500V17TFW8KB5O728",
+      "lei:529900H2BDVJK7VFU363"
+     ],
+     "S1 lei_lookup(lei=894500V17TFW8KB5O728)"
+    ],
+    [
+     "name",
+     [
+      "lei:529900H2BDVJK7VFU363",
+      "Diversified Royalty Corp."
+     ],
+     "S1 lei_lookup(lei=894500V17TFW8KB5O728)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:894500V17TFW8KB5O728",
+      "lei:529900H2BDVJK7VFU363"
+     ],
+     "S1 lei_lookup(lei=894500V17TFW8KB5O728)"
+    ],
+    [
+     "name",
+     [
+      "lei:894500V17TFW8KB5O728",
+      "MR. LUBE CANADA LTD."
+     ],
+     "S1 lei_lookup(lei=894500V17TFW8KB5O728)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:894500V17TFW8KB5O728",
+      "CA"
+     ],
+     "S1 lei_lookup(lei=894500V17TFW8KB5O728)"
+    ],
+    [
+     "created",
+     [
+      "lei:894500V17TFW8KB5O728",
+      "2026-02-19"
+     ],
+     "S1 lei_lookup(lei=894500V17TFW8KB5O728)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:894500V17TFW8KB5O728",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=894500V17TFW8KB5O728)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:894500V17TFW8KB5O728",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=894500V17TFW8KB5O728)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Teadail Stioken Industries AG"
+     ],
+     "S9 lei_lookup(query=Teadail Stioken Industries AG)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:254900O4FLUZRNL2P167",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:254900II764JZCK64086",
+      "Guming Holdings Limited"
+     ],
+     "S1 lei_lookup(lei=254900O4FLUZRNL2P167)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "lei:254900II764JZCK64086"
+     ],
+     "S1 lei_lookup(lei=254900O4FLUZRNL2P167)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900II764JZCK64086",
+      "Guming Holdings Limited"
+     ],
+     "S1 lei_lookup(lei=254900O4FLUZRNL2P167)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "lei:254900II764JZCK64086"
+     ],
+     "S1 lei_lookup(lei=254900O4FLUZRNL2P167)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "Guming International (BVI) Limited"
+     ],
+     "S1 lei_lookup(lei=254900O4FLUZRNL2P167)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "VG"
+     ],
+     "S1 lei_lookup(lei=254900O4FLUZRNL2P167)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "2026-06-11"
+     ],
+     "S1 lei_lookup(lei=254900O4FLUZRNL2P167)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=254900O4FLUZRNL2P167)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:254900O4FLUZRNL2P167",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=254900O4FLUZRNL2P167)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Kecefios Midezios Trading LLC"
+     ],
+     "S9 lei_lookup(query=Kecefios Midezios Trading LLC)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:213800R1CZ86VDSO3530",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:213800FERQ5LE3H7WJ58",
+      "DENTSU INTERNATIONAL LIMITED"
+     ],
+     "S1 lei_lookup(lei=213800R1CZ86VDSO3530)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "lei:213800FERQ5LE3H7WJ58"
+     ],
+     "S1 lei_lookup(lei=213800R1CZ86VDSO3530)"
+    ],
+    [
+     "name",
+     [
+      "lei:5299007PBBE83ZLJZG91",
+      "\u682a\u5f0f\u4f1a\u793e\u96fb\u901a\u30b0\u30eb\u30fc\u30d7"
+     ],
+     "S1 lei_lookup(lei=213800R1CZ86VDSO3530)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "lei:5299007PBBE83ZLJZG91"
+     ],
+     "S1 lei_lookup(lei=213800R1CZ86VDSO3530)"
+    ],
+    [
+     "name",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "TAG WORLDWIDE FRANCE"
+     ],
+     "S1 lei_lookup(lei=213800R1CZ86VDSO3530)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "FR"
+     ],
+     "S1 lei_lookup(lei=213800R1CZ86VDSO3530)"
+    ],
+    [
+     "created",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "2001-11-06"
+     ],
+     "S1 lei_lookup(lei=213800R1CZ86VDSO3530)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=213800R1CZ86VDSO3530)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:213800R1CZ86VDSO3530",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=213800R1CZ86VDSO3530)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Quidiobraith Quiodevond Trading Inc."
+     ],
+     "S9 lei_lookup(query=Quidiobraith Quiodevond Trading Inc.)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:549300QJ282OTKC72C58",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:549300BBOQUJEPH87M14",
+      "ASSURED GUARANTY LTD."
+     ],
+     "S1 lei_lookup(lei=549300QJ282OTKC72C58)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:549300QJ282OTKC72C58",
+      "lei:549300BBOQUJEPH87M14"
+     ],
+     "S1 lei_lookup(lei=549300QJ282OTKC72C58)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300BBOQUJEPH87M14",
+      "ASSURED GUARANTY LTD."
+     ],
+     "S1 lei_lookup(lei=549300QJ282OTKC72C58)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:549300QJ282OTKC72C58",
+      "lei:549300BBOQUJEPH87M14"
+     ],
+     "S1 lei_lookup(lei=549300QJ282OTKC72C58)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300QJ282OTKC72C58",
+      "ASSURED GUARANTY RE LTD."
+     ],
+     "S1 lei_lookup(lei=549300QJ282OTKC72C58)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:549300QJ282OTKC72C58",
+      "BM"
+     ],
+     "S1 lei_lookup(lei=549300QJ282OTKC72C58)"
+    ],
+    [
+     "created",
+     [
+      "lei:549300QJ282OTKC72C58",
+      "1996-12-19"
+     ],
+     "S1 lei_lookup(lei=549300QJ282OTKC72C58)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:549300QJ282OTKC72C58",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=549300QJ282OTKC72C58)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:549300QJ282OTKC72C58",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=549300QJ282OTKC72C58)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Zealiotan Doureand Ventures Inc."
+     ],
+     "S9 lei_lookup(query=Zealiotan Doureand Ventures Inc.)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:815600ABB6B1869C8C60",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:815600EEFAA1EFD3DB96",
+      "SINERGIE PARTNERS S.R.L."
+     ],
+     "S1 lei_lookup(lei=815600ABB6B1869C8C60)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:815600ABB6B1869C8C60",
+      "lei:815600EEFAA1EFD3DB96"
+     ],
+     "S1 lei_lookup(lei=815600ABB6B1869C8C60)"
+    ],
+    [
+     "name",
+     [
+      "lei:815600EEFAA1EFD3DB96",
+      "SINERGIE PARTNERS S.R.L."
+     ],
+     "S1 lei_lookup(lei=815600ABB6B1869C8C60)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:815600ABB6B1869C8C60",
+      "lei:815600EEFAA1EFD3DB96"
+     ],
+     "S1 lei_lookup(lei=815600ABB6B1869C8C60)"
+    ],
+    [
+     "name",
+     [
+      "lei:815600ABB6B1869C8C60",
+      "\"CENTRALE VITRUVIO S.R.L.\" E IN FORMA ABBREVIATA \"CIVI S.R.L.\""
+     ],
+     "S1 lei_lookup(lei=815600ABB6B1869C8C60)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:815600ABB6B1869C8C60",
+      "IT"
+     ],
+     "S1 lei_lookup(lei=815600ABB6B1869C8C60)"
+    ],
+    [
+     "created",
+     [
+      "lei:815600ABB6B1869C8C60",
+      "2024-02-12"
+     ],
+     "S1 lei_lookup(lei=815600ABB6B1869C8C60)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:815600ABB6B1869C8C60",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=815600ABB6B1869C8C60)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:815600ABB6B1869C8C60",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=815600ABB6B1869C8C60)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Nakeand Tioqueabryth Ventures S.A."
+     ],
+     "S9 lei_lookup(query=Nakeand Tioqueabryth Ventures S.A.)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:254900947V9CJVNGQM49",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:984500M9F8E8AF6C0E73",
+      "CLIPWAY LIMITED"
+     ],
+     "S1 lei_lookup(lei=254900947V9CJVNGQM49)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:254900947V9CJVNGQM49",
+      "lei:984500M9F8E8AF6C0E73"
+     ],
+     "S1 lei_lookup(lei=254900947V9CJVNGQM49)"
+    ],
+    [
+     "name",
+     [
+      "lei:984500M9F8E8AF6C0E73",
+      "CLIPWAY LIMITED"
+     ],
+     "S1 lei_lookup(lei=254900947V9CJVNGQM49)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:254900947V9CJVNGQM49",
+      "lei:984500M9F8E8AF6C0E73"
+     ],
+     "S1 lei_lookup(lei=254900947V9CJVNGQM49)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900947V9CJVNGQM49",
+      "Secondary Co-Investment 3 Limited"
+     ],
+     "S1 lei_lookup(lei=254900947V9CJVNGQM49)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900947V9CJVNGQM49",
+      "GG"
+     ],
+     "S1 lei_lookup(lei=254900947V9CJVNGQM49)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900947V9CJVNGQM49",
+      "2026-01-19"
+     ],
+     "S1 lei_lookup(lei=254900947V9CJVNGQM49)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:254900947V9CJVNGQM49",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=254900947V9CJVNGQM49)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:254900947V9CJVNGQM49",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=254900947V9CJVNGQM49)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Broumul Vitourt Industries Inc."
+     ],
+     "S9 lei_lookup(query=Broumul Vitourt Industries Inc.)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:815600245D00337C6421",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:89450072NYOM0AP76605",
+      "ESI S.P.A."
+     ],
+     "S1 lei_lookup(lei=815600245D00337C6421)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:815600245D00337C6421",
+      "lei:89450072NYOM0AP76605"
+     ],
+     "S1 lei_lookup(lei=815600245D00337C6421)"
+    ],
+    [
+     "name",
+     [
+      "lei:815600418A0A46134C69",
+      "SOSTENYA GROUP S.R.L."
+     ],
+     "S1 lei_lookup(lei=815600245D00337C6421)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:815600245D00337C6421",
+      "lei:815600418A0A46134C69"
+     ],
+     "S1 lei_lookup(lei=815600245D00337C6421)"
+    ],
+    [
+     "name",
+     [
+      "lei:815600245D00337C6421",
+      "ED SOLAR 3 S.R.L."
+     ],
+     "S1 lei_lookup(lei=815600245D00337C6421)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:815600245D00337C6421",
+      "IT"
+     ],
+     "S1 lei_lookup(lei=815600245D00337C6421)"
+    ],
+    [
+     "created",
+     [
+      "lei:815600245D00337C6421",
+      "2024-10-14"
+     ],
+     "S1 lei_lookup(lei=815600245D00337C6421)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:815600245D00337C6421",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=815600245D00337C6421)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:815600245D00337C6421",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=815600245D00337C6421)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Feapionion Raisekair Trading LLC"
+     ],
+     "S9 lei_lookup(query=Feapionion Raisekair Trading LLC)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:969500ZU19A9B9H9QF58",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:9695007HZEMQXKZKY735",
+      "COMPAGNIE DAHER"
+     ],
+     "S1 lei_lookup(lei=969500ZU19A9B9H9QF58)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:969500ZU19A9B9H9QF58",
+      "lei:9695007HZEMQXKZKY735"
+     ],
+     "S1 lei_lookup(lei=969500ZU19A9B9H9QF58)"
+    ],
+    [
+     "name",
+     [
+      "lei:9695007HZEMQXKZKY735",
+      "COMPAGNIE DAHER"
+     ],
+     "S1 lei_lookup(lei=969500ZU19A9B9H9QF58)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:969500ZU19A9B9H9QF58",
+      "lei:9695007HZEMQXKZKY735"
+     ],
+     "S1 lei_lookup(lei=969500ZU19A9B9H9QF58)"
+    ],
+    [
+     "name",
+     [
+      "lei:969500ZU19A9B9H9QF58",
+      "DAHER BUSINESS SUPPORT"
+     ],
+     "S1 lei_lookup(lei=969500ZU19A9B9H9QF58)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:969500ZU19A9B9H9QF58",
+      "FR"
+     ],
+     "S1 lei_lookup(lei=969500ZU19A9B9H9QF58)"
+    ],
+    [
+     "created",
+     [
+      "lei:969500ZU19A9B9H9QF58",
+      "2023-12-28"
+     ],
+     "S1 lei_lookup(lei=969500ZU19A9B9H9QF58)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:969500ZU19A9B9H9QF58",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=969500ZU19A9B9H9QF58)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:969500ZU19A9B9H9QF58",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=969500ZU19A9B9H9QF58)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Ziomeavai Laqueal Partners Inc."
+     ],
+     "S9 lei_lookup(query=Ziomeavai Laqueal Partners Inc.)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:894500QHPFHK3ZFED436",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:959800E4V14JJQTB3S87",
+      "SOTOGRANDE SA"
+     ],
+     "S1 lei_lookup(lei=894500QHPFHK3ZFED436)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:894500QHPFHK3ZFED436",
+      "lei:959800E4V14JJQTB3S87"
+     ],
+     "S1 lei_lookup(lei=894500QHPFHK3ZFED436)"
+    ],
+    [
+     "name",
+     [
+      "lei:959800E4V14JJQTB3S87",
+      "SOTOGRANDE SA"
+     ],
+     "S1 lei_lookup(lei=894500QHPFHK3ZFED436)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:894500QHPFHK3ZFED436",
+      "lei:959800E4V14JJQTB3S87"
+     ],
+     "S1 lei_lookup(lei=894500QHPFHK3ZFED436)"
+    ],
+    [
+     "name",
+     [
+      "lei:894500QHPFHK3ZFED436",
+      "Hotel Almenara S.L"
+     ],
+     "S1 lei_lookup(lei=894500QHPFHK3ZFED436)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:894500QHPFHK3ZFED436",
+      "ES"
+     ],
+     "S1 lei_lookup(lei=894500QHPFHK3ZFED436)"
+    ],
+    [
+     "created",
+     [
+      "lei:894500QHPFHK3ZFED436",
+      "2015-11-25"
+     ],
+     "S1 lei_lookup(lei=894500QHPFHK3ZFED436)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:894500QHPFHK3ZFED436",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=894500QHPFHK3ZFED436)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:894500QHPFHK3ZFED436",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=894500QHPFHK3ZFED436)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Routonond Mioquyrt Industries Ltd"
+     ],
+     "S9 lei_lookup(query=Routonond Mioquyrt Industries Ltd)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:636700A1JSPGYBSY6H53",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:2138001YYBULX5SZ2H24",
+      "SCHRODERS LIMITED"
+     ],
+     "S1 lei_lookup(lei=636700A1JSPGYBSY6H53)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:636700A1JSPGYBSY6H53",
+      "lei:2138001YYBULX5SZ2H24"
+     ],
+     "S1 lei_lookup(lei=636700A1JSPGYBSY6H53)"
+    ],
+    [
+     "name",
+     [
+      "lei:2138001YYBULX5SZ2H24",
+      "SCHRODERS LIMITED"
+     ],
+     "S1 lei_lookup(lei=636700A1JSPGYBSY6H53)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:636700A1JSPGYBSY6H53",
+      "lei:2138001YYBULX5SZ2H24"
+     ],
+     "S1 lei_lookup(lei=636700A1JSPGYBSY6H53)"
+    ],
+    [
+     "name",
+     [
+      "lei:636700A1JSPGYBSY6H53",
+      "GRACEFUL LANE LIMITED"
+     ],
+     "S1 lei_lookup(lei=636700A1JSPGYBSY6H53)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:636700A1JSPGYBSY6H53",
+      "VG"
+     ],
+     "S1 lei_lookup(lei=636700A1JSPGYBSY6H53)"
+    ],
+    [
+     "created",
+     [
+      "lei:636700A1JSPGYBSY6H53",
+      "2018-11-16"
+     ],
+     "S1 lei_lookup(lei=636700A1JSPGYBSY6H53)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:636700A1JSPGYBSY6H53",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=636700A1JSPGYBSY6H53)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:636700A1JSPGYBSY6H53",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=636700A1JSPGYBSY6H53)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Bruzean Queaceart Ventures Ltd"
+     ],
+     "S9 lei_lookup(query=Bruzean Queaceart Ventures Ltd)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:894500OSVTPV25GUBT16",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:2549003AF21HUDBZ3I51",
+      "ALTITUDE II IRL WH BORROWER DESIGNATED ACTIVITY COMPANY"
+     ],
+     "S1 lei_lookup(lei=894500OSVTPV25GUBT16)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:894500OSVTPV25GUBT16",
+      "lei:2549003AF21HUDBZ3I51"
+     ],
+     "S1 lei_lookup(lei=894500OSVTPV25GUBT16)"
+    ],
+    [
+     "name",
+     [
+      "lei:2549003AF21HUDBZ3I51",
+      "ALTITUDE II IRL WH BORROWER DESIGNATED ACTIVITY COMPANY"
+     ],
+     "S1 lei_lookup(lei=894500OSVTPV25GUBT16)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:894500OSVTPV25GUBT16",
+      "lei:2549003AF21HUDBZ3I51"
+     ],
+     "S1 lei_lookup(lei=894500OSVTPV25GUBT16)"
+    ],
+    [
+     "name",
+     [
+      "lei:894500OSVTPV25GUBT16",
+      "ALTITUDE II AIRCRAFT TWENTY THREE DESIGNATED ACTIVITY COMPANY"
+     ],
+     "S1 lei_lookup(lei=894500OSVTPV25GUBT16)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:894500OSVTPV25GUBT16",
+      "IE"
+     ],
+     "S1 lei_lookup(lei=894500OSVTPV25GUBT16)"
+    ],
+    [
+     "created",
+     [
+      "lei:894500OSVTPV25GUBT16",
+      "2025-10-14"
+     ],
+     "S1 lei_lookup(lei=894500OSVTPV25GUBT16)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:894500OSVTPV25GUBT16",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=894500OSVTPV25GUBT16)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:894500OSVTPV25GUBT16",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=894500OSVTPV25GUBT16)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Ryvefal Stuvailain Trading Inc."
+     ],
+     "S9 lei_lookup(query=Ryvefal Stuvailain Trading Inc.)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:636700WXRNT8G0KIV594",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:6367001A28UM4J1K8129",
+      "IPO Copenhagen ApS"
+     ],
+     "S1 lei_lookup(lei=636700WXRNT8G0KIV594)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:636700WXRNT8G0KIV594",
+      "lei:6367001A28UM4J1K8129"
+     ],
+     "S1 lei_lookup(lei=636700WXRNT8G0KIV594)"
+    ],
+    [
+     "name",
+     [
+      "lei:6367001A28UM4J1K8129",
+      "IPO Copenhagen ApS"
+     ],
+     "S1 lei_lookup(lei=636700WXRNT8G0KIV594)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:636700WXRNT8G0KIV594",
+      "lei:6367001A28UM4J1K8129"
+     ],
+     "S1 lei_lookup(lei=636700WXRNT8G0KIV594)"
+    ],
+    [
+     "name",
+     [
+      "lei:636700WXRNT8G0KIV594",
+      "Bangsgaard Group ApS"
+     ],
+     "S1 lei_lookup(lei=636700WXRNT8G0KIV594)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:636700WXRNT8G0KIV594",
+      "DK"
+     ],
+     "S1 lei_lookup(lei=636700WXRNT8G0KIV594)"
+    ],
+    [
+     "created",
+     [
+      "lei:636700WXRNT8G0KIV594",
+      "2026-06-18"
+     ],
+     "S1 lei_lookup(lei=636700WXRNT8G0KIV594)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:636700WXRNT8G0KIV594",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=636700WXRNT8G0KIV594)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:636700WXRNT8G0KIV594",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=636700WXRNT8G0KIV594)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Mobrekan Ciofio Trading AG"
+     ],
+     "S9 lei_lookup(query=Mobrekan Ciofio Trading AG)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:254900O1VF14SFL65Q70",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:254900AIPDIHZ6I9FI07",
+      "L Catterton Asia II Pte. Ltd"
+     ],
+     "S1 lei_lookup(lei=254900O1VF14SFL65Q70)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "lei:254900AIPDIHZ6I9FI07"
+     ],
+     "S1 lei_lookup(lei=254900O1VF14SFL65Q70)"
+    ],
+    [
+     "parent_unreported",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "ultimate: NO_LEI"
+     ],
+     "S1 lei_lookup(lei=254900O1VF14SFL65Q70)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "PURNEA PTE. LTD."
+     ],
+     "S1 lei_lookup(lei=254900O1VF14SFL65Q70)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "SG"
+     ],
+     "S1 lei_lookup(lei=254900O1VF14SFL65Q70)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "2025-03-05"
+     ],
+     "S1 lei_lookup(lei=254900O1VF14SFL65Q70)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=254900O1VF14SFL65Q70)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:254900O1VF14SFL65Q70",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=254900O1VF14SFL65Q70)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Vilun Dedyx Industries LLC"
+     ],
+     "S9 lei_lookup(query=Vilun Dedyx Industries LLC)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:636700OTVW1LBUB8BF16",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:549300MD5GO03PE4XT30",
+      "Arlandastad Group AB (publ)"
+     ],
+     "S1 lei_lookup(lei=636700OTVW1LBUB8BF16)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:636700OTVW1LBUB8BF16",
+      "lei:549300MD5GO03PE4XT30"
+     ],
+     "S1 lei_lookup(lei=636700OTVW1LBUB8BF16)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300MD5GO03PE4XT30",
+      "Arlandastad Group AB (publ)"
+     ],
+     "S1 lei_lookup(lei=636700OTVW1LBUB8BF16)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:636700OTVW1LBUB8BF16",
+      "lei:549300MD5GO03PE4XT30"
+     ],
+     "S1 lei_lookup(lei=636700OTVW1LBUB8BF16)"
+    ],
+    [
+     "name",
+     [
+      "lei:636700OTVW1LBUB8BF16",
+      "Arlandastad Aff\u00e4rsutveckling AB"
+     ],
+     "S1 lei_lookup(lei=636700OTVW1LBUB8BF16)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:636700OTVW1LBUB8BF16",
+      "SE"
+     ],
+     "S1 lei_lookup(lei=636700OTVW1LBUB8BF16)"
+    ],
+    [
+     "created",
+     [
+      "lei:636700OTVW1LBUB8BF16",
+      "2017-04-06"
+     ],
+     "S1 lei_lookup(lei=636700OTVW1LBUB8BF16)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:636700OTVW1LBUB8BF16",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=636700OTVW1LBUB8BF16)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:636700OTVW1LBUB8BF16",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=636700OTVW1LBUB8BF16)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Reaquiol Brouvean Ventures LLC"
+     ],
+     "S9 lei_lookup(query=Reaquiol Brouvean Ventures LLC)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:213800OPRI71EYNFPY50",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:8BRUP6V1DX3PIG2R0745",
+      "WBS SOLUTIONS LIMITED"
+     ],
+     "S1 lei_lookup(lei=213800OPRI71EYNFPY50)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:213800OPRI71EYNFPY50",
+      "lei:8BRUP6V1DX3PIG2R0745"
+     ],
+     "S1 lei_lookup(lei=213800OPRI71EYNFPY50)"
+    ],
+    [
+     "name",
+     [
+      "lei:8BRUP6V1DX3PIG2R0745",
+      "WBS SOLUTIONS LIMITED"
+     ],
+     "S1 lei_lookup(lei=213800OPRI71EYNFPY50)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:213800OPRI71EYNFPY50",
+      "lei:8BRUP6V1DX3PIG2R0745"
+     ],
+     "S1 lei_lookup(lei=213800OPRI71EYNFPY50)"
+    ],
+    [
+     "name",
+     [
+      "lei:213800OPRI71EYNFPY50",
+      "WBS INTERNATIONAL LIMITED"
+     ],
+     "S1 lei_lookup(lei=213800OPRI71EYNFPY50)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:213800OPRI71EYNFPY50",
+      "JE"
+     ],
+     "S1 lei_lookup(lei=213800OPRI71EYNFPY50)"
+    ],
+    [
+     "created",
+     [
+      "lei:213800OPRI71EYNFPY50",
+      "2025-03-12"
+     ],
+     "S1 lei_lookup(lei=213800OPRI71EYNFPY50)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:213800OPRI71EYNFPY50",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=213800OPRI71EYNFPY50)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:213800OPRI71EYNFPY50",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=213800OPRI71EYNFPY50)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Souzavourt Founeth Partners S.A."
+     ],
+     "S9 lei_lookup(query=Souzavourt Founeth Partners S.A.)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:984500OBAEB441503D73",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "test",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:213800RQHHVIK7QDVC02",
+      "SITA N.V."
+     ],
+     "S1 lei_lookup(lei=984500OBAEB441503D73)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:984500OBAEB441503D73",
+      "lei:213800RQHHVIK7QDVC02"
+     ],
+     "S1 lei_lookup(lei=984500OBAEB441503D73)"
+    ],
+    [
+     "name",
+     [
+      "lei:213800RQHHVIK7QDVC02",
+      "SITA N.V."
+     ],
+     "S1 lei_lookup(lei=984500OBAEB441503D73)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:984500OBAEB441503D73",
+      "lei:213800RQHHVIK7QDVC02"
+     ],
+     "S1 lei_lookup(lei=984500OBAEB441503D73)"
+    ],
+    [
+     "name",
+     [
+      "lei:984500OBAEB441503D73",
+      "SITA Switzerland S\u00e0rl"
+     ],
+     "S1 lei_lookup(lei=984500OBAEB441503D73)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:984500OBAEB441503D73",
+      "CH"
+     ],
+     "S1 lei_lookup(lei=984500OBAEB441503D73)"
+    ],
+    [
+     "created",
+     [
+      "lei:984500OBAEB441503D73",
+      "2004-12-23"
+     ],
+     "S1 lei_lookup(lei=984500OBAEB441503D73)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:984500OBAEB441503D73",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=984500OBAEB441503D73)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:984500OBAEB441503D73",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=984500OBAEB441503D73)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Stynytiox Kozios Capital Ltd"
+     ],
+     "S9 lei_lookup(query=Stynytiox Kozios Capital Ltd)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:529900HSU0DJD20L3Y15",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:894500686FYLLZD3M624",
+      "HENSOLDT AG"
+     ],
+     "S1 lei_lookup(lei=529900HSU0DJD20L3Y15)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:529900HSU0DJD20L3Y15",
+      "lei:894500686FYLLZD3M624"
+     ],
+     "S1 lei_lookup(lei=529900HSU0DJD20L3Y15)"
+    ],
+    [
+     "name",
+     [
+      "lei:894500686FYLLZD3M624",
+      "HENSOLDT AG"
+     ],
+     "S1 lei_lookup(lei=529900HSU0DJD20L3Y15)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:529900HSU0DJD20L3Y15",
+      "lei:894500686FYLLZD3M624"
+     ],
+     "S1 lei_lookup(lei=529900HSU0DJD20L3Y15)"
+    ],
+    [
+     "name",
+     [
+      "lei:529900HSU0DJD20L3Y15",
+      "HENSOLDT SINGAPORE PTE. LTD."
+     ],
+     "S1 lei_lookup(lei=529900HSU0DJD20L3Y15)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:529900HSU0DJD20L3Y15",
+      "SG"
+     ],
+     "S1 lei_lookup(lei=529900HSU0DJD20L3Y15)"
+    ],
+    [
+     "created",
+     [
+      "lei:529900HSU0DJD20L3Y15",
+      "1974-01-15"
+     ],
+     "S1 lei_lookup(lei=529900HSU0DJD20L3Y15)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:529900HSU0DJD20L3Y15",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=529900HSU0DJD20L3Y15)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:529900HSU0DJD20L3Y15",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=529900HSU0DJD20L3Y15)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Napil Zoufon Trading Ltd"
+     ],
+     "S9 lei_lookup(query=Napil Zoufon Trading Ltd)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:254900E10J5DGY52EI97",
+   "domain": "corruption",
+   "kind": "gleif-child",
+   "split": "dev",
+   "regression": false,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:6X064LF7Y6B4DKF2GZ26",
+      "FMR LLC"
+     ],
+     "S1 lei_lookup(lei=254900E10J5DGY52EI97)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:254900E10J5DGY52EI97",
+      "lei:6X064LF7Y6B4DKF2GZ26"
+     ],
+     "S1 lei_lookup(lei=254900E10J5DGY52EI97)"
+    ],
+    [
+     "name",
+     [
+      "lei:6X064LF7Y6B4DKF2GZ26",
+      "FMR LLC"
+     ],
+     "S1 lei_lookup(lei=254900E10J5DGY52EI97)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:254900E10J5DGY52EI97",
+      "lei:6X064LF7Y6B4DKF2GZ26"
+     ],
+     "S1 lei_lookup(lei=254900E10J5DGY52EI97)"
+    ],
+    [
+     "name",
+     [
+      "lei:254900E10J5DGY52EI97",
+      "Fidelity Digital Assets, National Association"
+     ],
+     "S1 lei_lookup(lei=254900E10J5DGY52EI97)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:254900E10J5DGY52EI97",
+      "US"
+     ],
+     "S1 lei_lookup(lei=254900E10J5DGY52EI97)"
+    ],
+    [
+     "created",
+     [
+      "lei:254900E10J5DGY52EI97",
+      "2025-12-12"
+     ],
+     "S1 lei_lookup(lei=254900E10J5DGY52EI97)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:254900E10J5DGY52EI97",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=254900E10J5DGY52EI97)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:254900E10J5DGY52EI97",
+      "ISSUED"
+     ],
+     "S1 lei_lookup(lei=254900E10J5DGY52EI97)"
+    ],
+    [
+     "no_match",
+     [
+      "gleif",
+      "Zynaind Mafiozy Ventures S.A."
+     ],
+     "S9 lei_lookup(query=Zynaind Mafiozy Ventures S.A.)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2023-4966",
+   "domain": "cyber",
+   "kind": "regression",
+   "split": "dev",
+   "regression": true,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2023-4966",
+      "2023-10-10"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2023-4966",
+      9.4
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2023-4966",
+      "CRITICAL"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2023-4966",
+      1.0
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "kev",
+     [
+      "CVE-2023-4966",
+      "2023-10-18",
+      "2023-11-08"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "ransomware_use",
+     [
+      "CVE-2023-4966",
+      "Known"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_application_delivery_controller"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_gateway"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_gateway"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2023-4966",
+      "citrix",
+      "netscaler_gateway"
+     ],
+     "S1 threat_lookup(query=CVE-2023-4966)"
+    ]
+   ]
+  },
+  {
+   "key": "CVE-2024-3094",
+   "domain": "cyber",
+   "kind": "regression",
+   "split": "dev",
+   "regression": true,
+   "facts": [
+    [
+     "published",
+     [
+      "CVE-2024-3094",
+      "2024-03-29"
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "cvss",
+     [
+      "CVE-2024-3094",
+      10.0
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "severity",
+     [
+      "CVE-2024-3094",
+      "CRITICAL"
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "epss",
+     [
+      "CVE-2024-3094",
+      0.9046
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "not_in_kev",
+     [
+      "CVE-2024-3094"
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-3094",
+      "tukaani",
+      "xz"
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ],
+    [
+     "affects",
+     [
+      "CVE-2024-3094",
+      "tukaani",
+      "xz"
+     ],
+     "S2 threat_lookup(query=CVE-2024-3094)"
+    ]
+   ]
+  },
+  {
+   "key": "lei:549300YD55O8IUMG7H12",
+   "domain": "corruption",
+   "kind": "regression",
+   "split": "dev",
+   "regression": true,
+   "facts": [
+    [
+     "name",
+     [
+      "lei:INR2EJN1ERAN0W5ZP974",
+      "MICROSOFT CORPORATION"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "ultimate_parent",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "lei:INR2EJN1ERAN0W5ZP974"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "name",
+     [
+      "lei:INR2EJN1ERAN0W5ZP974",
+      "MICROSOFT CORPORATION"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "direct_parent",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "lei:INR2EJN1ERAN0W5ZP974"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "name",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "KING.COM LIMITED"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "jurisdiction",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "MT"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "created",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "2007-10-04"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "entity_status",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "ACTIVE"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ],
+    [
+     "lei_status",
+     [
+      "lei:549300YD55O8IUMG7H12",
+      "LAPSED"
+     ],
+     "S1 lei_lookup(lei=549300YD55O8IUMG7H12)"
+    ]
+   ]
+  }
+ ]
+}

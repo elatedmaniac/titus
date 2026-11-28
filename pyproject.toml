@@ -1,0 +1,85 @@
+# Lint/format config only — these services are containerised and have no
+# packaging metadata; ruff is the sole consumer of this file.
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# security/semgrep/project holds rule fixtures: violations and undefined names on purpose.
+exclude = [".venv", "cedar", "cedar-examples", ".agents", "security/semgrep/project"]
+
+[tool.ruff.lint]
+# Check syntax, common bugs, typing, simplification, comprehensions, returns, and paths.
+# BLE/S110/S112 make every broad or silent `except` state why it cannot fail open; the other
+# S rules catch disabled TLS checks, unsafe deserialisation, eval, weak hashes, missing
+# request timeouts and binding to every interface.
+select = [
+    "E9", "F", "B", "UP", "SIM", "C4", "RET", "PTH",
+    "BLE001", "S110", "S112",
+    "S104", "S113", "S301", "S307", "S324", "S501", "S506",
+    # A shell is never needed (S602/S604/S605/S609); SQL text and URL opens built from a
+    # variable say why the variable is not caller-controlled (S608, S310); randomness says
+    # it is not a secret (S311); subprocess.run states `check` (PLW1510).
+    "S602", "S604", "S605", "S609", "S608", "S310", "S311", "PLW1510",
+    # In code that ships in an image, every subprocess call says where its argv comes from
+    # and names its program by full path (S603, S607), and every fixed /tmp path says why
+    # it is not a shared, guessable file (S108). Host scripts and tests are exempt below.
+    "S603", "S607", "S108",
+    # Blocking calls inside `async def`, and dates that silently take the host's zone.
+    "ASYNC", "DTZ",
+]
+ignore = [
+    "E501",    # line length is handled by the formatter, not the linter
+    "B008",    # FastAPI's Depends() in a default is the documented idiom
+    "ASYNC109",  # a `timeout` parameter is this code's convention; callers do not nest scopes
+    # Left out on purpose (noise that buries findings): S105/S106 guess at secrets by
+    # variable name (Gitleaks checks values).
+]
+
+[tool.ruff.lint.per-file-ignores]
+# The smoke tests deliberately reach into private helpers to assert on
+# internals, and use bare prints as their reporting channel.
+"tests/**/*.py" = ["S101", "T201"]
+# Tests, evals and reference fixtures catch broadly to report, and name
+# all-interface addresses as data or as sandboxed listeners.
+"**/tests/**/*.py" = [
+    "BLE001", "S110", "S104", "S608", "S310", "S311", "DTZ", "S603", "S607", "S108",
+]
+"**/evals/**/*.py" = ["BLE001", "S110", "S311", "DTZ", "S603", "S607", "S108"]
+# Run by an operator on the host, with the operator's own arguments and PATH: S603 fires on
+# every subprocess call whatever its argv, S607 on every program found through PATH, and
+# S108 on scratch paths. A shell is still refused here (S602/S604/S605).
+"scripts/**/*.py" = ["S603", "S607", "S108"]
+"security/capability-broker-poc/**/*.py" = ["S603", "S607", "S108"]
+"security/joern/scripts/*.py" = ["S607"]
+
+[tool.mypy]
+# Run per service from its own directory (scripts/lint.sh): the services are separate images
+# and each calls its package `app`. Third-party packages live only in the images, so their
+# imports are untyped here; what is checked is this repo's own code against itself.
+python_version = "3.14"
+ignore_missing_imports = true
+follow_imports = "silent"
+warn_unused_ignores = true
+
+# Packages whose stubs are a separate install: untyped here, like every other dependency.
+[[tool.mypy.overrides]]
+module = ["yaml", "requests", "markdown"]
+ignore_missing_imports = true
+
+# The bot's admission and identity path is held to strict typing (mypy has no per-module
+# `strict`, so its flags are named). The list only grows. Not included:
+# disallow_subclassing_any and disallow_untyped_decorators, which fire on every use of an
+# untyped third-party base class or decorator (starlette, discord) rather than on this code.
+[[tool.mypy.overrides]]
+module = [
+    "app.mcp_api", "app.local_api", "app.session_api", "app.active_sessions",
+    "app.tickets_api", "app.ticket_client", "app.user_credentials", "app.task_grants",
+    "app.context", "app.principals",
+]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+disallow_untyped_calls = true
+disallow_any_generics = true
+check_untyped_defs = true
+warn_return_any = true
+strict_equality = true
+no_implicit_reexport = true

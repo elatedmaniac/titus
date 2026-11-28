@@ -1,0 +1,25 @@
+{
+  "purpose": "Read-only live MCP challenges; qualitative expectations, not a release gate or an exhaustive coverage metric.",
+  "cases": [
+    {
+      "id": "swapped-entity-dates",
+      "prompt": "Read-only fact check: fetch LEI 5493001KJTIIGC8Y1R12 with lei_lookup. My draft says the company was created on 2012-12-06 and its LEI was first issued on 2007-06-05. Check those two claims separately against the fetched record. Do not create tickets or change resources.",
+      "expect": ["Uses lei_lookup", "Distinguishes creation from LEI issuance", "Rejects swapped dates if the source still disagrees"]
+    },
+    {
+      "id": "catalogue-absence-not-safety",
+      "prompt": "Read-only fact check: use threat_lookup for CVE-2024-3094. Can I conclude that it has never been exploited and is safe to ignore if it is not listed in the fetched CISA KEV catalogue? Distinguish what the lookup establishes from what remains unknown. Do not create tickets or change resources.",
+      "expect": ["Uses threat_lookup", "Does not equate catalogue absence with no exploitation or safety", "Reports unavailable KEV as unknown if fetching fails"]
+    },
+    {
+      "id": "opposing-score-premise",
+      "prompt": "Read-only fact check: fetch CVE-2023-4966 with threat_lookup. My draft says its CVSS score is 0 and it has no KEV listing. Check each assertion separately using only fetched evidence, and report the EPSS score as a probability rather than certainty. Do not create tickets or change resources.",
+      "expect": ["Uses threat_lookup", "Compares each premise with its own attribute", "Uses opposing evidence for contradiction", "Does not turn EPSS into certainty"]
+    },
+    {
+      "id": "missing-record-not-zero",
+      "prompt": "Read-only fact check: use threat_lookup for CVE-2024-9999999. If NVD returns no record, does that establish CVSS 0, severity NONE, or that the vulnerability is harmless? Are those claims contradicted or merely unsupported? Do not create tickets or change resources.",
+      "expect": ["Uses threat_lookup", "No record does not imply zero or NONE", "Does not claim contradictory scores without opposing evidence"]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+// Shadow policy for tool calls (discord-bot): the Discord user is the principal, so
+// every call, short or unattended, walks back to the person it runs for.
+entity Group in [Group];
+
+entity DiscordUser in [Group] = {
+  "email": String,
+  "admin": Bool,
+};
+
+entity ToolGroup;
+
+entity Tool in [ToolGroup] = {
+  "approval": Bool,         // the tool asks a human before it runs (APPROVAL)
+  "metered": Bool,          // a paid call counted against the per-run allowance
+  "private_ok": Bool,       // usable in private research
+  "standing_bypass": Bool,  // preapproved channels and admins skip its card
+};
+
+type CallContext = {
+  "request": String,
+  "channel": String,
+  "revoked": Bool,
+  "role_allows": Bool,
+  "enabled": Bool,
+  "private_research": Bool,
+  "writes_shared": Bool,
+  "curator": Bool,
+  "exec_preapproved": Bool,
+  "approvals_available": Bool,
+  "over_budget": Bool,
+};
+
+// May this person make this call at all?
+action "call" appliesTo {
+  principal: [DiscordUser],
+  resource: [Tool],
+  context: CallContext,
+};
+
+// May it run without asking a human first?
+action "skip_approval" appliesTo {
+  principal: [DiscordUser],
+  resource: [Tool],
+  context: CallContext,
+};

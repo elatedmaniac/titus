@@ -1,0 +1,67 @@
+# Which Semgrep community rules this repo scans with, and why some are left out.
+# `scripts/semgrep-rules.py sync` builds security/semgrep/community/ from this file and writes
+# community.lock.json (the commit and a digest of that tree); `fetch` builds it again anywhere
+# else and refuses a tree the lock does not name; `--check` (part of every scan) fails when
+# the directory no longer matches the lock. Never edit a fetched rule: disable it here and
+# write the project's own version in ../project/.
+#
+# Licence: Semgrep Rules License v1.0 (community/LICENSE once fetched). It allows using the
+# rules and does not allow redistributing them, so the directory is gitignored and only this
+# file and the lock are tracked.
+
+source = "https://github.com/semgrep/semgrep-rules"
+commit = "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2"  # 2026-11-10
+
+# Only rules whose metadata says `category: security`. The best-practice, correctness and
+# maintainability rules overlap ruff, clippy and tsc and would bury the security findings.
+category = "security"
+
+# Rule directories for what this repo is written in and depends on. Left out: frameworks it
+# does not use (django, flask, sqlalchemy, express, react, ...), `generic/secrets` (Gitleaks
+# already checks values at pre-commit) and `ai/` (an inventory of SDK use, not a defect).
+families = [
+    "python/lang",
+    "python/fastapi",
+    "python/jwt",
+    "python/cryptography",
+    "python/docker",
+    "python/requests",
+    "python/jinja2",
+    "go/lang",
+    "problem-based-packs/insecure-transport/go-stdlib",
+    "rust/lang",
+    "typescript/lang",
+    "typescript/mcp",
+    "javascript/lang",
+    "javascript/browser",
+    "javascript/audit",
+    "problem-based-packs/insecure-transport/js-node",
+    "dockerfile",
+    "bash",
+    "yaml/docker-compose",
+    "generic/nginx",
+    "generic/unicode",
+    "html",
+]
+
+# Rule id (as the rule file names it) = why it does not apply here.
+[disabled]
+# ruff already owns these three call shapes, with the reason stated at each site
+# (pyproject.toml: S603, S310). A second tool on the same line means a second suppression.
+dangerous-subprocess-use-audit = "ruff S603 covers the subprocess module"
+dynamic-urllib-use-detected = "ruff S310 covers urllib opens"
+# Keyword heuristics that fire on every use, with no data flow behind them.
+python-logger-credential-disclosure = "fires on any log line whose text says token or credential (24 sites, none logs a value); project.python.log-secret-value checks the arguments instead"
+args = "fires on every read of argv; the Rust binaries dispatch subcommands on it"
+temp-dir = "fires on every temp_dir(); all 13 uses are test modules with a UUID in the name"
+current-exe = "fires on every current_exe(); nginx/runtime re-executes itself from a read-only image"
+# The CSVs written here are machine inputs (the data workspace, the Neo4j bulk import), never
+# spreadsheet downloads; prefixing cells would change the data. Revisit if a CSV is ever
+# handed to a person to open.
+use-defusedcsv = "no CSV here is a spreadsheet export; defusing would alter values"
+
+# A file one rule cannot analyse, with the message expected. Any other unread file, or any
+# other message for this one, fails the scan.
+[unscanned]
+# regex_dos's analyser fails on a pattern in this file; every other rule reads it.
+"discord-bot/app/kinds.py" = "Failure: int_of_string"

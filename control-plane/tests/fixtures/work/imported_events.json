@@ -1,0 +1,336 @@
+{
+  "WI-0001": [
+    {
+      "kind": "opened",
+      "at": "2026-09-07T15:00:00+00:00",
+      "actor": "owner@example.com",
+      "actor_principal": "",
+      "workload": "work-import",
+      "task_id": "",
+      "payload": {
+        "requester": "owner@example.com",
+        "owner_principal": "",
+        "category": "operational-excellence",
+        "summary": "Fold dcgm into docker-exporter",
+        "exit_criteria": "prometheus serves the metric from the containers job and dcgm-exporter is gone",
+        "success_definition": "both GPU alert rules evaluate health=ok",
+        "constraints": [
+          "no new container"
+        ],
+        "hints": {
+          "severity": 3,
+          "effort": {
+            "turns": 8
+          },
+          "languages": [
+            "python",
+            "yaml"
+          ]
+        },
+        "thread": "1000000000000000001",
+        "raw": "## Agent log",
+        "frontmatter": {
+          "id": "WI-0001",
+          "status": "done",
+          "opened": "2026-09-07T15:00:00+00:00",
+          "requester": "owner@example.com",
+          "category": "operational-excellence",
+          "summary": "Fold dcgm into docker-exporter",
+          "exit_criteria": "prometheus serves the metric from the containers job and dcgm-exporter is gone",
+          "success_definition": "both GPU alert rules evaluate health=ok",
+          "constraints": [
+            "no new container"
+          ],
+          "commits": [
+            "0a68a94"
+          ],
+          "thread": "1000000000000000001",
+          "hints": {
+            "severity": 3,
+            "effort": {
+              "turns": 8
+            },
+            "languages": [
+              "python",
+              "yaml"
+            ]
+          }
+        }
+      },
+      "imported": true
+    },
+    {
+      "kind": "note",
+      "at": "2026-09-07T15:10:00+00:00",
+      "actor": "owner@example.com",
+      "actor_principal": "",
+      "workload": "work-import",
+      "task_id": "",
+      "payload": {
+        "text": "bare legacy note\n  with a continuation line",
+        "raw": "- 2026-09-07T15:10:00+00:00 owner@example.com: bare legacy note\n  with a continuation line",
+        "inline": true,
+        "legacy": true
+      },
+      "imported": true
+    },
+    {
+      "kind": "closed",
+      "at": "2026-09-07T15:56:17+00:00",
+      "actor": "owner@example.com",
+      "actor_principal": "",
+      "workload": "work-import",
+      "task_id": "",
+      "payload": {
+        "line": "- 2026-09-07T15:56:17+00:00 owner@example.com: closed (0a68a94)",
+        "raw": "- 2026-09-07T15:56:17+00:00 owner@example.com: closed (0a68a94)",
+        "inline": true,
+        "legacy": true
+      },
+      "imported": true
+    },
+    {
+      "kind": "imported_legacy",
+      "at": "2026-09-07T15:56:17+00:00",
+      "actor": "work-import",
+      "actor_principal": "",
+      "workload": "work-import",
+      "task_id": "",
+      "payload": {
+        "state": {
+          "status": "done",
+          "commits": [
+            "0a68a94"
+          ],
+          "close_proposed_at": "",
+          "close_proposed_by": ""
+        }
+      },
+      "imported": true
+    }
+  ],
+  "WI-0002": [
+    {
+      "kind": "opened",
+      "at": "2026-09-13T17:00:00+00:00",
+      "actor": "owner@example.com",
+      "actor_principal": "",
+      "workload": "work-import",
+      "task_id": "",
+      "payload": {
+        "requester": "owner@example.com",
+        "owner_principal": "",
+        "category": "feature",
+        "summary": "Load waves",
+        "exit_criteria": "Graph loaded and map rendered",
+        "success_definition": "",
+        "constraints": [],
+        "hints": {},
+        "thread": "42",
+        "raw": "## Agent log",
+        "frontmatter": {
+          "id": "WI-0002",
+          "status": "open",
+          "opened": "2026-09-13T17:00:00+00:00",
+          "requester": "owner@example.com",
+          "category": "feature",
+          "summary": "Load waves",
+          "exit_criteria": "Graph loaded and map rendered",
+          "success_definition": "",
+          "constraints": [],
+          "commits": [],
+          "thread": "42",
+          "hints": {}
+        }
+      },
+      "imported": true
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-09-13T17:00:00+00:00",
+      "actor": "owner@example.com",
+      "actor_principal": "",
+      "workload": "work-import",
+      "task_id": "",
+      "payload": {
+        "completed": "",
+        "current_state": "",
+        "next_step": "",
+        "evidence": [],
+        "raw": "### Checkpoint\n_No checkpoint recorded._",
+        "block": "_No checkpoint recorded._",
+        "placeholder": true
+      },
+      "imported": true
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-09-13T17:14:47+00:00",
+      "actor": "owner@example.com",
+      "actor_principal": "",
+      "workload": "work-import",
+      "task_id": "",
+      "payload": {
+        "completed": "Graph loaded (64 Wave nodes, validated).",
+        "current_state": "Graph: 64 Wave nodes.",
+        "next_step": "Render the map.",
+        "evidence": [],
+        "raw": "### Checkpoint\n_2026-09-13T17:14:47+00:00 owner@example.com_\n- Completed: Graph loaded (64 Wave nodes, validated).\n- Current state: Graph: 64 Wave nodes.\n- Next step: Render the map.",
+        "block": "- Completed: Graph loaded (64 Wave nodes, validated).\n- Current state: Graph: 64 Wave nodes.\n- Next step: Render the map."
+      },
+      "imported": true
+    },
+    {
+      "kind": "auto_trace",
+      "at": "2026-09-13T17:15:01+00:00",
+      "actor": "owner@example.com",
+      "actor_principal": "",
+      "workload": "work-import",
+      "task_id": "",
+      "payload": {
+        "completed": "Successful tools this turn: graph_query, run_python",
+        "current_state": "graph_query: noise",
+        "next_step": "Resume from the open ticket",
+        "evidence": [],
+        "raw": "### Checkpoint\n_2026-09-13T17:15:01+00:00 owner@example.com_\n- Completed: Successful tools this turn: graph_query, run_python\n- Current state: graph_query: noise\n- Next step: Resume from the open ticket",
+        "block": "- Completed: Successful tools this turn: graph_query, run_python\n- Current state: graph_query: noise\n- Next step: Resume from the open ticket",
+        "legacy": true
+      },
+      "imported": true
+    },
+    {
+      "kind": "note",
+      "at": "2026-09-13T17:20:00+00:00",
+      "actor": "owner@example.com",
+      "actor_principal": "",
+      "workload": "work-import",
+      "task_id": "",
+      "payload": {
+        "text": "BLOCKERS: graph is still EMPTY",
+        "raw": "### Note\n- 2026-09-13T17:20:00+00:00 owner@example.com: BLOCKERS: graph is still EMPTY"
+      },
+      "imported": true
+    },
+    {
+      "kind": "auto_trace",
+      "at": "2026-09-13T19:36:47+00:00",
+      "actor": "owner@example.com",
+      "actor_principal": "",
+      "workload": "work-import",
+      "task_id": "",
+      "payload": {
+        "completed": "(auto) Successful tools this turn: run_python",
+        "current_state": "run_python: [1 chart(s) shown to the user]",
+        "next_step": "Resume from the open ticket",
+        "evidence": [],
+        "raw": "### Checkpoint\n_2026-09-13T19:36:47+00:00 owner@example.com_\n- Completed: (auto) Successful tools this turn: run_python\n- Current state: run_python: [1 chart(s) shown to the user]\n- Next step: Resume from the open ticket",
+        "block": "- Completed: (auto) Successful tools this turn: run_python\n- Current state: run_python: [1 chart(s) shown to the user]\n- Next step: Resume from the open ticket",
+        "legacy": true
+      },
+      "imported": true
+    }
+  ],
+  "WI-0003": [
+    {
+      "kind": "opened",
+      "at": "2026-10-01T09:00:00+00:00",
+      "actor": "owner@example.com",
+      "actor_principal": "",
+      "workload": "work-import",
+      "task_id": "",
+      "payload": {
+        "requester": "owner@example.com",
+        "owner_principal": "",
+        "category": "bug",
+        "summary": "A proposal is pending",
+        "exit_criteria": "The owner confirms",
+        "success_definition": "",
+        "constraints": [
+          "quoted: with colon"
+        ],
+        "hints": {},
+        "thread": "local-abc",
+        "raw": "## Agent log",
+        "frontmatter": {
+          "id": "WI-0003",
+          "status": "open",
+          "opened": "2026-10-01T09:00:00+00:00",
+          "requester": "owner@example.com",
+          "category": "bug",
+          "summary": "A proposal is pending",
+          "exit_criteria": "The owner confirms",
+          "success_definition": "",
+          "constraints": [
+            "quoted: with colon"
+          ],
+          "commits": [],
+          "thread": "local-abc",
+          "hints": {},
+          "close_proposed_at": "2026-10-01T09:30:00+00:00",
+          "close_proposed_by": "other@example.com"
+        }
+      },
+      "imported": true
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-10-01T09:00:00+00:00",
+      "actor": "owner@example.com",
+      "actor_principal": "",
+      "workload": "work-import",
+      "task_id": "",
+      "payload": {
+        "completed": "",
+        "current_state": "",
+        "next_step": "",
+        "evidence": [],
+        "raw": "### Checkpoint\n_No checkpoint recorded._",
+        "block": "_No checkpoint recorded._",
+        "placeholder": true
+      },
+      "imported": true
+    },
+    {
+      "kind": "note",
+      "at": "2026-10-01T09:10:00+00:00",
+      "actor": "other@example.com",
+      "actor_principal": "",
+      "workload": "work-import",
+      "task_id": "",
+      "payload": {
+        "text": "\\# escaped heading in a note",
+        "raw": "### Note\n- 2026-10-01T09:10:00+00:00 other@example.com: \\# escaped heading in a note"
+      },
+      "imported": true
+    },
+    {
+      "kind": "close_proposed",
+      "at": "2026-10-01T09:30:00+00:00",
+      "actor": "other@example.com",
+      "actor_principal": "",
+      "workload": "work-import",
+      "task_id": "",
+      "payload": {
+        "outcome": "Looks done",
+        "evidence": [
+          "proof.txt"
+        ],
+        "raw": "### Close proposed\n_2026-10-01T09:30:00+00:00 other@example.com_\n- Outcome: Looks done\n- Evidence: proof.txt"
+      },
+      "imported": true
+    },
+    {
+      "kind": "imported_legacy",
+      "at": "2026-10-01T09:30:00+00:00",
+      "actor": "owner@example.com",
+      "actor_principal": "",
+      "workload": "work-import",
+      "task_id": "",
+      "payload": {
+        "raw": "### Unknown section\nfree text the importer must keep verbatim",
+        "heading": "### Unknown section"
+      },
+      "imported": true
+    }
+  ]
+}

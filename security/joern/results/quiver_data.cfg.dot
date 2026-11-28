@@ -1,0 +1,411 @@
+digraph "quiver_data" {
+node [shape="rect"];
+"30064794376" [label = <&lt;operator&gt;.assignment, 497<BR/>paths = _QUIVER_DATASETS.get(dataset)> ]
+"30064794396" [label = <&lt;operator&gt;.assignment, 505<BR/>ticker = ticker.upper() if ticker else None> ]
+"30064794407" [label = <&lt;operator&gt;.assignment, 507<BR/>path = f&quot;{historical}/{ticker}&quot; if ticker and h...> ]
+"30064794447" [label = <&lt;operator&gt;.assignment, 513<BR/>get = def get(...)> ]
+"30064794472" [label = <&lt;operator&gt;.assignment, 541<BR/>url = str(_quiver.base_url.join(path))> ]
+"30064794534" [label = <&lt;operator&gt;.assignment, 566<BR/>total = len(rows)> ]
+"30064794543" [label = <&lt;operator&gt;.assignment, 571<BR/>shown = rows[:limit]> ]
+"30064794547" [label = <&lt;operator&gt;.assignment, 572<BR/>text = json.dumps(shown, ensure_ascii = False, ...> ]
+"141733921670" [label = <RETURN, 575<BR/>return _untrusted( f&quot;GET {url}\nHTTP 20...> ]
+"30064794373" [label = <&lt;operator&gt;.logicalNot, 495<BR/>not settings.quiverquant_api_key> ]
+"30064794375" [label = <get, 497<BR/>_QUIVER_DATASETS.get(dataset)> ]
+"30064794377" [label = <&lt;operator&gt;.is, 498<BR/>paths is None> ]
+"30064794389" [label = <&lt;operator&gt;.logicalAnd, 503<BR/>ticker is not None and not _TICKER.match(ticker)> ]
+"30064794395" [label = <&lt;operator&gt;.conditional, 505<BR/>ticker.upper() if ticker else None> ]
+"30064794397" [label = <&lt;operator&gt;.assignment, 506<BR/>tmp1 = paths> ]
+"30064794399" [label = <&lt;operator&gt;.assignment, 506<BR/>live = tmp1[0]> ]
+"30064794401" [label = <&lt;operator&gt;.assignment, 506<BR/>historical = tmp1[1]> ]
+"30064794406" [label = <&lt;operator&gt;.conditional, 507<BR/>f&quot;{historical}/{ticker}&quot; if ticker and historic...> ]
+"120259084864" [label = <METHOD_REF, 513<BR/>def get(...)<BR/>get = def get(...)> ]
+"30064794471" [label = <str, 541<BR/>str(_quiver.base_url.join(path))> ]
+"30064794475" [label = <&lt;operator&gt;.in, 542<BR/>entry.status in (401, 403)> ]
+"30064794483" [label = <&lt;operator&gt;.equals, 548<BR/>entry.status == 429> ]
+"30064794486" [label = <&lt;operator&gt;.equals, 552<BR/>entry.status == 404> ]
+"30064794494" [label = <&lt;operator&gt;.notEquals, 556<BR/>entry.status != 200> ]
+"30064794508" [label = <&lt;operator&gt;.logicalNot, 562<BR/>not isinstance(rows, list)> ]
+"30064794513" [label = <&lt;operator&gt;.logicalAnd, 564<BR/>ticker and not historical> ]
+"30064794533" [label = <len, 566<BR/>len(rows)> ]
+"30064794535" [label = <&lt;operator&gt;.logicalNot, 567<BR/>not total> ]
+"30064794542" [label = <&lt;operator&gt;.slice, 571<BR/>rows[:limit]> ]
+"30064794546" [label = <dumps, 572<BR/>json.dumps(shown, ensure_ascii = False, separat...> ]
+"30064794549" [label = <&lt;operator&gt;.greaterThan, 573<BR/>len(text) &gt; _API_MAX_CHARS> ]
+"30064794562" [label = <_untrusted, 575<BR/>_untrusted(f&quot;GET {url}\nHTTP 200 &middot; {entry.retri...> ]
+"30064794372" [label = <&lt;operator&gt;.fieldAccess, 495<BR/>settings.quiverquant_api_key> ]
+"141733921656" [label = <RETURN, 496<BR/>return &quot;Market data is not configured (no Quive...> ]
+"30064794374" [label = <&lt;operator&gt;.fieldAccess, 497<BR/>_QUIVER_DATASETS.get> ]
+"141733921657" [label = <RETURN, 499<BR/>return Failure( f&quot;Unknown dataset {...> ]
+"30064794385" [label = <&lt;operator&gt;.isNot, 503<BR/>ticker is not None> ]
+"30064794388" [label = <&lt;operator&gt;.logicalNot, 503<BR/>not _TICKER.match(ticker)> ]
+"141733921658" [label = <RETURN, 504<BR/>return Failure(f&quot;{ticker!r} is not a ticker sym...> ]
+"30064794394" [label = <upper, 505<BR/>ticker.upper()> ]
+"30064794398" [label = <&lt;operator&gt;.indexAccess, 506<BR/>tmp1[0]> ]
+"30064794400" [label = <&lt;operator&gt;.indexAccess, 506<BR/>tmp1[1]> ]
+"30064794405" [label = <&lt;operator&gt;.logicalAnd, 507<BR/>ticker and historical> ]
+"30064794404" [label = <&lt;operator&gt;.formatString, 507<BR/>f&quot;{historical}/{ticker}&quot;> ]
+"30064794411" [label = <&lt;operator&gt;.assignment, 509<BR/>limit = max(1, min(int(limit), _QUIVER_MAX_ROWS))> ]
+"30064794459" [label = <&lt;operator&gt;.assignment, 525<BR/>entry = upstream_cache.fetch(&quot;quiver_history&quot; i...> ]
+"30064794473" [label = <&lt;operator&gt;.fieldAccess, 542<BR/>entry.status> ]
+"30064794474" [label = <&lt;operator&gt;.tupleLiteral, 542<BR/>(401, 403)> ]
+"141733921663" [label = <RETURN, 543<BR/>return Failure( f&quot;QuiverQuant refus...> ]
+"30064794482" [label = <&lt;operator&gt;.fieldAccess, 548<BR/>entry.status> ]
+"141733921664" [label = <RETURN, 549<BR/>return Failure( &quot;QuiverQuant is rat...> ]
+"30064794485" [label = <&lt;operator&gt;.fieldAccess, 552<BR/>entry.status> ]
+"141733921665" [label = <RETURN, 553<BR/>return Failure( f&quot;QuiverQuant has n...> ]
+"30064794493" [label = <&lt;operator&gt;.fieldAccess, 556<BR/>entry.status> ]
+"141733921666" [label = <RETURN, 557<BR/>return Failure(f&quot;QuiverQuant {dataset} answered...> ]
+"30064794503" [label = <&lt;operator&gt;.assignment, 559<BR/>rows = json.loads(entry.body)> ]
+"30064794507" [label = <isinstance, 562<BR/>isinstance(rows, list)> ]
+"141733921668" [label = <RETURN, 563<BR/>return Failure(f&quot;QuiverQuant {dataset} returned...> ]
+"30064794512" [label = <&lt;operator&gt;.logicalNot, 564<BR/>not historical> ]
+"30064794532" [label = <&lt;operator&gt;.assignment, 565<BR/>rows = tmp3 = [] tmp4 = rows.__iter__() while ....> ]
+"141733921669" [label = <RETURN, 568<BR/>return Failure( f&quot;QuiverQuant has n...> ]
+"30064794545" [label = <&lt;operator&gt;.fieldAccess, 572<BR/>json.dumps> ]
+"30064794544" [label = <&lt;operator&gt;.tupleLiteral, 572<BR/>(&quot;,&quot;, &quot;:&quot;)> ]
+"30064794548" [label = <len, 573<BR/>len(text)> ]
+"30064794552" [label = <&lt;operator&gt;.assignment, 574<BR/>text = text[:_API_MAX_CHARS] + &quot; &hellip;(truncated; l...> ]
+"30064794561" [label = <&lt;operator&gt;.formatString, 576<BR/>f&quot;GET {url}\nHTTP 200 &middot; {entry.retrieved_text()...> ]
+"55834580015" [label = <FIELD_IDENTIFIER, 495<BR/>quiverquant_api_key> ]
+"55834580016" [label = <FIELD_IDENTIFIER, 497<BR/>get> ]
+"30064794384" [label = <Failure, 499<BR/>Failure(f&quot;Unknown dataset {dataset!r}. Choose o...> ]
+"30064794387" [label = <match, 503<BR/>_TICKER.match(ticker)> ]
+"30064794392" [label = <Failure, 504<BR/>Failure(f&quot;{ticker!r} is not a ticker symbol.&quot;, ...> ]
+"30064794393" [label = <&lt;operator&gt;.fieldAccess, 505<BR/>ticker.upper> ]
+"30064794402" [label = <&lt;operator&gt;.formattedValue, 507<BR/>{historical}> ]
+"30064794403" [label = <&lt;operator&gt;.formattedValue, 507<BR/>{ticker}> ]
+"30064794410" [label = <max, 509<BR/>max(1, min(int(limit), _QUIVER_MAX_ROWS))> ]
+"30064794458" [label = <fetch, 525<BR/>upstream_cache.fetch(&quot;quiver_history&quot; if path !...> ]
+"30064794468" [label = <&lt;operator&gt;.assignment, 541<BR/>tmp2 = _quiver.base_url> ]
+"30064794470" [label = <join, 541<BR/>_quiver.base_url.join(path)> ]
+"55834580032" [label = <FIELD_IDENTIFIER, 542<BR/>status> ]
+"30064794481" [label = <Failure, 543<BR/>Failure(f&quot;QuiverQuant refused {dataset} (HTTP {...> ]
+"55834580034" [label = <FIELD_IDENTIFIER, 548<BR/>status> ]
+"30064794484" [label = <Failure, 549<BR/>Failure(&quot;QuiverQuant is rate limiting (HTTP 429...> ]
+"55834580035" [label = <FIELD_IDENTIFIER, 552<BR/>status> ]
+"30064794492" [label = <Failure, 553<BR/>Failure(f&quot;QuiverQuant has no {dataset} rows{' f...> ]
+"55834580036" [label = <FIELD_IDENTIFIER, 556<BR/>status> ]
+"30064794499" [label = <Failure, 557<BR/>Failure(f&quot;QuiverQuant {dataset} answered HTTP {...> ]
+"30064794502" [label = <loads, 559<BR/>json.loads(entry.body)> ]
+"30064794511" [label = <Failure, 563<BR/>Failure(f&quot;QuiverQuant {dataset} returned an une...> ]
+"30064794541" [label = <Failure, 568<BR/>Failure(f&quot;QuiverQuant has no {dataset} rows{' f...> ]
+"55834580045" [label = <FIELD_IDENTIFIER, 572<BR/>dumps> ]
+"30064794551" [label = <&lt;operator&gt;.addition, 574<BR/>text[:_API_MAX_CHARS] + &quot; &hellip;(truncated; lower `l...> ]
+"30064794553" [label = <&lt;operator&gt;.formattedValue, 576<BR/>{url}> ]
+"30064794556" [label = <&lt;operator&gt;.formattedValue, 576<BR/>{entry.retrieved_text()}> ]
+"30064794557" [label = <&lt;operator&gt;.formattedValue, 576<BR/>{total}> ]
+"30064794559" [label = <&lt;operator&gt;.formattedValue, 576<BR/>{len(shown)}> ]
+"30064794560" [label = <&lt;operator&gt;.formattedValue, 576<BR/>{text}> ]
+"30064794383" [label = <&lt;operator&gt;.formatString, 500<BR/>f&quot;Unknown dataset {dataset!r}. Choose one of: {...> ]
+"30064794386" [label = <&lt;operator&gt;.fieldAccess, 503<BR/>_TICKER.match> ]
+"30064794391" [label = <&lt;operator&gt;.formatString, 504<BR/>f&quot;{ticker!r} is not a ticker symbol.&quot;> ]
+"55834580019" [label = <FIELD_IDENTIFIER, 505<BR/>upper> ]
+"30064794409" [label = <min, 509<BR/>min(int(limit), _QUIVER_MAX_ROWS)> ]
+"30064794412" [label = <&lt;operator&gt;.assignment, 511<BR/>limit = 25> ]
+"30064794457" [label = <&lt;operator&gt;.fieldAccess, 525<BR/>upstream_cache.fetch> ]
+"30064794449" [label = <&lt;operator&gt;.conditional, 526<BR/>&quot;quiver_history&quot; if path != live else &quot;quiver_l...> ]
+"30064794450" [label = <&lt;operator&gt;.tupleLiteral, 528<BR/>(&quot;quiverquant&quot;, path)> ]
+"120259084865" [label = <METHOD_REF, 530<BR/>def &lt;lambda&gt;0(...)<BR/>upstream_cache.fetch(&quot;quiver_history&quot; if path !...> ]
+"30064794456" [label = <bool, 531<BR/>bool(fresh)> ]
+"141733921661" [label = <RETURN, 534<BR/>return Failure( f&quot;QuiverQuant {data...> ]
+"141733921662" [label = <RETURN, 540<BR/>return _down(&quot;QuiverQuant&quot;, exc)> ]
+"30064794467" [label = <&lt;operator&gt;.fieldAccess, 541<BR/>_quiver.base_url> ]
+"30064794469" [label = <&lt;operator&gt;.fieldAccess, 541<BR/>tmp2.join> ]
+"30064794480" [label = <&lt;operator&gt;.stringExpressionList, 544<BR/>f&quot;QuiverQuant refused {dataset} (HTTP {entry.st...> ]
+"30064794491" [label = <&lt;operator&gt;.formatString, 554<BR/>f&quot;QuiverQuant has no {dataset} rows{' for ' + t...> ]
+"30064794498" [label = <&lt;operator&gt;.formatString, 557<BR/>f&quot;QuiverQuant {dataset} answered HTTP {entry.st...> ]
+"30064794501" [label = <&lt;operator&gt;.fieldAccess, 559<BR/>json.loads> ]
+"30064794500" [label = <&lt;operator&gt;.fieldAccess, 559<BR/>entry.body> ]
+"141733921667" [label = <RETURN, 561<BR/>return Failure(f&quot;QuiverQuant {dataset} did not ...> ]
+"30064794510" [label = <&lt;operator&gt;.formatString, 563<BR/>f&quot;QuiverQuant {dataset} returned an unexpected ...> ]
+"30064794515" [label = <&lt;operator&gt;.assignment, 565<BR/>tmp3 = []> ]
+"30064794540" [label = <&lt;operator&gt;.formatString, 569<BR/>f&quot;QuiverQuant has no {dataset} rows{' for ' + t...> ]
+"30064794550" [label = <&lt;operator&gt;.slice, 574<BR/>text[:_API_MAX_CHARS]> ]
+"30064794555" [label = <retrieved_text, 576<BR/>entry.retrieved_text()> ]
+"30064794558" [label = <len, 576<BR/>len(shown)> ]
+"30064794378" [label = <&lt;operator&gt;.formattedValue, 500<BR/>{dataset!r}> ]
+"30064794382" [label = <&lt;operator&gt;.formattedValue, 500<BR/>{tmp0 = ', ' ', '.join(_QUIVER_DATASETS)}> ]
+"55834580018" [label = <FIELD_IDENTIFIER, 503<BR/>match> ]
+"30064794390" [label = <&lt;operator&gt;.formattedValue, 504<BR/>{ticker!r}> ]
+"30064794408" [label = <int, 509<BR/>int(limit)> ]
+"55834580029" [label = <FIELD_IDENTIFIER, 525<BR/>fetch> ]
+"30064794448" [label = <&lt;operator&gt;.notEquals, 526<BR/>path != live> ]
+"30064794465" [label = <Failure, 534<BR/>Failure(f&quot;QuiverQuant {dataset} is larger than ...> ]
+"30064794466" [label = <_down, 540<BR/>_down(&quot;QuiverQuant&quot;, exc)> ]
+"55834580030" [label = <FIELD_IDENTIFIER, 541<BR/>base_url> ]
+"55834580031" [label = <FIELD_IDENTIFIER, 541<BR/>join> ]
+"30064794479" [label = <&lt;operator&gt;.formatString, 544<BR/>f&quot;QuiverQuant refused {dataset} (HTTP {entry.st...> ]
+"30064794487" [label = <&lt;operator&gt;.formattedValue, 554<BR/>{dataset}> ]
+"30064794490" [label = <&lt;operator&gt;.formattedValue, 554<BR/>{' for ' + ticker if ticker else ''}> ]
+"30064794495" [label = <&lt;operator&gt;.formattedValue, 557<BR/>{dataset}> ]
+"30064794497" [label = <&lt;operator&gt;.formattedValue, 557<BR/>{entry.status}> ]
+"55834580039" [label = <FIELD_IDENTIFIER, 559<BR/>loads> ]
+"55834580038" [label = <FIELD_IDENTIFIER, 559<BR/>body> ]
+"30064794506" [label = <Failure, 561<BR/>Failure(f&quot;QuiverQuant {dataset} did not return ...> ]
+"30064794509" [label = <&lt;operator&gt;.formattedValue, 563<BR/>{dataset}> ]
+"30064794514" [label = <&lt;operator&gt;.listLiteral, 565<BR/>[]> ]
+"30064794520" [label = <&lt;operator&gt;.assignment, 565<BR/>tmp4 = rows.__iter__()> ]
+"30064794536" [label = <&lt;operator&gt;.formattedValue, 569<BR/>{dataset}> ]
+"30064794539" [label = <&lt;operator&gt;.formattedValue, 569<BR/>{' for ' + ticker if ticker else ''}> ]
+"30064794554" [label = <&lt;operator&gt;.fieldAccess, 576<BR/>entry.retrieved_text> ]
+"30064794464" [label = <&lt;operator&gt;.stringExpressionList, 535<BR/>f&quot;QuiverQuant {dataset} is larger than {_QUIVER...> ]
+"30064794476" [label = <&lt;operator&gt;.formattedValue, 544<BR/>{dataset}> ]
+"30064794478" [label = <&lt;operator&gt;.formattedValue, 544<BR/>{entry.status}> ]
+"30064794489" [label = <&lt;operator&gt;.conditional, 554<BR/>' for ' + ticker if ticker else ''> ]
+"30064794496" [label = <&lt;operator&gt;.fieldAccess, 557<BR/>entry.status> ]
+"30064794505" [label = <&lt;operator&gt;.formatString, 561<BR/>f&quot;QuiverQuant {dataset} did not return JSON.&quot;> ]
+"30064794519" [label = <__iter__, 565<BR/>rows.__iter__()> ]
+"180388626694" [label = <UNKNOWN, 565<BR/>iteratorNonEmptyOrException> ]
+"30064794538" [label = <&lt;operator&gt;.conditional, 569<BR/>' for ' + ticker if ticker else ''> ]
+"55834580046" [label = <FIELD_IDENTIFIER, 576<BR/>retrieved_text> ]
+"30064794379" [label = <&lt;operator&gt;.assignment, 500<BR/>tmp0 = ', '> ]
+"30064794381" [label = <join, 500<BR/>', '.join(_QUIVER_DATASETS)> ]
+"30064794463" [label = <&lt;operator&gt;.formatString, 535<BR/>f&quot;QuiverQuant {dataset} is larger than {_QUIVER...> ]
+"30064794477" [label = <&lt;operator&gt;.fieldAccess, 544<BR/>entry.status> ]
+"30064794488" [label = <&lt;operator&gt;.addition, 554<BR/>' for ' + ticker> ]
+"55834580037" [label = <FIELD_IDENTIFIER, 557<BR/>status> ]
+"30064794504" [label = <&lt;operator&gt;.formattedValue, 561<BR/>{dataset}> ]
+"30064794518" [label = <&lt;operator&gt;.fieldAccess, 565<BR/>rows.__iter__> ]
+"30064794523" [label = <&lt;operator&gt;.assignment, 565<BR/>row = tmp4.__next__()> ]
+"30064794517" [label = <append, 565<BR/>tmp3.append(row)> ]
+"30064794537" [label = <&lt;operator&gt;.addition, 569<BR/>' for ' + ticker> ]
+"30064794380" [label = <&lt;operator&gt;.fieldAccess, 500<BR/>tmp0.join> ]
+"30064794460" [label = <&lt;operator&gt;.formattedValue, 535<BR/>{dataset}> ]
+"30064794462" [label = <&lt;operator&gt;.formattedValue, 535<BR/>{_QUIVER_MAX_BYTES &gt;&gt; 20}> ]
+"55834580033" [label = <FIELD_IDENTIFIER, 544<BR/>status> ]
+"55834580041" [label = <FIELD_IDENTIFIER, 565<BR/>__iter__> ]
+"30064794522" [label = <__next__, 565<BR/>tmp4.__next__()> ]
+"30064794531" [label = <&lt;operator&gt;.logicalNot, 565<BR/>not tmp5 = str(row.get(&quot;Ticker&quot;, &quot;&quot;)) str(row.g...> ]
+"30064794516" [label = <&lt;operator&gt;.fieldAccess, 565<BR/>tmp3.append> ]
+"55834580017" [label = <FIELD_IDENTIFIER, 500<BR/>join> ]
+"30064794461" [label = <&lt;operator&gt;.arithmeticShiftRight, 535<BR/>_QUIVER_MAX_BYTES &gt;&gt; 20> ]
+"30064794521" [label = <&lt;operator&gt;.fieldAccess, 565<BR/>tmp4.__next__> ]
+"30064794530" [label = <&lt;operator&gt;.equals, 565<BR/>tmp5 = str(row.get(&quot;Ticker&quot;, &quot;&quot;)) str(row.get(&quot;...> ]
+"55834580040" [label = <FIELD_IDENTIFIER, 565<BR/>append> ]
+"55834580042" [label = <FIELD_IDENTIFIER, 565<BR/>__next__> ]
+"30064794527" [label = <&lt;operator&gt;.assignment, 565<BR/>tmp5 = str(row.get(&quot;Ticker&quot;, &quot;&quot;))> ]
+"30064794529" [label = <upper, 565<BR/>str(row.get(&quot;Ticker&quot;, &quot;&quot;)).upper()> ]
+"30064794526" [label = <str, 565<BR/>str(row.get(&quot;Ticker&quot;, &quot;&quot;))> ]
+"30064794528" [label = <&lt;operator&gt;.fieldAccess, 565<BR/>tmp5.upper> ]
+"30064794525" [label = <get, 565<BR/>row.get(&quot;Ticker&quot;, &quot;&quot;)> ]
+"55834580044" [label = <FIELD_IDENTIFIER, 565<BR/>upper> ]
+"30064794524" [label = <&lt;operator&gt;.fieldAccess, 565<BR/>row.get> ]
+"55834580043" [label = <FIELD_IDENTIFIER, 565<BR/>get> ]
+"107374183167" [label = <METHOD, 487<BR/>quiver_data> ]
+"124554052351" [label = <METHOD_RETURN, 487<BR/>__builtin.str> ]
+  "30064794376" -> "30064794377"
+  "30064794396" -> "30064794397"
+  "30064794407" -> "30064794408"
+  "30064794447" -> "55834580029"
+  "30064794472" -> "55834580032"
+  "30064794534" -> "30064794535"
+  "30064794543" -> "55834580045"
+  "30064794547" -> "30064794548"
+  "141733921670" -> "124554052351"
+  "30064794373" -> "141733921656"
+  "30064794373" -> "55834580016"
+  "30064794375" -> "30064794376"
+  "30064794377" -> "30064794378"
+  "30064794377" -> "30064794385"
+  "30064794389" -> "30064794390"
+  "30064794389" -> "55834580019"
+  "30064794389" -> "30064794395"
+  "30064794395" -> "30064794396"
+  "30064794397" -> "30064794398"
+  "30064794399" -> "30064794400"
+  "30064794401" -> "30064794405"
+  "30064794406" -> "30064794407"
+  "120259084864" -> "30064794447"
+  "30064794471" -> "30064794472"
+  "30064794475" -> "30064794476"
+  "30064794475" -> "55834580034"
+  "30064794483" -> "30064794484"
+  "30064794483" -> "55834580035"
+  "30064794486" -> "30064794487"
+  "30064794486" -> "55834580036"
+  "30064794494" -> "30064794495"
+  "30064794494" -> "55834580039"
+  "30064794508" -> "30064794509"
+  "30064794508" -> "30064794513"
+  "30064794508" -> "30064794512"
+  "30064794513" -> "30064794514"
+  "30064794513" -> "30064794533"
+  "30064794533" -> "30064794534"
+  "30064794535" -> "30064794536"
+  "30064794535" -> "30064794542"
+  "30064794542" -> "30064794543"
+  "30064794546" -> "30064794547"
+  "30064794549" -> "30064794550"
+  "30064794549" -> "30064794553"
+  "30064794562" -> "141733921670"
+  "30064794372" -> "30064794373"
+  "141733921656" -> "124554052351"
+  "30064794374" -> "30064794375"
+  "141733921657" -> "124554052351"
+  "30064794385" -> "30064794389"
+  "30064794385" -> "55834580018"
+  "30064794388" -> "30064794389"
+  "141733921658" -> "124554052351"
+  "30064794394" -> "30064794395"
+  "30064794398" -> "30064794399"
+  "30064794400" -> "30064794401"
+  "30064794405" -> "30064794402"
+  "30064794405" -> "30064794406"
+  "30064794404" -> "30064794406"
+  "30064794411" -> "30064794412"
+  "30064794411" -> "120259084864"
+  "30064794459" -> "30064794460"
+  "30064794459" -> "30064794466"
+  "30064794459" -> "55834580030"
+  "30064794473" -> "30064794474"
+  "30064794474" -> "30064794475"
+  "141733921663" -> "124554052351"
+  "30064794482" -> "30064794483"
+  "141733921664" -> "124554052351"
+  "30064794485" -> "30064794486"
+  "141733921665" -> "124554052351"
+  "30064794493" -> "30064794494"
+  "141733921666" -> "124554052351"
+  "30064794503" -> "30064794504"
+  "30064794503" -> "30064794507"
+  "30064794507" -> "30064794508"
+  "141733921668" -> "124554052351"
+  "30064794512" -> "30064794513"
+  "30064794532" -> "30064794533"
+  "141733921669" -> "124554052351"
+  "30064794545" -> "30064794544"
+  "30064794544" -> "30064794546"
+  "30064794548" -> "30064794549"
+  "30064794552" -> "30064794553"
+  "30064794561" -> "30064794562"
+  "55834580015" -> "30064794372"
+  "55834580016" -> "30064794374"
+  "30064794384" -> "141733921657"
+  "30064794387" -> "30064794388"
+  "30064794392" -> "141733921658"
+  "30064794393" -> "30064794394"
+  "30064794402" -> "30064794403"
+  "30064794403" -> "30064794404"
+  "30064794410" -> "30064794411"
+  "30064794458" -> "30064794459"
+  "30064794468" -> "55834580031"
+  "30064794470" -> "30064794471"
+  "55834580032" -> "30064794473"
+  "30064794481" -> "141733921663"
+  "55834580034" -> "30064794482"
+  "30064794484" -> "141733921664"
+  "55834580035" -> "30064794485"
+  "30064794492" -> "141733921665"
+  "55834580036" -> "30064794493"
+  "30064794499" -> "141733921666"
+  "30064794502" -> "30064794503"
+  "30064794511" -> "141733921668"
+  "30064794541" -> "141733921669"
+  "55834580045" -> "30064794545"
+  "30064794551" -> "30064794552"
+  "30064794553" -> "55834580046"
+  "30064794556" -> "30064794557"
+  "30064794557" -> "30064794558"
+  "30064794559" -> "30064794560"
+  "30064794560" -> "30064794561"
+  "30064794383" -> "30064794384"
+  "30064794386" -> "30064794387"
+  "30064794391" -> "30064794392"
+  "55834580019" -> "30064794393"
+  "30064794409" -> "30064794410"
+  "30064794412" -> "120259084864"
+  "30064794457" -> "30064794448"
+  "30064794449" -> "30064794450"
+  "30064794450" -> "120259084865"
+  "120259084865" -> "30064794456"
+  "30064794456" -> "30064794458"
+  "141733921661" -> "124554052351"
+  "141733921662" -> "124554052351"
+  "30064794467" -> "30064794468"
+  "30064794469" -> "30064794470"
+  "30064794480" -> "30064794481"
+  "30064794491" -> "30064794492"
+  "30064794498" -> "30064794499"
+  "30064794501" -> "55834580038"
+  "30064794500" -> "30064794502"
+  "141733921667" -> "124554052351"
+  "30064794510" -> "30064794511"
+  "30064794515" -> "55834580041"
+  "30064794540" -> "30064794541"
+  "30064794550" -> "30064794551"
+  "30064794555" -> "30064794556"
+  "30064794558" -> "30064794559"
+  "30064794378" -> "30064794379"
+  "30064794382" -> "30064794383"
+  "55834580018" -> "30064794386"
+  "30064794390" -> "30064794391"
+  "30064794408" -> "30064794409"
+  "55834580029" -> "30064794457"
+  "30064794448" -> "30064794449"
+  "30064794465" -> "141733921661"
+  "30064794466" -> "141733921662"
+  "55834580030" -> "30064794467"
+  "55834580031" -> "30064794469"
+  "30064794479" -> "30064794480"
+  "30064794487" -> "30064794488"
+  "30064794487" -> "30064794489"
+  "30064794490" -> "30064794491"
+  "30064794495" -> "55834580037"
+  "30064794497" -> "30064794498"
+  "55834580039" -> "30064794501"
+  "55834580038" -> "30064794500"
+  "30064794506" -> "141733921667"
+  "30064794509" -> "30064794510"
+  "30064794514" -> "30064794515"
+  "30064794520" -> "180388626694"
+  "30064794536" -> "30064794537"
+  "30064794536" -> "30064794538"
+  "30064794539" -> "30064794540"
+  "30064794554" -> "30064794555"
+  "30064794464" -> "30064794465"
+  "30064794476" -> "55834580033"
+  "30064794478" -> "30064794479"
+  "30064794489" -> "30064794490"
+  "30064794496" -> "30064794497"
+  "30064794505" -> "30064794506"
+  "30064794519" -> "30064794520"
+  "180388626694" -> "55834580042"
+  "180388626694" -> "30064794532"
+  "30064794538" -> "30064794539"
+  "55834580046" -> "30064794554"
+  "30064794379" -> "55834580017"
+  "30064794381" -> "30064794382"
+  "30064794463" -> "30064794464"
+  "30064794477" -> "30064794478"
+  "30064794488" -> "30064794489"
+  "55834580037" -> "30064794496"
+  "30064794504" -> "30064794505"
+  "30064794518" -> "30064794519"
+  "30064794523" -> "55834580043"
+  "30064794517" -> "180388626694"
+  "30064794537" -> "30064794538"
+  "30064794380" -> "30064794381"
+  "30064794460" -> "30064794461"
+  "30064794462" -> "30064794463"
+  "55834580033" -> "30064794477"
+  "55834580041" -> "30064794518"
+  "30064794522" -> "30064794523"
+  "30064794531" -> "180388626694"
+  "30064794531" -> "55834580040"
+  "30064794516" -> "30064794517"
+  "55834580017" -> "30064794380"
+  "30064794461" -> "30064794462"
+  "30064794521" -> "30064794522"
+  "30064794530" -> "30064794531"
+  "55834580040" -> "30064794516"
+  "55834580042" -> "30064794521"
+  "30064794527" -> "55834580044"
+  "30064794529" -> "30064794530"
+  "30064794526" -> "30064794527"
+  "30064794528" -> "30064794529"
+  "30064794525" -> "30064794526"
+  "55834580044" -> "30064794528"
+  "30064794524" -> "30064794525"
+  "55834580043" -> "30064794524"
+  "107374183167" -> "55834580015"
+}

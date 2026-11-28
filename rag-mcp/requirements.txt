@@ -1,0 +1,8 @@
+# Official MCP SDK. 2.0 restructured the package: mcp.server.fastmcp is gone, the class is
+# mcp.server.mcpserver.MCPServer.
+mcp==2.3.0
+httpx==0.28.1
+uvicorn==0.34.0
+# Workload identity (beepboop_security.workload): Ed25519 keyring and JWT handling.
+PyJWT[crypto]==2.15.1
+defusedxml==0.7.1

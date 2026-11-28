@@ -1,0 +1,2253 @@
+{
+ "components": {
+  "parameters": {
+   "Name": {
+    "description": "The session: the same name resumes the same ticket, here or over MCP.",
+    "in": "path",
+    "name": "name",
+    "required": true,
+    "schema": {
+     "maxLength": 80,
+     "type": "string"
+    }
+   }
+  },
+  "responses": {
+   "Error": {
+    "content": {
+     "application/json": {
+      "schema": {
+       "properties": {
+        "error": {
+         "type": "string"
+        }
+       },
+       "type": "object"
+      }
+     }
+    },
+    "description": "Error"
+   },
+   "Identity": {
+    "content": {
+     "application/json": {
+      "schema": {
+       "properties": {
+        "email": {
+         "type": "string"
+        },
+        "execution_enabled": {
+         "type": "boolean"
+        }
+       },
+       "type": "object"
+      }
+     }
+    },
+    "description": "Identity"
+   },
+   "Session": {
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Session"
+      }
+     }
+    },
+    "description": "Session"
+   },
+   "Sessions": {
+    "content": {
+     "application/json": {
+      "schema": {
+       "items": {
+        "$ref": "#/components/schemas/Session"
+       },
+       "type": "array"
+      }
+     }
+    },
+    "description": "Sessions"
+   }
+  },
+  "schemas": {
+   "Approval": {
+    "properties": {
+     "detail": {
+      "description": "What it acts on, in full",
+      "type": "string"
+     },
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "lang": {
+      "type": "string"
+     },
+     "record": {
+      "description": "The control plane's approval record (APR-\u2026), if server gated",
+      "type": "string"
+     },
+     "title": {
+      "description": "The question",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "DerivedFact": {
+    "properties": {
+     "a": {
+      "items": {
+       "type": [
+        "string",
+        "number",
+        "boolean"
+       ]
+      },
+      "type": "array"
+     },
+     "absent": {
+      "items": {
+       "$ref": "#/components/schemas/FactPair"
+      },
+      "type": "array"
+     },
+     "origin": {
+      "type": "string"
+     },
+     "p": {
+      "type": "string"
+     },
+     "premises": {
+      "items": {
+       "$ref": "#/components/schemas/FactTriple"
+      },
+      "type": "array"
+     },
+     "rule": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "Error": {
+    "properties": {
+     "error": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "EvalResponse": {
+    "properties": {
+     "baseline": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "derived": {
+      "items": {
+       "$ref": "#/components/schemas/DerivedFact"
+      },
+      "type": "array"
+     },
+     "diff": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "facts_used": {
+      "type": "integer"
+     },
+     "override": {
+      "type": "boolean"
+     },
+     "rules_fired": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object"
+     },
+     "timing": {
+      "type": "object"
+     },
+     "truncated": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "Event": {
+    "additionalProperties": true,
+    "properties": {
+     "at": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "prompt.accepted",
+       "tool.done",
+       "approval.asked",
+       "approval.answered",
+       "approval.expired",
+       "turn.resumed",
+       "turn.finished"
+      ],
+      "type": "string"
+     },
+     "seq": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "seq",
+     "at",
+     "kind"
+    ],
+    "type": "object"
+   },
+   "FactPair": {
+    "prefixItems": [
+     {
+      "type": "string"
+     },
+     {
+      "items": {
+       "type": [
+        "string",
+        "number",
+        "boolean"
+       ]
+      },
+      "type": "array"
+     }
+    ],
+    "type": "array"
+   },
+   "FactTriple": {
+    "description": "[pred, [args], src]; src is the S<n> tool(args) label, '' by hand.",
+    "prefixItems": [
+     {
+      "type": "string"
+     },
+     {
+      "items": {
+       "type": [
+        "string",
+        "number",
+        "boolean"
+       ]
+      },
+      "type": "array"
+     },
+     {
+      "type": "string"
+     }
+    ],
+    "type": "array"
+   },
+   "FactsResponse": {
+    "properties": {
+     "count": {
+      "type": "integer"
+     },
+     "decls": {
+      "additionalProperties": {
+       "maximum": 16,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "maxProperties": 200,
+      "type": "object"
+     },
+     "facts": {
+      "items": {
+       "$ref": "#/components/schemas/FactTriple"
+      },
+      "type": "array"
+     },
+     "quarantined": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object"
+     },
+     "ref": {
+      "type": "object"
+     },
+     "truncated": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "LogLine": {
+    "properties": {
+     "at": {
+      "description": "The bot's own time on the line.",
+      "type": "string"
+     },
+     "fields": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object"
+     },
+     "kind": {
+      "description": "The words before the first key=value.",
+      "type": "string"
+     },
+     "level": {
+      "type": "string"
+     },
+     "logger": {
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     },
+     "rid": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "ts": {
+      "description": "Loki's timestamp of the line.",
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "type": "object"
+   },
+   "LogsResponse": {
+    "properties": {
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/LogLine"
+      },
+      "type": "array"
+     },
+     "query": {
+      "description": "The parameters as read.",
+      "type": "object"
+     },
+     "truncated": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "ProjectResponse": {
+    "properties": {
+     "columns": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "decls": {
+      "additionalProperties": {
+       "maximum": 16,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "maxProperties": 200,
+      "type": "object"
+     },
+     "dropped": {
+      "items": {
+       "type": "object"
+      },
+      "type": "array"
+     },
+     "facts": {
+      "items": {
+       "$ref": "#/components/schemas/FactTriple"
+      },
+      "type": "array"
+     },
+     "rows": {
+      "items": {
+       "type": "object"
+      },
+      "maxItems": 200,
+      "type": "array"
+     },
+     "rows_seen": {
+      "type": "integer"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "Review": {
+    "additionalProperties": true,
+    "description": "The claim check's summary (agent._review_summary).",
+    "type": "object"
+   },
+   "RuleDiagnostic": {
+    "properties": {
+     "col": {
+      "type": "integer"
+     },
+     "line": {
+      "type": "integer"
+     },
+     "message": {
+      "type": "string"
+     },
+     "path": {
+      "description": "Source workbench only: the field path.",
+      "type": "string"
+     },
+     "severity": {
+      "enum": [
+       "error",
+       "warning",
+       "info"
+      ],
+      "type": "string"
+     },
+     "source": {
+      "enum": [
+       "lint",
+       "engine"
+      ],
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "RuleInfo": {
+    "properties": {
+     "body": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "head": {
+      "type": "string"
+     },
+     "line": {
+      "description": "1-based in the composed text; 0 unknown",
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "origin": {
+      "enum": [
+       "core",
+       "override",
+       "request",
+       "approved"
+      ],
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "Session": {
+    "properties": {
+     "approvals": {
+      "items": {
+       "$ref": "#/components/schemas/Approval"
+      },
+      "type": "array"
+     },
+     "name": {
+      "type": "string"
+     },
+     "request_id": {
+      "type": "string"
+     },
+     "seq": {
+      "description": "The last event's sequence number.",
+      "type": "integer"
+     },
+     "state": {
+      "enum": [
+       "idle",
+       "running",
+       "awaiting_approval",
+       "done",
+       "error",
+       "cancelled"
+      ],
+      "type": "string"
+     },
+     "stop_reason": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "text": {
+      "description": "The answer, once the turn finished.",
+      "type": "string"
+     },
+     "thread": {
+      "description": "The thread, so the ticket, this session is.",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "ToolCall": {
+    "properties": {
+     "args": {
+      "description": "As the ledger shows them.",
+      "type": "string"
+     },
+     "finished": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "ms": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "outcome": {
+      "type": "string"
+     },
+     "seq": {
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "Trace": {
+    "description": "What one turn did, as the harness saw it: tool calls with latency, approvals, the claim-check review and verdicts. `source` says whether it came from the in-process index or was rebuilt from the log lines.",
+    "properties": {
+     "approvals": {
+      "items": {
+       "$ref": "#/components/schemas/TraceApproval"
+      },
+      "type": "array"
+     },
+     "brief": {
+      "description": "Only with ?brief=1.",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "email": {
+      "type": "string"
+     },
+     "facts_count": {
+      "type": "integer"
+     },
+     "finished": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "history": {
+      "description": "On a session's trace: the session's recent request ids.",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "origin": {
+      "enum": [
+       "api",
+       "mcp",
+       "discord"
+      ],
+      "type": "string"
+     },
+     "review": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Review"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "rid": {
+      "type": "string"
+     },
+     "session": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "source": {
+      "enum": [
+       "memory",
+       "logs"
+      ],
+      "type": "string"
+     },
+     "started": {
+      "type": "string"
+     },
+     "state": {
+      "enum": [
+       "idle",
+       "running",
+       "awaiting_approval",
+       "done",
+       "error",
+       "cancelled"
+      ],
+      "type": "string"
+     },
+     "stop_reason": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "thread": {
+      "type": "string"
+     },
+     "tools": {
+      "items": {
+       "$ref": "#/components/schemas/ToolCall"
+      },
+      "type": "array"
+     },
+     "verdicts": {
+      "items": {
+       "$ref": "#/components/schemas/Verdict"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "TraceApproval": {
+    "properties": {
+     "answer": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "answered": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "asked": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "detail": {
+      "type": "string"
+     },
+     "id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "kind": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "record": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "source": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "title": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "Verdict": {
+    "properties": {
+     "because": {
+      "type": "string"
+     },
+     "claim": {
+      "type": "string"
+     },
+     "derived_by": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "predicate": {
+      "type": "string"
+     },
+     "rule": {
+      "type": "string"
+     },
+     "sentence": {
+      "type": "string"
+     },
+     "sources": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "verdict": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "description": "Drive the research agent over HTTP. Every request carries the verified proxy's Cloudflare Access identity; the owner only. A prompt runs in the background: poll the session, or long-poll its events (at most 25 s per call). A turn that needs consent waits in `awaiting_approval` until each approval is answered or expires.",
+  "title": "vulkan-discord agent API",
+  "version": "1"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/identity": {
+   "get": {
+    "responses": {
+     "200": {
+      "$ref": "#/components/responses/Identity"
+     }
+    },
+    "summary": "The authenticated identity and whether execution is enabled"
+   }
+  },
+  "/api/logs": {
+   "get": {
+    "description": "A fixed selector on this bot's container; every parameter is allow-listed and escaped here. Window and count are capped.",
+    "parameters": [
+     {
+      "description": "ISO-8601, or 15m/2h/3d back; default 15m.",
+      "in": "query",
+      "name": "since",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "until",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "rid",
+      "schema": {
+       "pattern": "^[0-9a-f]{6,32}$",
+       "type": "string"
+      }
+     },
+     {
+      "description": "A logger name prefix.",
+      "in": "query",
+      "name": "logger",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "level",
+      "schema": {
+       "enum": [
+        "DEBUG",
+        "INFO",
+        "WARNING",
+        "ERROR",
+        "CRITICAL"
+       ],
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "text",
+      "schema": {
+       "maxLength": 200,
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "direction",
+      "schema": {
+       "enum": [
+        "forward",
+        "backward"
+       ],
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LogsResponse"
+        }
+       }
+      },
+      "description": "Lines"
+     },
+     "400": {
+      "description": "A parameter was refused"
+     },
+     "429": {
+      "description": "The log store is busy"
+     },
+     "503": {
+      "description": "The log store is unavailable"
+     }
+    },
+    "summary": "The bot's own log lines, read back from the log store"
+   }
+  },
+  "/api/openapi.json": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "OpenAPI"
+     }
+    },
+    "summary": "This document"
+   }
+  },
+  "/api/rules/check": {
+   "post": {
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "properties": {
+         "decls": {
+          "additionalProperties": {
+           "maximum": 16,
+           "minimum": 1,
+           "type": "integer"
+          },
+          "maxProperties": 200,
+          "type": "object"
+         },
+         "program": {
+          "enum": [
+           "research",
+           "operational",
+           "verdicts",
+           "loop",
+           "next",
+           "runbooks"
+          ],
+          "type": "string"
+         },
+         "program_text": {
+          "maxLength": 24000,
+          "type": "string"
+         },
+         "rules": {
+          "maxLength": 8000,
+          "type": "string"
+         },
+         "target": {
+          "enum": [
+           "rules",
+           "program"
+          ],
+          "type": "string"
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "diagnostics": {
+           "items": {
+            "$ref": "#/components/schemas/RuleDiagnostic"
+           },
+           "type": "array"
+          },
+          "ok": {
+           "type": "boolean"
+          },
+          "override": {
+           "type": "boolean"
+          },
+          "rules": {
+           "items": {
+            "$ref": "#/components/schemas/RuleInfo"
+           },
+           "type": "array"
+          }
+         },
+         "type": "object"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "429": {
+      "description": "busy (retry_after 2)"
+     },
+     "504": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     }
+    },
+    "summary": "Lint and load a program override or extra rules without evaluating"
+   }
+  },
+  "/api/rules/eval": {
+   "post": {
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "properties": {
+         "baseline": {
+          "type": "boolean"
+         },
+         "decls": {
+          "additionalProperties": {
+           "maximum": 16,
+           "minimum": 1,
+           "type": "integer"
+          },
+          "maxProperties": 200,
+          "type": "object"
+         },
+         "facts": {
+          "items": {
+           "$ref": "#/components/schemas/FactTriple"
+          },
+          "maxItems": 200,
+          "type": "array"
+         },
+         "program": {
+          "enum": [
+           "research",
+           "operational",
+           "verdicts",
+           "loop",
+           "next",
+           "runbooks"
+          ],
+          "type": "string"
+         },
+         "program_text": {
+          "maxLength": 24000,
+          "type": "string"
+         },
+         "rules": {
+          "maxLength": 8000,
+          "type": "string"
+         },
+         "source": {
+          "description": "The keys of /api/rules/facts.",
+          "type": "object"
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EvalResponse"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "429": {
+      "description": "busy (retry_after 2)"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "504": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     }
+    },
+    "summary": "Run a program (override, extra rules) over facts, with proofs and a baseline diff"
+   }
+  },
+  "/api/rules/facts": {
+   "get": {
+    "parameters": [
+     {
+      "in": "query",
+      "name": "ticket",
+      "schema": {
+       "pattern": "^TKT-\\d{1,8}$",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "thread",
+      "schema": {
+       "pattern": "^[A-Za-z0-9_-]{1,64}$",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "rid",
+      "schema": {
+       "pattern": "^[0-9a-f]{6,32}$",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "corpus",
+      "schema": {
+       "enum": [
+        "claims",
+        "research-graph",
+        "joern",
+        "congress"
+       ],
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "subject",
+      "schema": {
+       "maxLength": 200,
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "sample",
+      "schema": {
+       "maximum": 400,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "schema": {
+       "maximum": 400,
+       "minimum": 1,
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/FactsResponse"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     }
+    },
+    "summary": "Facts by ticket, thread (the owner's own), rid, or corpus"
+   }
+  },
+  "/api/rules/programs": {
+   "get": {
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     }
+    },
+    "summary": "The six programs with their text, declarations and rules; the vocabulary"
+   }
+  },
+  "/api/rules/propose": {
+   "post": {
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "properties": {
+         "args": {
+          "items": {
+           "type": "string"
+          },
+          "maxItems": 16,
+          "type": "array"
+         },
+         "kinds": {
+          "additionalProperties": {
+           "type": "string"
+          },
+          "type": "object"
+         },
+         "meaning": {
+          "maxLength": 400,
+          "type": "string"
+         },
+         "name": {
+          "maxLength": 120,
+          "type": "string"
+         },
+         "rule": {
+          "maxLength": 8000,
+          "type": "string"
+         },
+         "single": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "description": "hypotheses.payload: id, name, head, clause, status, hits",
+         "type": "object"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "429": {
+      "description": "busy (retry_after 2)"
+     },
+     "504": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     }
+    },
+    "summary": "Propose a rule for /rules approval (hypotheses.propose's checks)"
+   }
+  },
+  "/api/rules/score": {
+   "post": {
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "properties": {
+         "corpus": {
+          "enum": [
+           "claims"
+          ],
+          "type": "string"
+         },
+         "decls": {
+          "additionalProperties": {
+           "maximum": 16,
+           "minimum": 1,
+           "type": "integer"
+          },
+          "maxProperties": 200,
+          "type": "object"
+         },
+         "limit": {
+          "maximum": 60,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "program": {
+          "enum": [
+           "research",
+           "operational",
+           "verdicts",
+           "loop",
+           "next",
+           "runbooks"
+          ],
+          "type": "string"
+         },
+         "program_text": {
+          "maxLength": 24000,
+          "type": "string"
+         },
+         "rules": {
+          "maxLength": 8000,
+          "type": "string"
+         },
+         "split": {
+          "enum": [
+           "dev"
+          ],
+          "type": "string"
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "changed": {
+           "items": {
+            "type": "object"
+           },
+           "type": "array"
+          },
+          "confusion": {
+           "type": "object"
+          },
+          "n": {
+           "type": "integer"
+          }
+         },
+         "type": "object"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "429": {
+      "description": "busy (retry_after 2)"
+     },
+     "504": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     }
+    },
+    "summary": "Score a candidate against the embedded program on the claims eval's dev split"
+   }
+  },
+  "/api/rules/source/check": {
+   "post": {
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "properties": {
+         "spec_yaml": {
+          "maxLength": 64000,
+          "type": "string"
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "429": {
+      "description": "busy (retry_after 2)"
+     },
+     "504": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     }
+    },
+    "summary": "Validate a draft source spec (never registered)"
+   }
+  },
+  "/api/rules/source/project": {
+   "post": {
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "properties": {
+         "format": {
+          "enum": [
+           "json",
+           "csv"
+          ],
+          "type": "string"
+         },
+         "operation_yaml": {
+          "maxLength": 64000,
+          "type": "string"
+         },
+         "text": {
+          "maxLength": 2000000,
+          "type": "string"
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProjectResponse"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "429": {
+      "description": "busy (retry_after 2)"
+     },
+     "504": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     }
+    },
+    "summary": "Project pasted JSON or CSV through one operation (no network)"
+   }
+  },
+  "/api/rules/source/register": {
+   "post": {
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "properties": {
+         "spec_yaml": {
+          "maxLength": 64000,
+          "type": "string"
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "429": {
+      "description": "busy (retry_after 2)"
+     },
+     "504": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     }
+    },
+    "summary": "Serve a source spec now (live until restart; durable once the file is built in)"
+   }
+  },
+  "/api/rules/source/register/{id}": {
+   "delete": {
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "pattern": "^[a-z][a-z0-9_]{1,30}$",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     }
+    },
+    "summary": "Remove a spec registered at run time"
+   }
+  },
+  "/api/rules/source/send": {
+   "post": {
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "properties": {
+         "operation": {
+          "pattern": "^[a-z][a-z0-9_]{0,30}$",
+          "type": "string"
+         },
+         "params": {
+          "type": "object"
+         },
+         "spec_yaml": {
+          "maxLength": 64000,
+          "type": "string"
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProjectResponse"
+        }
+       }
+      },
+      "description": "OK"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "429": {
+      "description": "busy (retry_after 2)"
+     },
+     "502": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     },
+     "504": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "description": "Refused"
+     }
+    },
+    "summary": "Send one operation of a draft spec through the pinned transport and project its rows"
+   }
+  },
+  "/api/sessions": {
+   "get": {
+    "responses": {
+     "200": {
+      "$ref": "#/components/responses/Sessions"
+     }
+    },
+    "summary": "The caller's sessions"
+   }
+  },
+  "/api/sessions/{name}": {
+   "delete": {
+    "responses": {
+     "200": {
+      "$ref": "#/components/responses/Session"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    },
+    "summary": "Cancel the running or waiting turn"
+   },
+   "get": {
+    "responses": {
+     "200": {
+      "$ref": "#/components/responses/Session"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    },
+    "summary": "One session: state, pending approvals, the answer when done"
+   },
+   "parameters": [
+    {
+     "$ref": "#/components/parameters/Name"
+    }
+   ]
+  },
+  "/api/sessions/{name}/approvals/{approval_id}": {
+   "parameters": [
+    {
+     "$ref": "#/components/parameters/Name"
+    },
+    {
+     "in": "path",
+     "name": "approval_id",
+     "required": true,
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "post": {
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "properties": {
+         "approve": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "approve"
+        ],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "$ref": "#/components/responses/Session"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     },
+     "409": {
+      "description": "Nothing awaiting approval, or already answered"
+     }
+    },
+    "summary": "Answer one pending approval; the turn resumes once all are answered"
+   }
+  },
+  "/api/sessions/{name}/events": {
+   "get": {
+    "parameters": [
+     {
+      "in": "query",
+      "name": "after",
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "wait",
+      "schema": {
+       "maximum": 25.0,
+       "minimum": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "events": {
+           "items": {
+            "$ref": "#/components/schemas/Event"
+           },
+           "type": "array"
+          },
+          "seq": {
+           "type": "integer"
+          },
+          "state": {
+           "type": "string"
+          }
+         },
+         "type": "object"
+        }
+       }
+      },
+      "description": "Events in order"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    },
+    "summary": "Events after a sequence number; blocks up to `wait` seconds"
+   },
+   "parameters": [
+    {
+     "$ref": "#/components/parameters/Name"
+    }
+   ]
+  },
+  "/api/sessions/{name}/prompts": {
+   "parameters": [
+    {
+     "$ref": "#/components/parameters/Name"
+    }
+   ],
+   "post": {
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "properties": {
+         "prompt": {
+          "maxLength": 20000,
+          "type": "string"
+         }
+        },
+        "required": [
+         "prompt"
+        ],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "request_id": {
+           "type": "string"
+          },
+          "seq": {
+           "type": "integer"
+          },
+          "state": {
+           "type": "string"
+          }
+         },
+         "type": "object"
+        }
+       }
+      },
+      "description": "Accepted; poll the session or its events"
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "409": {
+      "description": "This session is already running or waiting"
+     },
+     "429": {
+      "description": "Another turn is running; retry after 5 s"
+     },
+     "503": {
+      "description": "Execution disabled, or credentials unavailable"
+     }
+    },
+    "summary": "Start a turn; the session name keys the ticket it resumes"
+   }
+  },
+  "/api/sessions/{name}/trace": {
+   "get": {
+    "parameters": [
+     {
+      "in": "query",
+      "name": "brief",
+      "schema": {
+       "enum": [
+        "0",
+        "1"
+       ],
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Trace"
+        }
+       }
+      },
+      "description": "The trace"
+     },
+     "404": {
+      "description": "No such session"
+     },
+     "409": {
+      "description": "No turn yet"
+     }
+    },
+    "summary": "The session's current turn as a trace, with its recent request ids"
+   }
+  },
+  "/api/traces": {
+   "get": {
+    "parameters": [
+     {
+      "in": "query",
+      "name": "limit",
+      "schema": {
+       "maximum": 200,
+       "minimum": 1,
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "traces": {
+           "items": {
+            "$ref": "#/components/schemas/Trace"
+           },
+           "type": "array"
+          }
+         },
+         "type": "object"
+        }
+       }
+      },
+      "description": "Summaries"
+     }
+    },
+    "summary": "Recent turns, newest first, without their lists"
+   }
+  },
+  "/api/traces/{rid}": {
+   "get": {
+    "parameters": [
+     {
+      "description": "A request id, as the `rid=` of the bot's log lines.",
+      "in": "path",
+      "name": "rid",
+      "required": true,
+      "schema": {
+       "pattern": "^[0-9a-f]{6,32}$",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "brief",
+      "schema": {
+       "enum": [
+        "0",
+        "1"
+       ],
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "source",
+      "schema": {
+       "enum": [
+        "auto",
+        "memory",
+        "logs"
+       ],
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Trace"
+        }
+       }
+      },
+      "description": "The trace"
+     },
+     "404": {
+      "description": "No such request"
+     },
+     "503": {
+      "description": "The log store is unavailable"
+     }
+    },
+    "summary": "One turn, from the index or rebuilt from its log lines"
+   }
+  }
+ },
+ "servers": [
+  {
+   "url": "https://agent.example.com"
+  }
+ ]
+}

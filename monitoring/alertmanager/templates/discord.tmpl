@@ -1,0 +1,14 @@
+{{/* Discord message: what happened, what it means, what to do, and a link that opens. */}}
+{{ define "titus.discord.title" -}}
+{{ if eq .Status "firing" }}🔴{{ else }}✅{{ end }} {{ .CommonLabels.alertname }}{{ with .CommonLabels.severity }} · {{ . }}{{ end }}{{ if eq .Status "resolved" }} · resolved{{ else if gt (len .Alerts.Firing) 1 }} · {{ len .Alerts.Firing }} firing{{ end }}
+{{- end }}
+
+{{ define "titus.discord.message" -}}
+{{ range .Alerts -}}
+**{{ .Annotations.summary }}**{{ if eq .Status "resolved" }} (resolved){{ end }}
+{{ with .Annotations.description }}{{ . }}
+{{ end }}{{ if eq .Status "firing" }}{{ with .Annotations.action }}**What to do:** {{ . }}
+{{ end }}{{ end }}{{ with .Annotations.link }}[Open in Grafana]({{ . }})
+{{ end }}
+{{ end -}}
+{{- end }}

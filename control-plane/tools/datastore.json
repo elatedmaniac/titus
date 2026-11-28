@@ -1,0 +1,1114 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "name": "rag_search",
+      "category": "rag",
+      "min_tier": "reader",
+      "private_ok": true,
+      "curated": false,
+      "roles": [
+        "datasci",
+        "orchestrator",
+        "research"
+      ],
+      "approval": "none",
+      "annotations": {
+        "readOnly": true,
+        "destructive": false
+      },
+      "ops": [
+        "read"
+      ],
+      "gate": null,
+      "spec": {
+        "name": "rag_search",
+        "description": "Search the saved library of books and papers. Call this FIRST for every factual, technical or research question, before web_search: you cannot know what the library holds without asking it, and it says so plainly and cheaply when a query has no matching passages. For modeling also search with purpose=methodology. Returns passages with page numbers and section headings — always cite them. Each hit carries an [id ...]; once a document looks like the right one, rag_read_document(id) reads it properly. Re-searching the same document returns more fragments of it, not more understanding.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "A question in plain language."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25,
+              "description": "How many passages (default 5)."
+            },
+            "purpose": {
+              "type": "string",
+              "enum": [
+                "general",
+                "methodology"
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "shared",
+                "private",
+                "both"
+              ],
+              "description": "shared = the common research corpus; private = only the requesting user's own corpus; both = the two merged, best matches first, each labelled. Omit for this conversation's default: both in DMs; shared in server channels, with a note when the user's private corpus has better matches (its contents are not shown there)."
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "rag_list",
+      "category": "rag",
+      "min_tier": "reader",
+      "private_ok": true,
+      "curated": false,
+      "roles": [
+        "orchestrator",
+        "research"
+      ],
+      "approval": "none",
+      "annotations": {
+        "readOnly": true,
+        "destructive": false
+      },
+      "ops": [
+        "read"
+      ],
+      "gate": null,
+      "spec": {
+        "name": "rag_list",
+        "description": "List documents in the library, newest first.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "description": "How many to list, 1-200 (default 20)."
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "shared",
+                "private"
+              ],
+              "description": "shared = the common research corpus; private = only the requesting user's own corpus. Omit to use this conversation's default (shared in server channels, private in DMs)."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "rag_read_document",
+      "category": "rag",
+      "min_tier": "reader",
+      "private_ok": true,
+      "curated": false,
+      "roles": [
+        "datasci",
+        "research"
+      ],
+      "approval": "none",
+      "annotations": {
+        "readOnly": true,
+        "destructive": false
+      },
+      "ops": [
+        "read"
+      ],
+      "gate": null,
+      "spec": {
+        "name": "rag_read_document",
+        "description": "Read a document's own text from the beginning. USE THIS, not rag_search, to answer what a document is about, what it argues, or what it contributes — the abstract and introduction are at the start and search will not reliably find them. rag_search is for locating a specific fact inside a document.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "doc_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+              "description": "Document id, as returned by rag_search (the [id ...] on every hit), rag_list or rag_ingest_url."
+            },
+            "from_start": {
+              "type": "boolean",
+              "description": "True for the opening (default), False for the end, e.g. conclusions."
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "shared",
+                "private"
+              ],
+              "description": "shared = the common research corpus; private = only the requesting user's own corpus. Omit to use this conversation's default (shared in server channels, private in DMs)."
+            }
+          },
+          "required": [
+            "doc_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "rag_ingest_url",
+      "category": "rag",
+      "min_tier": "operator",
+      "private_ok": true,
+      "curated": true,
+      "roles": [
+        "research"
+      ],
+      "approval": "required",
+      "annotations": {
+        "readOnly": false,
+        "destructive": false
+      },
+      "ops": [
+        "read",
+        "ingest"
+      ],
+      "gate": {
+        "ops": [
+          "ingest"
+        ],
+        "bind": [
+          {
+            "field": "url",
+            "arg": "url"
+          }
+        ],
+        "card": {
+          "title": "Add this web page to the research corpus?",
+          "show": [
+            "url",
+            "scope"
+          ]
+        }
+      },
+      "spec": {
+        "name": "rag_ingest_url",
+        "description": "Download a PAPER OR BOOK from a URL and add it to the searchable library. Not for datasets or data files -- use dataset_fetch for those; a CSV chunked and embedded here is unusable and pollutes every later search. Waits for parsing; a large PDF takes 1-3 minutes. Re-adding the same document is a no-op, so never check first. Returns the document's real title and id.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Direct link to the document."
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "shared",
+                "private"
+              ],
+              "description": "shared = the common research corpus; private = only the requesting user's own corpus. Omit to use this conversation's default (shared in server channels, private in DMs)."
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "rag_ingest_arxiv",
+      "category": "rag",
+      "min_tier": "operator",
+      "private_ok": true,
+      "curated": true,
+      "roles": [
+        "research"
+      ],
+      "approval": "required",
+      "annotations": {
+        "readOnly": false,
+        "destructive": false
+      },
+      "ops": [
+        "read",
+        "ingest"
+      ],
+      "gate": {
+        "ops": [
+          "ingest"
+        ],
+        "bind": [
+          {
+            "field": "url",
+            "derived": "^https://arxiv\\.org/pdf/[0-9A-Za-z._/-]{4,64}$"
+          }
+        ],
+        "card": {
+          "title": "Add this arXiv paper to the research corpus?",
+          "show": [
+            "url",
+            "scope"
+          ]
+        }
+      },
+      "spec": {
+        "name": "rag_ingest_arxiv",
+        "description": "Add an arXiv paper to the library by its id (e.g. 2403.04651). Preferred over rag_ingest_url for arXiv, because the id gives exact title, authors and year for the citation.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "arxiv_id": {
+              "type": "string",
+              "pattern": "(\\d{4}\\.\\d{4,5})(?:v\\d+)?",
+              "description": "arXiv id, e.g. 2403.04651. A full arXiv URL also works."
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "shared",
+                "private"
+              ],
+              "description": "shared = the common research corpus; private = only the requesting user's own corpus. Omit to use this conversation's default (shared in server channels, private in DMs)."
+            }
+          },
+          "required": [
+            "arxiv_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "rag_delete",
+      "category": "rag",
+      "min_tier": "operator",
+      "private_ok": true,
+      "curated": true,
+      "roles": [
+        "research"
+      ],
+      "approval": "required",
+      "annotations": {
+        "readOnly": false,
+        "destructive": true
+      },
+      "ops": [
+        "read",
+        "delete"
+      ],
+      "gate": {
+        "ops": [
+          "delete"
+        ],
+        "bind": [
+          {
+            "field": "doc_id",
+            "arg": "doc_id"
+          }
+        ],
+        "card": {
+          "title": "Delete this document from the research corpus?",
+          "show": [
+            "doc_id",
+            "scope"
+          ]
+        }
+      },
+      "spec": {
+        "name": "rag_delete",
+        "description": "Permanently delete a document from the library. The user is shown the document and must approve before this runs. Only its owner or an admin may delete it.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "doc_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+              "description": "Document id from rag_search or rag_list."
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "shared",
+                "private"
+              ],
+              "description": "shared = the common research corpus; private = only the requesting user's own corpus. Omit to use this conversation's default (shared in server channels, private in DMs)."
+            }
+          },
+          "required": [
+            "doc_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "graph_schema",
+      "category": "graph",
+      "min_tier": "admin",
+      "private_ok": false,
+      "curated": false,
+      "roles": [
+        "datasci"
+      ],
+      "approval": "none",
+      "annotations": {
+        "readOnly": true,
+        "destructive": false
+      },
+      "ops": [
+        "graph.schema"
+      ],
+      "gate": null,
+      "spec": {
+        "name": "graph_schema",
+        "description": "Describe the relationship graph: its node labels, relationship types and property keys. Call this before writing Cypher so queries use what is actually there. An empty result means nothing has been mapped yet. Select an owned graph with graph_id from graph_list.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "graph_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$",
+              "description": "Owned graph ID from graph_list or graph_create; required."
+            }
+          },
+          "required": [
+            "graph_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "graph_query",
+      "category": "graph",
+      "min_tier": "admin",
+      "private_ok": false,
+      "curated": false,
+      "roles": [
+        "datasci"
+      ],
+      "approval": "none",
+      "annotations": {
+        "readOnly": true,
+        "destructive": false
+      },
+      "ops": [
+        "graph.query"
+      ],
+      "gate": null,
+      "spec": {
+        "name": "graph_query",
+        "description": "Run a READ-ONLY Cypher query against the relationship graph and get the rows back. This is a separate Neo4j from anything else in this stack -- it holds only what has been mapped out here, so check graph_schema first rather than assuming. Use it to answer questions about how things connect: shared infrastructure, shared authors, a path between two entities. At most 100 rows come back. Select an owned graph with graph_id from graph_list.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "cypher": {
+              "type": "string",
+              "description": "A read-only Cypher query. The server classifies it before running and refuses anything that writes — use graph_write for that."
+            },
+            "graph_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$",
+              "description": "Owned graph ID from graph_list or graph_create; required."
+            },
+            "params": {
+              "type": "object",
+              "description": "Named Cypher parameters; use $name in the query."
+            }
+          },
+          "required": [
+            "cypher",
+            "graph_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "graph_write",
+      "category": "graph",
+      "min_tier": "admin",
+      "private_ok": false,
+      "curated": false,
+      "roles": [
+        "datasci"
+      ],
+      "approval": "required",
+      "annotations": {
+        "readOnly": false,
+        "destructive": true
+      },
+      "ops": [
+        "graph.mutate",
+        "operations.inspect"
+      ],
+      "gate": {
+        "ops": [
+          "graph.mutate"
+        ],
+        "bind": [
+          {
+            "field": "resource_id",
+            "arg": "graph_id"
+          },
+          {
+            "field": "cypher",
+            "arg": "cypher"
+          },
+          {
+            "field": "parameters",
+            "arg": "params",
+            "default": {}
+          }
+        ],
+        "card": {
+          "title": "Run this write on the graph?",
+          "show": [
+            "resource_id",
+            "cypher",
+            "parameters"
+          ]
+        }
+      },
+      "spec": {
+        "name": "graph_write",
+        "description": "Change the relationship graph: create nodes and relationships, set properties, delete. A HUMAN IS ASKED FIRST and shown the exact Cypher, so write one readable statement rather than several cryptic ones, and prefer MERGE over CREATE so re-running does not duplicate what is already there. End with a RETURN of what changed (for example `RETURN count(n) AS merged`) -- the rows you RETURN are the only report you get back. Model relationships you have EVIDENCE for from the corpus, a dataset or a page — this graph is only worth querying if what is in it is true. For bulk loads put the rows in a sandbox file and pass rows_from with an UNWIND statement; an inline statement with more than 25 MERGE/CREATE clauses is refused. Select an owned graph with graph_id from graph_list.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "cypher": {
+              "type": "string",
+              "description": "The Cypher statement to run. Shown to a human verbatim."
+            },
+            "rows_from": {
+              "type": "string",
+              "description": "Path of a CSV, JSON or JSONL file in this session's sandbox (/workspace/...), as written by run_python or source_fetch. Its records become the Cypher parameter $rows, so write `UNWIND $rows AS row MERGE ...` (CSV values are strings: toInteger(row.year), toFloat(row.kg)). One approval loads the whole file in one transaction; use this for anything beyond a few statements."
+            },
+            "graph_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$",
+              "description": "Owned graph ID from graph_list or graph_create; required."
+            },
+            "params": {
+              "type": "object",
+              "description": "Named Cypher parameters; use $name in the query."
+            },
+            "request_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$",
+              "description": "Required for durable writes. Reuse this UUID and the identical request on retries to retrieve the recorded outcome."
+            }
+          },
+          "required": [
+            "cypher",
+            "graph_id",
+            "request_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "graph_list",
+      "category": "graph",
+      "min_tier": "admin",
+      "private_ok": false,
+      "curated": false,
+      "roles": [
+        "datasci"
+      ],
+      "approval": "none",
+      "annotations": {
+        "readOnly": true,
+        "destructive": false
+      },
+      "ops": [
+        "resources.list",
+        "graph.list"
+      ],
+      "gate": null,
+      "spec": {
+        "name": "graph_list",
+        "description": "List graph instances owned by your verified account and their provisioning state.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "graph_status",
+      "category": "graph",
+      "min_tier": "admin",
+      "private_ok": false,
+      "curated": false,
+      "roles": [
+        "datasci"
+      ],
+      "approval": "none",
+      "annotations": {
+        "readOnly": true,
+        "destructive": false
+      },
+      "ops": [
+        "resources.inspect",
+        "graph.status"
+      ],
+      "gate": null,
+      "spec": {
+        "name": "graph_status",
+        "description": "Check readiness of an owned graph instance.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "graph_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
+            },
+            "operation_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$",
+              "description": "Optional durable operation ID to inspect for this graph."
+            }
+          },
+          "required": [
+            "graph_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "graph_create",
+      "category": "graph",
+      "min_tier": "admin",
+      "private_ok": false,
+      "curated": false,
+      "roles": [
+        "datasci"
+      ],
+      "approval": "required",
+      "annotations": {
+        "readOnly": false,
+        "destructive": false
+      },
+      "ops": [
+        "resources.create",
+        "graph.create"
+      ],
+      "gate": {
+        "ops": [
+          "resources.create",
+          "graph.create"
+        ],
+        "bind": [
+          {
+            "field": "name",
+            "arg": "name"
+          }
+        ],
+        "card": {
+          "title": "Create a persistent graph instance?",
+          "show": [
+            "name"
+          ]
+        }
+      },
+      "spec": {
+        "name": "graph_create",
+        "description": "Provision an owned Neo4j Community graph instance. Requires human approval. Reuse request_id on retries. Wait for graph_status readiness, then pass the returned graph ID to graph_schema, graph_query, and graph_write.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "request_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
+            }
+          },
+          "required": [
+            "name",
+            "request_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "graph_recover",
+      "category": "graph",
+      "min_tier": "admin",
+      "private_ok": false,
+      "curated": false,
+      "roles": [
+        "datasci"
+      ],
+      "approval": "required",
+      "annotations": {
+        "readOnly": false,
+        "destructive": false
+      },
+      "ops": [
+        "resources.recover",
+        "operations.inspect",
+        "graph.recover"
+      ],
+      "gate": {
+        "ops": [
+          "resources.recover",
+          "graph.recover"
+        ],
+        "bind": [
+          {
+            "field": "resource_id",
+            "arg": "graph_id"
+          }
+        ],
+        "card": {
+          "title": "Recover this graph using its existing storage?",
+          "show": [
+            "resource_id"
+          ]
+        }
+      },
+      "spec": {
+        "name": "graph_recover",
+        "description": "Recover an owned graph runtime using its existing data volume. Requires human approval; missing storage is never replaced with an empty graph.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "graph_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
+            }
+          },
+          "required": [
+            "graph_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "ticket_start",
+      "category": "ticket",
+      "min_tier": "operator",
+      "private_ok": false,
+      "curated": false,
+      "roles": [
+        "orchestrator"
+      ],
+      "approval": "none",
+      "annotations": {
+        "readOnly": false,
+        "destructive": false
+      },
+      "ops": [
+        "ticket.read",
+        "ticket.write"
+      ],
+      "gate": null,
+      "spec": {
+        "name": "ticket_start",
+        "description": "Start a ticket for this conversation when the user asks for something that will take several steps, recording what 'done' means before you begin. Safe to call when unsure: if this conversation already has a ticket you get that one back instead. To continue an existing ticket from another conversation, pass its ref.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "goal": {
+              "type": "string",
+              "description": "One line: what is being done."
+            },
+            "done_when": {
+              "type": "string",
+              "description": "How you will KNOW it is done. Concrete and checkable."
+            },
+            "constraints": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Optional limits to respect, e.g. 'no new container'."
+            },
+            "ref": {
+              "type": "string",
+              "description": "A ticket id such as TKT-0013 or WI-0005. Optional: omit it to mean this conversation's own ticket."
+            }
+          },
+          "required": [
+            "goal",
+            "done_when"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "ticket_log",
+      "category": "ticket",
+      "min_tier": "operator",
+      "private_ok": false,
+      "curated": false,
+      "roles": [
+        "datasci",
+        "orchestrator",
+        "research"
+      ],
+      "approval": "none",
+      "annotations": {
+        "readOnly": false,
+        "destructive": false
+      },
+      "ops": [
+        "ticket.read",
+        "ticket.write"
+      ],
+      "gate": null,
+      "spec": {
+        "name": "ticket_log",
+        "description": "Record something worth keeping on this conversation's ticket as you work: a note (progress), a decision (and why), a finding (a verified fact or measurement), or a blocker (something stopping progress; the ticket becomes blocked until you clear it with ticket_update).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "note",
+                "decision",
+                "finding",
+                "blocker"
+              ],
+              "description": "note, decision, finding or blocker."
+            },
+            "text": {
+              "type": "string",
+              "description": "A short paragraph, up to about 1500 characters."
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Optional: queries, counts, job ids, URLs that back it up."
+            }
+          },
+          "required": [
+            "kind",
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "ticket_handoff",
+      "category": "ticket",
+      "min_tier": "operator",
+      "private_ok": false,
+      "curated": false,
+      "roles": [
+        "datasci",
+        "orchestrator",
+        "research"
+      ],
+      "approval": "none",
+      "annotations": {
+        "readOnly": false,
+        "destructive": false
+      },
+      "ops": [
+        "ticket.read",
+        "ticket.write"
+      ],
+      "gate": null,
+      "spec": {
+        "name": "ticket_handoff",
+        "description": "Save where things stand so the next turn (or another agent) can pick up exactly here. Call it after verified progress and before ending any multi-step turn. Summarize state; do not paste documents or tool output.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "done": {
+              "type": "string",
+              "description": "What was actually completed."
+            },
+            "state": {
+              "type": "string",
+              "description": "Compact durable state: counts, ids, offsets, decisions."
+            },
+            "next": {
+              "type": "string",
+              "description": "The single concrete action to resume with."
+            },
+            "open_questions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Optional: unresolved questions for the user or next turn."
+            },
+            "next_lookup": {
+              "type": "object",
+              "description": "The ONE tool call to resume with: a tool of yours, one of its arguments, the value (e.g. congress_votes, bill, 'H.R. 3633'). The next run starts with it.",
+              "properties": {
+                "tool": {
+                  "type": "string"
+                },
+                "argument": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "why": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "tool",
+                "argument",
+                "value"
+              ]
+            }
+          },
+          "required": [
+            "done",
+            "state",
+            "next"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "report_publish",
+      "category": "ticket",
+      "min_tier": "operator",
+      "private_ok": false,
+      "curated": false,
+      "roles": [
+        "orchestrator",
+        "research"
+      ],
+      "approval": "none",
+      "annotations": {
+        "readOnly": false,
+        "destructive": false
+      },
+      "ops": [
+        "ticket.read",
+        "ticket.write"
+      ],
+      "gate": null,
+      "spec": {
+        "name": "report_publish",
+        "description": "Release a report for this ticket: your written analysis in markdown (headings, tables, figures with their sources) plus the charts run_python drew in this message, rendered to PDF and published under /artifacts with a hash, sent to the owner and noted on the ticket. A milestone that asks for a report is done only after this.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "Report title, 3-120 characters."
+            },
+            "body": {
+              "type": "string",
+              "description": "The analysis in markdown, at least 400 characters. Every figure with its source URL; the limits of the record in their own section."
+            },
+            "data_csv": {
+              "type": "string",
+              "description": "Optional: the data table behind the charts, as CSV text."
+            }
+          },
+          "required": [
+            "title",
+            "body"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "ticket_recall",
+      "category": "ticket",
+      "min_tier": "reader",
+      "private_ok": false,
+      "curated": false,
+      "roles": [
+        "datasci",
+        "orchestrator",
+        "research"
+      ],
+      "approval": "none",
+      "annotations": {
+        "readOnly": true,
+        "destructive": false
+      },
+      "ops": [
+        "ticket.read",
+        "read"
+      ],
+      "gate": null,
+      "spec": {
+        "name": "ticket_recall",
+        "description": "Read ticket history instead of guessing. With no arguments: this conversation's ticket, its latest handoff and its log, newest first. With ref: another ticket. With query: search every ticket's text, e.g. for an earlier decision. Use it when resuming work or when context seems missing.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "type": "string",
+              "description": "A ticket id such as TKT-0013 or WI-0005. Optional: omit it to mean this conversation's own ticket."
+            },
+            "query": {
+              "type": "string",
+              "description": "Optional words to search for."
+            },
+            "before": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647,
+              "description": "Optional: the event number from a previous recall's 'Older entries' line, to page further back."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "ticket_update",
+      "category": "ticket",
+      "min_tier": "operator",
+      "private_ok": false,
+      "curated": false,
+      "roles": [
+        "orchestrator"
+      ],
+      "approval": "none",
+      "annotations": {
+        "readOnly": false,
+        "destructive": false
+      },
+      "ops": [
+        "ticket.read",
+        "ticket.write"
+      ],
+      "gate": null,
+      "spec": {
+        "name": "ticket_update",
+        "description": "Change this conversation's ticket: mark it blocked or open again, or amend its goal, done-when or constraints when the user changes them. Always say why.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "string",
+              "description": "Why this change is being made."
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "open",
+                "blocked"
+              ],
+              "description": "Optional new status."
+            },
+            "goal": {
+              "type": "string",
+              "description": "Optional replacement goal."
+            },
+            "done_when": {
+              "type": "string",
+              "description": "Optional replacement done-when."
+            },
+            "constraints": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Optional replacement list of constraints."
+            }
+          },
+          "required": [
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "name": "ticket_close",
+      "category": "ticket",
+      "min_tier": "operator",
+      "private_ok": false,
+      "curated": false,
+      "roles": [
+        "orchestrator"
+      ],
+      "approval": "required",
+      "annotations": {
+        "readOnly": false,
+        "destructive": false
+      },
+      "ops": [
+        "ticket.read",
+        "ticket.write",
+        "ticket.close"
+      ],
+      "gate": {
+        "ops": [
+          "ticket.close"
+        ],
+        "bind": [
+          {
+            "field": "ticket",
+            "derived": "^(WI|TKT)-[0-9]{4,9}$"
+          }
+        ],
+        "card": {
+          "title": "Close this ticket?",
+          "show": [
+            "ticket",
+            "outcome"
+          ]
+        }
+      },
+      "spec": {
+        "name": "ticket_close",
+        "description": "Close this conversation's ticket once its done-when is met, stating the outcome and evidence. The user is asked to confirm; where no one can (or they are not its owner or an admin) it is recorded as a close proposal.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "description": "How the done-when was met, in a sentence or two."
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Optional: commit hashes, counts, queries or artifacts."
+            }
+          },
+          "required": [
+            "outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

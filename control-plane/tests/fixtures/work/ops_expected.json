@@ -1,0 +1,674 @@
+[
+ {
+  "args": {
+   "category": "feature",
+   "constraints": [
+    "no new container",
+    "sandbox only"
+   ],
+   "exit_criteria": "64 Wave nodes validated",
+   "hints": {
+    "severity": 2
+   },
+   "requester": "owner@example.com",
+   "success_definition": "A map renders",
+   "summary": "Load the waves graph",
+   "thread": "111"
+  },
+  "ok": {
+   "category": "feature",
+   "checkpoint": "",
+   "close_proposal": "",
+   "commits": [],
+   "constraints": [
+    "no new container",
+    "sandbox only"
+   ],
+   "digest": "WI-0001 [open]\nno checkpoint yet\nsummary: Load the waves graph\ndone when: 64 Wave nodes validated\nconstraints: no new container; sandbox only\nsuccess: A map renders",
+   "exit_criteria": "64 Wave nodes validated",
+   "hints": {
+    "severity": 2
+   },
+   "id": "WI-0001",
+   "opened": "2026-10-01T10:01:00+00:00",
+   "recent_notes": [],
+   "requester": "owner@example.com",
+   "status": "open",
+   "success_definition": "A map renders",
+   "summary": "Load the waves graph",
+   "thread": "111"
+  },
+  "op": "open"
+ },
+ {
+  "args": {
+   "by": "owner@example.com",
+   "item_id": "WI-0001",
+   "text": "first finding"
+  },
+  "ok": {
+   "category": "feature",
+   "checkpoint": "",
+   "close_proposal": "",
+   "commits": [],
+   "constraints": [
+    "no new container",
+    "sandbox only"
+   ],
+   "digest": "WI-0001 [open]\nno checkpoint yet\nrecent notes (newest first):\n- 2026-10-01T10:02:00+00:00 owner@example.com: first finding\nsummary: Load the waves graph\ndone when: 64 Wave nodes validated\nconstraints: no new container; sandbox only\nsuccess: A map renders",
+   "exit_criteria": "64 Wave nodes validated",
+   "hints": {
+    "severity": 2
+   },
+   "id": "WI-0001",
+   "opened": "2026-10-01T10:01:00+00:00",
+   "recent_notes": [
+    "2026-10-01T10:02:00+00:00 owner@example.com: first finding"
+   ],
+   "requester": "owner@example.com",
+   "status": "open",
+   "success_definition": "A map renders",
+   "summary": "Load the waves graph",
+   "thread": "111"
+  },
+  "op": "note"
+ },
+ {
+  "args": {
+   "auto": false,
+   "by": "owner@example.com",
+   "completed": "Graph loaded (64 nodes)",
+   "current_state": "validated by counts",
+   "evidence": [
+    "count=64",
+    "ops=4"
+   ],
+   "item_id": "WI-0001",
+   "next_step": "render map"
+  },
+  "ok": {
+   "category": "feature",
+   "checkpoint": "- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4",
+   "close_proposal": "",
+   "commits": [],
+   "constraints": [
+    "no new container",
+    "sandbox only"
+   ],
+   "digest": "WI-0001 [open]\ncurrent checkpoint:\n- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4\nsummary: Load the waves graph\ndone when: 64 Wave nodes validated\nconstraints: no new container; sandbox only\nsuccess: A map renders\nOlder notes exist; ask the user or see the ticket.",
+   "exit_criteria": "64 Wave nodes validated",
+   "hints": {
+    "severity": 2
+   },
+   "id": "WI-0001",
+   "opened": "2026-10-01T10:01:00+00:00",
+   "recent_notes": [
+    "2026-10-01T10:02:00+00:00 owner@example.com: first finding"
+   ],
+   "requester": "owner@example.com",
+   "status": "open",
+   "success_definition": "A map renders",
+   "summary": "Load the waves graph",
+   "thread": "111"
+  },
+  "op": "checkpoint"
+ },
+ {
+  "args": {
+   "by": "other@example.com",
+   "item_id": "WI-0001",
+   "text": "# not a heading\nsecond line ## also not"
+  },
+  "ok": {
+   "category": "feature",
+   "checkpoint": "- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4",
+   "close_proposal": "",
+   "commits": [],
+   "constraints": [
+    "no new container",
+    "sandbox only"
+   ],
+   "digest": "WI-0001 [open]\ncurrent checkpoint:\n- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4\nrecent notes (newest first):\n- 2026-10-01T10:04:00+00:00 other@example.com: \\# not a heading second line ## also not\nsummary: Load the waves graph\ndone when: 64 Wave nodes validated\nconstraints: no new container; sandbox only\nsuccess: A map renders\nOlder notes exist; ask the user or see the ticket.",
+   "exit_criteria": "64 Wave nodes validated",
+   "hints": {
+    "severity": 2
+   },
+   "id": "WI-0001",
+   "opened": "2026-10-01T10:01:00+00:00",
+   "recent_notes": [
+    "2026-10-01T10:04:00+00:00 other@example.com: \\# not a heading\nsecond line ## also not",
+    "2026-10-01T10:02:00+00:00 owner@example.com: first finding"
+   ],
+   "requester": "owner@example.com",
+   "status": "open",
+   "success_definition": "A map renders",
+   "summary": "Load the waves graph",
+   "thread": "111"
+  },
+  "op": "note"
+ },
+ {
+  "args": {
+   "by": "owner@example.com",
+   "item_id": "WI-0001",
+   "text": "a note that is longer than three hundred characters yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+  },
+  "ok": {
+   "category": "feature",
+   "checkpoint": "- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4",
+   "close_proposal": "",
+   "commits": [],
+   "constraints": [
+    "no new container",
+    "sandbox only"
+   ],
+   "digest": "WI-0001 [open]\ncurrent checkpoint:\n- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4\nrecent notes (newest first):\n- 2026-10-01T10:05:00+00:00 owner@example.com: a note that is longer than three hundred characters yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy…\n- 2026-10-01T10:04:00+00:00 other@example.com: \\# not a heading second line ## also not\nsummary: Load the waves graph\ndone when: 64 Wave nodes validated\nconstraints: no new container; sandbox only\nsuccess: A map renders\nOlder notes exist; ask the user or see the ticket.",
+   "exit_criteria": "64 Wave nodes validated",
+   "hints": {
+    "severity": 2
+   },
+   "id": "WI-0001",
+   "opened": "2026-10-01T10:01:00+00:00",
+   "recent_notes": [
+    "2026-10-01T10:05:00+00:00 owner@example.com: a note that is longer than three hundred characters yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "2026-10-01T10:04:00+00:00 other@example.com: \\# not a heading\nsecond line ## also not",
+    "2026-10-01T10:02:00+00:00 owner@example.com: first finding"
+   ],
+   "requester": "owner@example.com",
+   "status": "open",
+   "success_definition": "A map renders",
+   "summary": "Load the waves graph",
+   "thread": "111"
+  },
+  "op": "note"
+ },
+ {
+  "args": {
+   "auto": true,
+   "by": "owner@example.com",
+   "completed": "(auto) Successful tools this turn: run_python",
+   "current_state": "pytz noise",
+   "evidence": [],
+   "item_id": "WI-0001",
+   "next_step": "resume"
+  },
+  "ok": {
+   "category": "feature",
+   "checkpoint": "- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4",
+   "close_proposal": "",
+   "commits": [],
+   "constraints": [
+    "no new container",
+    "sandbox only"
+   ],
+   "digest": "WI-0001 [open]\ncurrent checkpoint:\n- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4\nsince the last checkpoint, these tools ran: Successful tools this turn: run_python — pytz noise (2026-10-01T10:06:00+00:00 owner@example.com)\nrecent notes (newest first):\n- 2026-10-01T10:05:00+00:00 owner@example.com: a note that is longer than three hundred characters yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy…\n- 2026-10-01T10:04:00+00:00 other@example.com: \\# not a heading second line ## also not\nsummary: Load the waves graph\ndone when: 64 Wave nodes validated\nconstraints: no new container; sandbox only\nsuccess: A map renders\nOlder notes exist; ask the user or see the ticket.",
+   "exit_criteria": "64 Wave nodes validated",
+   "hints": {
+    "severity": 2
+   },
+   "id": "WI-0001",
+   "opened": "2026-10-01T10:01:00+00:00",
+   "recent_notes": [
+    "2026-10-01T10:05:00+00:00 owner@example.com: a note that is longer than three hundred characters yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "2026-10-01T10:04:00+00:00 other@example.com: \\# not a heading\nsecond line ## also not",
+    "2026-10-01T10:02:00+00:00 owner@example.com: first finding"
+   ],
+   "requester": "owner@example.com",
+   "status": "open",
+   "success_definition": "A map renders",
+   "summary": "Load the waves graph",
+   "thread": "111"
+  },
+  "op": "checkpoint"
+ },
+ {
+  "args": {
+   "by": "owner@example.com",
+   "item_id": "WI-0001",
+   "text": "third"
+  },
+  "ok": {
+   "category": "feature",
+   "checkpoint": "- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4",
+   "close_proposal": "",
+   "commits": [],
+   "constraints": [
+    "no new container",
+    "sandbox only"
+   ],
+   "digest": "WI-0001 [open]\ncurrent checkpoint:\n- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4\nsince the last checkpoint, these tools ran: Successful tools this turn: run_python — pytz noise (2026-10-01T10:06:00+00:00 owner@example.com)\nrecent notes (newest first):\n- 2026-10-01T10:07:00+00:00 owner@example.com: third\n- 2026-10-01T10:05:00+00:00 owner@example.com: a note that is longer than three hundred characters yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy…\n- 2026-10-01T10:04:00+00:00 other@example.com: \\# not a heading second line ## also not\nsummary: Load the waves graph\ndone when: 64 Wave nodes validated\nconstraints: no new container; sandbox only\nsuccess: A map renders\nOlder notes exist; ask the user or see the ticket.",
+   "exit_criteria": "64 Wave nodes validated",
+   "hints": {
+    "severity": 2
+   },
+   "id": "WI-0001",
+   "opened": "2026-10-01T10:01:00+00:00",
+   "recent_notes": [
+    "2026-10-01T10:07:00+00:00 owner@example.com: third",
+    "2026-10-01T10:05:00+00:00 owner@example.com: a note that is longer than three hundred characters yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "2026-10-01T10:04:00+00:00 other@example.com: \\# not a heading\nsecond line ## also not",
+    "2026-10-01T10:02:00+00:00 owner@example.com: first finding"
+   ],
+   "requester": "owner@example.com",
+   "status": "open",
+   "success_definition": "A map renders",
+   "summary": "Load the waves graph",
+   "thread": "111"
+  },
+  "op": "note"
+ },
+ {
+  "args": {
+   "by": "owner@example.com",
+   "item_id": "WI-0001",
+   "text": "fourth — unicode é ✓"
+  },
+  "ok": {
+   "category": "feature",
+   "checkpoint": "- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4",
+   "close_proposal": "",
+   "commits": [],
+   "constraints": [
+    "no new container",
+    "sandbox only"
+   ],
+   "digest": "WI-0001 [open]\ncurrent checkpoint:\n- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4\nsince the last checkpoint, these tools ran: Successful tools this turn: run_python — pytz noise (2026-10-01T10:06:00+00:00 owner@example.com)\nrecent notes (newest first):\n- 2026-10-01T10:08:00+00:00 owner@example.com: fourth — unicode é ✓\n- 2026-10-01T10:07:00+00:00 owner@example.com: third\n- 2026-10-01T10:05:00+00:00 owner@example.com: a note that is longer than three hundred characters yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy…\nsummary: Load the waves graph\ndone when: 64 Wave nodes validated\nconstraints: no new container; sandbox only\nsuccess: A map renders\nOlder notes exist; ask the user or see the ticket.",
+   "exit_criteria": "64 Wave nodes validated",
+   "hints": {
+    "severity": 2
+   },
+   "id": "WI-0001",
+   "opened": "2026-10-01T10:01:00+00:00",
+   "recent_notes": [
+    "2026-10-01T10:08:00+00:00 owner@example.com: fourth — unicode é ✓",
+    "2026-10-01T10:07:00+00:00 owner@example.com: third",
+    "2026-10-01T10:05:00+00:00 owner@example.com: a note that is longer than three hundred characters yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "2026-10-01T10:04:00+00:00 other@example.com: \\# not a heading\nsecond line ## also not",
+    "2026-10-01T10:02:00+00:00 owner@example.com: first finding"
+   ],
+   "requester": "owner@example.com",
+   "status": "open",
+   "success_definition": "A map renders",
+   "summary": "Load the waves graph",
+   "thread": "111"
+  },
+  "op": "note"
+ },
+ {
+  "args": {
+   "by": "owner@example.com",
+   "item_id": "WI-0001",
+   "text": "fifth"
+  },
+  "ok": {
+   "category": "feature",
+   "checkpoint": "- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4",
+   "close_proposal": "",
+   "commits": [],
+   "constraints": [
+    "no new container",
+    "sandbox only"
+   ],
+   "digest": "WI-0001 [open]\ncurrent checkpoint:\n- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4\nsince the last checkpoint, these tools ran: Successful tools this turn: run_python — pytz noise (2026-10-01T10:06:00+00:00 owner@example.com)\nrecent notes (newest first):\n- 2026-10-01T10:09:00+00:00 owner@example.com: fifth\n- 2026-10-01T10:08:00+00:00 owner@example.com: fourth — unicode é ✓\n- 2026-10-01T10:07:00+00:00 owner@example.com: third\nsummary: Load the waves graph\ndone when: 64 Wave nodes validated\nconstraints: no new container; sandbox only\nsuccess: A map renders\nOlder notes exist; ask the user or see the ticket.",
+   "exit_criteria": "64 Wave nodes validated",
+   "hints": {
+    "severity": 2
+   },
+   "id": "WI-0001",
+   "opened": "2026-10-01T10:01:00+00:00",
+   "recent_notes": [
+    "2026-10-01T10:09:00+00:00 owner@example.com: fifth",
+    "2026-10-01T10:08:00+00:00 owner@example.com: fourth — unicode é ✓",
+    "2026-10-01T10:07:00+00:00 owner@example.com: third",
+    "2026-10-01T10:05:00+00:00 owner@example.com: a note that is longer than three hundred characters yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "2026-10-01T10:04:00+00:00 other@example.com: \\# not a heading\nsecond line ## also not"
+   ],
+   "requester": "owner@example.com",
+   "status": "open",
+   "success_definition": "A map renders",
+   "summary": "Load the waves graph",
+   "thread": "111"
+  },
+  "op": "note"
+ },
+ {
+  "args": {
+   "by": "other@example.com",
+   "evidence": [
+    "map.html",
+    "  spaced   evidence  "
+   ],
+   "item_id": "WI-0001",
+   "outcome": "Map rendered with 64 waves"
+  },
+  "ok": {
+   "category": "feature",
+   "checkpoint": "- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4",
+   "close_proposal": "_2026-10-01T10:10:00+00:00 other@example.com_\n- Outcome: Map rendered with 64 waves\n- Evidence: map.html; spaced evidence",
+   "close_proposed_at": "2026-10-01T10:10:00+00:00",
+   "close_proposed_by": "other@example.com",
+   "commits": [],
+   "constraints": [
+    "no new container",
+    "sandbox only"
+   ],
+   "digest": "WI-0001 [open] — close proposed, awaiting the owner or an admin\ncurrent checkpoint:\n- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4\nsince the last checkpoint, these tools ran: Successful tools this turn: run_python — pytz noise (2026-10-01T10:06:00+00:00 owner@example.com)\nrecent notes (newest first):\n- 2026-10-01T10:09:00+00:00 owner@example.com: fifth\n- 2026-10-01T10:08:00+00:00 owner@example.com: fourth — unicode é ✓\n- 2026-10-01T10:07:00+00:00 owner@example.com: third\nsummary: Load the waves graph\ndone when: 64 Wave nodes validated\nconstraints: no new container; sandbox only\nsuccess: A map renders\nOlder notes exist; ask the user or see the ticket.",
+   "exit_criteria": "64 Wave nodes validated",
+   "hints": {
+    "severity": 2
+   },
+   "id": "WI-0001",
+   "opened": "2026-10-01T10:01:00+00:00",
+   "recent_notes": [
+    "2026-10-01T10:09:00+00:00 owner@example.com: fifth",
+    "2026-10-01T10:08:00+00:00 owner@example.com: fourth — unicode é ✓",
+    "2026-10-01T10:07:00+00:00 owner@example.com: third",
+    "2026-10-01T10:05:00+00:00 owner@example.com: a note that is longer than three hundred characters yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "2026-10-01T10:04:00+00:00 other@example.com: \\# not a heading\nsecond line ## also not"
+   ],
+   "requester": "owner@example.com",
+   "status": "open",
+   "success_definition": "A map renders",
+   "summary": "Load the waves graph",
+   "thread": "111"
+  },
+  "op": "propose"
+ },
+ {
+  "args": {
+   "admin": false,
+   "by": "other@example.com",
+   "commits": [
+    "abc1234"
+   ],
+   "item_id": "WI-0001",
+   "reason": ""
+  },
+  "detail": "only WI-0001's owner (owner@example.com) or an admin may close it",
+  "error": "Forbidden",
+  "op": "close"
+ },
+ {
+  "args": {
+   "admin": false,
+   "by": "owner@example.com",
+   "commits": [
+    "abc1234",
+    "def5678"
+   ],
+   "item_id": "WI-0001",
+   "reason": "  verified   by owner "
+  },
+  "ok": {
+   "category": "feature",
+   "checkpoint": "- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4",
+   "close_proposal": "",
+   "commits": [
+    "abc1234",
+    "def5678"
+   ],
+   "constraints": [
+    "no new container",
+    "sandbox only"
+   ],
+   "digest": "WI-0001 [done]\ncurrent checkpoint:\n- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4\nsince the last checkpoint, these tools ran: Successful tools this turn: run_python — pytz noise (2026-10-01T10:06:00+00:00 owner@example.com)\nrecent notes (newest first):\n- 2026-10-01T10:09:00+00:00 owner@example.com: fifth\n- 2026-10-01T10:08:00+00:00 owner@example.com: fourth — unicode é ✓\n- 2026-10-01T10:07:00+00:00 owner@example.com: third\nsummary: Load the waves graph\ndone when: 64 Wave nodes validated\nconstraints: no new container; sandbox only\nsuccess: A map renders\nOlder notes exist; ask the user or see the ticket.",
+   "exit_criteria": "64 Wave nodes validated",
+   "hints": {
+    "severity": 2
+   },
+   "id": "WI-0001",
+   "opened": "2026-10-01T10:01:00+00:00",
+   "recent_notes": [
+    "2026-10-01T10:09:00+00:00 owner@example.com: fifth",
+    "2026-10-01T10:08:00+00:00 owner@example.com: fourth — unicode é ✓",
+    "2026-10-01T10:07:00+00:00 owner@example.com: third",
+    "2026-10-01T10:05:00+00:00 owner@example.com: a note that is longer than three hundred characters yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "2026-10-01T10:04:00+00:00 other@example.com: \\# not a heading\nsecond line ## also not"
+   ],
+   "requester": "owner@example.com",
+   "status": "done",
+   "success_definition": "A map renders",
+   "summary": "Load the waves graph",
+   "thread": "111"
+  },
+  "op": "close"
+ },
+ {
+  "args": {
+   "admin": true,
+   "by": "admin@example.com",
+   "commits": [],
+   "item_id": "WI-0001",
+   "reason": ""
+  },
+  "detail": "WI-0001 is already closed",
+  "error": "Conflict",
+  "op": "close"
+ },
+ {
+  "args": {
+   "category": "bug",
+   "constraints": [
+    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+   ],
+   "exit_criteria": "Long field xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hints": {},
+   "requester": "owner@example.com",
+   "success_definition": "Long field xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "summary": "Second item on another thread",
+   "thread": "222"
+  },
+  "ok": {
+   "category": "bug",
+   "checkpoint": "",
+   "close_proposal": "",
+   "commits": [],
+   "constraints": [
+    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+   ],
+   "digest": "WI-0002 [open]\nno checkpoint yet\nsummary: Second item on another thread\ndone when: Long field xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nconstraints: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc; dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd; eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee…\nOlder notes exist; ask the user or see the ticket.",
+   "exit_criteria": "Long field xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hints": {},
+   "id": "WI-0002",
+   "opened": "2026-10-01T10:12:00+00:00",
+   "recent_notes": [],
+   "requester": "owner@example.com",
+   "status": "open",
+   "success_definition": "Long field xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "summary": "Second item on another thread",
+   "thread": "222"
+  },
+  "op": "open"
+ },
+ {
+  "args": {
+   "exit_criteria": "never",
+   "requester": "owner@example.com",
+   "summary": "Duplicate on thread 222",
+   "thread": "222"
+  },
+  "detail": "WI-0002 is already open for this thread",
+  "error": "DuplicateOpen",
+  "op": "open"
+ },
+ {
+  "args": {
+   "auto": false,
+   "by": "owner@example.com",
+   "completed": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+   "current_state": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "evidence": [
+    "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq"
+   ],
+   "item_id": "WI-0002",
+   "next_step": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+  },
+  "ok": {
+   "category": "bug",
+   "checkpoint": "- Completed: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\n- Current state: wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\n- Next step: vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv\n- Evidence: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+   "close_proposal": "",
+   "commits": [],
+   "constraints": [
+    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+   ],
+   "digest": "WI-0002 [open]\ncurrent checkpoint:\n- Completed: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\n- Current state: wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\n- Next step: vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv\n- Evidence: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\nsummary: Second item on another thread\ndone when: Long field xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\nOlder notes exist; ask the user or see the ticket.",
+   "exit_criteria": "Long field xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hints": {},
+   "id": "WI-0002",
+   "opened": "2026-10-01T10:12:00+00:00",
+   "recent_notes": [],
+   "requester": "owner@example.com",
+   "status": "open",
+   "success_definition": "Long field xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "summary": "Second item on another thread",
+   "thread": "222"
+  },
+  "op": "checkpoint"
+ },
+ {
+  "args": {
+   "by": "owner@example.com",
+   "item_id": "WI-0002",
+   "text": "after the big checkpoint"
+  },
+  "ok": {
+   "category": "bug",
+   "checkpoint": "- Completed: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\n- Current state: wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\n- Next step: vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv\n- Evidence: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+   "close_proposal": "",
+   "commits": [],
+   "constraints": [
+    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+   ],
+   "digest": "WI-0002 [open]\ncurrent checkpoint:\n- Completed: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\n- Current state: wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\n- Next step: vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv\n- Evidence: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\nrecent notes (newest first):\n- 2026-10-01T10:14:00+00:00 owner@example.com: after the big checkpoint\nsummary: Second item on another thread\ndone when: Long field xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\nOlder notes exist; ask the user or see the ticket.",
+   "exit_criteria": "Long field xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hints": {},
+   "id": "WI-0002",
+   "opened": "2026-10-01T10:12:00+00:00",
+   "recent_notes": [
+    "2026-10-01T10:14:00+00:00 owner@example.com: after the big checkpoint"
+   ],
+   "requester": "owner@example.com",
+   "status": "open",
+   "success_definition": "Long field xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "summary": "Second item on another thread",
+   "thread": "222"
+  },
+  "op": "note"
+ },
+ {
+  "args": {
+   "admin": false,
+   "by": "other@example.com",
+   "item_id": "WI-0001",
+   "reason": "not mine"
+  },
+  "detail": "only WI-0001's owner (owner@example.com) or an admin may reopen it",
+  "error": "Forbidden",
+  "op": "reopen"
+ },
+ {
+  "args": {
+   "admin": true,
+   "by": "admin@example.com",
+   "item_id": "WI-0001",
+   "reason": "found a regression"
+  },
+  "ok": {
+   "category": "feature",
+   "checkpoint": "- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4",
+   "close_proposal": "",
+   "commits": [
+    "abc1234",
+    "def5678"
+   ],
+   "constraints": [
+    "no new container",
+    "sandbox only"
+   ],
+   "digest": "WI-0001 [open]\ncurrent checkpoint:\n- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4\nsince the last checkpoint, these tools ran: Successful tools this turn: run_python — pytz noise (2026-10-01T10:06:00+00:00 owner@example.com)\nrecent notes (newest first):\n- 2026-10-01T10:09:00+00:00 owner@example.com: fifth\n- 2026-10-01T10:08:00+00:00 owner@example.com: fourth — unicode é ✓\n- 2026-10-01T10:07:00+00:00 owner@example.com: third\nsummary: Load the waves graph\ndone when: 64 Wave nodes validated\nconstraints: no new container; sandbox only\nsuccess: A map renders\nOlder notes exist; ask the user or see the ticket.",
+   "exit_criteria": "64 Wave nodes validated",
+   "hints": {
+    "severity": 2
+   },
+   "id": "WI-0001",
+   "opened": "2026-10-01T10:01:00+00:00",
+   "recent_notes": [
+    "2026-10-01T10:09:00+00:00 owner@example.com: fifth",
+    "2026-10-01T10:08:00+00:00 owner@example.com: fourth — unicode é ✓",
+    "2026-10-01T10:07:00+00:00 owner@example.com: third",
+    "2026-10-01T10:05:00+00:00 owner@example.com: a note that is longer than three hundred characters yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "2026-10-01T10:04:00+00:00 other@example.com: \\# not a heading\nsecond line ## also not"
+   ],
+   "requester": "owner@example.com",
+   "status": "open",
+   "success_definition": "A map renders",
+   "summary": "Load the waves graph",
+   "thread": "111"
+  },
+  "op": "reopen"
+ },
+ {
+  "args": {
+   "by": "owner@example.com",
+   "item_id": "WI-0001",
+   "text": "after reopen"
+  },
+  "ok": {
+   "category": "feature",
+   "checkpoint": "- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4",
+   "close_proposal": "",
+   "commits": [
+    "abc1234",
+    "def5678"
+   ],
+   "constraints": [
+    "no new container",
+    "sandbox only"
+   ],
+   "digest": "WI-0001 [open]\ncurrent checkpoint:\n- Completed: Graph loaded (64 nodes)\n- Current state: validated by counts\n- Next step: render map\n- Evidence: count=64; ops=4\nsince the last checkpoint, these tools ran: Successful tools this turn: run_python — pytz noise (2026-10-01T10:06:00+00:00 owner@example.com)\nrecent notes (newest first):\n- 2026-10-01T10:16:00+00:00 owner@example.com: after reopen\n- 2026-10-01T10:09:00+00:00 owner@example.com: fifth\n- 2026-10-01T10:08:00+00:00 owner@example.com: fourth — unicode é ✓\nsummary: Load the waves graph\ndone when: 64 Wave nodes validated\nconstraints: no new container; sandbox only\nsuccess: A map renders\nOlder notes exist; ask the user or see the ticket.",
+   "exit_criteria": "64 Wave nodes validated",
+   "hints": {
+    "severity": 2
+   },
+   "id": "WI-0001",
+   "opened": "2026-10-01T10:01:00+00:00",
+   "recent_notes": [
+    "2026-10-01T10:16:00+00:00 owner@example.com: after reopen",
+    "2026-10-01T10:09:00+00:00 owner@example.com: fifth",
+    "2026-10-01T10:08:00+00:00 owner@example.com: fourth — unicode é ✓",
+    "2026-10-01T10:07:00+00:00 owner@example.com: third",
+    "2026-10-01T10:05:00+00:00 owner@example.com: a note that is longer than three hundred characters yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+   ],
+   "requester": "owner@example.com",
+   "status": "open",
+   "success_definition": "A map renders",
+   "summary": "Load the waves graph",
+   "thread": "111"
+  },
+  "op": "note"
+ },
+ {
+  "args": {
+   "auto": false,
+   "by": "owner@example.com",
+   "completed": "x",
+   "current_state": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+   "evidence": [
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+   ],
+   "item_id": "WI-0001",
+   "next_step": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+  },
+  "detail": "checkpoint is 1659 characters; the limit is 1400. Shorten the fields or drop evidence.",
+  "error": "VaultError",
+  "op": "checkpoint"
+ }
+]

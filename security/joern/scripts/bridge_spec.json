@@ -1,0 +1,955 @@
+{
+ "tools": {
+  "source_describe": {
+   "call": "tools.source_describe",
+   "params": [
+    "source"
+   ],
+   "async": true
+  },
+  "source_fetch": {
+   "call": "tools.source_fetch",
+   "params": [
+    "source",
+    "operation",
+    "params"
+   ],
+   "async": true
+  },
+  "web_search": {
+   "call": "tools.web_search",
+   "params": [
+    "query",
+    "max_results"
+   ],
+   "async": true
+  },
+  "web_fetch": {
+   "call": "tools.web_fetch",
+   "params": [
+    "url",
+    "pages"
+   ],
+   "async": true
+  },
+  "data_api_get": {
+   "call": "tools.data_api_get",
+   "params": [
+    "url",
+    "fields"
+   ],
+   "async": true
+  },
+  "quiver_data": {
+   "call": "tools.quiver_data",
+   "params": [
+    "dataset",
+    "ticker",
+    "limit",
+    "fresh",
+    "query"
+   ],
+   "async": true
+  },
+  "quiver_top": {
+   "call": "tools.quiver_top",
+   "params": [
+    "dataset",
+    "metric",
+    "n",
+    "since",
+    "until",
+    "days",
+    "date_field",
+    "group_by",
+    "aggregate",
+    "order",
+    "ticker",
+    "contains",
+    "min_value",
+    "max_value",
+    "fresh"
+   ],
+   "async": true
+  },
+  "quiver_exposure": {
+   "call": "tools.quiver_exposure",
+   "params": [
+    "ticker",
+    "limit",
+    "fresh"
+   ],
+   "async": true
+  },
+  "economy_snapshot": {
+   "call": "tools.economy_snapshot",
+   "params": [
+    "fresh"
+   ],
+   "async": true
+  },
+  "fred_series": {
+   "call": "tools.fred_series",
+   "params": [
+    "series_id",
+    "since",
+    "until",
+    "units",
+    "frequency",
+    "limit",
+    "fresh"
+   ],
+   "async": true
+  },
+  "fred_search": {
+   "call": "tools.fred_search",
+   "params": [
+    "query",
+    "limit"
+   ],
+   "async": true
+  },
+  "places_search": {
+   "call": "tools.places_search",
+   "params": [
+    "query",
+    "near",
+    "min_rating",
+    "limit",
+    "fresh"
+   ],
+   "async": true
+  },
+  "place_reviews": {
+   "call": "tools.place_reviews",
+   "params": [
+    "place_id",
+    "sort",
+    "limit",
+    "fresh"
+   ],
+   "async": true
+  },
+  "route_plan": {
+   "call": "tools.route_plan",
+   "params": [
+    "stops",
+    "mode",
+    "fresh"
+   ],
+   "async": true
+  },
+  "flights_search": {
+   "call": "tools.flights_search",
+   "params": [
+    "origin",
+    "destination",
+    "depart",
+    "return_date",
+    "adults",
+    "cabin",
+    "stops",
+    "currency",
+    "limit",
+    "fresh"
+   ],
+   "async": true
+  },
+  "youtube_search": {
+   "call": "tools.youtube_search",
+   "params": [
+    "query",
+    "limit",
+    "fresh"
+   ],
+   "async": true
+  },
+  "lei_lookup": {
+   "call": "tools.lei_lookup",
+   "params": [
+    "query",
+    "lei",
+    "children"
+   ],
+   "async": true
+  },
+  "sec_company": {
+   "call": "tools.sec_company",
+   "params": [
+    "query",
+    "forms",
+    "limit"
+   ],
+   "async": true
+  },
+  "sec_search": {
+   "call": "tools.sec_search",
+   "params": [
+    "query",
+    "forms",
+    "since",
+    "until",
+    "company",
+    "limit"
+   ],
+   "async": true
+  },
+  "federal_recipient": {
+   "call": "tools.federal_recipient",
+   "params": [
+    "query"
+   ],
+   "async": true
+  },
+  "federal_awards": {
+   "call": "tools.federal_awards",
+   "params": [
+    "recipient",
+    "keyword",
+    "award_type",
+    "since",
+    "until",
+    "agency",
+    "limit"
+   ],
+   "async": true
+  },
+  "member_lookup": {
+   "call": "tools.member_lookup",
+   "params": [
+    "name",
+    "state",
+    "chamber",
+    "current"
+   ],
+   "async": true
+  },
+  "lobbying_filings": {
+   "call": "tools.lobbying_filings",
+   "params": [
+    "client",
+    "registrant",
+    "issue",
+    "year",
+    "limit"
+   ],
+   "async": true
+  },
+  "fec_contributions": {
+   "call": "tools.fec_contributions",
+   "params": [
+    "committee",
+    "candidate",
+    "contributor",
+    "employer",
+    "direction",
+    "cycle",
+    "by_employer",
+    "limit"
+   ],
+   "async": true
+  },
+  "congress_votes": {
+   "call": "tools.congress_votes",
+   "params": [
+    "bill",
+    "congress",
+    "roll",
+    "member",
+    "limit",
+    "position"
+   ],
+   "async": true
+  },
+  "congress_graph": {
+   "call": "tools.congress_graph",
+   "params": [
+    "query",
+    "member",
+    "other",
+    "committee",
+    "caucus",
+    "bill",
+    "subject",
+    "congress",
+    "since",
+    "limit"
+   ],
+   "async": true
+  },
+  "offshore_search": {
+   "call": "tools.offshore_search",
+   "params": [
+    "name",
+    "kind",
+    "country",
+    "limit"
+   ],
+   "async": true
+  },
+  "offshore_node": {
+   "call": "tools.offshore_node",
+   "params": [
+    "node_id",
+    "rel_type",
+    "limit"
+   ],
+   "async": true
+  },
+  "offshore_path": {
+   "call": "tools.offshore_path",
+   "params": [
+    "from_id",
+    "to_id",
+    "max_hops",
+    "name_matches"
+   ],
+   "async": true
+  },
+  "sanctions_screen": {
+   "call": "tools.sanctions_screen",
+   "params": [
+    "name",
+    "kind",
+    "birth_year",
+    "country",
+    "limit",
+    "topic",
+    "citizens_only"
+   ],
+   "async": true
+  },
+  "offshore_contractors": {
+   "call": "tools.offshore_contractors",
+   "params": [
+    "name",
+    "link",
+    "limit"
+   ],
+   "async": true
+  },
+  "rag_search": {
+   "call": "tools.rag_search",
+   "params": [
+    "query",
+    "limit",
+    "purpose",
+    "scope"
+   ],
+   "async": true
+  },
+  "feed_status": {
+   "call": "tools.feed_status",
+   "params": [
+    "source",
+    "recent_limit"
+   ],
+   "async": true
+  },
+  "rag_ingest_url": {
+   "call": "tools.rag_ingest_url",
+   "params": [
+    "url",
+    "scope"
+   ],
+   "async": true
+  },
+  "rag_ingest_attachment": {
+   "call": "tools.rag_ingest_attachment",
+   "params": [
+    "index",
+    "title",
+    "scope"
+   ],
+   "async": true
+  },
+  "dataset_search": {
+   "call": "tools.dataset_search",
+   "params": [
+    "query",
+    "source"
+   ],
+   "async": true
+  },
+  "dataset_files": {
+   "call": "tools.dataset_files",
+   "params": [
+    "ref",
+    "source"
+   ],
+   "async": true
+  },
+  "dataset_fetch": {
+   "call": "tools.dataset_fetch",
+   "params": [
+    "ref",
+    "source",
+    "file"
+   ],
+   "async": true
+  },
+  "arxiv_search": {
+   "call": "tools.arxiv_search",
+   "params": [
+    "query",
+    "max_results"
+   ],
+   "async": true
+  },
+  "rag_ingest_arxiv": {
+   "call": "tools.rag_ingest_arxiv",
+   "params": [
+    "arxiv_id",
+    "scope"
+   ],
+   "async": true
+  },
+  "rag_list": {
+   "call": "tools.rag_list",
+   "params": [
+    "limit",
+    "scope"
+   ],
+   "async": true
+  },
+  "rag_delete": {
+   "call": "tools.rag_delete",
+   "params": [
+    "doc_id",
+    "scope"
+   ],
+   "async": true
+  },
+  "rag_read_document": {
+   "call": "tools.rag_read_document",
+   "params": [
+    "doc_id",
+    "from_start",
+    "scope"
+   ],
+   "async": true
+  },
+  "run_python": {
+   "call": "tools.run_python",
+   "params": [
+    "code"
+   ],
+   "async": true
+  },
+  "dataset_profile": {
+   "call": "tools.dataset_profile",
+   "params": [
+    "filename",
+    "member",
+    "sheet"
+   ],
+   "async": true
+  },
+  "binary_open": {
+   "call": "tools.binary_open",
+   "params": [
+    "index"
+   ],
+   "async": true
+  },
+  "binary_inspect": {
+   "call": "tools.binary_inspect",
+   "params": [
+    "sha256",
+    "view",
+    "target",
+    "pattern",
+    "kind",
+    "limit"
+   ],
+   "async": true
+  },
+  "binary_extract": {
+   "call": "tools.binary_extract",
+   "params": [
+    "sha256",
+    "member"
+   ],
+   "async": true
+  },
+  "dataset_trend": {
+   "call": "tools.dataset_trend",
+   "params": [
+    "filename",
+    "year_column",
+    "value_column",
+    "start_year",
+    "end_year",
+    "targets",
+    "baseline",
+    "units",
+    "skip_rows"
+   ],
+   "async": true
+  },
+  "dataset_forecast": {
+   "call": "tools.dataset_forecast",
+   "params": [
+    "filename",
+    "year_column",
+    "value_column",
+    "start_year",
+    "end_year",
+    "targets",
+    "baseline",
+    "units",
+    "target",
+    "period",
+    "complete_through",
+    "skip_rows"
+   ],
+   "async": true
+  },
+  "ticket_start": {
+   "call": "tools.ticket_start",
+   "params": [
+    "goal",
+    "done_when",
+    "constraints",
+    "ref"
+   ],
+   "async": true
+  },
+  "ticket_log": {
+   "call": "tools.ticket_log",
+   "params": [
+    "kind",
+    "text",
+    "evidence"
+   ],
+   "async": true
+  },
+  "ticket_ask": {
+   "call": "tools.ticket_ask",
+   "params": [
+    "text",
+    "answer_type",
+    "options",
+    "to",
+    "milestone",
+    "default"
+   ],
+   "async": true
+  },
+  "ticket_handoff": {
+   "call": "tools.ticket_handoff",
+   "params": [
+    "done",
+    "state",
+    "next",
+    "open_questions",
+    "evidence",
+    "next_lookup",
+    "auto"
+   ],
+   "async": true
+  },
+  "report_publish": {
+   "call": "tools.report_publish",
+   "params": [
+    "title",
+    "body",
+    "data_csv"
+   ],
+   "async": true
+  },
+  "preference_note": {
+   "call": "tools.preference_note",
+   "params": [
+    "key",
+    "value"
+   ],
+   "async": true
+  },
+  "ticket_recall": {
+   "call": "tools.ticket_recall",
+   "params": [
+    "ref",
+    "query",
+    "before"
+   ],
+   "async": true
+  },
+  "research_brief": {
+   "call": "tools.research_brief",
+   "params": [],
+   "async": true
+  },
+  "rule_propose": {
+   "call": "tools.rule_propose",
+   "params": [
+    "name",
+    "rule",
+    "meaning",
+    "args",
+    "kinds",
+    "single"
+   ],
+   "async": true
+  },
+  "ticket_update": {
+   "call": "tools.ticket_update",
+   "params": [
+    "reason",
+    "status",
+    "goal",
+    "done_when",
+    "constraints"
+   ],
+   "async": true
+  },
+  "ticket_close": {
+   "call": "tools.ticket_close",
+   "params": [
+    "outcome",
+    "evidence"
+   ],
+   "async": true
+  },
+  "goal_plan": {
+   "call": "tools.goal_plan",
+   "params": [
+    "milestones",
+    "questions"
+   ],
+   "async": true
+  },
+  "goal_milestone": {
+   "call": "tools.goal_milestone",
+   "params": [
+    "index",
+    "status",
+    "note",
+    "established",
+    "gap",
+    "next"
+   ],
+   "async": true
+  },
+  "browser_navigate": {
+   "call": "tools.browser_navigate",
+   "params": [
+    "url"
+   ],
+   "async": true
+  },
+  "browser_click": {
+   "call": "tools.browser_click",
+   "params": [
+    "target",
+    "element"
+   ],
+   "async": true
+  },
+  "browser_type": {
+   "call": "tools.browser_type",
+   "params": [
+    "target",
+    "text",
+    "element",
+    "submit"
+   ],
+   "async": true
+  },
+  "browser_wait_for": {
+   "call": "tools.browser_wait_for",
+   "params": [
+    "text",
+    "seconds"
+   ],
+   "async": true
+  },
+  "save_notebook": {
+   "call": "tools.save_notebook",
+   "params": [
+    "title"
+   ],
+   "async": true
+  },
+  "threat_lookup": {
+   "call": "tools.threat_lookup",
+   "params": [
+    "query",
+    "limit"
+   ],
+   "async": true
+  },
+  "threat_export": {
+   "call": "tools.threat_export",
+   "params": [
+    "dataset",
+    "keyword",
+    "severity",
+    "since",
+    "until",
+    "limit"
+   ],
+   "async": true
+  },
+  "graph_schema": {
+   "call": "tools.graph_schema",
+   "params": [
+    "graph_id"
+   ],
+   "async": true
+  },
+  "graph_query": {
+   "call": "tools.graph_query",
+   "params": [
+    "cypher",
+    "graph_id",
+    "params"
+   ],
+   "async": true
+  },
+  "graph_write": {
+   "call": "tools.graph_write",
+   "params": [
+    "cypher",
+    "graph_id",
+    "params",
+    "request_id",
+    "rows_from"
+   ],
+   "async": true
+  },
+  "resource_list": {
+   "call": "resource_tools.listing",
+   "params": [],
+   "async": true
+  },
+  "resource_create": {
+   "call": "resource_tools.create",
+   "params": [
+    "kind",
+    "name",
+    "request_id"
+   ],
+   "async": true
+  },
+  "resource_status": {
+   "call": "resource_tools.status",
+   "params": [
+    "resource_id",
+    "operation_id"
+   ],
+   "async": true
+  },
+  "resource_recover": {
+   "call": "resource_tools.recover",
+   "params": [
+    "resource_id",
+    "request_id"
+   ],
+   "async": true
+  },
+  "resource_purge": {
+   "call": "resource_tools.purge",
+   "params": [
+    "resource_id",
+    "revision",
+    "request_id"
+   ],
+   "async": true
+  },
+  "collection_info": {
+   "call": "resource_tools.collection_info",
+   "params": [
+    "resource_id"
+   ],
+   "async": true
+  },
+  "collection_query": {
+   "call": "resource_tools.collection_query",
+   "params": [
+    "resource_id",
+    "vector",
+    "limit"
+   ],
+   "async": true
+  },
+  "collection_upsert": {
+   "call": "resource_tools.collection_upsert",
+   "params": [
+    "resource_id",
+    "points",
+    "request_id"
+   ],
+   "async": true
+  },
+  "collection_delete_points": {
+   "call": "resource_tools.collection_delete_points",
+   "params": [
+    "resource_id",
+    "ids",
+    "request_id"
+   ],
+   "async": true
+  },
+  "operation_cancel": {
+   "call": "resource_tools.operation_cancel",
+   "params": [
+    "operation_id",
+    "resource_id"
+   ],
+   "async": true
+  },
+  "resource_permissions": {
+   "call": "resource_tools.resource_permissions",
+   "params": [
+    "resource_id"
+   ],
+   "async": true
+  },
+  "resource_share": {
+   "call": "resource_tools.resource_share",
+   "params": [
+    "resource_id",
+    "principal_id",
+    "role",
+    "revision"
+   ],
+   "async": true
+  },
+  "resource_unshare": {
+   "call": "resource_tools.resource_unshare",
+   "params": [
+    "resource_id",
+    "principal_id",
+    "revision"
+   ],
+   "async": true
+  },
+  "import_plan": {
+   "call": "resource_tools.import_plan",
+   "params": [
+    "resource_id",
+    "sources",
+    "target",
+    "validation"
+   ],
+   "async": true
+  },
+  "import_status": {
+   "call": "resource_tools.import_status",
+   "params": [
+    "plan_id",
+    "resource_id"
+   ],
+   "async": true
+  },
+  "import_approve": {
+   "call": "resource_tools.import_approve",
+   "params": [
+    "plan_id",
+    "digest",
+    "resource_id",
+    "destination_revision"
+   ],
+   "async": true
+  },
+  "import_execute": {
+   "call": "resource_tools.import_execute",
+   "params": [
+    "plan_id",
+    "resource_id",
+    "request_id"
+   ],
+   "async": true
+  },
+  "import_cancel": {
+   "call": "resource_tools.import_cancel",
+   "params": [
+    "plan_id",
+    "resource_id"
+   ],
+   "async": true
+  },
+  "database_schema": {
+   "call": "resource_tools.database_schema",
+   "params": [
+    "resource_id"
+   ],
+   "async": true
+  },
+  "database_query": {
+   "call": "resource_tools.database_query",
+   "params": [
+    "resource_id",
+    "sql",
+    "parameters"
+   ],
+   "async": true
+  },
+  "database_mutate": {
+   "call": "resource_tools.database_mutate",
+   "params": [
+    "resource_id",
+    "sql",
+    "parameters",
+    "request_id"
+   ],
+   "async": true
+  },
+  "database_plan": {
+   "call": "resource_tools.database_plan",
+   "params": [
+    "resource_id",
+    "plan",
+    "request_id"
+   ],
+   "async": true
+  },
+  "database_backup": {
+   "call": "resource_tools.database_backup",
+   "params": [
+    "resource_id",
+    "request_id"
+   ],
+   "async": true
+  },
+  "database_restore": {
+   "call": "resource_tools.database_restore",
+   "params": [
+    "resource_id",
+    "backup_id",
+    "request_id"
+   ],
+   "async": true
+  },
+  "graph_create": {
+   "call": "tools.graph_create",
+   "params": [
+    "name",
+    "request_id"
+   ],
+   "async": true
+  },
+  "graph_list": {
+   "call": "tools.graph_list",
+   "params": [],
+   "async": true
+  },
+  "graph_status": {
+   "call": "tools.graph_status",
+   "params": [
+    "graph_id",
+    "operation_id"
+   ],
+   "async": true
+  },
+  "graph_recover": {
+   "call": "tools.graph_recover",
+   "params": [
+    "graph_id"
+   ],
+   "async": true
+  }
+ },
+ "unresolved": []
+}

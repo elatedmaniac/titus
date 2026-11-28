@@ -1,0 +1,6 @@
+*.md
+*.env
+.ruff_cache/
+
+.agents/
+research/

@@ -1,0 +1,112 @@
+{
+  "image_users": {
+    "prom/alertmanager:v0.35.0@sha256:e638797febd034838eca8b98cdbd46f951e9bf7f178777aa8669167406a9946c": "nobody",
+    "prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06": "nobody",
+    "grafana/grafana:13.3.1@sha256:0615ec4fbd4072004b7d86b46ded63013a74b7d6eb1119273dd89e8fa25c13cf": "472",
+    "grafana/loki:3.7.9@sha256:0db216b630ae1f348a1584c67f3cead8b4c1fc839169a39501db664744158e28": "10001",
+    "mcr.microsoft.com/playwright/mcp@sha256:cc70a6922ff856f3aba0fe97d0d94220dc9a7f367f6d332facc6d81d9a91e60e": "1000:1000",
+    "neo4j:5.26.30-community@sha256:037cf5756f0135cbfd66b739b6df7c7c4bb100f9ce11602f6f9538e17e02c74d": "7474:7474",
+    "neo4j:5.26.33-community@sha256:577eb43120e8688e62e753e962c47d30044ecaa95147ee5386c29f226b878008": "7474:7474",
+    "neo4j/mcp:v1.6.0@sha256:9dbe960b02c5903358090bb33094abf55fea872fd515f67ee6006a5a441d6c37": "65532:65532",
+    "postgres:18-bookworm@sha256:3725f4e2499eef5134592b3b4ab79a543ed7f8e533b05b5b637af926630f6650": "999:999",
+    "postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f": "999:999",
+    "cloudflare/cloudflared:2026.11.0@sha256:b94b96edf2c9c4360f8879c8580cfaa99077f19c849ec595ca2f711b27d4f344": "65532:65532",
+    "docker.elastic.co/elasticsearch/elasticsearch:9.5.6@sha256:79b4f1de4c15e6eca824723086a51e5934406d614d410cc11be77748cafac537": "1000:1000",
+    "ghcr.io/opensanctions/yente:5.5.1@sha256:2ff812c94ba848b11fe44cfb43d5f60f641c1e5aff3e4660f820cc4b53a92116": "10000:10000"
+  },
+  "exceptions": {
+    "docker-compose.yml:docker-read-api": {
+      "mounts": [
+        {
+          "source": "/run/user/1000/docker.sock",
+          "target": "/var/run/docker.sock",
+          "read_only": true
+        }
+      ],
+      "reason": "Trusted read-only Docker API gateway; its request policy, not mount ro, restricts Docker operations."
+    },
+    "docker-compose.yml:data-broker": {
+      "mounts": [
+        {
+          "source": "/run/user/1000/docker.sock",
+          "target": "/var/run/docker.sock",
+          "read_only": true
+        },
+        {
+          "source": "/sys/fs/cgroup",
+          "target": "/host-cgroup",
+          "read_only": true
+        }
+      ],
+      "cgroup_host": true,
+      "reason": "Unified control-plane lifecycle authority; fixed sandbox and Neo4j templates constrain Docker operations. Read-only cgroups verify worker limits; the socket mount is not API-level enforcement."
+    },
+    "docker-compose.yml:sanctions-index": {
+      "mounts": [
+        {
+          "source": "sanctions-index-data",
+          "target": "/usr/share/elasticsearch/data",
+          "read_only": false
+        }
+      ],
+      "reason": "Elasticsearch keeps its index in its image's data directory; a named volume mounted there takes the directory's owner. The volume holds only a rebuildable cache of public data, not application code."
+    }
+  },
+  "revocation_dockerfiles": [
+    "discord-bot/Dockerfile",
+    "docling/Dockerfile",
+    "ds-kernel/Dockerfile",
+    "control-plane/Dockerfile"
+  ],
+  "network_members": {
+    "docker-compose.yml:alert-net": [
+      "docker-compose.yml:alertmanager",
+      "docker-compose.yml:grafana",
+      "docker-compose.yml:prometheus"
+    ],
+    "docker-compose.yml:alert-egress": [
+      "docker-compose.yml:alertmanager"
+    ],
+    "docker-compose.yml:monitor-api": [
+      "docker-compose.yml:alloy",
+      "docker-compose.yml:docker-exporter",
+      "docker-compose.yml:docker-read-api"
+    ],
+    "docker-compose.yml:ds-net": [
+      "docker-compose.yml:discord-bot",
+      "docker-compose.yml:ds-kernel"
+    ],
+    "docker-compose.yml:llm-net": [
+      "docker-compose.yml:data-broker",
+      "docker-compose.yml:llama-cpp",
+      "docker-compose.yml:prometheus"
+    ],
+    "docker-compose.yml:browser-net": [
+      "docker-compose.yml:browser-egress",
+      "docker-compose.yml:discord-bot",
+      "docker-compose.yml:playwright-mcp"
+    ],
+    "docker-compose.yml:browser-egress-net": [
+      "docker-compose.yml:browser-egress"
+    ],
+    "docker-compose.yml:dev-access": [
+      "docker-compose.yml:cloudflared",
+      "docker-compose.yml:nginx"
+    ],
+    "docker-compose.yml:managed-graph-net": [
+      "docker-compose.yml:data-broker"
+    ],
+    "docker-compose.yml:offshore-net": [
+      "docker-compose.yml:discord-bot",
+      "docker-compose.yml:offshore-graph"
+    ],
+    "docker-compose.yml:sanctions-net": [
+      "docker-compose.yml:sanctions-index",
+      "docker-compose.yml:sanctions-yente"
+    ],
+    "docker-compose.yml:sanctions-api-net": [
+      "docker-compose.yml:sanctions-yente",
+      "docker-compose.yml:discord-bot"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "methods": ["_run_tool", "done", "authorize", "access_denial", "run", "resume", "_check_claims", "_finish", "record", "canonical", "model", "check", "_check_one", "review", "extract", "evaluate", "_join", "add", "proof", "observed", "prepare", "receipt", "finish", "invoke_sync", "invoke_async", "cve_observation", "_cve_lookup", "_unrecorded"],
+  "flows": [],
+  "path_limit": 8,
+  "max_code_chars": 4096
+}

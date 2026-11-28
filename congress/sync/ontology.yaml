@@ -1,0 +1,65 @@
+# The congress graph's ontology: every label, relation and property congress-sync writes and
+# the bot's templates may read. Boot tests in both images check their code against this file.
+#
+# Every node carries `gen`, the generation it belongs to; (:Meta {name: 'congress'}).gen names
+# the live one, and every query matches on it. Node ids are the reasoner's ids, so a graph
+# result is a fact without translation.
+
+version: 1
+
+nodes:
+  Member:
+    key: id                       # "bioguide:P000197"
+    properties: [bioguide, name, first, last, party, state, chamber, district, current]
+    source: congress-legislators
+  State:
+    key: id                       # "state:CA"
+    properties: [code]
+  District:
+    key: id                       # "district:CA-12" (0 = at-large)
+    properties: [state, number]
+  Party:
+    key: id                       # "party:Democrat"
+    properties: [name]
+  Congress:
+    key: id                       # "congress:119"
+    properties: [number, start, end]
+  Committee:
+    key: id                       # "committee:SSAS", subcommittee "committee:SSAS13"
+    properties: [committee_id, name, chamber, type, current]
+    source: congress-legislators, stewart-woon, nelson
+  Caucus:
+    key: id                       # "caucus:cbc"
+    properties: [caucus_id, name, alignment]
+    source: cdtf-factions, victor-caucus, caucus-sites
+  Bill:
+    key: id                       # "bill:hr1-119"
+    properties: [bill_id, congress, type, number, title, policy_area, status]
+    source: govinfo-billstatus (108th on), voteview (bill numbers only, 100th-107th)
+  Subject:
+    key: id                       # "subject:Taxation"
+    properties: [name]
+  SocialAccount:
+    key: id                       # "social:twitter:SpeakerPelosi"
+    properties: [platform, handle]
+
+relations:
+  SERVED:          {from: Member, to: State, properties: [chamber, start, end, district]}
+  REPRESENTED:     {from: Member, to: District, properties: [congress]}
+  IN:              {from: District, to: State, properties: []}
+  SERVED_IN:       {from: Member, to: Congress, properties: [chamber]}
+  AFFILIATED:      {from: Member, to: Party, properties: [start, end]}
+  MEMBER_OF:       {from: Member, to: Committee, properties: [congress, rank, title, sources, confidence]}
+  SUBCOMMITTEE_OF: {from: Committee, to: Committee, properties: []}
+  IN_CAUCUS:       {from: Member, to: Caucus, properties: [congress, role, sources, confidence, restricted]}
+  SPONSORED:       {from: Member, to: Bill, properties: []}
+  COSPONSORED:     {from: Member, to: Bill, properties: [date]}
+  REFERRED_TO:     {from: Bill, to: Committee, properties: []}
+  HAS_SUBJECT:     {from: Bill, to: Subject, properties: []}
+  HAS_ACCOUNT:     {from: Member, to: SocialAccount, properties: []}
+  # Precomputed from roll-call votes: the 20 members each member agreed with most in a
+  # Congress (agreement = votes cast the same way / votes both cast as yea or nay).
+  VOTED_WITH:      {from: Member, to: Member, properties: [congress, chamber, agreement, shared]}
+
+# Individual roll-call votes are not in the graph: about 11 million rows, served from the
+# congress-db `vote` table, which is indexed for member and bill lookups.

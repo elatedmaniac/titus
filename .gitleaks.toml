@@ -1,0 +1,142 @@
+title = "Repository credentials and personal email"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "personal-email"
+description = "Email address: use a reserved example address in source and docs"
+regex = '''(?i)\b[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+\b'''
+keywords = ["@"]
+
+[[rules.allowlists]]
+description = "Reserved example/test domains and GitHub private commit addresses"
+regexTarget = "secret"
+regexes = [
+  '''(?i)@(?:[a-z0-9-]+\.)*example\.(?:com|org|net)$''',
+  '''(?i)@(?:[a-z0-9-]+\.)*(?:test|invalid|localhost)$''',
+  '''(?i)@(?:[a-z0-9-]+\.)*users\.noreply\.github\.com$''',
+  # SSRF fixtures: userinfo that looks like an address in front of a loopback or .example host
+  '''^[^@]+@(?:127\.0\.0\.1|(?:[a-z0-9-]+\.)*example)$''',
+]
+
+[[rules.allowlists]]
+description = "Known synthetic test identities, restricted to test directories"
+condition = "AND"
+paths = ['''(?:^|/)tests/''']
+regexTarget = "secret"
+# The email matcher includes URL prefixes and literal escaped-newline text.
+regexes = [
+  '''(?i)^(?:a|alice|another-admin|b|bob|boss|bot|c|carol|contrib|max|member|missing|nobody|nop|op|other|owner|rag|reader|stale|unknown|x)@x\.io$''',
+  '''(?i)^alice@[ab]\.com$''',
+  '''(?i)^(?:n(?:a|contrib|max)|(?:access|principals)/bob|principals/nobody|email=op|principal='c)@x\.io$''',
+]
+
+[[rules.allowlists]]
+description = "systemd user manager unit, not an email address"
+condition = "AND"
+paths = ['''^(?:sandbox-broker/src/tests\.rs|tests/cross/rust_boundaries_test\.py)$''']
+regexTarget = "secret"
+regexes = ['''^(?:user\.slice/user-\d+\.slice/)?user@\d+\.service$''']
+
+[[rules.allowlists]]
+description = "Existing synthetic admission identity; matches boot policy fixtures"
+condition = "AND"
+paths = ['''^docling/tests/boot/job_admission_test\.py$''']
+regexTarget = "secret"
+regexes = ['''^max@x\.io$''']
+
+[[rules.allowlists]]
+description = "Synthetic URL userinfo used to test credential rejection"
+condition = "AND"
+paths = ['''^discord-bot/tests/boot/data_sources_test\.py$''']
+regexTarget = "secret"
+regexes = ['''^secret@www\.kaggle\.com$''']
+
+[[rules.allowlists]]
+description = "Synthetic URL userinfo used by the provenance rejection test"
+condition = "AND"
+paths = ['''^discord-bot/tests/boot/provenance_test\.py$''']
+regexTarget = "secret"
+regexes = ['''^user@api\.github\.com$''']
+
+[[rules.allowlists]]
+description = "Synthetic contributor identity in the gate audit-log assertion"
+condition = "AND"
+paths = ['''^ds-kernel/tests/boot/gate_test\.py$''']
+regexTarget = "secret"
+regexes = ['''^email=contrib@x\.io$''']
+
+[[rules.allowlists]]
+description = "Illustrative account placeholder in the environment template"
+condition = "AND"
+paths = ['''^\.env\.example$''']
+regexTarget = "secret"
+regexes = ['''^you@gmail\.com$''']
+
+[[rules.allowlists]]
+description = "Address collision examples in the notebook path documentation"
+condition = "AND"
+paths = ['''^ds-kernel/app/notebook\.py$''']
+regexTarget = "secret"
+regexes = ['''^alice@[ab]\.com$''']
+
+[[rules.allowlists]]
+description = "Documented systemd cgroup path, not an email address"
+condition = "AND"
+paths = ['''^monitoring/docker-exporter/exporter\.py$''']
+regexTarget = "secret"
+regexes = ['''^user\.slice/user-1000\.slice/user@1000\.service$''']
+
+[[rules.allowlists]]
+description = "Domains of two one-letter labels (a@b.c): no such domain can be registered"
+regexTarget = "secret"
+regexes = ['''(?i)@[a-z]\.[a-z]$''']
+
+[[rules.allowlists]]
+description = "Synthetic @x.io identities in the control plane's unit and live tests and docling's boot suites"
+condition = "AND"
+paths = ['''^(?:control-plane/(?:src|tests)/|docling/tests/)''']
+regexTarget = "secret"
+regexes = ['''(?i)@x\.io$''']
+
+[[rules]]
+id = "discord-client-id"
+
+[[rules.allowlists]]
+description = "Placeholder Discord id in a unit test"
+condition = "AND"
+paths = ['''^control-plane/src/identity_workload\.rs$''']
+regexTarget = "secret"
+regexes = ['''^123456789012345678$''']
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Fixed WebSocket handshake nonce in the guard test"
+condition = "AND"
+paths = ['''^nginx/ws-guard/src/tests\.rs$''']
+regexTarget = "secret"
+regexes = ['''^dGhlIHNhbXBsZSBub25jZQ==$''']
+
+[[rules.allowlists]]
+description = "Feed lookback keyword argument, not an API key"
+condition = "AND"
+paths = ['''^discord-bot/app/bot\.py$''']
+regexTarget = "secret"
+regexes = ['''^since_hours=24$''']
+
+[[rules.allowlists]]
+description = "Recorded source SHA-256, not an API credential"
+condition = "AND"
+paths = ['''^docs/research/docker-read-api-verification\.md$''']
+regexTarget = "secret"
+regexes = ['''^36ef6cde2b461b8542b966304b9b722401550e1c99eed456cf2baef19343ce91$''']
+
+[[rules.allowlists]]
+description = "Claim-eval subject keys are public identifiers (CVE, ATT&CK, LEI, UEI, ICIJ node, award), not credentials"
+condition = "AND"
+paths = ['''^discord-bot/evals/claims/[a-z-]+-\d{8}\.json$''']
+regexTarget = "secret"
+regexes = ['''^(?:CVE-\d{4}-\d{4,}|TA\d{4}|[TGSM]\d{4}(?:\.\d{3})?|(?:lei|uei|icij|award):[A-Za-z0-9._-]+)$''']
