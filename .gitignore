@@ -76,6 +76,8 @@ docs/tickets/
 !/docs/legacy-data-broker/*.md
 !/*/README.md
 !/security/**/README.md
+# The extension's API contracts, which docs/agent-api.md points to.
+!/vscode-extension/docs/*.md
 
 # Benchmark output is local agent context, never contributor source.
 /discord-bot/evals/baseline*.json

@@ -44,6 +44,8 @@ Set a doc's kind with `<!-- kind: runbook -->` near its top.
 | [Malware hash gate (VirusTotal)](virustotal-scanning.md) `docs/virustotal-scanning.md` | Every file that enters the RAG corpus (multipart upload, URL ingest, feeds, rag-mcp, reingest, and Discord attachments) is checked by **SHA-256 lookup against VirusTotal v3 before it is parsed**. |
 | [Work items: control-plane API contract (phase 2)](work-items-api.md) `docs/work-items-api.md` | This is the contract between the control-plane work store (Rust) and its callers (the Discord bot tools and `/ticket` commands). |
 | [Workload credentials](workload-credentials.md) `docs/workload-credentials.md` | Static shared secrets between internal services are replaced by short-lived, audience-bound workload tokens issued by the control plane. |
+| [Keys API (`/api/keys`)](../vscode-extension/docs/keys-api.md) `vscode-extension/docs/keys-api.md` | The contract between the extension's *Set an API key…* / *Remove an API key…* commands (`src/api.ts`, `src/types.ts`) and the bot's `app/keys_api.py` (docs/byok.md). |
+| [Rules workbench API (`/api/rules/*`)](../vscode-extension/docs/rules-api.md) `vscode-extension/docs/rules-api.md` | The contract between the VS Code Rules panel (`src/api.ts`, `src/types.ts`) and the bot's `app/rules_api.py`. |
 
 ## Runbook
 

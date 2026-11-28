@@ -212,6 +212,7 @@ case "${1:-all}" in
              run research-graph python3 scripts/unittest-summary.py research-graph/tests .
              run alerting python3 scripts/unittest-summary.py tests/cross - alerting_test.py
              run container-pol python3 scripts/unittest-summary.py tests/cross - container_policy_test.py
+             run secret-patterns python3 scripts/unittest-summary.py tests/cross - secret_patterns_test.py
              run env-loading python3 tests/cross/env_loading_test.py
              run offshore-dl python3 scripts/unittest-summary.py tests/cross - offshore_download_test.py
              run tests-index python3 scripts/tests-index.py --check

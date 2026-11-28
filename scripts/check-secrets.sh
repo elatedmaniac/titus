@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
-# Scan the index, including partially staged files, without printing secret values.
+# Scan for credentials without printing their values: the index (the commit hook), every
+# commit (history), or the files of a clean checkout (checkout: what CI runs; on a working
+# machine it would also read ignored files such as .env).
 set -euo pipefail
 root=$(git rev-parse --show-toplevel)
 mode=${1:-staged}
 case "$mode" in
   staged) scan=(git --pre-commit --staged) ;;
   history) scan=(git --log-opts=--all) ;;
-  *) echo 'Usage: bash scripts/check-secrets.sh [staged|history]' >&2; exit 2 ;;
+  checkout) scan=(dir .) ;;
+  *) echo 'Usage: bash scripts/check-secrets.sh [staged|history|checkout]' >&2; exit 2 ;;
 esac
 exec docker run --rm --network none --read-only --cap-drop ALL \
   --security-opt no-new-privileges \
