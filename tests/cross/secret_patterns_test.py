@@ -97,6 +97,21 @@ def samples():
         ),
         "bearer hex key": ("Authorization: Bearer " + secrets.token_hex(16), "http-bearer-token"),
         "signed token": ("got " + jwt(), "jwt"),
+        # The value on the next line, indented: YAML, and pretty-printed JSON.
+        "yaml value on the next line": (
+            "FEC_API_KEY:\n  " + secrets.token_hex(20),
+            "credential-by-name",
+        ),
+        "json value on the next line": (
+            '"refresh_token":\n    "' + chars(60, URLSAFE) + '"',
+            "oauth-field-value",
+        ),
+        # Outside test code a hyphenated phrase may be a passphrase, so it is reported.
+        "passphrase by name": (
+            "OFFSHORE_GRAPH_PASSWORD="
+            + "-".join(chars(6, string.ascii_lowercase) for _ in range(4)),
+            "credential-by-name",
+        ),
         # Beside one of the names this stack gives its credentials (.env.example, pass).
         "service token by name": (
             "DOCLING_AGENT_TOKEN=" + chars(43, URLSAFE),
@@ -140,7 +155,6 @@ HARMLESS = [
     "see https://arxiv.org/abs/2403.04651 and commit 3d3c42e5aac5ba805825da76410c181273ba90b1",
     # Beside a credential's name, and still not one.
     '"LINK_INTERNAL_TOKEN": secrets.token_urlsafe(32),',
-    '"INGEST_QDRANT_API_KEY": "not-used-nothing-connects",',
     "QDRANT__TLS__KEY: /qdrant/tls/key.pem",
     "NEO4J_AUTH: neo4j/${OFFSHORE_GRAPH_PASSWORD:-unset-offshore-graph-password}",
     'const COLLECTION_KEY = "titusAgent.rules.collection";',
@@ -149,8 +163,16 @@ HARMLESS = [
     "refresh_token = load_refresh_token_from_store",
     # An empty value, with another credential's name on the next line.
     "LINK_TOKEN_SIGNING_KEYS=\nAGENT_TOKEN_PUBLIC_KEY=  # the public half",
+    "        refresh_token: tokens.refresh_token,",
+    "      access_token: data.access_token,",
+]
+
+
+# Harmless where tests keep them, and only there (the two lists are scanned from different
+# paths: `tests/` and the top level).
+TEST_PLACEHOLDERS = [
+    '"INGEST_QDRANT_API_KEY": "not-used-nothing-connects",',
     "Authorization: Bearer token-from-the-control-plane-goes-here",
-    "the bearer authenticates-with-a-short-lived-workload-credential",
 ]
 
 
@@ -181,11 +203,20 @@ class SecretPatterns(unittest.TestCase):
                 names[label] = f"sample-{i}.txt"
                 (folder / "in" / names[label]).write_text(line + "\n")
             (folder / "in" / "harmless.txt").write_text("\n".join(HARMLESS) + "\n")
+            (folder / "in" / "tests").mkdir()
+            (folder / "in" / "tests" / "placeholders.txt").write_text(
+                "\n".join(TEST_PLACEHOLDERS) + "\n"
+            )
+            (folder / "in" / "outside-tests.txt").write_text("\n".join(TEST_PLACEHOLDERS) + "\n")
             found = scan(folder)
         for label, (_line, rule) in wanted.items():
             with self.subTest(shape=label):
                 self.assertIn(rule, found.get(names[label], set()))
         self.assertEqual(found.get("harmless.txt", set()), set())
+        self.assertEqual(found.get("placeholders.txt", set()), set())
+        self.assertEqual(
+            found.get("outside-tests.txt", set()), {"credential-by-name", "http-bearer-token"}
+        )
 
     def test_the_scan_is_what_the_hook_and_ci_run(self):
         # One scanner pin and one rule file: the workflow calls the script the hook calls.
