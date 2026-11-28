@@ -32,6 +32,9 @@ ENV PYTHONUNBUFFERED=1 \
 # binutils: objdump, REA's second engine. procps: REA requires `ps` for Ghidra. file: magic.
 # 7zip: lists the members of archives and disk, firmware and filesystem images for triage
 # (app/triage.py); it lists only, nothing is extracted.
+# The rule is a source-only signal on the package name; the affected code path is turned off
+# below with JAVA_TOOL_OPTIONS, whichever build apt resolves.
+# nosemgrep: java.vulnerable-components.docker-java-jdk-install-openjdk-avx512-base64.docker-java-jdk-install-openjdk-avx512-base64
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         binutils procps file 7zip openjdk-21-jdk-headless python3 python3-uvicorn \
@@ -41,8 +44,13 @@ COPY --from=fetch /opt/ghidra /opt/ghidra
 COPY --from=fetch /usr/local/lib/node_modules/rea-agents /usr/local/lib/node_modules/rea-agents
 RUN ln -s ../lib/node_modules/rea-agents/scripts/rea.mjs /usr/local/bin/rea
 
+# JAVA_TOOL_OPTIONS: every JVM in this image starts with the Base64 intrinsics off. Semgrep
+# flags OpenJDK 17.0.6 and later on x86-64 with AVX-512 VBMI for a fault in the vectorised
+# Base64 code, and names no fixed build; the JVM here opens files nobody vouches for. The
+# plain Java path is slower and Ghidra hardly uses Base64. tests/boot/engine_test.py holds it.
 ENV GHIDRA_INSTALL_DIR=/opt/ghidra \
     JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 \
+    JAVA_TOOL_OPTIONS=-XX:-UseBASE64Intrinsics \
     HOME=/state/home \
     TMPDIR=/work/tmp \
     NO_UPDATE_NOTIFIER=1 \

@@ -5,6 +5,7 @@ import asyncio
 import json
 import os
 import shutil
+import subprocess
 from pathlib import Path
 
 from _check import check, check_true, summary
@@ -15,7 +16,24 @@ from app.rea import Rea
 SAMPLE = "/usr/bin/readelf"
 
 
+def base64_intrinsics() -> str:
+    """What a JVM started in this image says about its Base64 intrinsics."""
+    out = subprocess.run(
+        ["java", "-XX:+PrintFlagsFinal", "-version"],
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    ).stdout
+    for line in out.splitlines():
+        parts = line.split()
+        if len(parts) > 3 and parts[1] == "UseBASE64Intrinsics":
+            return parts[3]
+    return "flag not reported"
+
+
 async def main() -> None:
+    check("the JVM runs with its Base64 intrinsics off", base64_intrinsics(), "false")
     Path(os.environ["HOME"]).mkdir(parents=True, exist_ok=True)
     shutil.rmtree(store.ROOT, ignore_errors=True)
     up = store.Upload("canary", "readelf")
