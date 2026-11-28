@@ -160,7 +160,7 @@ impl Cloudflare {
         let path = format!("access/groups/{}", self.group);
         let group = self.request(Method::GET, &path, None)?;
         let g = &group["result"];
-        if g["name"] != "Vulkan offboarded identities"
+        if g["name"] != "Titus offboarded identities"
             || g["exclude"].as_array().is_none_or(|v| !v.is_empty())
             || g["require"].as_array().is_none_or(|v| !v.is_empty())
         {

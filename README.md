@@ -95,9 +95,9 @@ Without this inventory the worker pauses before deleting an existing identity.
 It never deletes passkeys or TOTP entries stored on the user's own devices.
 
 Configure `CF_OFFBOARD_GROUP_ID` and `CF_OFFBOARD_APP_IDS`; every allow policy on
-those applications must exclude the dedicated **Vulkan offboarded identities**
+those applications must exclude the dedicated **Titus offboarded identities**
 group. `CF_INVITED_GROUP_ID` and `CF_INVITED_APP_IDS` name the roster-synced
-**Vulkan invited** group the agent application's allow policy includes; the
+**Titus invited** group the agent application's allow policy includes; the
 control plane keeps it equal to the roster (docs/settings-spa-plan.md). The worker checks that coverage before modifying the group. Use a reserved
 `example.invalid` placeholder to keep the otherwise-empty group valid. Group
 updates have one service-owned writer; don't edit membership concurrently.
