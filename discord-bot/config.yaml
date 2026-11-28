@@ -43,9 +43,9 @@ ds_kernel_url: http://data-broker:8100
 browser_mcp_url: http://playwright-mcp:8931/mcp
 graph_provisioner_url: http://data-broker:8113
 graph_broker_url: http://data-broker:8113
-offshore_graph_url: bolt://offshore-graph:7687
+offshore_graph_url: bolt+s://offshore-graph:7687
 congress_db_host: congress-db
-congress_graph_url: bolt://congress-graph:7687
+congress_graph_url: bolt+s://congress-graph:7687
 metrics_host: 172.20.0.21
 metrics_port: 9102
 feed_db_path: /data/feeds/feeds.db

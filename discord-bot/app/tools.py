@@ -65,6 +65,7 @@ from . import (
     upstream_cache,
 )
 from .config import settings
+from . import bolt
 from . import kinds
 from . import user_credentials
 from . import tool_specs as _specs  # noqa: E402 — the one tool registration
@@ -4712,12 +4713,20 @@ async def _offshore_read(cypher: str, params: dict[str, Any]) -> list[dict[str, 
     import neo4j
 
     if _offshore_driver is None:
-        _offshore_driver = neo4j.AsyncGraphDatabase.driver(
-            settings.offshore_graph_url,
-            auth=("neo4j", settings.offshore_graph_password),
-            max_connection_pool_size=4,
-            connection_timeout=10.0,
-        )
+        try:
+            _offshore_driver = bolt.driver(
+                settings.offshore_graph_url,
+                settings.offshore_graph_password,
+                max_connection_pool_size=4,
+                connection_timeout=10.0,
+            )
+        except (ValueError, OSError) as exc:
+            # A URL that would not verify the server, or no CA file to verify it with.
+            return Failure(
+                f"The Offshore Leaks graph is misconfigured ({exc.__class__.__name__}): the "
+                "bot connects only over verified TLS. Say so; do not retry this turn.",
+                "unreachable",
+            )
 
     async def work(tx: Any) -> list[dict[str, Any]]:
         result = await tx.run(cypher, params)

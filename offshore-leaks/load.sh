@@ -16,9 +16,10 @@ url=https://offshoreleaks-data.icij.org/offshoreleaks/csv/full-oldb.LATEST.zip
 
 [[ -n ${OFFSHORE_GRAPH_PASSWORD:-} ]] || { echo "OFFSHORE_GRAPH_PASSWORD is not set (run under direnv)" >&2; exit 1; }
 
+# cypher-shell in the graph's container, over TLS verified against the project CA
+# (neo4j/cypher.sh, docs/encryption.md).
 cypher() {
-  docker exec -i offshore-graph sh -c \
-    'NEO4J_USERNAME=neo4j NEO4J_PASSWORD="${NEO4J_AUTH#neo4j/}" cypher-shell -a bolt://localhost:7687'
+  docker exec -i offshore-graph bash /neo4jconf/cypher.sh
 }
 wait_up() {
   for _ in $(seq 1 60); do

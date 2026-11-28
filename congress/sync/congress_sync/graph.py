@@ -35,8 +35,40 @@ ASSIGNMENT_PRIORITY = [
 CAUCUS_PRIORITY = ["caucus-sites", "cdtf-factions", "victor-caucus"]
 
 
+# The URL schemes that ask for TLS with the certificate and the name verified, and what the
+# driver is given for each once the CA is passed to it separately.
+VERIFIED_SCHEMES = {"bolt+s": "bolt", "neo4j+s": "neo4j"}
+
+
 class Refused(Exception):
     pass
+
+
+def verified(url: str) -> str:
+    """`url`, if it asks for TLS with the server's certificate and name verified
+    (docs/encryption.md). `bolt://` is plaintext and `+ssc` accepts any certificate, so the
+    service refuses both rather than send the graph's password to whatever answers."""
+    scheme, _, rest = url.partition("://")
+    if scheme not in VERIFIED_SCHEMES or not rest:
+        raise ValueError("the graph URL must be bolt+s://host:port (TLS, verified)")
+    return url
+
+
+def connect(url: str, password: str, ca: str, **options: Any):
+    """A driver for congress-graph that trusts only the CA in the file `ca` and checks the
+    server's name against its certificate. The driver takes a custom CA only beside a plain
+    scheme, so the `+s` the URL must carry is spelled out for it here: `encrypted=True` and
+    `TrustCustomCAs`. There is no fallback to plaintext or to another trust store."""
+    import neo4j
+
+    scheme, _, rest = verified(url).partition("://")
+    return neo4j.GraphDatabase.driver(
+        f"{VERIFIED_SCHEMES[scheme]}://{rest}",
+        auth=("neo4j", password),
+        encrypted=True,
+        trusted_certificates=neo4j.TrustCustomCAs(ca),
+        **options,
+    )
 
 
 def _rows(conn, query: str, args: tuple = ()) -> list[tuple]:

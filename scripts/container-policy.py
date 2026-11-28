@@ -340,6 +340,7 @@ def inputs():
                     "dockerfile": dockerfile,
                     "networks": networks(spec),
                     "revocation_file": environment_value(spec, "AUTH_REVOCATIONS_FILE"),
+                    "bolt_tls": environment_value(spec, "NEO4J_server_bolt_tls__level"),
                 }
             )
         for service in services:

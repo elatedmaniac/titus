@@ -176,24 +176,34 @@ artifacts() {
   docker exec nginx /usr/local/bin/nginx-runtime healthcheck
 }
 
-# congress-sync's loader tests against a throwaway Postgres on a private, internal bridge,
-# started the way congress-db is (scripts/scratch-postgres.sh): TLS only, and the tests
-# connect as the service does, verifying the server against the CA.
-# A skipped test fails this target: here the database is present, so nothing may skip.
+# congress-sync's loader tests against a throwaway Postgres and a throwaway Neo4j on a
+# private, internal bridge, each started the way the stack starts its own
+# (scripts/scratch-postgres.sh, scripts/scratch-neo4j.sh): TLS only, and the tests connect as
+# the service does, verifying the server against the CA.
+# A skipped test fails this target: here both servers are present, so nothing may skip.
 congress_db() {
-  local net="congress-test-$$" db="congress-test-db-$$"
+  local net="congress-test-$$" db="congress-test-db-$$" graph="congress-test-graph-$$"
   docker compose build congress-sync >/dev/null 2>&1 || { echo "  congress-sync build FAILED"; return 1; }
   docker network create --internal "$net" >/dev/null || return 1
   # shellcheck source=scripts/scratch-postgres.sh
   source "$HERE/scripts/scratch-postgres.sh"
+  # shellcheck source=scripts/scratch-neo4j.sh
+  source "$HERE/scripts/scratch-neo4j.sh"
+  congress_stop() { scratch_postgres_stop "$db"; scratch_neo4j_stop "$graph"; docker network rm "$net" >/dev/null 2>&1; }
   scratch_postgres_start "$db" congress-db congress-db --network "$net" --network-alias congress-db \
       -e POSTGRES_PASSWORD=test -e POSTGRES_DB=congress \
-    || { scratch_postgres_stop "$db"; docker network rm "$net" >/dev/null; return 1; }
-  run congress docker run --rm --network "$net" -w /app -v "$db-pub:/certs:ro" \
+    || { congress_stop; return 1; }
+  # A second alias the certificate does not carry: the name a verifying client must refuse.
+  scratch_neo4j_start "$graph" congress-graph congress-graph --network "$net" \
+      --network-alias congress-graph --network-alias graph-by-another-name \
+    || { congress_stop; return 1; }
+  run congress docker run --rm --network "$net" -w /app -v "$db-pub:/certs:ro" -v "$graph-pub:/graph-certs:ro" \
       -e CONGRESS_TEST_DB_URL="postgresql://postgres:test@congress-db:5432/congress?sslmode=verify-full&sslrootcert=/certs/ca.crt" \
+      -e CONGRESS_TEST_GRAPH_URL="bolt+s://congress-graph:7687" -e CONGRESS_TEST_GRAPH_CA=/graph-certs/ca.crt \
+      -e CONGRESS_TEST_GRAPH_PASSWORD="$SCRATCH_NEO4J_AUTH" -e CONGRESS_TEST_GRAPH_OTHER_NAME=graph-by-another-name \
       -e UNITTEST_FAIL_ON_SKIP=1 -v "$HERE/scripts/unittest-summary.py:/tmp/unittest-summary.py:ro" \
       --entrypoint python strands-agents-congress-sync /tmp/unittest-summary.py tests . "test_*.py"
-  scratch_postgres_stop "$db"; docker network rm "$net" >/dev/null 2>&1
+  congress_stop
 }
 
 # Control-plane checks that need the running stack; until now only run by hand.

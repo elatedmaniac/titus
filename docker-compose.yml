@@ -131,7 +131,7 @@ services:
     build:
       context: ./tls-issuer
     user: "10013:1000"
-    group_add: ["999"]
+    group_add: ["999", "7474"]
     network_mode: none
     read_only: true
     tmpfs:
@@ -142,6 +142,8 @@ services:
       - tls-qdrant:/leaf/qdrant
       - tls-tickets-db:/leaf/tickets-db
       - tls-congress-db:/leaf/congress-db
+      - tls-congress-graph:/leaf/congress-graph
+      - tls-offshore-graph:/leaf/offshore-graph
     mem_limit: 128m
     cpus: 1
     pids_limit: 64
@@ -676,6 +678,12 @@ services:
       offshore-net:
     volumes:
       - offshore-graph-data:/data
+      # This server's certificate and key, written by tls-issuer.
+      - tls-offshore-graph:/tls:ro
+      # The project CA and the helpers that use it: the healthcheck, and cypher-shell for an
+      # operator (neo4j/cypher.sh).
+      - ca-pub:/certs:ro
+      - ./neo4j:/neo4jconf:ro
     tmpfs:
       - /logs:uid=7474,gid=7474
       - /var/lib/neo4j/run:uid=7474,gid=7474
@@ -689,18 +697,33 @@ services:
       NEO4J_db_transaction_timeout: 30s
       NEO4J_dbms_usage__report_enabled: "false"
       NEO4J_server_http_enabled: "false"
+      NEO4J_server_https_enabled: "false"
+      # Bolt answers only over TLS 1.3 (docs/encryption.md). These are settings of the start,
+      # not of the data directory: a store written before TLS is served as it is.
+      NEO4J_server_bolt_tls__level: REQUIRED
+      NEO4J_dbms_ssl_policy_bolt_enabled: "true"
+      NEO4J_dbms_ssl_policy_bolt_base__directory: /tls
+      NEO4J_dbms_ssl_policy_bolt_private__key: key.pem
+      NEO4J_dbms_ssl_policy_bolt_public__certificate: cert.pem
+      NEO4J_dbms_ssl_policy_bolt_client__auth: NONE
+      NEO4J_dbms_ssl_policy_bolt_tls__versions: TLSv1.3
     mem_limit: 4g
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    # Healthy means: bolt completes a TLS 1.3 handshake with a certificate that verifies
+    # under the project CA for this service's name.
     healthcheck:
-      test: ["CMD", "bash", "-c", "</dev/tcp/localhost/7687"]
+      test: ["CMD", "bash", "/neo4jconf/healthcheck.sh"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 60s
+    depends_on:
+      tls-issuer:
+        condition: service_completed_successfully
 
   tickets-db:
     # The ticket and feedback store (docs/ticket-storage-roadmap.md). Only the control plane
@@ -844,6 +867,12 @@ services:
       congress-net:
     volumes:
       - congress-graph-data:/data
+      # This server's certificate and key, written by tls-issuer.
+      - tls-congress-graph:/tls:ro
+      # The project CA and the helpers that use it: the healthcheck, and cypher-shell for an
+      # operator (neo4j/cypher.sh).
+      - ca-pub:/certs:ro
+      - ./neo4j:/neo4jconf:ro
     tmpfs:
       - /logs:uid=7474,gid=7474
       - /var/lib/neo4j/run:uid=7474,gid=7474
@@ -855,18 +884,33 @@ services:
       NEO4J_db_transaction_timeout: 120s
       NEO4J_dbms_usage__report_enabled: "false"
       NEO4J_server_http_enabled: "false"
+      NEO4J_server_https_enabled: "false"
+      # Bolt answers only over TLS 1.3 (docs/encryption.md). These are settings of the start,
+      # not of the data directory: a store written before TLS is served as it is.
+      NEO4J_server_bolt_tls__level: REQUIRED
+      NEO4J_dbms_ssl_policy_bolt_enabled: "true"
+      NEO4J_dbms_ssl_policy_bolt_base__directory: /tls
+      NEO4J_dbms_ssl_policy_bolt_private__key: key.pem
+      NEO4J_dbms_ssl_policy_bolt_public__certificate: cert.pem
+      NEO4J_dbms_ssl_policy_bolt_client__auth: NONE
+      NEO4J_dbms_ssl_policy_bolt_tls__versions: TLSv1.3
     mem_limit: 3g
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    # Healthy means: bolt completes a TLS 1.3 handshake with a certificate that verifies
+    # under the project CA for this service's name.
     healthcheck:
-      test: ["CMD", "bash", "-c", "</dev/tcp/localhost/7687"]
+      test: ["CMD", "bash", "/neo4jconf/healthcheck.sh"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 60s
+    depends_on:
+      tls-issuer:
+        condition: service_completed_successfully
 
   congress-backup:
     # Nightly pg_dump of congress-db, newest seven kept (congress/backup.sh).
@@ -909,12 +953,14 @@ services:
       congress-net:
     environment:
       CONGRESS_DB_URL: postgresql://congress_sync:${CONGRESS_DB_PASSWORD:?}@congress-db/congress?sslmode=verify-full&sslrootcert=/certs/ca.crt
-      CONGRESS_GRAPH_URL: bolt://congress-graph:7687
+      # bolt+s: TLS, with the certificate and the name verified against CONGRESS_GRAPH_CA.
+      CONGRESS_GRAPH_URL: bolt+s://congress-graph:7687
+      CONGRESS_GRAPH_CA: /certs/ca.crt
       CONGRESS_GRAPH_PASSWORD: ${CONGRESS_GRAPH_PASSWORD:?}
     volumes:
       # Sources fetched by hand (hosts that refuse automated downloads); git-ignored.
       - ./congress/data:/data:ro
-      # The project CA, to verify congress-db.
+      # The project CA, to verify congress-db and congress-graph.
       - ca-pub:/certs:ro
     read_only: true
     tmpfs:
@@ -1109,7 +1155,7 @@ services:
     volumes:
       # Mount the live roster read-only.
       - roster:/roster:ro
-      # The project CA, to verify congress-db.
+      # The project CA, to verify congress-db, congress-graph and offshore-graph.
       - ca-pub:/certs:ro
       # Persist feed polling state.
       - feed-data:/data/feeds
@@ -1580,6 +1626,8 @@ volumes:
   tls-qdrant:
   tls-tickets-db:
   tls-congress-db:
+  tls-congress-graph:
+  tls-offshore-graph:
   qdrant-data:
     driver: local
   qdrant-snapshots:

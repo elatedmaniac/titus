@@ -8,10 +8,15 @@ What must stay true when someone adds a service, a client or a certificate:
 * every PostgreSQL server in the compose file starts through postgres/tls-start.sh, and the
   client authentication file answers TCP only over TLS;
 * every other service on a network with such a server is listed here with how it verifies
-  the server, and does. A new service on one of those networks fails until it is listed.
+  the server, and does. A new service on one of those networks fails until it is listed;
+* every Neo4j server in the compose file answers bolt only over TLS, with HTTP and HTTPS
+  off, and its clients are held the same way: listed, verifying against the project CA, and
+  no tracked source dials one of these servers in plaintext or accepting any certificate.
 
 The behaviour itself (a plaintext connection refused, another CA refused, a wrong name
-refused) is exercised against a server started the same way by scripts/ticket-contract.sh.
+refused) is exercised against servers started the same way: PostgreSQL by
+scripts/ticket-contract.sh, Neo4j by `bash scripts/test.sh congress`
+(congress/sync/tests/test_graph_tls.py).
 
 Explicit invocation; the compose file is parsed by the Conftest image, as the container
 policy does.
@@ -45,6 +50,34 @@ CLIENTS = {
     "congress-graph": ("not-a-client", "the Neo4j server; it opens no PostgreSQL connection"),
 }
 WEAKER = r"(?:disable|allow|prefer|require|verify-ca)"
+
+# The same for the Neo4j servers: every service that shares a network with one, and how it
+# verifies it. "env": the URL and the CA are in the service's environment and the code path
+# is congress_sync.graph.connect. "bot": the URLs are in discord-bot/config.yaml and the
+# code path is app/bolt.py.
+BOLT_CLIENTS = {
+    "congress-sync": ("env", "congress-graph", "CONGRESS_GRAPH_URL", "CONGRESS_GRAPH_CA"),
+    "discord-bot": (
+        "bot",
+        {"congress-graph": "congress_graph_url", "offshore-graph": "offshore_graph_url"},
+    ),
+    "congress-db": ("not-a-client", "the PostgreSQL server; it opens no bolt connection"),
+    "congress-backup": ("not-a-client", "pg_dump of congress-db; it opens no bolt connection"),
+}
+# What makes a Neo4j server answer bolt only over TLS 1.3 with the issuer's certificate, and
+# nothing over HTTP. Environment of the start, so it holds for any data directory.
+BOLT_SERVER = {
+    "NEO4J_server_bolt_tls__level": "REQUIRED",
+    "NEO4J_dbms_ssl_policy_bolt_enabled": "true",
+    "NEO4J_dbms_ssl_policy_bolt_base__directory": "/tls",
+    "NEO4J_dbms_ssl_policy_bolt_private__key": "key.pem",
+    "NEO4J_dbms_ssl_policy_bolt_public__certificate": "cert.pem",
+    "NEO4J_dbms_ssl_policy_bolt_client__auth": "NONE",
+    "NEO4J_dbms_ssl_policy_bolt_tls__versions": "TLSv1.3",
+    "NEO4J_server_http_enabled": "false",
+    "NEO4J_server_https_enabled": "false",
+}
+HEALTHCHECK = ["CMD", "bash", "/neo4jconf/healthcheck.sh"]
 
 
 def compose():
@@ -84,6 +117,14 @@ def names_of(service, spec_):
 
 def is_postgres(spec_):
     return str(spec_.get("image", "")).startswith("postgres:")
+
+
+def is_neo4j(spec_):
+    return str(spec_.get("image", "")).startswith("neo4j:")
+
+
+def tracked(*patterns):
+    return subprocess.check_output(["git", "ls-files", *patterns], cwd=ROOT, text=True).splitlines()
 
 
 class Issuer(unittest.TestCase):
@@ -265,11 +306,7 @@ class Clients(unittest.TestCase):
                     self.fail(f"unknown kind {kind}")
 
     def test_no_tracked_source_asks_libpq_for_less_than_verify_full(self):
-        files = subprocess.check_output(
-            ["git", "ls-files", "*.py", "*.sh", "*.rs", "*.yml", "*.yaml", "*.toml"],
-            cwd=ROOT,
-            text=True,
-        ).splitlines()
+        files = tracked("*.py", "*.sh", "*.rs", "*.yml", "*.yaml", "*.toml")
         weaker = re.compile(rf"(?:sslmode|PGSSLMODE)\W{{1,4}}{WEAKER}\b")
         # The refusals themselves: tests that try a weaker mode and expect to be turned away.
         allowed = {
@@ -278,6 +315,188 @@ class Clients(unittest.TestCase):
             "control-plane/tests/ticket_contract.rs",
         }
         for name in files:
+            if name in allowed or name.startswith("security/semgrep/community/"):
+                continue
+            path = ROOT / name
+            if not path.is_file():
+                continue
+            for number, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
+                with self.subTest(file=name, line=number):
+                    self.assertIsNone(weaker.search(line), line.strip()[:120])
+
+
+class Neo4jServers(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.services = compose()["services"]
+        cls.servers = {name: spec_ for name, spec_ in cls.services.items() if is_neo4j(spec_)}
+
+    def test_there_are_servers_to_check(self):
+        self.assertEqual(set(self.servers), {"congress-graph", "offshore-graph"})
+
+    def test_every_server_answers_bolt_only_over_tls_and_nothing_over_http(self):
+        for name, spec_ in self.servers.items():
+            env = environment(spec_)
+            for key, value in BOLT_SERVER.items():
+                with self.subTest(server=name, setting=key):
+                    self.assertEqual(env.get(key), value)
+            with self.subTest(server=name):
+                # Nothing else in the environment may speak for bolt, TLS or the HTTP ports.
+                others = [
+                    k
+                    for k in env
+                    if re.match(r"NEO4J_(server_bolt|server_https?|dbms_ssl)_", k)
+                    and k not in BOLT_SERVER
+                ]
+                self.assertEqual(others, [])
+                self.assertFalse(spec_.get("ports"), "a graph is reached on its network only")
+                self.assertFalse(spec_.get("entrypoint"), "the image's own entrypoint")
+                self.assertFalse(spec_.get("command"))
+
+    def test_every_server_has_its_certificate_the_ca_and_the_helpers(self):
+        rows = leaves()
+        for name, spec_ in self.servers.items():
+            with self.subTest(server=name):
+                found = {(m["source"], m["target"], m["read_only"]) for m in mounts(spec_)}
+                self.assertIn((f"tls-{name}", "/tls", True), found)
+                self.assertIn(("ca-pub", "/certs", True), found)
+                self.assertIn(("./neo4j", "/neo4jconf", True), found)
+                self.assertIn(name, rows)
+                self.assertEqual(rows[name][0], str(spec_["user"]).split(":")[1])
+                # The healthcheck and cypher.sh dial the container's own name, and verify it.
+                self.assertEqual(spec_.get("hostname"), name)
+                self.assertIn(name, rows[name][1])
+                self.assertEqual((spec_.get("healthcheck") or {}).get("test"), HEALTHCHECK)
+
+    def test_the_healthcheck_verifies_the_certificate_and_the_name(self):
+        script = (ROOT / "neo4j/healthcheck.sh").read_text()
+        for part in (
+            "-tls1_3",
+            f"-CAfile {CA}",
+            '-verify_hostname "$(hostname)"',
+            "-verify_return_error",
+        ):
+            self.assertIn(part, script)
+
+    def test_the_operator_shell_verifies_the_certificate_and_the_name(self):
+        script = (ROOT / "neo4j/cypher.sh").read_text()
+        self.assertIn(f"ca={CA}", script)
+        self.assertIn('-a "bolt+s://$(hostname):7687"', script)
+        # One keystore, holding the project CA, replaces Java's own trusted authorities.
+        self.assertEqual(script.count("-importcert"), 1)
+        self.assertIn('-file "$ca"', script)
+        self.assertIn("-Djavax.net.ssl.trustStore=$work/ca.p12", script)
+        self.assertNotRegex(script, r"(?:bolt|neo4j)(?:\+ssc)?://")
+        loader = (ROOT / "offshore-leaks/load.sh").read_text()
+        self.assertIn("docker exec -i offshore-graph bash /neo4jconf/cypher.sh", loader)
+        self.assertNotIn("cypher-shell -a", loader)
+
+
+class Neo4jClients(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.services = compose()["services"]
+
+    def networks_with_a_server(self):
+        return {
+            net: name
+            for name, spec_ in self.services.items()
+            if is_neo4j(spec_)
+            for net in policy.networks(spec_)
+        }
+
+    def clients_of(self, server):
+        for name, (kind, *rest) in BOLT_CLIENTS.items():
+            if kind == "env" and rest[0] == server:
+                yield name
+            if kind == "bot" and server in rest[0]:
+                yield name
+
+    def test_everything_beside_a_server_is_accounted_for(self):
+        beside = self.networks_with_a_server()
+        self.assertEqual(set(beside), {"congress-net", "offshore-net"})
+        reviewed = policy.inputs()["network_members"]
+        for net, server in beside.items():
+            self.assertIn(f"docker-compose.yml:{net}", reviewed, "CP022 must guard this network")
+            for name, spec_ in self.services.items():
+                if name != server and net in policy.networks(spec_):
+                    with self.subTest(network=net, service=name):
+                        self.assertIn(
+                            name, BOLT_CLIENTS, "say in BOLT_CLIENTS how this service verifies"
+                        )
+                        if BOLT_CLIENTS[name][0] != "not-a-client":
+                            self.assertIn(name, set(self.clients_of(server)))
+
+    def test_every_client_verifies_the_server_against_the_project_ca(self):
+        for name, (kind, *rest) in BOLT_CLIENTS.items():
+            if kind == "not-a-client":
+                continue
+            spec_ = self.services[name]
+            env = environment(spec_)
+            with self.subTest(client=name, kind=kind):
+                self.assertTrue(
+                    any(
+                        m["source"] == "ca-pub" and m["target"] == "/certs" and m["read_only"]
+                        for m in mounts(spec_)
+                    ),
+                    "the client needs the published CA, read-only, at /certs",
+                )
+                if kind == "env":
+                    server, url, ca = rest
+                    self.assertEqual(env.get(url), f"bolt+s://{server}:7687")
+                    self.assertEqual(env.get(ca), CA)
+                    main = (ROOT / "congress/sync/congress_sync/__main__.py").read_text()
+                    self.assertIn("graph.connect(", main)
+                    self.assertIn(f'os.environ["{url}"]', main)
+                    self.assertIn(f'os.environ.get("{ca}", "{CA}")', main)
+                elif kind == "bot":
+                    config = (ROOT / "discord-bot/config.yaml").read_text().splitlines()
+                    for server, setting in rest[0].items():
+                        self.assertIn(f"{setting}: bolt+s://{server}:7687", config)
+                        # No environment variable replaces the reviewed URL or the CA.
+                        self.assertNotIn(f"DISCORD_{setting.upper()}", env)
+                    self.assertNotIn("DISCORD_BOLT_CA", env)
+                    settings = (ROOT / "discord-bot/app/config.py").read_text()
+                    self.assertIn(f'bolt_ca: str = "{CA}"', settings)
+                else:
+                    self.fail(f"unknown kind {kind}")
+
+    def test_the_one_place_each_image_makes_a_driver_verifies(self):
+        """A custom CA goes to the driver beside a plain scheme, so the helpers translate a
+        `+s` URL; what they hand over must be encryption with that CA and nothing else."""
+        helpers = {
+            "discord-bot/app/bolt.py": "settings.bolt_ca",
+            "congress/sync/congress_sync/graph.py": "ca",
+        }
+        for path, ca in helpers.items():
+            source = (ROOT / path).read_text()
+            with self.subTest(helper=path):
+                self.assertIn('VERIFIED_SCHEMES = {"bolt+s": "bolt", "neo4j+s": "neo4j"}', source)
+                self.assertIn("if scheme not in VERIFIED_SCHEMES or not rest:", source)
+                self.assertEqual(source.count("GraphDatabase.driver("), 1)
+                self.assertIn("encrypted=True,", source)
+                self.assertIn(f"trusted_certificates=neo4j.TrustCustomCAs({ca}),", source)
+                for weaker in ("TrustAll", "TrustSystemCAs", "ssl_context", "encrypted=False"):
+                    self.assertNotIn(weaker, source)
+        # Nothing else in either image makes a driver of its own.
+        for name in tracked("discord-bot/app/*.py", "congress/sync/congress_sync/*.py"):
+            if name in helpers:
+                continue
+            with self.subTest(file=name):
+                self.assertNotIn("GraphDatabase.driver(", (ROOT / name).read_text())
+
+    def test_no_tracked_source_dials_a_graph_without_verifying_it(self):
+        servers = "|".join(
+            re.escape(name) for name, spec_ in self.services.items() if is_neo4j(spec_)
+        )
+        weaker = re.compile(rf"(?:bolt|neo4j)(?:\+ssc)?://(?:{servers})\b")
+        # The refusals themselves: tests that try a weaker scheme and expect to be turned away.
+        allowed = {
+            "tests/cross/tls_test.py",
+            "congress/sync/tests/test_graph_tls.py",
+            "discord-bot/tests/boot/graph_tls_test.py",
+        }
+        for name in tracked("*.py", "*.sh", "*.rs", "*.yml", "*.yaml", "*.toml", "*.md"):
             if name in allowed or name.startswith("security/semgrep/community/"):
                 continue
             path = ROOT / name
