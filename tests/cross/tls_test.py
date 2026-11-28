@@ -637,6 +637,21 @@ class InferenceClients(unittest.TestCase):
                     "the client needs the published CA, read-only, at /certs",
                 )
 
+    def test_the_gateway_asks_the_identity_service_over_loopback(self):
+        # Plaintext is left on one address only: the identity listener of the gateway's own
+        # process. That holds while the binary that serves the gateway is the one that binds
+        # the listener, on every address, loopback included.
+        source = (ROOT / GATEWAY).read_text().split("#[cfg(test)]")[0]
+        self.assertIn('const IDENTITY: &str = "http://127.0.0.1:8110";', source)
+        self.assertEqual(re.findall(r'http://[^"\s]*', source), ["http://127.0.0.1:8110"])
+        main = (ROOT / "control-plane/src/main.rs").read_text()
+        self.assertIn('TcpListener::bind("0.0.0.0:8110")', main)
+        self.assertIn("broker_authn::managed_graph::application()", main)
+        self.assertIn(
+            ".merge(crate::inference::router()?)",
+            (ROOT / GATEWAY).with_name("managed_graph.rs").read_text(),
+        )
+
     def test_the_gateway_reaches_the_server_only_through_its_verifying_client(self):
         source = (ROOT / GATEWAY).read_text().split("#[cfg(test)]")[0]
         for part in (

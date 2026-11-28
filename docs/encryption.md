@@ -252,6 +252,11 @@ The bot is not a client: it is not on `llm-net`, and reaches the model through t
 (a hop of stage 4). The benchmark scripts in `discord-bot/evals` that can dial the server
 directly take the CA file from `DISCORD_MODEL_CA`.
 
+The gateway's other outbound requests go to the identity service (to authorize each
+completion, and for its key set at readiness). That service is a listener of the gateway's
+own process, so the gateway asks it at `127.0.0.1:8110`: those requests never reach a
+container network. The identity listener's other clients are stage 4.
+
 **What holds this.** `tests/cross/tls_test.py`: the service starts through the image's
 launcher with its certificate and the CA mounted and no port published; the launcher passes
 the certificate and key unconditionally and names the OpenSSL settings; those settings leave

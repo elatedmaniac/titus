@@ -21,6 +21,9 @@ const WINDOW: Duration = Duration::from_secs(900);
 const BACKEND: &str = "https://llama-cpp:8000";
 /// The project CA: the only authority the backend's certificate may come from.
 const BACKEND_CA: &str = "/certs/ca.crt";
+/// The identity service: a listener of the process this gateway runs in (`control-plane`
+/// binds both), asked over loopback so that no token or key set crosses a container network.
+const IDENTITY: &str = "http://127.0.0.1:8110";
 
 /// A client for the backend alone: HTTPS or nothing, TLS 1.3, and a certificate for the
 /// dialled name that verifies under the certificates in `ca`. The public authorities this
@@ -95,7 +98,7 @@ impl Gateway {
     async fn authorize(&self, token: &str, operation: &str) -> Result<Value, Failure> {
         let response = self
             .client
-            .post("http://discord-link:8110/oauth/inference/authorize")
+            .post(format!("{IDENTITY}/oauth/inference/authorize"))
             .header("Authorization", token)
             .json(&json!({"operation":operation,"model":self.model}))
             .timeout(Duration::from_secs(5))
@@ -392,10 +395,7 @@ pub async fn ready() -> Result<(), Failure> {
         .and_then(|builder| Ok(builder.timeout(Duration::from_secs(2)).build()?))
         .map_err(|_| Failure(503, "inference_unavailable"))?;
     for (client, url) in [
-        (
-            &client,
-            "http://discord-link:8110/oauth/inference/jwks".to_string(),
-        ),
+        (&client, format!("{IDENTITY}/oauth/inference/jwks")),
         (&backend, format!("{BACKEND}/health")),
     ] {
         client
