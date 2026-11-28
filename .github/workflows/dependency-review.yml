@@ -1,0 +1,23 @@
+# What a pull request changes in the dependency manifests and lockfiles, checked against
+# GitHub's advisory database: a change that brings in a version with a known vulnerability of
+# high severity or worse fails. Dependabot alerts report on the default branch after the fact;
+# this is the same data as a gate before the merge. It needs no token and sends nothing but
+# the pull request's own dependency diff, which GitHub already holds.
+on:
+  pull_request: {}
+name: Dependency review
+permissions:
+  contents: read
+jobs:
+  review:
+    name: dependency-review/changes
+    runs-on: ubuntu-latest
+    steps:
+    # A commit, not a tag: a tag can be repointed. This is v6.
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    # v5.0.1
+    - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec
+      with:
+        fail-on-severity: high
+        # A summary comment needs a write token; the job log and the check carry the result.
+        comment-summary-in-pr: never

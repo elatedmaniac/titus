@@ -24,6 +24,7 @@ Set a doc's kind with `<!-- kind: runbook -->` near its top.
 
 | doc | about |
 |---|---|
+| [Tests](../TESTS.md) `TESTS.md` | An index of every unit, integration and live test in this repository: which container it exercises, what kind of test it is, how it runs, and what it covers. |
 | [Driving the agent over HTTP](agent-api.md) `docs/agent-api.md` | The bot's bridge has two routes behind one gate, both on port 8111 behind the verified Nginx/Cloudflare Access proxy, for invited people: anyone on the roster at `reader` or above whose Access email is linked to a live … |
 | [Binary analysis: static reverse engineering of an attached file](binary-analysis.md) `docs/binary-analysis.md` | Added 2026-11-09. |
 | [Bring-your-own API keys](byok.md) `docs/byok.md` | People register their own third-party API keys; the agent runs their questions under those keys. |
