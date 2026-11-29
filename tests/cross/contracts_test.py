@@ -247,6 +247,14 @@ def main() -> int:
             "managed-graphs",
         )
 
+        # The boundary harness (scripts/test.sh boundaries) is run by hand and names the broker
+        # by image tag, so nothing else notices if what it builds from is removed.
+        check(
+            "the boundary harness's broker image can still be built",
+            [(ROOT / "sandbox-broker" / name).is_file() for name in ("Dockerfile", "src/main.rs")]
+            + ["pub async fn run_tcp()" in (ROOT / "sandbox-broker/src/lib.rs").read_text()],
+            [True, True, True],
+        )
         check(
             "consolidated authorities have no duplicate production services",
             sorted(set(svcs) & {"discord-link", "rag-provisioner", "sandbox-broker"}),

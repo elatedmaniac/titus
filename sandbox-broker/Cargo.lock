@@ -259,6 +259,7 @@ dependencies = [
  "form_urlencoded",
  "glob",
  "http-body-util",
+ "httparse",
  "hyper",
  "hyper-util",
  "hyperlocal",

@@ -2,13 +2,17 @@
 use base64::{Engine, engine::general_purpose::STANDARD};
 use bytes::Bytes;
 use http_body_util::{BodyExt, Full, Limited};
-use hyper::{Method, Request};
-use hyper_util::{client::legacy::Client, rt::TokioExecutor};
+use hyper::{Method, Request, Response, body::Incoming, service::service_fn};
+use hyper_util::{
+    client::legacy::Client,
+    rt::{TokioExecutor, TokioIo},
+};
 use hyperlocal::{UnixConnector, Uri};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::{
     collections::HashMap,
+    convert::Infallible,
     path::Path,
     sync::{
         Arc,
@@ -17,6 +21,7 @@ use std::{
     time::{Duration, Instant},
 };
 use tokio::{
+    net::{TcpListener, TcpStream},
     sync::{Mutex, Semaphore},
     time::timeout,
 };
@@ -143,6 +148,7 @@ struct Broker {
     workers: Mutex<HashMap<String, Arc<Worker>>>,
     create: Mutex<()>,
     rpc_slots: Semaphore,
+    requests: Arc<Semaphore>,
     closing: AtomicBool,
 }
 impl Broker {
@@ -466,10 +472,146 @@ impl Broker {
         }
     }
 }
+fn response(status: u16, value: Value) -> Response<Full<Bytes>> {
+    let mut r = Response::new(Full::new(Bytes::from(value.to_string())));
+    *r.status_mut() =
+        hyper::StatusCode::from_u16(status).unwrap_or(hyper::StatusCode::INTERNAL_SERVER_ERROR);
+    r.headers_mut().insert(
+        "content-type",
+        hyper::header::HeaderValue::from_static("application/json"),
+    );
+    r
+}
+async fn serve(
+    broker: Arc<Broker>,
+    request: Request<Incoming>,
+) -> std::result::Result<Response<Full<Bytes>>, Infallible> {
+    let Ok(permit) = broker.requests.clone().try_acquire_owned() else {
+        return Ok(response(503, json!({"detail":"broker busy"})));
+    };
+    let method = request.method().clone();
+    let path = request.uri().path().to_owned();
+    let body = timeout(
+        Duration::from_secs(10),
+        Limited::new(request.into_body(), 1024 * 1024).collect(),
+    )
+    .await;
+    let data = match body {
+        Ok(Ok(b)) => b.to_bytes(),
+        _ => {
+            return Ok(response(
+                413,
+                json!({"detail":"request body unavailable or too large"}),
+            ));
+        }
+    };
+    // The operation owns its lifetime; HTTP cancellation cannot interrupt Docker
+    // create/delete halfway through. If its receiver disappears, retire its lease.
+    let (sender, receiver) = tokio::sync::oneshot::channel();
+    tokio::spawn(async move {
+        let _permit = permit;
+        let creating = method == Method::POST && path == "/workers";
+        let called = if method == Method::POST {
+            path.strip_prefix("/workers/")
+                .and_then(|s| s.strip_suffix("/call"))
+                .map(str::to_owned)
+        } else {
+            None
+        };
+        let result = broker.route(method, path, data).await;
+        if let Err(undelivered) = sender.send(result) {
+            let key = if creating {
+                undelivered
+                    .ok()
+                    .and_then(|v| v["id"].as_str().map(str::to_owned))
+            } else {
+                called
+            };
+            if let Some(key) = key {
+                let row = broker.workers.lock().await.get(&key).cloned();
+                if let Some(row) = row {
+                    let _ = broker.retire(&key, &row).await;
+                }
+            }
+        }
+    });
+    let result = receiver.await.unwrap_or(Err((503, "broker task failed")));
+    Ok(match result {
+        Ok(value) => response(200, value),
+        Err((status, error)) => {
+            if status == 503 {
+                eprintln!("sandbox failure: {error}");
+            }
+            response(
+                status,
+                json!({"detail":if status==503 {"sandbox unavailable; cleanup will be retried"} else {error}}),
+            )
+        }
+    })
+}
+async fn healthcheck() -> Result<()> {
+    timeout(Duration::from_secs(4), async {
+        let stream = TcpStream::connect("127.0.0.1:8112")
+            .await
+            .map_err(|_| "health unavailable")?;
+        let (mut sender, connection) = hyper::client::conn::http1::handshake(TokioIo::new(stream))
+            .await
+            .map_err(|_| "health unavailable")?;
+        tokio::spawn(async {
+            let _ = connection.await;
+        });
+        let request = Request::builder()
+            .uri("/healthz")
+            .header("host", "localhost")
+            .body(Full::new(Bytes::new()))
+            .map_err(|_| "health unavailable")?;
+        let response = sender
+            .send_request(request)
+            .await
+            .map_err(|_| "health unavailable")?;
+        if response.status() == 200 {
+            Ok(())
+        } else {
+            Err("health unavailable")
+        }
+    })
+    .await
+    .map_err(|_| "health timeout")?
+}
+async fn raw_headers_safe(stream: &TcpStream) -> bool {
+    let mut buffer = [0u8; 32768];
+    timeout(Duration::from_secs(10), async {
+        loop {
+            let Ok(n) = stream.peek(&mut buffer).await else {
+                return false;
+            };
+            if n == 0 {
+                return false;
+            }
+            if let Some(end) = buffer[..n].windows(2).position(|pair| pair == b"\r\n") {
+                if end > 8190 || buffer[..end].contains(&b'#') {
+                    return false;
+                }
+                if buffer[..n].windows(4).any(|part| part == b"\r\n\r\n") {
+                    return true;
+                }
+            } else if n >= 8192 {
+                return false;
+            }
+            if n == buffer.len() {
+                return false;
+            }
+            tokio::time::sleep(Duration::from_millis(1)).await;
+        }
+    })
+    .await
+    .unwrap_or(false)
+}
+
 /// Broker error: HTTP-style status and a fixed, credential-free reason.
 pub type ServiceError = (u16, &'static str);
 
-/// In-process lifecycle authority, owned by the control plane's session supervisor.
+/// In-process lifecycle authority shared by the native supervisor and the compatibility socket.
 #[derive(Clone)]
 pub struct Service {
     broker: Arc<Broker>,
@@ -571,6 +713,51 @@ impl Service {
     }
 }
 
+pub async fn run_tcp() -> std::result::Result<(), Box<dyn std::error::Error>> {
+    if std::env::args().nth(1).as_deref() == Some("healthcheck") {
+        return healthcheck().await.map_err(Into::into);
+    }
+    let broker = configured()?;
+    broker.startup().await?;
+    let listener = TcpListener::bind("0.0.0.0:8112").await?;
+    let mut signal = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())?;
+    let reaper_broker = broker.clone();
+    let reaper = tokio::spawn(async move {
+        loop {
+            tokio::time::sleep(Duration::from_secs(30)).await;
+            reaper_broker.reap().await;
+        }
+    });
+    let slots = Arc::new(Semaphore::new(64));
+    loop {
+        tokio::select! {
+            _=signal.recv()=>break,
+            _=tokio::signal::ctrl_c()=>break,
+
+            accepted=listener.accept()=> {
+                let (stream,_)=accepted?; let Ok(permit)=slots.clone().try_acquire_owned() else {continue;}; let b=broker.clone();
+                tokio::spawn(async move { let _permit=permit; if !raw_headers_safe(&stream).await { return; } let _=timeout(Duration::from_secs(310),hyper::server::conn::http1::Builder::new().keep_alive(false).max_buf_size(32768).serve_connection(TokioIo::new(stream),service_fn(move|r|serve(b.clone(),r)))).await; });
+            }
+        }
+    }
+    broker.closing.store(true, Ordering::SeqCst);
+    reaper.abort();
+    let _ = reaper.await;
+    let _creation = broker.create.lock().await;
+    let rows: Vec<_> = broker
+        .workers
+        .lock()
+        .await
+        .iter()
+        .map(|(k, v)| (k.clone(), v.clone()))
+        .collect();
+    for (key, row) in rows {
+        if broker.retire(&key, &row).await.is_err() {
+            eprintln!("worker cleanup deferred to next startup");
+        }
+    }
+    Ok(())
+}
 #[cfg(test)]
 mod tests;
 
@@ -584,6 +771,7 @@ fn configured() -> std::result::Result<Arc<Broker>, Box<dyn std::error::Error>> 
         workers: Mutex::new(HashMap::new()),
         create: Mutex::new(()),
         rpc_slots: Semaphore::new(2),
+        requests: Arc::new(Semaphore::new(32)),
         closing: AtomicBool::new(false),
     });
     Ok(broker)
