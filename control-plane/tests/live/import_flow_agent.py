@@ -14,6 +14,7 @@ import time
 import uuid
 
 import httpx
+from beepboop_security import project_tls
 
 from app import resource_tools, resources, toolauthz, workload_identity
 from app.config import settings
@@ -85,7 +86,9 @@ async def create_ready(kind, name):
 
 
 async def upload(name, content):
-    async with httpx.AsyncClient(base_url=DS, trust_env=False, timeout=120) as client:
+    async with httpx.AsyncClient(
+        base_url=DS, trust_env=False, timeout=120, verify=project_tls.verify(DS)
+    ) as client:
         response = await client.post(
             f"/sessions/{SESSION}/data",
             params={"name": name},
@@ -153,7 +156,9 @@ async def main():
     )
     created = []
     with bind(ctx):
-        async with httpx.AsyncClient(base_url=DS, trust_env=False, timeout=120) as client:
+        async with httpx.AsyncClient(
+            base_url=DS, trust_env=False, timeout=120, verify=project_tls.verify(DS)
+        ) as client:
             response = await client.post(
                 f"/sessions/{SESSION}/admission", headers=await ds_headers()
             )
@@ -438,7 +443,9 @@ async def main():
                 )
                 assert row["state"] == "deleted"
                 purged.append(resource)
-            async with httpx.AsyncClient(base_url=DS, trust_env=False, timeout=60) as client:
+            async with httpx.AsyncClient(
+                base_url=DS, trust_env=False, timeout=60, verify=project_tls.verify(DS)
+            ) as client:
                 response = await client.delete(f"/sessions/{SESSION}", headers=await ds_headers())
             out(cleanup={"purged": purged, "session_stopped": response.status_code})
 

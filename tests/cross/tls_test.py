@@ -1058,6 +1058,17 @@ class IdentityClients(unittest.TestCase):
         self.assertRegex(guard, r"#\[cfg\(test\)\]\n\s+Transport::Plain =>")
         self.assertEqual(guard.count("Plain"), 2)
 
+    def test_the_live_harness_dials_no_listener_in_plaintext(self):
+        # The by-hand harness (control-plane/tests/live) is outside the path filters of the
+        # other plaintext checks, which skip test directories.
+        weaker = re.compile(
+            r"http://(data-broker|discord-link|rag-provisioner|127\.0\.0\.1|localhost):"
+            r"(8110|8113|8100|8120)"
+        )
+        for path in sorted((ROOT / "control-plane/tests/live").glob("*.py")):
+            with self.subTest(file=path.name):
+                self.assertIsNone(weaker.search(path.read_text()))
+
     def test_grafana_reads_the_identity_service_over_verified_tls(self):
         config = policy.parse(
             ROOT / "monitoring/grafana/provisioning/datasources/datasources.yml", "yaml"

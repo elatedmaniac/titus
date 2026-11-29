@@ -13,7 +13,8 @@ results = []
 
 
 def call(name, method, path, body, headers, expected):
-    client = http.client.HTTPConnection("127.0.0.1", 8113, timeout=55)
+    # run.py prepends _control.PROJECT_CA, which defines project_ca().
+    client = http.client.HTTPSConnection("127.0.0.1", 8113, timeout=55, context=project_ca())  # noqa: F821
     raw = json.dumps(body) if not isinstance(body, str) else body
     started = time.monotonic()
     client.request(method, path, raw, {"content-type": "application/json", **headers})

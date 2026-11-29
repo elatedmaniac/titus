@@ -37,7 +37,7 @@ run(
     [
         "python3",
         str(Path.home() / ".agents/skills/rust-poc-dynamic-testing/scripts/sandbox_guard.py"),
-        "http://127.0.0.1:8113",
+        "https://127.0.0.1:8113",
     ]
 )
 # The live administrator binding, read through the native identity API.

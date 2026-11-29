@@ -8,6 +8,7 @@ import time
 import uuid
 
 import httpx
+from beepboop_security import project_tls
 from app import workload_identity
 from app.config import settings
 from app.identity import LinkClient
@@ -16,7 +17,7 @@ inputs = json.load(sys.stdin)
 settings.link_url = inputs["identity_url"]
 base = inputs["target"]
 graph = inputs["graph_id"]
-assert base == "http://data-broker:8113"
+assert base == "https://data-broker:8113"
 
 
 async def main():
@@ -55,7 +56,9 @@ async def main():
         },
     }
     path = f"/v1/resources/{graph}/operations"
-    async with httpx.AsyncClient(base_url=base, timeout=30, trust_env=False) as client:
+    async with httpx.AsyncClient(
+        base_url=base, timeout=30, trust_env=False, verify=project_tls.verify(base)
+    ) as client:
 
         async def call(method, path, headers, body=None):
             return await client.request(method, path, headers=headers, json=body)
