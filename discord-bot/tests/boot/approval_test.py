@@ -134,6 +134,9 @@ UNATTENDED_WRITES = [
     "dataset_profile",
     "dataset_trend",
     "dataset_forecast",
+    "dataset_prepare",
+    "dataset_rank",
+    "dataset_baseline",
     "import_plan",
     # A proposed rule runs in shadow and changes nothing until an admin approves it with
     # /rules: the human gate is there, not a card here.

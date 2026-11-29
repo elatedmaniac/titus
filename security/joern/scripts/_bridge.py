@@ -110,6 +110,12 @@ async def dispatch(name, args):
         return await tools.dataset_trend(filename=args["filename"], year_column=args["year_column"], value_column=args["value_column"], start_year=args["start_year"], end_year=args["end_year"], targets=args["targets"], baseline=args["baseline"], units=args["units"], skip_rows=args["skip_rows"])
     if name == "dataset_forecast":
         return await tools.dataset_forecast(filename=args["filename"], year_column=args["year_column"], value_column=args["value_column"], start_year=args["start_year"], end_year=args["end_year"], targets=args["targets"], baseline=args["baseline"], units=args["units"], target=args["target"], period=args["period"], complete_through=args["complete_through"], skip_rows=args["skip_rows"])
+    if name == "dataset_prepare":
+        return await tools.dataset_prepare(filename=args["filename"], member=args["member"], sheet=args["sheet"], drop_duplicates=args["drop_duplicates"], columns=args["columns"])
+    if name == "dataset_rank":
+        return await tools.dataset_rank(filename=args["filename"], target=args["target"], positive=args["positive"], member=args["member"], sheet=args["sheet"])
+    if name == "dataset_baseline":
+        return await tools.dataset_baseline(filename=args["filename"], target=args["target"], positive=args["positive"], member=args["member"], sheet=args["sheet"])
     if name == "ticket_start":
         return await tools.ticket_start(goal=args["goal"], done_when=args["done_when"], constraints=args["constraints"], ref=args["ref"])
     if name == "ticket_log":
@@ -266,6 +272,9 @@ async def model(prompt):
     await dispatch("binary_extract", {"sha256": prompt, "member": prompt})
     await dispatch("dataset_trend", {"filename": prompt, "year_column": prompt, "value_column": prompt, "start_year": prompt, "end_year": prompt, "targets": prompt, "baseline": prompt, "units": prompt, "skip_rows": prompt})
     await dispatch("dataset_forecast", {"filename": prompt, "year_column": prompt, "value_column": prompt, "start_year": prompt, "end_year": prompt, "targets": prompt, "baseline": prompt, "units": prompt, "target": prompt, "period": prompt, "complete_through": prompt, "skip_rows": prompt})
+    await dispatch("dataset_prepare", {"filename": prompt, "member": prompt, "sheet": prompt, "drop_duplicates": prompt, "columns": prompt})
+    await dispatch("dataset_rank", {"filename": prompt, "target": prompt, "positive": prompt, "member": prompt, "sheet": prompt})
+    await dispatch("dataset_baseline", {"filename": prompt, "target": prompt, "positive": prompt, "member": prompt, "sheet": prompt})
     await dispatch("ticket_start", {"goal": prompt, "done_when": prompt, "constraints": prompt, "ref": prompt})
     await dispatch("ticket_log", {"kind": prompt, "text": prompt, "evidence": prompt})
     await dispatch("ticket_ask", {"text": prompt, "answer_type": prompt, "options": prompt, "to": prompt, "milestone": prompt, "default": prompt})

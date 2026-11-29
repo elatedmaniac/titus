@@ -728,6 +728,45 @@
   {
     "uid": {
       "type": "Tool",
+      "id": "dataset_prepare"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "dataset_rank"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "dataset_baseline"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
       "id": "dataset_forecast"
     },
     "attrs": {},

@@ -115,6 +115,51 @@ async def main():
             check_true(arg, sum(v == h for v in arg.values()) >= 6)
             program_is_fixed(code, arg)
 
+            # The three analysis tools: every string argument, and each name in `columns`.
+            for call, sent in (
+                (
+                    tools.dataset_prepare(
+                        h + ".csv", member=h, sheet=h, drop_duplicates=False, columns=[h, "b"]
+                    ),
+                    {
+                        "filename": h + ".csv",
+                        "member": h,
+                        "sheet": h,
+                        "drop_duplicates": False,
+                        "columns": [h, "b"],
+                    },
+                ),
+                (
+                    tools.dataset_rank(h + ".csv", h, positive=h, member=h, sheet=h),
+                    {"filename": h + ".csv", "target": h, "positive": h, "member": h, "sheet": h},
+                ),
+                (
+                    tools.dataset_baseline(h + ".csv", h, positive=h, member=h, sheet=h),
+                    {"filename": h + ".csv", "target": h, "positive": h, "member": h, "sheet": h},
+                ),
+            ):
+                await call
+                program_is_fixed(transport.call_args.kwargs["json"]["code"], sent)
+
+        # Arguments of the wrong shape are refused before anything is sent.
+        transport.reset_mock()
+        for label, call in (
+            ("a filename with a directory", tools.dataset_prepare("a/b.csv")),
+            ("an over-long target", tools.dataset_rank("a.csv", "t" * 513)),
+            ("an over-long positive", tools.dataset_baseline("a.csv", "t", positive="p" * 513)),
+            ("too many columns", tools.dataset_prepare("a.csv", columns=["c"] * 129)),
+            ("an empty column list", tools.dataset_prepare("a.csv", columns=[])),
+            ("a column that is not text", tools.dataset_prepare("a.csv", columns=[1])),
+            ("drop_duplicates that is not a bool", tools.dataset_prepare("a.csv", drop_duplicates="no")),
+            ("a target that is not text", tools.dataset_rank("a.csv", 7)),
+        ):  # fmt: skip
+            result = await call
+            check_true(
+                f"{label} is refused as invalid",
+                isinstance(result, tools.Failure) and result.outcome == "invalid",
+            )
+        transport.assert_not_called()
+
     # The slash-command map path uses repr() of a dict the same way.
     args = {"label": HOSTILE[0], "category": HOSTILE[1], "points": [[1.0, 2.0]]}
     tree = ast.parse("import map_assets\nmap_assets.create(**" + repr(args) + ")")
@@ -140,7 +185,10 @@ async def _trend(filename):
 
 
 DATASET_TOOLS = {
+    "dataset_baseline": (lambda f: tools.dataset_baseline(f, "target"), "modelled"),
     "dataset_forecast": (_forecast, "analyzed"),
+    "dataset_prepare": (lambda f: tools.dataset_prepare(f), "prepared"),
+    "dataset_rank": (lambda f: tools.dataset_rank(f, "target"), "ranked"),
     "dataset_profile": (lambda f: tools.dataset_profile(f), "profiled"),
     "dataset_trend": (_trend, "analyzed"),
 }
