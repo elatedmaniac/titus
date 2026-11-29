@@ -211,6 +211,7 @@ HELPERS = {
 SKIP_DIRS = {
     ".git",
     ".agents",
+    ".claude",  # ignored by git; agent worktrees (whole checkouts) live under it
     ".local",
     "node_modules",
     "target",

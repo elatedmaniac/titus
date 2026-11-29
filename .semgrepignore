@@ -8,21 +8,17 @@ __pycache__/
 # The rules and their fixtures: fixtures are violations on purpose.
 security/semgrep/
 
-# Third-party trees kept in the repo.
-cedar/
-cedar-examples/
+# Local agent state, never tracked.
 .agents/
 
 # Built from settings-ui/src by `npm run build`; the source is what is checked.
 nginx/settings/main.js
 nginx/tickets/tickets.js
 
-# Tests, evals and the proof-of-concept exercise the dangerous cases on purpose (forged
+# Tests and evals exercise the dangerous cases on purpose (forged
 # tokens, refused URLs, injected SQL). ruff still checks them (pyproject.toml).
 tests/
 evals/
-security/capability-broker-poc/*.py
-security/capability-broker-poc/*.Dockerfile
 
 # Other test code, same reason.
 test/

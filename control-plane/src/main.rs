@@ -52,26 +52,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         let args: Vec<String> = std::env::args().skip(2).collect();
         std::process::exit(titus_control_plane::ticket::turns_command(&args));
     }
-    if std::env::args().nth(1).as_deref() == Some("ds-supervisor") {
-        let supervisor = titus_control_plane::session_supervisor::Supervisor::open()
-            .map_err(|_| "native DS initialization failed")?;
-        let (shutdown, rx) = watch::channel(false);
-        let reaper = tokio::spawn(supervisor.clone().run_reaper(rx.clone()));
-        let listener = tokio::net::TcpListener::bind("127.0.0.1:8100").await?;
-        let mut terminate =
-            tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())?;
-        axum::serve(
-            listener,
-            titus_control_plane::session_supervisor::router(supervisor),
-        )
-        .with_graceful_shutdown(async move {
-            tokio::select! {_ = terminate.recv()=>{},_ = tokio::signal::ctrl_c()=>{}}
-            let _ = shutdown.send(true);
-        })
-        .await?;
-        reaper.await?.map_err(|_| "native DS reaper failed")?;
-        return Ok(());
-    }
     if std::env::args().nth(1).as_deref() == Some("healthcheck") {
         // Every listener answers over TLS only (docs/encryption.md); the certificate names
         // this loopback address.
@@ -101,24 +81,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .await?
                 .error_for_status()?;
         }
-        if let Ok(path) = std::env::var("CONTROL_SANDBOX_SOCKET") {
-            reqwest::Client::builder()
-                .unix_socket(path)
-                .no_proxy()
-                .timeout(std::time::Duration::from_secs(5))
-                .build()?
-                .get("http://local/healthz")
-                .send()
-                .await?
-                .error_for_status()?;
-        }
         return Ok(());
     }
     if std::env::var("GRAPH_RESOLVER_URL").is_err() {
         return Err("managed graph resolver required".into());
     }
     let (shutdown, rx) = watch::channel(false);
-    let native = std::env::var("CONTROL_NATIVE_PROVISIONER").as_deref() == Ok("true");
     let mut app = broker_authn::managed_graph::application()?;
     let mut servers = tokio::task::JoinSet::new();
     let identity = if titus_control_plane::identity_cli::identity_enabled() {
@@ -138,7 +106,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         None
     };
 
-    if native {
+    {
         let graphs = titus_control_plane::graph_provisioner::Graphs::open()
             .map_err(|_| "native graph provisioner initialization failed")?;
         let collections = titus_control_plane::collection_provisioner::Collections::open()
@@ -177,12 +145,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .await
                 .map_err(|_| "provisioner transport failed")
         });
-    } else {
-        app = app.merge(titus_control_plane::live_graph::router()?);
     }
-    let sandbox = if std::env::var("CONTROL_SANDBOX_SOCKET").is_ok()
-        || std::env::var("CONTROL_NATIVE_DS").as_deref() == Ok("true")
-    {
+    let sandbox = if std::env::var("CONTROL_NATIVE_DS").as_deref() == Ok("true") {
         Some(
             sandbox_broker::Service::open()
                 .await
@@ -191,15 +155,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     } else {
         None
     };
-    // Compatibility socket for the legacy supervisor; dropped with ds-kernel.
-    if let (Ok(path), Some(service)) = (std::env::var("CONTROL_SANDBOX_SOCKET"), sandbox.clone()) {
-        let rx = rx.clone();
-        servers.spawn(async move {
-            sandbox_broker::serve_unix(&service, std::path::Path::new(&path), stopping(rx))
-                .await
-                .map_err(|_| "sandbox service failed")
-        });
-    }
     if std::env::var("CONTROL_NATIVE_DS").as_deref() == Ok("true") {
         let supervisor =
             titus_control_plane::session_supervisor::Supervisor::open_with(sandbox.clone())

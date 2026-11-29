@@ -1,6 +1,0 @@
-namespace Broker {
-    entity User = { tier: String };
-    entity Resource = { owner: User };
-    action "graph.search", "graph.fincen", "graph.prepare_write", "graph.commit_write", "artifact.read"
-        appliesTo { principal: User, resource: Resource, context: {} };
-}

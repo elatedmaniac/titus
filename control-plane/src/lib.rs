@@ -352,7 +352,6 @@ pub mod graph_provisioner;
 pub mod graph_runtime;
 mod identity_database;
 pub mod identity_reads;
-pub mod live_graph;
 pub mod notify;
 pub mod resource_auth;
 pub(crate) mod safe;

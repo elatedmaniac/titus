@@ -18,12 +18,12 @@ Facts only: what the code and compose file mount. Rationale lives in the other d
 | congress-graph | neo4j:5.26.33-community@sha256:51d0314ef86074f519003da8dd4daaa9fff72b8479672b742d7cab7f3064e3ed | discord | congress-net | ca-pub:/certs:ro, congress-graph-data:/data, tls-congress-graph:/tls:ro | - | tls-issuer |
 | congress-sync | strands-agents-congress-sync | discord | congress-net, strands-network | ca-pub:/certs:ro | - | congress-db |
 | data-broker | strands-data-broker | default | llm-net, managed-graph-net, rag-net, strands-network, tickets-net | agent-workspace:/workspace, ca-pub:/certs:ro, link-data:/data/link, rag-tenants:/data/docling, roster:/roster, session-state:/state, tls-data-broker:/tls:ro | - | qdrant, tls-issuer |
-| discord-bot | (build) | discord | browser-net, congress-net, ds-net, guard-net, offshore-net, rag-net, rea-net, sanctions-api-net, strands-network, vault-net | agent-workspace:/artifacts, ca-pub:/certs:ro, feed-data:/data/feeds, inference-identity:/data/inference-identity, roster:/roster:ro | - | data-broker, docling-ingest |
+| discord-bot | (build) | discord | browser-net, congress-net, guard-net, offshore-net, rag-net, rea-net, sanctions-api-net, strands-network, vault-net | agent-workspace:/artifacts, ca-pub:/certs:ro, feed-data:/data/feeds, inference-identity:/data/inference-identity, roster:/roster:ro | - | data-broker, docling-ingest |
 | docker-exporter | (build) | default | monitor-api, strands-network | exporter-audit-state:/state/cloudflare-audit, roster:/roster:ro | - | - |
 | docker-read-api | strands-docker-read-api | default | monitor-api | - | - | - |
 | docling-ingest | strands-agents-docling-ingest:${INGEST_DEVICE:-cpu} | default | rag-net | ca-pub:/certs:ro, docling-data:/data/docling, roster:/roster:ro, ticket-vault:/data/tickets | - | data-broker, qdrant |
 | docling-test | strands-agents-docling-ingest:${INGEST_TEST_DEVICE:-cpu} | test | rag-net | ca-pub:/certs:ro, docling-test-data:/tmp/docling-test | - | qdrant |
-| ds-kernel | strands-agents-ds-kernel | legacy-ds | ds-net | agent-workspace:/workspace, control-sockets:/run/control-sockets:ro, roster:/roster:ro, session-state:/state | - | data-broker |
+| ds-kernel | strands-agents-ds-kernel | build |  | - | - | - |
 | file-vault | (build) | discord | vault-net | file-vault:/vault | - | - |
 | grafana | grafana/grafana:13.3.1@sha256:0615ec4fbd4072004b7d86b46ded63013a74b7d6eb1119273dd89e8fa25c13cf | default | alert-net, rag-net, strands-network | ca-pub:/certs:ro, grafana-data:/var/lib/grafana | - | - |
 | guardrails | (build) | discord | guard-net | - | - | - |
@@ -49,7 +49,6 @@ Facts only: what the code and compose file mount. Rationale lives in the other d
 | browser-net | true |
 | congress-net | true |
 | dev-access | false |
-| ds-net | true |
 | guard-net | true |
 | llm-net | true |
 | managed-graph-net | true |
@@ -120,7 +119,6 @@ check may still come from the image's Dockerfile).
 | compose volume | congress-db-backup | - |
 | compose volume | congress-db-data | - |
 | compose volume | congress-graph-data | - |
-| compose volume | control-sockets | - |
 | compose volume | docling-data | - |
 | compose volume | docling-test-data | - |
 | compose volume | exporter-audit-state | - |
@@ -486,11 +484,9 @@ Compose defaults; current values: `scripts/describe.py --live`.
 |---|---|
 | CONTROL_APPROVALS | monitor |
 | CONTROL_DISPATCH_WORKERS | 8 |
-| CONTROL_DS_BROKER_INPROCESS | true |
 | CONTROL_GOALS_ENABLED | true |
 | CONTROL_IDENTITY | true |
 | CONTROL_NATIVE_DS | true |
-| CONTROL_NATIVE_PROVISIONER | true |
 | CONTROL_OPERATION_NOTIFY_TOKEN | "" |
 | CONTROL_OPERATION_NOTIFY_URL | http://172.20.0.21:9102/operations/completed |
 | CONTROL_READ_SLOTS | 8 |

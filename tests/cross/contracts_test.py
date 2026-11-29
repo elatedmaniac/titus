@@ -81,6 +81,9 @@ def main() -> int:
             in (ROOT / service / "Dockerfile").read_text(),
             True,
         )
+        if service == "ds-kernel":
+            # The worker image: it runs code, and reads no roster or revocation list.
+            continue
         check(
             f"{service}: revocation uses shared implementation",
             "from beepboop_security.revocations import"
@@ -89,29 +92,14 @@ def main() -> int:
         )
     identical(
         "revocation readers",
-        [f"{service}/app/revocations.py" for service in ("discord-bot", "ds-kernel", "docling")],
+        [f"{service}/app/revocations.py" for service in ("discord-bot", "docling")],
     )
     # The identity service is native Rust; only the Python adapters share these modules.
     services = ("docling", "discord-bot", "ds-kernel")
-    verifiers = ("docling", "ds-kernel")
     identical(
         "principals.py (the roster parser)",
-        [f"{s}/app/principals.py" for s in services],
+        [f"{s}/app/principals.py" for s in ("docling", "discord-bot")],
         read=pure_part,
-    )
-    identical(
-        "agent_token.py (the token verifier)",
-        [f"{s}/app/agent_token.py" for s in verifiers],
-        read=pure_part,
-    )
-    glue = {
-        s: (ROOT / f"{s}/app/agent_token.py").read_text().split(MARKER, 1)[1] for s in verifiers
-    }
-    loggers = {s: re.findall(r'getLogger\("([^"]+)"\)', g) for s, g in glue.items()}
-    check(
-        "agent_token.py: each copy's glue logs under its OWN name",
-        (all(len(v) == 1 for v in loggers.values()), len({v[0] for v in loggers.values() if v})),
-        (True, len(verifiers)),
     )
     # Enforce identical authorization policies across services; tool entities remain bot-specific.
     identical(
@@ -163,8 +151,9 @@ def main() -> int:
     )
     check("no suite prints a literal '… passed, 0 failed'", offenders, [])
 
-    # ── 2: each service's suite policy names the same prefix its selfcheck does
-    for s in services:
+    # ── 2: each service's suite policy names the same prefix its selfcheck does. The worker
+    # image (ds-kernel) has suites but no service start, so no selfcheck to agree with.
+    for s in ("docling", "discord-bot"):
         check(
             f"{s}: tests/boot/_env.py PREFIX matches app/selfcheck.py",
             const(f"{s}/tests/boot/_env.py", r'PREFIX = "([^"]+)"'),

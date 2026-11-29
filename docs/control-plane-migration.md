@@ -53,8 +53,8 @@ true; `CONTROL_RESOURCE_SHARING` is false; `DISCORD_DS_KERNEL_URL` is
   feature and have not been exercised with a real file.
 - The legacy Python identity app (`discord-link/`) and the pre-consolidation broker
   (`data-broker/`) are deleted. Dashboard admission policies now live in
-  `control-plane/policies/`. `ds-kernel/app` remains only as the worker image and
-  the `legacy-ds` rollback supervisor.
+  `control-plane/policies/`. `ds-kernel/` remains only as the worker image; its legacy
+  supervisor (`ds-kernel/app`'s FastAPI service, profile `legacy-ds`) was removed later.
 - The control plane still mounts the rootless Docker socket; the read-only flag
   does not limit API calls, so the fixed container templates and the container
   policy remain the control.
@@ -71,6 +71,11 @@ DS preparation receipt and tars under `~/vulkan-backups/<timestamp>-ds-native-2`
    `DISCORD_RESOURCE_POSTGRES_ENABLED=false`, recreate `data-broker` and
    `discord-bot`. Existing `managed-db-*` containers and volumes stay for
    recovery; import tables are additive and ignored when the routes are absent.
+   > **Superseded:** step 2 can no longer be followed. The legacy Python supervisor
+   > (`ds-kernel/app`), its `legacy-ds` Compose profile, the control plane's socket transport
+   > (`CONTROL_SANDBOX_SOCKET`) and the `control-sockets` volume were removed. The text is
+   > kept as the record of what the rollback was. Step 3's `CONTROL_EMBEDDED_IDENTITY` alias
+   > is gone from current images too; it only ever applied to the old rollback image.
 2. **DS supervisor**: stop `data-broker`, rerun
    `python scripts/prepare-native-ds.py --backup-directory <new private dir>`
    (grants the legacy UID access to files written by Rust), set

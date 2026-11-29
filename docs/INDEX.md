@@ -73,10 +73,10 @@ Set a doc's kind with `<!-- kind: runbook -->` near its top.
 |---|---|
 | [Plan: agent-native work items with durable, auditable memory](agent-native-work-items-plan.md) `docs/agent-native-work-items-plan.md` | Built: work items live in the control plane; the current contract is [work-items-api.md](work-items-api.md) and the ticket record is described in [ticket-workspace.md](ticket-workspace.md). |
 | [Caching for external data sources: options and decision](caching-plan.md) `docs/caching-plan.md` | Built: the upstream cache is `discord-bot/app/upstream_cache.py`; its gates and the cached tools are in [SYSTEM.md](SYSTEM.md). |
+| [Capability broker POC](capability-broker-poc.md) `docs/capability-broker-poc.md` | This experiment consolidates graph access and owned-artifact reads behind one request pipeline. |
 | [Claim-checker evaluation: run log](claims-eval-log.md) `docs/claims-eval-log.md` | Every version, ablation and seed measured with the method in [claims-eval.md](claims-eval.md), oldest first. |
 | [Control-plane consolidation record](control-plane-migration.md) `docs/control-plane-migration.md` | Operator record of the broker-to-Rust consolidation completed on 2026-10-04. |
 | [Production graph and inference broker](legacy-data-broker/README.md) `docs/legacy-data-broker/README.md` | The main `docker-compose.yml` now contains the complete production graph path: agent → Rust `data-broker` → owned Neo4j instances. |
 | [Data broker deployment](legacy-data-broker/legacy-google-fixture.md) `docs/legacy-data-broker/legacy-google-fixture.md` | Historical record only. |
 | [Test suite review — 2026-11-03](test-review-2026-11-03.md) `docs/test-review-2026-11-03.md` | A rigorous review of every test indexed in `TESTS.md` (plus the ones that were not) for applicability (does the subject still exist / run), efficacy (would it fail on a regression), consolidation, and what belongs in th… |
 | [Tiered tool surface: plan and evaluation](tool-routing-plan.md) `docs/tool-routing-plan.md` | Built: the tiered surface is `discord-bot/app/tool_provider.py` (the `flat\|tiered` gate in [SYSTEM.md](SYSTEM.md)). |
-| [Capability broker POC](../security/capability-broker-poc/README.md) `security/capability-broker-poc/README.md` | This experiment consolidates graph access and owned-artifact reads behind one request pipeline. |
