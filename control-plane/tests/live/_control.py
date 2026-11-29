@@ -101,10 +101,38 @@ WORKLOADS = {
         "sys.stdout.write(workload_identity.client().token(sys.argv[1]))",
     ),
 }
-# Control-plane addresses as seen from inside the bot container (as in production).
-CATALOG = "http://data-broker:8113"
-SUPERVISOR = "http://data-broker:8100"
-IDENTITY = "http://discord-link:8110"
+# Control-plane addresses as seen from inside the bot container (as in production). Every
+# listener answers over TLS only (docs/encryption.md), under a certificate that names
+# data-broker, discord-link, rag-provisioner and loopback.
+CATALOG = "https://data-broker:8113"
+SUPERVISOR = "https://data-broker:8100"
+IDENTITY = "https://discord-link:8110"
+# Prepended to code a helper container runs: `project_ca()` is what its HTTP client passes
+# as `verify` (or `context`) to reach a listener. The helper needs `ca_volume` mounted.
+PROJECT_CA = """
+import ssl
+def project_ca():
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    context.minimum_version = ssl.TLSVersion.TLSv1_3
+    context.load_verify_locations("/certs/ca.crt")
+    return context
+"""
+
+
+def ca_volume(container=CONTAINER):
+    """The published CA the control plane itself mounts, as a read-only helper volume."""
+    return (mounts(container)["/certs"], "/certs", True)
+
+
+def tls_name(container=CONTAINER):
+    """The name to dial ``container`` by so that its certificate verifies.
+
+    The deployed control plane is ``data-broker`` on its networks, whatever the container is
+    called. A candidate under another name must hold a certificate for that name.
+    """
+    networks = inspect(container)["NetworkSettings"]["Networks"].values()
+    aliases = {alias for network in networks for alias in network.get("Aliases") or []}
+    return "data-broker" if "data-broker" in aliases else container
 
 
 def running(container):
@@ -206,13 +234,10 @@ with tempfile.TemporaryDirectory() as root:
 
 
 HTTP = r"""
-import json,ssl,sys,httpx
+import json,sys,httpx
 p=json.load(sys.stdin)
-v=True
-if p["base"].startswith("https://"):
-    # A listener under the project CA (docs/encryption.md): that CA alone, TLS 1.3.
-    v=ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT); v.minimum_version=ssl.TLSVersion.TLSv1_3
-    v.load_verify_locations("/certs/ca.crt")
+# A listener under the project CA (docs/encryption.md): that CA alone, TLS 1.3.
+v=project_ca() if p["base"].startswith("https://") else True
 with httpx.Client(base_url=p["base"],trust_env=False,timeout=p.get("timeout",30),follow_redirects=False,verify=v) as c:
     r=c.request(p["method"],p["path"],headers=p.get("headers") or {},json=p.get("json"),data=p.get("data"),content=(p["content"].encode() if p.get("content") is not None else None))
     body=r.text
@@ -225,9 +250,9 @@ with httpx.Client(base_url=p["base"],trust_env=False,timeout=p.get("timeout",30)
 def http(container, method, path, *, base="https://127.0.0.1:8110", **request):
     """One HTTP request from inside the container's network namespace."""
     # An https base is verified against the CA the container itself mounts.
-    volumes = [(mounts(container)["/certs"], "/certs", True)] if base.startswith("https://") else []
+    volumes = [ca_volume(container)] if base.startswith("https://") else []
     return helper_json(
-        HTTP,
+        PROJECT_CA + HTTP,
         {"base": base, "method": method, "path": path, **request},
         network="container:" + container,
         volumes=volumes,

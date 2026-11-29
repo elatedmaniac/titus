@@ -44,14 +44,16 @@ def run(command, data=None):
 
 identity = _control.admin_identity(args.container)
 state_path = args.output / "state.json"
+# The name the agent dials must be on the candidate's certificate (docs/encryption.md).
+target = "https://" + _control.tls_name(args.container) + ":8113"
 if state_path.exists():
     state = json.loads(state_path.read_text())
-    state["target"] = "http://" + args.container + ":8113"
+    state["target"] = target
 else:
-    state = {"run_id": str(uuid.uuid4()), "target": "http://" + args.container + ":8113"}
+    state = {"run_id": str(uuid.uuid4()), "target": target}
     state_path.write_text(json.dumps(state))
 if args.deployed:
-    state["target"] = "http://data-broker:8113"
+    state["target"] = _control.CATALOG
 state["verify_config"] = args.deployed
 
 
@@ -106,7 +108,7 @@ run(
     [
         "python3",
         str(Path.home() / ".agents/skills/rust-poc-dynamic-testing/scripts/sandbox_guard.py"),
-        "http://127.0.0.1:8113",
+        "https://127.0.0.1:8113",
     ]
 )
 # The client shares the local target's namespace; credentials travel only over stdin.
@@ -123,11 +125,14 @@ probe = subprocess.run(
         "no-new-privileges:true",
         "--network",
         "container:" + args.container,
+        # The probe verifies the listener against the CA the candidate itself mounts.
+        "--mount",
+        "type=volume,source={},target={},readonly".format(*_control.ca_volume(args.container)[:2]),
         "--entrypoint",
         "python",
         image,
         "-c",
-        (HERE / "probe.py").read_text(),
+        _control.PROJECT_CA + (HERE / "probe.py").read_text(),
     ],
     check=False,
     input=json.dumps(exercised),

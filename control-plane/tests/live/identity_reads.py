@@ -19,7 +19,7 @@ subprocess.run(
     [
         "python3",
         str(Path.home() / ".agents/skills/rust-poc-dynamic-testing/scripts/sandbox_guard.py"),
-        "http://127.0.0.1:8110",
+        "https://127.0.0.1:8110",
     ],
     check=True,
     capture_output=True,
@@ -65,7 +65,7 @@ tokens=[TOKENS["readonly"],TOKENS["internal"]]
 assert tokens[0]!=tokens[1], "Read-only and internal credentials must be distinct"
 checks=0
 refusals=[]
-with httpx.Client(base_url="http://127.0.0.1:8110",trust_env=False,timeout=10) as client:
+with httpx.Client(base_url="https://127.0.0.1:8110",trust_env=False,timeout=10,verify=project_ca()) as client:
     cases=[("/principals",roster),("/changes?limit=1",reference.changes(1)),("/changes?limit=100",reference.changes(100))]
     for email,tier in roster.items():
         cases.extend([("/principals/"+quote(email,safe=""),{"email":email,"tier":tier}), ("/access/"+quote(email,safe=""),reference.access(email))])
@@ -110,9 +110,10 @@ environment = _control.env(args.container)
 link_volume = _control.mounts(args.container)["/data/link"]
 try:
     # Tokens arrive on stdin; the helper shares the control plane's network namespace
-    # and mounts only the identity volume read-only.
+    # and mounts only the identity volume and the published CA, both read-only.
     output = _control.helper(
-        "import json,sys;TOKENS=json.load(sys.stdin)\nEXPECT_NATIVE="
+        _control.PROJECT_CA
+        + "import json,sys;TOKENS=json.load(sys.stdin)\nEXPECT_NATIVE="
         + repr(args.native)
         + "\n"
         + source,
@@ -125,7 +126,7 @@ try:
                 "internal": _control.workload_token("identity"),
             }
         ),
-        volumes=[(link_volume, "/d", True)],
+        volumes=[(link_volume, "/d", True), _control.ca_volume(args.container)],
         network="container:" + args.container,
     )
 except _control.CommandFailed as failure:

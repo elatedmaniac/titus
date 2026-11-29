@@ -52,7 +52,7 @@ run(
     [
         "python3",
         str(Path.home() / ".agents/skills/rust-poc-dynamic-testing/scripts/sandbox_guard.py"),
-        "http://127.0.0.1:8100",
+        "https://127.0.0.1:8100",
     ]
 )
 metadata = _control.inspect(args.container)
@@ -95,12 +95,14 @@ payload = {
 state = {"session": session, "image": metadata["Image"], "container": args.container}
 (args.output / "state.json").write_text(json.dumps(state, indent=2) + "\n")
 network = "container:" + args.container
+# The probes verify the listener against the CA the control plane itself mounts.
+ca = _control.ca_volume(args.container)
 relpath = _control.session_relpath(payload["alias"], session)
 try:
     probe = r"""
 import json,sys,time,httpx
 p=json.load(sys.stdin);h={'Authorization':'Bearer '+p['grant'],'X-Service-Token':p['actor']};base='/sessions/'+p['session']
-with httpx.Client(base_url='http://127.0.0.1:8100',trust_env=False,timeout=155) as c:
+with httpx.Client(base_url='https://127.0.0.1:8100',trust_env=False,timeout=155,verify=project_ca()) as c:
     h0=c.get('/healthz');assert h0.status_code==200,h0.status_code
     assert isinstance(h0.json().get('sessions'),int),'healthz must publish the live session count'
     checks=[]
@@ -125,7 +127,7 @@ with httpx.Client(base_url='http://127.0.0.1:8100',trust_env=False,timeout=155) 
     else:raise AssertionError('Disconnected execution left a worker active')
     print(json.dumps({'refusals':checks+['upload_traversal'],'actual_auth':True,'actual_worker':True,'sum':5,'notebook_saved':True,'worker_stopped':True,'disconnect_cleanup':True}))
 """
-    result = helper(probe, payload, network=network)
+    result = helper(_control.PROJECT_CA + probe, payload, network=network, volumes=[ca])
     assert not run(["docker", "ps", "-q", "--filter", "label=strands.sandbox-broker"]).strip(), (
         "Cancellation left a real worker active"
     )
@@ -153,7 +155,7 @@ print('Published artifact and notebook contents verified')
         restart_probe = r"""
 import json,sys,time,httpx
 p=json.load(sys.stdin);headers={'Authorization':'Bearer '+p['grant'],'X-Service-Token':p['actor']}
-with httpx.Client(base_url='http://127.0.0.1:8100',trust_env=False,timeout=5) as c:
+with httpx.Client(base_url='https://127.0.0.1:8100',trust_env=False,timeout=5,verify=project_ca()) as c:
  for _ in range(150):
   try:
    r=c.get('/sessions/'+p['session']+'/admission',headers=headers)
@@ -170,7 +172,7 @@ print('Existing session ownership survived native supervisor restart; history pe
 """
         # Workload tokens live 300 s; a restart may outlast the first one.
         payload["actor"] = _control.workload_token("ds-kernel")
-        helper(restart_probe, payload, network=network)
+        helper(_control.PROJECT_CA + restart_probe, payload, network=network, volumes=[ca])
         survived = True
     result = json.dumps(json.loads(result) | {"ownership_survived_restart": survived}) + "\n"
     (args.output / "result.json").write_text(result)

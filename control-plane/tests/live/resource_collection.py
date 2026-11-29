@@ -32,7 +32,7 @@ run(
     [
         "python3",
         str(Path.home() / ".agents/skills/rust-poc-dynamic-testing/scripts/sandbox_guard.py"),
-        "http://127.0.0.1:8113",
+        "https://127.0.0.1:8113",
     ]
 )
 identity = _control.admin_identity(args.container)
