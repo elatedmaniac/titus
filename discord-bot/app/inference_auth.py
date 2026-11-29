@@ -43,7 +43,11 @@ async def credential(scope):
     async with (
         _lock,
         httpx.AsyncClient(
-            base_url=settings.link_url, timeout=10, trust_env=False, follow_redirects=False
+            base_url=settings.link_url,
+            timeout=10,
+            trust_env=False,
+            follow_redirects=False,
+            verify=project_tls.verify(settings.link_url),
         ) as client,
     ):
         # Registration acknowledgements gate local key activation, including after restart.

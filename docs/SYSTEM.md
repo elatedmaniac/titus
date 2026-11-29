@@ -25,7 +25,7 @@ Facts only: what the code and compose file mount. Rationale lives in the other d
 | docling-test | strands-agents-docling-ingest:${INGEST_TEST_DEVICE:-cpu} | test | rag-net | ca-pub:/certs:ro, docling-test-data:/tmp/docling-test | - | qdrant |
 | ds-kernel | strands-agents-ds-kernel | legacy-ds | ds-net | agent-workspace:/workspace, control-sockets:/run/control-sockets:ro, roster:/roster:ro, session-state:/state | - | data-broker |
 | file-vault | (build) | discord | vault-net | file-vault:/vault | - | - |
-| grafana | grafana/grafana:13.3.1@sha256:0615ec4fbd4072004b7d86b46ded63013a74b7d6eb1119273dd89e8fa25c13cf | default | alert-net, rag-net, strands-network | grafana-data:/var/lib/grafana | - | - |
+| grafana | grafana/grafana:13.3.1@sha256:0615ec4fbd4072004b7d86b46ded63013a74b7d6eb1119273dd89e8fa25c13cf | default | alert-net, rag-net, strands-network | ca-pub:/certs:ro, grafana-data:/var/lib/grafana | - | - |
 | guardrails | (build) | discord | guard-net | - | - | - |
 | llama-cpp | (build) | default | llm-net | ca-pub:/certs:ro, tls-llama-cpp:/tls:ro | - | tls-issuer |
 | loki | strands-agents-loki | default | strands-network | loki-data:/loki | - | - |
@@ -34,7 +34,7 @@ Facts only: what the code and compose file mount. Rationale lives in the other d
 | playwright-mcp | mcr.microsoft.com/playwright/mcp@sha256:2dfc17e08e8db54678ec965ce9ffb4100be0aa68135774d761bac9035ceb6668 | default | browser-net | - | - | - |
 | prometheus | prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06 | default | alert-net, llm-net, rag-net, strands-network | ca-pub:/certs:ro, prometheus-data:/prometheus | - | qdrant |
 | qdrant | (build) | default | rag-net | qdrant-data:/qdrant/storage, qdrant-snapshots:/qdrant/snapshots, tls-qdrant:/tls:ro | 6333->6333 | tls-issuer |
-| rag-mcp | (build) | default | rag-net | rag-mcp-identity:/data/rag-mcp | 8091->8091 | docling-ingest |
+| rag-mcp | (build) | default | rag-net | ca-pub:/certs:ro, rag-mcp-identity:/data/rag-mcp | 8091->8091 | docling-ingest |
 | sanctions-index | docker.elastic.co/elasticsearch/elasticsearch:9.5.7@sha256:8aa3b18f6a26880f4c2fa1ffb37a48213e201b0b6a1a47412c66b1f5d533de91 | discord | sanctions-net | sanctions-index-data:/usr/share/elasticsearch/data | - | - |
 | sanctions-yente | ghcr.io/opensanctions/yente:5.5.1@sha256:2ff812c94ba848b11fe44cfb43d5f60f641c1e5aff3e4660f820cc4b53a92116 | discord | sanctions-api-net, sanctions-net, strands-network | - | - | sanctions-index |
 | tickets-backup | postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f | discord | tickets-net | ca-pub:/certs:ro, tickets-db-backup:/var/lib/postgresql | - | tickets-db |

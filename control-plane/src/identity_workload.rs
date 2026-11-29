@@ -21,8 +21,8 @@ use std::{
     path::Path,
 };
 
-pub(crate) const TOKEN_AUDIENCE: &str = "http://discord-link:8110/oauth/workload/token";
-pub(crate) const KEYS_AUDIENCE: &str = "http://discord-link:8110/oauth/workload/keys";
+pub(crate) const TOKEN_AUDIENCE: &str = "https://discord-link:8110/oauth/workload/token";
+pub(crate) const KEYS_AUDIENCE: &str = "https://discord-link:8110/oauth/workload/keys";
 const ASSERTION_TYPE: &str = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer";
 pub(crate) const SCHEMA: &str = "CREATE TABLE IF NOT EXISTS clients(client TEXT PRIMARY KEY, enabled INTEGER NOT NULL, generation INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS client_keys(client TEXT NOT NULL,kid TEXT NOT NULL,jwk TEXT NOT NULL,expires INTEGER NOT NULL, PRIMARY KEY(client,kid));

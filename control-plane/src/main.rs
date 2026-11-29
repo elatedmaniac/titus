@@ -73,8 +73,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Ok(());
     }
     if std::env::args().nth(1).as_deref() == Some("healthcheck") {
-        // The broker and the data-science API answer over TLS only (docs/encryption.md);
-        // the certificate names this loopback address.
+        // Every listener answers over TLS only (docs/encryption.md); the certificate names
+        // this loopback address.
         let verified = || {
             broker_authn::tls::client(std::path::Path::new(broker_authn::tls::CA))
                 .map(|builder| builder.timeout(std::time::Duration::from_secs(5)))
@@ -86,11 +86,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .await?
             .error_for_status()?;
         if titus_control_plane::identity_cli::identity_enabled() {
-            reqwest::Client::builder()
-                .no_proxy()
-                .timeout(std::time::Duration::from_secs(5))
+            verified()?
                 .build()?
-                .get("http://127.0.0.1:8110/healthz")
+                .get("https://127.0.0.1:8110/healthz")
                 .send()
                 .await?
                 .error_for_status()?;
@@ -126,7 +124,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let identity = if titus_control_plane::identity_cli::identity_enabled() {
         let identity = titus_control_plane::identity::Identity::initialize().await?;
         servers.spawn(identity.clone().worker(rx.clone()));
-        let listener = tokio::net::TcpListener::bind("0.0.0.0:8110").await?;
+        let listener = titus_control_plane::tls::Listener::bind("0.0.0.0:8110", tls()?).await?;
         let router = titus_control_plane::identity::router(identity.clone());
         let rx = rx.clone();
         servers.spawn(async move {

@@ -53,14 +53,19 @@ datasources:
     type: yesoreyeram-infinity-datasource
     uid: discord-link
     access: proxy
-    url: http://discord-link:8110
+    # The identity service answers over TLS only; its certificate is verified against the
+    # project CA, mounted at /certs (docs/encryption.md).
+    url: https://discord-link:8110
     jsonData:
       auth_method: none
       allowedHosts:
-        - http://discord-link:8110
+        - https://discord-link:8110
       customHealthCheckEnabled: true
-      customHealthCheckUrl: http://discord-link:8110/healthz
+      customHealthCheckUrl: https://discord-link:8110/healthz
       httpHeaderName1: Authorization
+      tlsAuthWithCACert: true
+      serverName: discord-link
     secureJsonData:
+      tlsCACert: $__file{/certs/ca.crt}
       # Read the restricted API token from the container environment.
       httpHeaderValue1: Bearer $LINK_READONLY_TOKEN

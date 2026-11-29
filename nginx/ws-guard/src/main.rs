@@ -10,7 +10,7 @@ use tokio::{
     sync::{Semaphore, watch},
 };
 
-use guard::{Guard, Result};
+use guard::{Guard, Result, Transport};
 use hyper::header::HeaderName;
 
 /// Configuration comes from the environment; defaults are the live Grafana
@@ -28,8 +28,12 @@ async fn run() -> Result<()> {
         .collect::<std::result::Result<Vec<_>, _>>()?;
     let mut terminate = signal(SignalKind::terminate())?;
     let mut interrupt = signal(SignalKind::interrupt())?;
+    let authorizer = setting("WS_GUARD_AUTHORIZER", "discord-link:8110");
+    // The project CA as the nginx container mounts it. Without it the guard does not start.
+    let ca = setting("WS_GUARD_CA", "/etc/nginx/ca/ca.crt");
     let guard = Arc::new(Guard {
-        authorizer: setting("WS_GUARD_AUTHORIZER", "discord-link:8110"),
+        transport: Transport::verified(std::path::Path::new(&ca), &authorizer)?,
+        authorizer,
         auth_path: setting("WS_GUARD_AUTH_PATH", "/dashboard-auth/dev"),
         upstream: setting("WS_GUARD_UPSTREAM", "grafana:3000"),
         forward,

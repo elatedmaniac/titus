@@ -25,8 +25,8 @@ const AUDIENCE: &str = "urn:vulkan:inference";
 /// tokens/s after a cold 28k-token prefill takes about ten minutes; 300 s cut such
 /// streams mid-body and the bot reported `EventLoopException`.
 pub(crate) const LIFETIME: u64 = 900;
-const TOKEN_AUDIENCE: &str = "http://discord-link:8110/oauth/inference/token";
-const ROTATE_AUDIENCE: &str = "http://discord-link:8110/oauth/inference/keys";
+const TOKEN_AUDIENCE: &str = "https://discord-link:8110/oauth/inference/token";
+const ROTATE_AUDIENCE: &str = "https://discord-link:8110/oauth/inference/keys";
 const ASSERTION_TYPE: &str = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer";
 const PERIOD: u64 = 30 * 86400;
 const PROPAGATION: u64 = 600;

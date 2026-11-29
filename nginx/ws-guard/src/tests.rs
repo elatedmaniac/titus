@@ -16,7 +16,7 @@ use tokio::{
     time::{sleep, timeout},
 };
 
-use crate::guard::{Guard, accept};
+use crate::guard::{Guard, Transport, accept};
 
 const HOST: &str = "neo4j.example.com";
 const KEY: &str = "dGhlIHNhbXBsZSBub25jZQ==";
@@ -140,6 +140,7 @@ impl Fixture {
         let address = listener.local_addr().unwrap();
         let guard = Arc::new(Guard {
             authorizer: auth.local_addr().unwrap().to_string(),
+            transport: Transport::Plain,
             auth_path: "/dashboard-auth/neo4j".into(),
             upstream: db.local_addr().unwrap().to_string(),
             forward: vec![hyper::header::HeaderName::from_static("x-auth-email")],
@@ -426,4 +427,163 @@ async fn oversized_headers_and_stalled_upstream_fail_closed() {
     *fixture.state.db_response.lock().unwrap() = "stall".into();
     let (_, response) = fixture.connect(&request(), b"").await;
     assert!(response.starts_with("HTTP/1.1 502"), "{response}");
+}
+
+// The authorizer over TLS, as the running guard reaches it: a real TLS listener with
+// certificates made for the test by the `openssl` command.
+mod authorizer_tls {
+    use super::*;
+    use rustls::pki_types::{CertificateDer, PrivateKeyDer, pem::PemObject};
+    use std::path::{Path, PathBuf};
+    use std::process::{Command, Stdio};
+    use std::sync::atomic::AtomicU32;
+
+    const NAME: &str = "discord-link";
+    static NEXT: AtomicU32 = AtomicU32::new(0);
+
+    fn openssl(dir: &Path, args: &[&str]) {
+        let status = Command::new("openssl")
+            .args(args)
+            .current_dir(dir)
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status()
+            .expect("the openssl command");
+        assert!(status.success(), "openssl {args:?}");
+    }
+
+    /// A directory holding a CA `ca.crt` and `leaf.pem`/`leaf.key` it signed for `name`.
+    fn issued(name: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!(
+            "ws-guard-tls-test-{}-{}",
+            std::process::id(),
+            NEXT.fetch_add(1, Ordering::SeqCst)
+        ));
+        std::fs::create_dir_all(&dir).unwrap();
+        let curve = [
+            "-newkey",
+            "ec",
+            "-pkeyopt",
+            "ec_paramgen_curve:P-256",
+            "-nodes",
+        ];
+        let mut args = vec!["req", "-x509", "-days", "2", "-subj", "/CN=test CA"];
+        args.extend(curve);
+        args.extend(["-addext", "basicConstraints=critical,CA:TRUE"]);
+        args.extend(["-keyout", "ca.key", "-out", "ca.crt"]);
+        openssl(&dir, &args);
+        std::fs::write(dir.join("san"), format!("subjectAltName=DNS:{name}\n")).unwrap();
+        let mut args = vec![
+            "req", "-subj", "/CN=leaf", "-keyout", "leaf.key", "-out", "leaf.csr",
+        ];
+        args.extend(curve);
+        openssl(&dir, &args);
+        let mut args = vec!["x509", "-req", "-in", "leaf.csr", "-days", "2"];
+        args.extend(["-CA", "ca.crt", "-CAkey", "ca.key", "-CAcreateserial"]);
+        args.extend(["-extfile", "san", "-out", "leaf.pem"]);
+        openssl(&dir, &args);
+        dir
+    }
+
+    /// An authorizer on a free loopback port that allows every request, over TLS with the
+    /// certificate in `dir`.
+    async fn authorizer(dir: &Path) -> SocketAddr {
+        let chain = CertificateDer::pem_file_iter(dir.join("leaf.pem"))
+            .unwrap()
+            .collect::<std::result::Result<Vec<_>, _>>()
+            .unwrap();
+        let key = PrivateKeyDer::from_pem_file(dir.join("leaf.key")).unwrap();
+        let config = rustls::ServerConfig::builder_with_provider(Arc::new(
+            rustls::crypto::ring::default_provider(),
+        ))
+        .with_protocol_versions(&[&rustls::version::TLS13])
+        .unwrap()
+        .with_no_client_auth()
+        .with_single_cert(chain, key)
+        .unwrap();
+        let acceptor = tokio_rustls::TlsAcceptor::from(Arc::new(config));
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            while let Ok((socket, _)) = listener.accept().await {
+                let acceptor = acceptor.clone();
+                tokio::spawn(async move {
+                    let Ok(mut session) = acceptor.accept(socket).await else {
+                        return;
+                    };
+                    let mut request = [0; 1024];
+                    let _ = session.read(&mut request).await;
+                    let answer = "HTTP/1.1 204 No Content\r\nX-Access-Expires: 9999999999\r\n\r\n";
+                    let _ = session.write_all(answer.as_bytes()).await;
+                    let _ = session.shutdown().await;
+                });
+            }
+        });
+        address
+    }
+
+    /// A guard whose authorizer is at `address`, dialled as `name` and verified under `ca`.
+    fn guard(address: SocketAddr, name: &str, ca: &Path) -> Guard {
+        let transport = Transport::verified(ca, &format!("{name}:{}", address.port())).unwrap();
+        Guard {
+            authorizer: address.to_string(),
+            transport,
+            auth_path: "/dashboard-auth/dev".into(),
+            upstream: "127.0.0.1:1".into(),
+            forward: Vec::new(),
+            host: HOST.into(),
+            interval: Duration::from_secs(1),
+            lifetime: Duration::from_secs(5),
+            auth_timeout: Duration::from_secs(5),
+            handshake_timeout: Duration::from_secs(1),
+            slots: Arc::new(Semaphore::new(1)),
+        }
+    }
+
+    #[tokio::test]
+    async fn an_authorizer_with_a_certificate_from_the_ca_for_its_name_is_asked() {
+        let dir = issued(NAME);
+        let address = authorizer(&dir).await;
+        let guard = guard(address, NAME, &dir.join("ca.crt"));
+        assert!(guard.authorized(&hyper::HeaderMap::new()).await.is_ok());
+    }
+
+    #[tokio::test]
+    async fn an_authorizer_under_another_ca_is_not_believed() {
+        let (dir, other) = (issued(NAME), issued(NAME));
+        let address = authorizer(&dir).await;
+        let guard = guard(address, NAME, &other.join("ca.crt"));
+        assert!(guard.authorized(&hyper::HeaderMap::new()).await.is_err());
+    }
+
+    #[tokio::test]
+    async fn an_authorizer_with_a_certificate_for_another_name_is_not_believed() {
+        let dir = issued("some-other-service");
+        let address = authorizer(&dir).await;
+        let guard = guard(address, NAME, &dir.join("ca.crt"));
+        assert!(guard.authorized(&hyper::HeaderMap::new()).await.is_err());
+    }
+
+    #[tokio::test]
+    async fn a_plaintext_authorizer_is_not_believed() {
+        let dir = issued(NAME);
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            while let Ok((mut socket, _)) = listener.accept().await {
+                let answer = "HTTP/1.1 204 No Content\r\nX-Access-Expires: 9999999999\r\n\r\n";
+                let _ = socket.write_all(answer.as_bytes()).await;
+            }
+        });
+        let guard = guard(address, NAME, &dir.join("ca.crt"));
+        assert!(guard.authorized(&hyper::HeaderMap::new()).await.is_err());
+    }
+
+    #[test]
+    fn a_missing_or_empty_ca_file_is_an_error() {
+        let dir = issued(NAME);
+        assert!(Transport::verified(&dir.join("absent.crt"), "discord-link:8110").is_err());
+        std::fs::write(dir.join("empty.crt"), "").unwrap();
+        assert!(Transport::verified(&dir.join("empty.crt"), "discord-link:8110").is_err());
+    }
 }

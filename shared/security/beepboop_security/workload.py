@@ -22,10 +22,13 @@ from collections.abc import Iterable
 import httpx
 import jwt
 
+from . import project_tls
 from .delegation import trusted_key
 from .keyring import KeyRing
 
-ISSUER_URL = "http://discord-link:8110"
+# The identity service. It answers over TLS only (docs/encryption.md); the address is also
+# the audience prefix of a client assertion, so the issuer checks the same string.
+ISSUER_URL = "https://discord-link:8110"
 TOKEN_PATH = "/oauth/workload/token"
 KEYS_PATH = "/oauth/workload/keys"
 ASSERTION_TYPE = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"
@@ -119,6 +122,7 @@ def issuer_client(timeout: float = 10.0, transport=None) -> httpx.AsyncClient:
         trust_env=False,
         follow_redirects=False,
         transport=transport,
+        verify=project_tls.verify(ISSUER_URL),
     )
 
 
@@ -289,6 +293,7 @@ class SyncWorkloadClient(_Cache):
                     trust_env=False,
                     follow_redirects=False,
                     transport=self._transport,
+                    verify=project_tls.verify(ISSUER_URL),
                 ) as http:
                     self.publisher.ensure(http, monotonic=self._monotonic)
                     response = http.post(
