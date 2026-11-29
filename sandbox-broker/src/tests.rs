@@ -14,6 +14,26 @@ fn fixed_worker_template_and_identity_validation() {
     assert_eq!(h["Runtime"], "runsc-bounded");
     assert_eq!(h["NetworkMode"], "none");
     assert_eq!(h["ReadonlyRootfs"], true);
+    // One CPU of quota, and every thread pool the environment can size is told so: a pool
+    // sized from the CPUs the sandbox sees would put several threads on that one CPU.
+    assert_eq!(
+        (h["CpuQuota"].as_u64(), h["CpuPeriod"].as_u64()),
+        (Some(100000), Some(100000))
+    );
+    let env: Vec<&str> = s["Env"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|v| v.as_str())
+        .collect();
+    for name in [
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "MKL_NUM_THREADS",
+        "POLARS_MAX_THREADS",
+    ] {
+        assert!(env.contains(&format!("{name}=1").as_str()), "{name}");
+    }
     assert_eq!(
         h["Mounts"][0]["VolumeOptions"]["Subpath"],
         "discord/u/alice/thread-1"

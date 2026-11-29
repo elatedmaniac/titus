@@ -304,7 +304,11 @@ still work, and the next admission reports `kernel_reset: true` rather than
 pretending Python memory survived. The sandbox broker runs in the control plane's
 process; there is no other transport to it. Workers are unchanged: gVisor
 `runsc-bounded`, no network, read-only root, dropped capabilities, verified cgroup
-limits, no credentials. `ds-kernel/` is the worker image only: its Compose entry is
+limits, no credentials. A worker has one CPU of quota and sees two: the runtime
+wrapper (`scripts/runsc-bounded.py`) narrows the sandbox's CPU affinity to its quota,
+never below two, so libraries that size a thread pool from the CPU count do not start
+one thread per host CPU; polars is also capped to one thread by the worker's
+environment. `ds-kernel/` is the worker image only: its Compose entry is
 under the `build` profile, which builds the image and never starts a container.
 
 Cutover procedure (already applied): stop `ds-kernel` and every writer of
