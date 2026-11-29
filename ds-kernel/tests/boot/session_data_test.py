@@ -187,6 +187,42 @@ class ProfileTests(unittest.TestCase):
         self.assertFalse(again["cached"])
         self.assertEqual(again["duplicates"]["rows"], 0)
 
+    def test_load_table_types_and_missing(self):
+        Path("t.csv").write_text("a,b,c,d\n1,true,x,?\n2,false,y,5\n,TRUE,x,6\n")
+        table = data.load_table("t.csv")
+        self.assertEqual([c.name for c in table.columns], ["a", "b", "c", "d"])
+        self.assertEqual([c.kind for c in table.columns], ["numeric", "boolean", "text", "numeric"])
+        a, b, c, d = table.columns
+        self.assertEqual(a.values, [1.0, 2.0, None])
+        self.assertEqual(b.values, [True, False, True])
+        self.assertEqual(c.values, ["x", "y", "x"])
+        self.assertEqual(d.values, [None, 5.0, 6.0])
+        self.assertEqual((a.missing, b.missing, c.missing, d.missing), (1, 0, 0, 1))
+        self.assertEqual((table.coverage, table.rows, table.columns_skipped), ("complete", 3, 0))
+        self.assertEqual(table.sha256, data.profile("t.csv")["provenance"]["sha256"])
+
+    def test_load_table_reports_a_prefix(self):
+        Path("t.csv").write_text("a\n1\n2\n3\n")
+        with patch.object(data, "MAX_ROWS", 2):
+            table = data.load_table("t.csv")
+        self.assertEqual((table.coverage, table.rows), ("prefix_sample", 2))
+        self.assertEqual(table.columns[0].values, [1.0, 2.0])
+
+    def test_load_table_agrees_with_profile(self):
+        # One typing pass serves both: a column the profile calls numeric is numeric here,
+        # and every cell the profile leaves out of its statistics is None here.
+        rows = ["n,m,flag,code,inf"] + [f"{i},{i},yes,NA,{i}" for i in range(200)]
+        rows += ["?,oops,no,ZA,inf", ",3,no,ZA,5"]
+        Path("t.csv").write_text("\n".join(rows) + "\n")
+        profiled = {c["name"]: c for c in data.profile("t.csv")["columns"]}
+        for column in data.load_table("t.csv").columns:
+            with self.subTest(column=column.name):
+                report = profiled[column.name]
+                self.assertEqual(column.kind == "numeric", report["type"] == "numeric")
+                excluded = report["nulls"] + report.get("invalid", 0) + report.get("nonfinite", 0)
+                self.assertEqual(column.missing, excluded)
+                self.assertEqual(column.missing, sum(v is None for v in column.values))
+
     def test_brotli_parquet_is_refused_before_a_page_is_decoded(self):
         frame = pl.DataFrame({"value": list(range(50))})
         frame.write_parquet("brotli.parquet", compression="brotli")

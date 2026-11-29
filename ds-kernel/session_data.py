@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import Counter
 from contextlib import suppress
 import csv
+from dataclasses import dataclass
 from datetime import datetime
 import hashlib
 import io
@@ -12,6 +13,7 @@ import json
 import math
 from pathlib import Path, PurePosixPath
 import tempfile
+from typing import NamedTuple
 import zipfile
 
 import polars as pl
@@ -156,16 +158,35 @@ def _listed(tokens):
     )
 
 
-def _measure(values, name):
-    """Return one column's profile and its warning, or None when there is nothing to warn."""
-    blank, markers, others = 0, Counter(), []
+class _Typed(NamedTuple):
+    """One column after the typing pass that the profile and `load_table` share."""
+
+    blank: int
+    markers: Counter  # missing-marker spelling -> cells, whether or not they count as missing
+    strings: list  # every other cell, trimmed, as text, in row order
+    parses: list  # per entry of `strings`: does it parse as a number
+    numbers: pl.Series  # per entry of `strings`: the number, or null
+    invalid: Counter  # non-numeric spelling -> cells
+    numeric: bool
+    identifier: bool
+    timed: bool
+    parsed: list  # timestamps read from a date/time column
+    nulled: bool  # markers count as missing in this column
+    cells: list  # per row: ("blank" | "marker" | "value", index into `strings` or None)
+
+
+def _typed(values, name):
+    blank, markers, others, cells = 0, Counter(), [], []
     for value in values:
         stripped = value.strip() if isinstance(value, str) else value
         if stripped is None or stripped == "":
             blank += 1
+            cells.append(("blank", None))
         elif isinstance(value, str) and stripped in MISSING_MARKERS:
             markers[stripped] += 1
+            cells.append(("marker", stripped))
         else:
+            cells.append(("value", len(others)))
             others.append(stripped)
     strings = [str(v) for v in others]
     identifier = name.lower().endswith(("id", "_uri")) or name.lower() in {"cpe23uri", "cve"}
@@ -176,11 +197,10 @@ def _measure(values, name):
     )
     parses = numbers.is_not_null().to_list()
     invalid = Counter(v for v, ok in zip(strings, parses, strict=True) if not ok)
-    unparsed = sum(invalid.values())
     numeric = (
         bool(strings)
         and not identifier
-        and unparsed <= NEAR_NUMERIC_MAX_FRACTION * len(strings)
+        and sum(invalid.values()) <= NEAR_NUMERIC_MAX_FRACTION * len(strings)
         and len(invalid) <= NEAR_NUMERIC_MAX_DISTINCT
     )
     timed = not numeric and bool(strings) and any(t in name.lower() for t in ("date", "time"))
@@ -191,6 +211,18 @@ def _measure(values, name):
                 parsed.append(datetime.fromisoformat(value.replace("Z", "+00:00")))
     # Markers are missing only beside numbers or timestamps; elsewhere they may be real values.
     nulled = numeric or (timed and len(parsed) == len(strings))
+    return _Typed(
+        blank, markers, strings, parses, numbers, invalid, numeric, identifier, timed, parsed,
+        nulled, cells,
+    )  # fmt: skip
+
+
+def _measure(values, name):
+    """Return one column's profile and its warning, or None when there is nothing to warn."""
+    typed = _typed(values, name)
+    blank, markers, strings, parses, numbers = typed[:5]
+    invalid, numeric, identifier, timed, parsed, nulled = typed[5:11]
+    unparsed = sum(invalid.values())
     marked = sum(markers.values())
     kept = strings if nulled else strings + [v for v, n in markers.items() for _ in range(n)]
     if numeric:
@@ -263,7 +295,9 @@ def _duplicates(digests, scanned, complete, width):
     }
 
 
-def _scan(path, sheet):
+def _read(path, sheet):
+    """One bounded pass over a table: header names, the kept columns' raw cells, a digest per
+    scanned row, the row count, and whether every row was read."""
     rows = _table(path, sheet)
     try:
         raw_header = next(rows)
@@ -272,9 +306,8 @@ def _scan(path, sheet):
             raise ValueError("Header must contain nonempty unique column names.")
         if len(names) > 10_000 or any(len(v) > 512 for v in names):
             raise ValueError("Schema exceeds profile limits.")
-        selected = names[:MAX_COLUMNS]
         limit = min(MAX_ROWS, MAX_CELLS // len(names))
-        columns = [[] for _ in selected]
+        columns = [[] for _ in names[:MAX_COLUMNS]]
         # One 16-byte digest per scanned row, so memory is bounded by the row limit (a few MB
         # at MAX_ROWS). The whole row is hashed, columns past MAX_COLUMNS included; repr keeps
         # 1 and "1" apart, so only rows with identical values and types match.
@@ -291,37 +324,43 @@ def _scan(path, sheet):
                 column.append(value)
             digests.add(hashlib.blake2b(repr(tuple(row)).encode(), digest_size=16).digest())
             count += 1
-        measured = [_measure(values, name) for name, values in zip(selected, columns, strict=True)]
-        duplicates = _duplicates(digests, count, complete, len(names))
-        warnings = []
-        if duplicates["fraction"] and duplicates["fraction"] > DUPLICATE_WARN_FRACTION:
-            warnings.append(
-                f"{duplicates['rows']} exact duplicate row(s): {duplicates['fraction']:.1%} "
-                f"of {count} scanned rows."
-            )
-        column_warnings = [warning for _, warning in measured if warning]
-        warnings.extend(column_warnings[:_COLUMN_WARNINGS])
-        if len(column_warnings) > _COLUMN_WARNINGS:
-            warnings.append(
-                f"{len(column_warnings) - _COLUMN_WARNINGS} more column(s) with missing-value "
-                "markers or invalid cells: see missing_markers and invalid per column."
-            )
-        if not complete:
-            warnings.append("Unscanned rows may have different types, values or parse errors.")
-        return {
-            "coverage": "complete" if complete else "prefix_sample",
-            "rows_scanned": count,
-            "rows_total": count if complete else None,
-            "column_count": len(names),
-            "columns_skipped": max(0, len(names) - MAX_COLUMNS),
-            # Before the columns, which the compact view drops first when it runs long.
-            "warnings": warnings,
-            "duplicates": duplicates,
-            "statistics_scope": "scanned rows only",
-            "columns": [column for column, _ in measured],
-        }
+        return names, columns, digests, count, complete
     finally:
         rows.close()
+
+
+def _scan(path, sheet):
+    names, columns, digests, count, complete = _read(path, sheet)
+    selected = names[:MAX_COLUMNS]
+    measured = [_measure(values, name) for name, values in zip(selected, columns, strict=True)]
+    duplicates = _duplicates(digests, count, complete, len(names))
+    warnings = []
+    if duplicates["fraction"] and duplicates["fraction"] > DUPLICATE_WARN_FRACTION:
+        warnings.append(
+            f"{duplicates['rows']} exact duplicate row(s): {duplicates['fraction']:.1%} "
+            f"of {count} scanned rows."
+        )
+    column_warnings = [warning for _, warning in measured if warning]
+    warnings.extend(column_warnings[:_COLUMN_WARNINGS])
+    if len(column_warnings) > _COLUMN_WARNINGS:
+        warnings.append(
+            f"{len(column_warnings) - _COLUMN_WARNINGS} more column(s) with missing-value "
+            "markers or invalid cells: see missing_markers and invalid per column."
+        )
+    if not complete:
+        warnings.append("Unscanned rows may have different types, values or parse errors.")
+    return {
+        "coverage": "complete" if complete else "prefix_sample",
+        "rows_scanned": count,
+        "rows_total": count if complete else None,
+        "column_count": len(names),
+        "columns_skipped": max(0, len(names) - MAX_COLUMNS),
+        # Before the columns, which the compact view drops first when it runs long.
+        "warnings": warnings,
+        "duplicates": duplicates,
+        "statistics_scope": "scanned rows only",
+        "columns": [column for column, _ in measured],
+    }
 
 
 def _clean(value):
@@ -341,6 +380,124 @@ def _compact(report, artifact, cached):
         result["columns"].pop()
     result["summary_columns_omitted"] = report["column_count"] - len(result["columns"])
     return result
+
+
+def _select(path, sha, member, sheet, read):
+    """Apply `read(table_path, sheet)` to the one table `path` holds: the file itself, a
+    workbook, or one member of an archive. An archive with several tables and no `member`
+    gives the selection_required answer instead."""
+    if zipfile.is_zipfile(path):
+        with zipfile.ZipFile(path) as archive:
+            entries = _archive(archive)
+            workbook = "xl/workbook.xml" in archive.namelist()
+            if workbook:
+                if member is not None:
+                    raise ValueError("Use sheet, not member, for a workbook.")
+                report = read(path, sheet)
+            else:
+                candidates = [
+                    v.filename
+                    for v in entries
+                    if not v.is_dir()
+                    and Path(v.filename).suffix.lower() in {".csv", ".parquet", ".xlsx"}
+                ]
+                if not candidates:
+                    raise ValueError("No supported table members; use session_maps for geography.")
+                if member is None and len(candidates) != 1:
+                    return {
+                        "status": "selection_required",
+                        "members": candidates,
+                        "sha256": sha,
+                        "message": "Select one table with dataset_profile(member=...).",
+                    }
+                chosen = member or candidates[0]
+                if chosen not in candidates:
+                    raise ValueError("Select a listed CSV, Parquet or XLSX member.")
+                # Stream one selected member to scratch; never extract archive paths.
+                with tempfile.TemporaryDirectory() as directory:
+                    staged = Path(directory) / "table"
+                    with archive.open(chosen) as src, staged.open("wb") as dst:
+                        total = 0
+                        while chunk := src.read(1024**2):
+                            total += len(chunk)
+                            if total > MAX_BYTES:
+                                raise ValueError("Expanded member exceeds limit.")
+                            dst.write(chunk)
+                    if zipfile.is_zipfile(staged):
+                        with zipfile.ZipFile(staged) as nested:
+                            _archive(nested)
+                    report = read(staged, sheet)
+                if isinstance(report, dict):
+                    report["selected_member"] = chosen
+    else:
+        if member is not None:
+            raise ValueError("Member selection applies only to archives.")
+        report = read(path, sheet)
+    return report
+
+
+@dataclass(frozen=True)
+class Column:
+    name: str
+    kind: str  # "numeric" | "boolean" | "text"
+    values: list  # float | bool | str, with None for a missing cell
+    missing: int
+
+
+@dataclass(frozen=True)
+class Table:
+    sha256: str  # of the source file
+    coverage: str  # "complete" | "prefix_sample"
+    rows: int
+    columns: list  # of Column, in file order, at most MAX_COLUMNS
+    columns_skipped: int
+
+
+# Spellings read as a yes/no column, lower-cased. "1"/"0" are not here: such a column types
+# as numeric, as the profile reports it.
+_BOOLEAN_PAIRS = ({"true": True, "false": False}, {"yes": True, "no": False})
+
+
+def _column(values, name):
+    typed = _typed(values, name)
+    if typed.numeric:
+        numbers = typed.numbers.to_list()
+        out = []
+        for kind, index in typed.cells:
+            number = numbers[index] if kind == "value" else None
+            out.append(number if number is not None and math.isfinite(number) else None)
+        return Column(name, "numeric", out, sum(v is None for v in out))
+    text = []
+    for kind, index in typed.cells:
+        if kind == "blank" or (kind == "marker" and typed.nulled):
+            text.append(None)
+        else:
+            # Outside a numeric or timestamp column a marker spelling is a value.
+            text.append(index if kind == "marker" else typed.strings[index])
+    present = {v.lower() for v in text if v is not None}
+    for pair in _BOOLEAN_PAIRS:
+        if present and present <= pair.keys():
+            out = [None if v is None else pair[v.lower()] for v in text]
+            return Column(name, "boolean", out, sum(v is None for v in out))
+    return Column(name, "text", text, sum(v is None for v in text))
+
+
+def load_table(filename: str, *, member: str | None = None, sheet: str | None = None) -> Table:
+    """The table as typed columns, read under the profile's limits and typed by its rules."""
+    path = _local(filename)
+    with path.open("rb") as stream:
+        sha = hashlib.file_digest(stream, "sha256").hexdigest()
+    read = _select(path, sha, member, sheet, _read)
+    if isinstance(read, dict):
+        raise ValueError("Select one table member: " + json.dumps(read["members"][:100]))
+    names, columns, _, count, complete = read
+    return Table(
+        sha256=sha,
+        coverage="complete" if complete else "prefix_sample",
+        rows=count,
+        columns=[_column(v, n) for n, v in zip(names[:MAX_COLUMNS], columns, strict=True)],
+        columns_skipped=max(0, len(names) - MAX_COLUMNS),
+    )
 
 
 def profile(filename: str, *, member: str | None = None, sheet: str | None = None):
@@ -376,52 +533,9 @@ def profile(filename: str, *, member: str | None = None, sheet: str | None = Non
                 return _compact(cached, target.name, True)
         except (ValueError, KeyError, TypeError):
             pass
-    if zipfile.is_zipfile(path):
-        with zipfile.ZipFile(path) as archive:
-            entries = _archive(archive)
-            workbook = "xl/workbook.xml" in archive.namelist()
-            if workbook:
-                if member is not None:
-                    raise ValueError("Use sheet, not member, for a workbook.")
-                report = _scan(path, sheet)
-            else:
-                candidates = [
-                    v.filename
-                    for v in entries
-                    if not v.is_dir()
-                    and Path(v.filename).suffix.lower() in {".csv", ".parquet", ".xlsx"}
-                ]
-                if not candidates:
-                    raise ValueError("No supported table members; use session_maps for geography.")
-                if member is None and len(candidates) != 1:
-                    return {
-                        "status": "selection_required",
-                        "members": candidates,
-                        "sha256": sha,
-                        "message": "Select one table with dataset_profile(member=...).",
-                    }
-                chosen = member or candidates[0]
-                if chosen not in candidates:
-                    raise ValueError("Select a listed CSV, Parquet or XLSX member.")
-                # Stream one selected member to scratch; never extract archive paths.
-                with tempfile.TemporaryDirectory() as directory:
-                    staged = Path(directory) / "table"
-                    with archive.open(chosen) as src, staged.open("wb") as dst:
-                        total = 0
-                        while chunk := src.read(1024**2):
-                            total += len(chunk)
-                            if total > MAX_BYTES:
-                                raise ValueError("Expanded member exceeds limit.")
-                            dst.write(chunk)
-                    if zipfile.is_zipfile(staged):
-                        with zipfile.ZipFile(staged) as nested:
-                            _archive(nested)
-                    report = _scan(staged, sheet)
-                report["selected_member"] = chosen
-    else:
-        if member is not None:
-            raise ValueError("Member selection applies only to archives.")
-        report = _scan(path, sheet)
+    report = _select(path, sha, member, sheet, _scan)
+    if report.get("status") == "selection_required":
+        return report
     report.update(status="profiled", provenance=options)
     report = _clean(report)
     with tempfile.NamedTemporaryFile(mode="w", dir=".", delete=False) as output:
