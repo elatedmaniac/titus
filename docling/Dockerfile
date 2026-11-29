@@ -62,6 +62,9 @@ ENV OMP_NUM_THREADS=4 \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
 
+COPY requirements-test.txt /tmp/requirements-test.txt
+RUN pip install --no-cache-dir -r /tmp/requirements-test.txt
+
 # ── Non-root ─────────────────────────────────────────────────────────────────
 # shared-http is a Compose additional_contexts input, not a build stage.
 # hadolint ignore=DL3022

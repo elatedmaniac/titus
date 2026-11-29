@@ -40,6 +40,9 @@ ARG DS_GID=1000   # shared with vscode's `coder` for the workspace volume
 RUN groupadd -g ${DS_GID} dsuser 2>/dev/null || true \
     && useradd --create-home --uid ${DS_UID} --gid ${DS_GID} dsuser 2>/dev/null || true
 
+COPY requirements-test.txt /tmp/requirements-test.txt
+RUN pip install --no-cache-dir -r /tmp/requirements-test.txt
+
 # The kernel audit hook, on the interpreter's own path so scrubbed-environment children load it.
 # Root-owned: the sandboxed user must not be able to replace it.
 COPY audit/sitecustomize.py ${PYTHON_SITE}/sitecustomize.py
