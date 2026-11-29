@@ -16,11 +16,41 @@ import zipfile
 
 import polars as pl
 
-VERSION = "1"
+# Part of the profile cache key: bump when the profile's logic or shape changes, so a profile
+# written by older logic is never served as a cached result. "2" added missing-value markers,
+# near-numeric typing and duplicate-row counts.
+VERSION = "2"
 MAX_BYTES = 256 * 1024**2
 MAX_ROWS = 100_000
 MAX_COLUMNS = 128
 MAX_CELLS = 1_000_000
+
+# Placeholder spellings of "no value", compared after trimming whitespace and only for cells
+# that arrive as text (a Parquet float NaN stays a nonfinite number). The one definition:
+# the profile and the annual trend/forecast reader both use it.
+MISSING_MARKERS = frozenset(
+    {"?", "NA", "N/A", "n/a", "NaN", "nan", "null", "NULL", "None", "-", "--"}
+)
+# GISTEMP writes asterisks for months without data. Only the trend reader, whose value column
+# must be numeric, accepts them.
+_TREND_MISSING = MISSING_MARKERS | {"", "***", "****"}
+# A marker can be a real value ("NA" is Namibia's country code), so in the profile markers
+# count as missing only in a column whose other values are all numbers, or all timestamps in a
+# date/time column. Elsewhere they stay values and are reported as suspected markers.
+#
+# A column whose other values are numeric but for at most this fraction of its non-missing
+# cells, in at most NEAR_NUMERIC_MAX_DISTINCT distinct spellings, is typed numeric, those
+# cells counted as invalid and named in a warning: a stray "n.a." or "12,5" among a thousand
+# readings is a data-entry fault, while a column that is a few percent text is genuinely mixed
+# and stays a string.
+NEAR_NUMERIC_MAX_FRACTION = 0.01
+NEAR_NUMERIC_MAX_DISTINCT = 5
+# Duplicate share of scanned rows above which the profile warns.
+DUPLICATE_WARN_FRACTION = 0.01
+# Bounds on what warnings carry, so they stay short and survive the compact view's size cap.
+_EXAMPLES = 3
+_EXAMPLE_CHARS = 20
+_COLUMN_WARNINGS = 8
 
 
 def _local(filename):
@@ -115,24 +145,89 @@ def _table(path, sheet):
             yield from reader
 
 
-def _measure(values, name):
-    present = [v for v in values if v is not None and v != ""]
-    strings = [str(v) for v in present]
-    result = {"name": name, "nulls": len(values) - len(present), "present": len(present)}
-    # Category values and identifier examples are intentionally never included.
-    counts = Counter(strings)
-    result.update(
-        distinct=len(counts),
-        constant=len(counts) == 1,
-        candidate_key=bool(values) and len(counts) == len(values),
+def _example(value):
+    text = str(value)
+    return text if len(text) <= _EXAMPLE_CHARS else text[: _EXAMPLE_CHARS - 1] + "…"
+
+
+def _listed(tokens):
+    return ", ".join(repr(_example(v)) for v in sorted(tokens)[:_EXAMPLES]) + (
+        ", ..." if len(tokens) > _EXAMPLES else ""
     )
+
+
+def _measure(values, name):
+    """Return one column's profile and its warning, or None when there is nothing to warn."""
+    blank, markers, others = 0, Counter(), []
+    for value in values:
+        stripped = value.strip() if isinstance(value, str) else value
+        if stripped is None or stripped == "":
+            blank += 1
+        elif isinstance(value, str) and stripped in MISSING_MARKERS:
+            markers[stripped] += 1
+        else:
+            others.append(stripped)
+    strings = [str(v) for v in others]
     identifier = name.lower().endswith(("id", "_uri")) or name.lower() in {"cpe23uri", "cve"}
     numbers = (
         pl.Series(strings).cast(pl.Float64, strict=False)
         if strings
         else pl.Series([], dtype=pl.Float64)
     )
-    if present and numbers.null_count() == 0 and not identifier:
+    parses = numbers.is_not_null().to_list()
+    invalid = Counter(v for v, ok in zip(strings, parses, strict=True) if not ok)
+    unparsed = sum(invalid.values())
+    numeric = (
+        bool(strings)
+        and not identifier
+        and unparsed <= NEAR_NUMERIC_MAX_FRACTION * len(strings)
+        and len(invalid) <= NEAR_NUMERIC_MAX_DISTINCT
+    )
+    timed = not numeric and bool(strings) and any(t in name.lower() for t in ("date", "time"))
+    parsed = []
+    if timed:
+        for value in strings:
+            with suppress(ValueError):
+                parsed.append(datetime.fromisoformat(value.replace("Z", "+00:00")))
+    # Markers are missing only beside numbers or timestamps; elsewhere they may be real values.
+    nulled = numeric or (timed and len(parsed) == len(strings))
+    marked = sum(markers.values())
+    kept = strings if nulled else strings + [v for v, n in markers.items() for _ in range(n)]
+    if numeric:
+        kept = [v for v, ok in zip(strings, parses, strict=True) if ok]
+    result = {
+        "name": name,
+        "nulls": blank + (marked if nulled else 0),
+        "present": len(values) - blank - (marked if nulled else 0),
+        "missing_markers": dict(sorted(markers.items())) if nulled else {},
+    }
+    if markers and not nulled:
+        result["suspected_missing_markers"] = dict(sorted(markers.items()))
+    # Category values and identifier examples are intentionally never included.
+    counts = Counter(kept)
+    result.update(
+        distinct=len(counts),
+        constant=len(counts) == 1,
+        candidate_key=bool(values) and len(counts) == len(values),
+    )
+    warning = None
+    if numeric and unparsed:
+        result.update(
+            invalid=unparsed, invalid_examples=[_example(v) for v in sorted(invalid)][:_EXAMPLES]
+        )
+        warning = (
+            f"Column {_example(name)!r} is numeric apart from {unparsed} non-numeric cell(s) "
+            f"({_listed(invalid)}); typed numeric, those cells counted invalid and excluded "
+            "from its statistics."
+        )
+    if nulled and markers:
+        note = (
+            f"Column {_example(name)!r}: {marked} cell(s) holding {_listed(markers)} "
+            "treated as missing."
+        )
+        warning = note if warning is None else f"{note} {warning}"
+    if numeric:
+        numbers = numbers.drop_nulls()
         finite = numbers.filter(numbers.is_finite())
         result.update(type="numeric", nonfinite=len(numbers) - len(finite), valid=len(finite))
         if len(finite):
@@ -147,19 +242,25 @@ def _measure(values, name):
             }
     else:
         result["type"] = "identifier" if identifier else "string"
-        if any(token in name.lower() for token in ("date", "time")) and present:
-            parsed = []
-            for value in strings:
-                with suppress(ValueError):
-                    parsed.append(datetime.fromisoformat(value.replace("Z", "+00:00")))
+        if timed:
             result["time"] = {
                 "parsed": len(parsed),
-                "parse_failures": len(present) - len(parsed),
+                "parse_failures": result["present"] - len(parsed),
                 "without_timezone": sum(v.tzinfo is None for v in parsed),
             }
             if parsed and len({v.tzinfo is None for v in parsed}) == 1:
                 result["time"].update(min=min(parsed).isoformat(), max=max(parsed).isoformat())
-    return result
+    return result, warning
+
+
+def _duplicates(digests, scanned, complete, width):
+    rows = scanned - len(digests)
+    return {
+        "rows": rows,
+        "fraction": rows / scanned if scanned else None,
+        "method": f"exact match on all {width} columns; rows after each first occurrence",
+        "scope": "all rows" if complete else "scanned rows only",
+    }
 
 
 def _scan(path, sheet):
@@ -174,6 +275,10 @@ def _scan(path, sheet):
         selected = names[:MAX_COLUMNS]
         limit = min(MAX_ROWS, MAX_CELLS // len(names))
         columns = [[] for _ in selected]
+        # One 16-byte digest per scanned row, so memory is bounded by the row limit (a few MB
+        # at MAX_ROWS). The whole row is hashed, columns past MAX_COLUMNS included; repr keeps
+        # 1 and "1" apart, so only rows with identical values and types match.
+        digests = set()
         count = 0
         complete = True
         for row in rows:
@@ -184,21 +289,36 @@ def _scan(path, sheet):
                 break
             for column, value in zip(columns, row[:MAX_COLUMNS], strict=True):
                 column.append(value)
+            digests.add(hashlib.blake2b(repr(tuple(row)).encode(), digest_size=16).digest())
             count += 1
+        measured = [_measure(values, name) for name, values in zip(selected, columns, strict=True)]
+        duplicates = _duplicates(digests, count, complete, len(names))
+        warnings = []
+        if duplicates["fraction"] and duplicates["fraction"] > DUPLICATE_WARN_FRACTION:
+            warnings.append(
+                f"{duplicates['rows']} exact duplicate row(s): {duplicates['fraction']:.1%} "
+                f"of {count} scanned rows."
+            )
+        column_warnings = [warning for _, warning in measured if warning]
+        warnings.extend(column_warnings[:_COLUMN_WARNINGS])
+        if len(column_warnings) > _COLUMN_WARNINGS:
+            warnings.append(
+                f"{len(column_warnings) - _COLUMN_WARNINGS} more column(s) with missing-value "
+                "markers or invalid cells: see missing_markers and invalid per column."
+            )
+        if not complete:
+            warnings.append("Unscanned rows may have different types, values or parse errors.")
         return {
             "coverage": "complete" if complete else "prefix_sample",
             "rows_scanned": count,
             "rows_total": count if complete else None,
             "column_count": len(names),
             "columns_skipped": max(0, len(names) - MAX_COLUMNS),
-            "columns": [
-                _measure(values, name) for name, values in zip(selected, columns, strict=True)
-            ],
+            # Before the columns, which the compact view drops first when it runs long.
+            "warnings": warnings,
+            "duplicates": duplicates,
             "statistics_scope": "scanned rows only",
-            "duplicates": "skipped",
-            "warnings": []
-            if complete
-            else ["Unscanned rows may have different types, values or parse errors."],
+            "columns": [column for column, _ in measured],
         }
     finally:
         rows.close()
@@ -237,7 +357,14 @@ def profile(filename: str, *, member: str | None = None, sheet: str | None = Non
         "max_rows": MAX_ROWS,
         "max_columns": MAX_COLUMNS,
         "max_cells": MAX_CELLS,
+        # Always missing (after trimming whitespace).
         "null_tokens": ["", None],
+        # Missing only per missing_marker_rule; each column lists the ones it applied.
+        "missing_markers": sorted(MISSING_MARKERS),
+        "missing_marker_rule": "missing where a column's other values are numeric or "
+        "timestamps; otherwise kept as values and listed in suspected_missing_markers",
+        "near_numeric_max_fraction": NEAR_NUMERIC_MAX_FRACTION,
+        "near_numeric_max_distinct": NEAR_NUMERIC_MAX_DISTINCT,
         "encoding": "utf-8-sig",
     }
     key = hashlib.sha256(json.dumps(options, sort_keys=True).encode()).hexdigest()
@@ -358,7 +485,7 @@ def trend(
                 raise ValueError("Duplicate annual observation; aggregate explicitly first.")
             seen.add(year)
             raw = row[yi].strip()
-            if raw in {"", "***", "****", "NA", "N/A", "null"}:
+            if raw in _TREND_MISSING:
                 missing += 1
                 continue
             value = float(raw)
