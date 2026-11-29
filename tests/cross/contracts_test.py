@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import importlib.util
 import re
 import sys
 from pathlib import Path
@@ -247,6 +248,17 @@ def main() -> int:
             "managed-graphs",
         )
 
+        # The CPUs a gVisor sandbox is given to see, from its quota (scripts/runsc-bounded.py).
+        wrapper = importlib.util.spec_from_file_location(
+            "runsc_bounded", ROOT / "scripts/runsc-bounded.py"
+        )
+        bounded = importlib.util.module_from_spec(wrapper)
+        wrapper.loader.exec_module(bounded)
+        check(
+            "a sandbox sees its quota in CPUs, rounded up, and at least two",
+            [bounded.sandbox_cpus(q, 100000) for q in (50000, 100000, 150000, 250000, 400000)],
+            [2, 2, 2, 3, 4],
+        )
         # The boundary harness (scripts/test.sh boundaries) is run by hand and names the broker
         # by image tag, so nothing else notices if what it builds from is removed.
         check(

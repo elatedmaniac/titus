@@ -2,12 +2,21 @@
 """Apply and verify delegated cgroup limits before starting gVisor."""
 
 import json
+import math
 import os
 from pathlib import Path
+import random
 import re
 import sys
 import subprocess
 import contextlib
+
+
+def sandbox_cpus(quota, period):
+    """How many CPUs a sandbox with this CFS quota is given to see: the quota rounded up,
+    and never fewer than two (gVisor's own floor: some programs drop their locking when
+    they see a single CPU)."""
+    return max(2, math.ceil(quota / period))
 
 
 def main():
@@ -65,6 +74,19 @@ def main():
             with contextlib.suppress(OSError):
                 group.rmdir()
             raise
+        # gVisor sizes the sandbox's CPU count from the CPUs this process may run on. It would
+        # lower that to the quota itself (--cpu-num-from-quota, on by default), but it reads the
+        # quota from the cgroup it manages, and here it manages none (--ignore-cgroups). Without
+        # this the sandbox reports every host CPU, and libraries that size a thread pool from
+        # the CPU count (polars, duckdb) start one thread per host CPU inside a one-CPU quota.
+        # So the affinity is narrowed before the exec, to as many CPUs as the quota covers and,
+        # as gVisor does, never fewer than two. The CPUs are picked at random so that sandboxes
+        # spread over the host.
+        cpu = limits["cpu"]
+        wanted = sandbox_cpus(cpu["quota"], cpu.get("period", 100000))
+        allowed = sorted(os.sched_getaffinity(0))
+        if wanted < len(allowed):
+            os.sched_setaffinity(0, random.sample(allowed, wanted))
     command = ["/usr/local/bin/runsc", "--ignore-cgroups", *args]
     if "delete" in args:
         result = subprocess.run(command, check=False)

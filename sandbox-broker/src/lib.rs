@@ -62,7 +62,7 @@ fn field_id(value: &Value) -> Result<String> {
 }
 fn worker_spec(image: &str, volume: &str, instance: &str, body: &Create) -> Value {
     json!({"Image":image,"User":"10004:1000","Cmd":["uvicorn","worker.server:app","--host","127.0.0.1","--port","8101"],
-        "Env":[format!("WORKER_OWNER={}",body.owner),format!("WORKER_SESSION={}",body.session),"HOME=/tmp","DS_EXEC_TIMEOUT=120","DS_MAX_SESSIONS=1","OMP_NUM_THREADS=1","OPENBLAS_NUM_THREADS=1","MKL_NUM_THREADS=1","PYTHONDONTWRITEBYTECODE=1"],
+        "Env":[format!("WORKER_OWNER={}",body.owner),format!("WORKER_SESSION={}",body.session),"HOME=/tmp","DS_EXEC_TIMEOUT=120","DS_MAX_SESSIONS=1","OMP_NUM_THREADS=1","OPENBLAS_NUM_THREADS=1","MKL_NUM_THREADS=1","POLARS_MAX_THREADS=1","PYTHONDONTWRITEBYTECODE=1"],
         "Labels":{LABEL:instance},"HostConfig":{"Runtime":"runsc-bounded","NetworkMode":"none","ReadonlyRootfs":true,"CapDrop":["ALL"],"SecurityOpt":["no-new-privileges:true"],"Memory":2147483648u64,"MemorySwap":2147483648u64,"CpuPeriod":100000,"CpuQuota":100000,"PidsLimit":256,"Ulimits":[{"Name":"nproc","Soft":128,"Hard":128},{"Name":"nofile","Soft":1024,"Hard":1024}],"Tmpfs":{"/tmp":"rw,nosuid,nodev,size=256m,uid=10004,gid=1000,mode=700","/workspace":"rw,nosuid,nodev,size=1g,uid=10004,gid=1000,mode=700"},"Mounts":[{"Type":"volume","Source":volume,"Target":"/inputs","ReadOnly":true,"VolumeOptions":{"NoCopy":true,"Subpath":format!("discord/u/{}/{}",body.owner,body.session)}}],"LogConfig":{"Type":"local","Config":{"max-size":"1m","max-file":"2"}}}})
 }
 fn verify_limits(root: &Path, cid: &str) -> Result<()> {
