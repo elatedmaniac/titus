@@ -2,8 +2,9 @@
 #
 # Application dependencies (pip, cargo, npm, gomod) get SECURITY updates only:
 # `open-pull-requests-limit: 0` turns off routine version bumps and leaves security updates
-# on. Nothing in CI builds or boots the images, so every bump has to be rebuilt and
-# boot-tested by hand (scripts/test.sh); a weekly stream of version PRs would not get that.
+# on. CI builds only two check stages (docs/linting.md) and boots no image, so every bump
+# has to be rebuilt and boot-tested by hand (scripts/test.sh); a weekly stream of version
+# PRs would not get that.
 # Semgrep Supply Chain reports the same advisories with reachability (docs/linting.md).
 #
 # Every entry waits seven days before proposing a newly published version (`cooldown`).

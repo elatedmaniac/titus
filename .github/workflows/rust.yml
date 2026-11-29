@@ -1,0 +1,27 @@
+# The control plane and the two crates it is built from (broker-authn, sandbox-broker):
+# formatting, clippy with warnings as errors, and every test. The commands are not written
+# here. This builds the `check` stage of control-plane/Dockerfile, the same stage the deployed
+# image is built from, so the toolchain (pinned by digest there) and the checks cannot differ
+# between a pull request and a deploy. Nothing is pushed and no token is used.
+on:
+  workflow_dispatch: {}
+  pull_request: {}
+  push:
+    branches:
+    - main
+name: Rust
+permissions:
+  contents: read
+concurrency:
+  group: rust-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  control-plane:
+    name: rust/control-plane
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+    # A commit, not a tag: a tag can be repointed. This is v6.
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - name: Format, clippy and tests (the image's check stage)
+      run: docker build --target check --file control-plane/Dockerfile .

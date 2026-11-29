@@ -202,6 +202,23 @@ helpers.
 Remove the admission refusal when a fixed wheel is pinned: `polars` reads Brotli with its
 own decoder, and people do have such files.
 
+## Compiled code in CI
+
+`.github/workflows/rust.yml` (check `rust/control-plane`) and `.github/workflows/go.yml`
+(check `go/reasoner`) run on every pull request and every push to `main`. Neither holds a
+command of its own: each builds one stage of the image the code ships in, so a pull request
+and a deploy run the same checks on the same pinned toolchain.
+
+- `rust/control-plane` builds the `check` stage of `control-plane/Dockerfile`: `cargo fmt
+  --check`, clippy with warnings as errors, and the tests of `control-plane`, `broker-authn`
+  and `sandbox-broker` with no network.
+- `go/reasoner` builds the `reasoner` stage of `discord-bot/Dockerfile`: gofmt, `go vet`, the
+  static build and `go test`.
+
+The other Rust crates (`nginx/runtime`, `nginx/ws-guard`, `llama-cpp/launch`,
+`security/docker-read-api`, `security/browser-egress`) are checked only when their image is
+built.
+
 ## Dockerfiles
 
 `scripts/check-dockerfiles.sh` is the one caller of both tools: the commit hook ("Lint

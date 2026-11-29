@@ -5,7 +5,9 @@ WORKDIR /src
 COPY reasoner/go.mod reasoner/go.sum ./
 RUN go mod download
 COPY reasoner/ ./
-RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/reasoner . && go test ./...
+# gofmt prints the files it would rewrite; any name fails the build.
+RUN test -z "$(gofmt -l .)" && go vet ./... \
+    && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/reasoner . && go test ./...
 
 FROM python:3.15.2-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c
 # Where this interpreter keeps site-packages. It is spelled out because COPY needs a
