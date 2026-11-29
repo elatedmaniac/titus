@@ -217,10 +217,13 @@ description = "An identifier, not a value: a dotted name or member access (titus
 regexTarget = "secret"
 regexes = ['''^[A-Za-z_]+(?:\.[A-Za-z_]+)+$''', '''^[a-z]+(?:_[a-z]+)+$''']
 
+# security/capability-broker-poc is no longer in the tree, but CI also scans every commit, and
+# the folder's fixtures (placeholder tokens such as "synthetic-...") are still in history. Its
+# path stays in the three allowlists below for that scan.
 [[rules.allowlists]]
 description = "Hyphenated words with no digit, in test code only: a placeholder there, and a possible passphrase anywhere else"
 condition = "AND"
-paths = ['''(?:^|/)tests?/''']
+paths = ['''(?:^|/)tests?/''', '''^security/capability-broker-poc/''']
 regexTarget = "secret"
 regexes = ['''^[A-Za-z]+(?:[-._][A-Za-z]+)+$''']
 
@@ -254,7 +257,7 @@ regexes = ['''^[A-Za-z_]+(?:\.[A-Za-z_]+)+$''', '''^[a-z]+(?:_[a-z]+)+$''']
 [[rules.allowlists]]
 description = "Hyphenated words with no digit, in test code only: a placeholder there, and a possible passphrase anywhere else"
 condition = "AND"
-paths = ['''(?:^|/)tests?/''']
+paths = ['''(?:^|/)tests?/''', '''^security/capability-broker-poc/''']
 regexTarget = "secret"
 regexes = ['''^[A-Za-z]+(?:[-._][A-Za-z]+)+$''']
 
@@ -275,6 +278,6 @@ regexes = ['''^[A-Za-z_]+(?:\.[A-Za-z_]+)+$''', '''^[a-z]+(?:_[a-z]+)+$''']
 [[rules.allowlists]]
 description = "Hyphenated words with no digit, in test code only: a placeholder there, and a possible passphrase anywhere else"
 condition = "AND"
-paths = ['''(?:^|/)tests?/''']
+paths = ['''(?:^|/)tests?/''', '''^security/capability-broker-poc/''']
 regexTarget = "secret"
 regexes = ['''^[A-Za-z]+(?:[-._][A-Za-z]+)+$''']
