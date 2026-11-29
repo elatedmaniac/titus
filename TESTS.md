@@ -41,15 +41,15 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | discord-bot | 119 | 352 + 82 suites | 0 |
 | discord-bot (+ docling-test) | 1 | 0 + 1 suites | 0 |
 | discord-bot (reasoner build stage) | 3 | 20 | 0 |
-| docling-ingest | 28 | 14 + 25 suites | 0 |
+| docling-ingest | 29 | 14 + 26 suites | 0 |
 | docling-test | 1 | 0 + 1 suites | 0 |
 | binary-analysis | 6 | 0 + 6 suites | 0 |
 | file-vault | 2 | 0 + 2 suites | 0 |
 | docling-ingest, qdrant | 2 | 0 + 2 suites | 0 |
-| ds-kernel | 11 | 86 + 3 suites | 0 |
+| ds-kernel | 12 | 86 + 4 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 57 | 0 |
-| data-broker (control plane) | 46 | 249 | 16 |
+| data-broker (control plane) | 46 | 269 | 16 |
 | data-broker (control plane), live | 17 | 0 + 17 suites | 0 |
 | congress-sync | 8 | 39 | 5 |
 | sandbox-broker | 1 | 3 | 0 |
@@ -221,6 +221,7 @@ Run: `scripts/test.sh boot docling`; also at container start.
 
 | File | Type | Tests | Covers |
 |---|---|---|---|
+| `docling/tests/boot/admission_properties_test.py` | Unit / boot | suite | Properties of pre-parse admission over generated uploads, where sanitize_test.py uses chosen ones: any bytes are sniffed or refused, an unsafe member or a shell escape is refused wherever it sits, and an ordinary archive is let through. |
 | `docling/tests/boot/admission_retention_test.py` | Unit / boot | suite | Denied and cancelled staging never publishes bytes or overwrites originals. |
 | `docling/tests/boot/approval_binding_test.py` | Unit / boot | suite | An approved task grant is spent only on the effect its approval pins. |
 | `docling/tests/boot/cf_access_test.py` | Unit / boot | suite | Cloudflare Access JWT verification — app/cf_access.py. |
@@ -300,6 +301,7 @@ Run: `scripts/test.sh boot ds-kernel` (builds its own `:boot` tag; the live imag
 | `ds-kernel/tests/boot/analysis_rank_test.py` | Unit / boot | 15 | dataset_rank's worker code against scikit-learn and scipy, and what it refuses. |
 | `ds-kernel/tests/boot/audit_hook_test.py` | Unit / boot | suite | The kernel audit hook: where it is installed, and what a cell cannot do to it. |
 | `ds-kernel/tests/boot/forecast_test.py` | Unit / boot | 6 | Forecast validation excludes future data and preserves input meaning. |
+| `ds-kernel/tests/boot/loader_properties_test.py` | Unit / boot | suite | Properties of the dataset loader over generated files, where the other suites use chosen ones: any file is read or refused, and a table that is read is the table that was written. |
 | `ds-kernel/tests/boot/map_assets_test.py` | Unit / boot | 4 | General map renderer: real projected polygon background, hashes and archive bounds. |
 | `ds-kernel/tests/boot/paths_test.py` | Unit / boot | suite | ds-kernel path construction: ownership, collisions, containment. |
 | `ds-kernel/tests/boot/session_data_test.py` | Unit / boot | 19 | Independently expected statistics, parsing limits and safe archive selection. |
@@ -340,7 +342,7 @@ Run: `cargo test` in the image build, network off.
 
 | File | Type | Tests | Covers |
 |---|---|---|---|
-| `control-plane/src/approvals.rs` | Unit / integration (Rust) | 7 | Human approvals for gated catalog tools, held by discord-link. A record pins one tool call: the canonical arguments and the target fields a service can check (`bind`). It is approved or declined once, then consumed once when a task bundle is minted for it. The bot reports who clicked; Discord clicks… |
+| `control-plane/src/approvals.rs` | Unit / integration (Rust) | 13 | Human approvals for gated catalog tools, held by discord-link. A record pins one tool call: the canonical arguments and the target fields a service can check (`bind`). It is approved or declined once, then consumed once when a task bundle is minted for it. The bot reports who clicked; Discord clicks… |
 | `control-plane/src/browser_identity.rs` | Unit / integration (Rust) | 1 | Access browser verification with bounded key refresh and no header-only fallback. |
 | `control-plane/src/describe.rs` | Unit / integration (Rust) | 2 | What this control plane mounts, for `control-plane --print-routes` and docs/SYSTEM.md. The tables below are checked against the router and match-arm sources by the tests at the bottom: add a route without listing it here (or the reverse) and `cargo test` fails, so the generated system description ca… |
 | `control-plane/src/graph_provisioner.rs` | Unit / integration (Rust) | 2 | Native lifecycle handlers over the existing provisioner graphs table. |
@@ -356,7 +358,7 @@ Run: `cargo test` in the image build, network off.
 | `control-plane/src/identity_tasks.rs` | Unit / integration (Rust) | 4 | Task delegation keeps manifests and signed scope in one transaction. |
 | `control-plane/src/identity_workload.rs` | Unit / integration (Rust) | 8 | Workload credential issuer (docs/workload-credentials.md). Enrolled clients authenticate with a private-key JWT assertion signed by a key they registered, and receive a 300 s audience-bound token signed by the task signer. The client registry is the existing inference store (`inference/clients.sqlit… |
 | `control-plane/src/identity_writes.rs` | Unit / integration (Rust) | 1 (1 ignored) | Native nonce issuance and Access-confirmed identity binding over existing tables. |
-| `control-plane/src/imports.rs` | Unit / integration (Rust) | 3 | Approved dataset imports: immutable plans, digest-bound approval and checkpointed, resumable execution through the installed resource adapters. Sources are staged artifacts inside a DS session workspace that the acting principal is a member of; host paths are never accepted. A plan is canonical JSON… |
+| `control-plane/src/imports.rs` | Unit / integration (Rust) | 7 | Approved dataset imports: immutable plans, digest-bound approval and checkpointed, resumable execution through the installed resource adapters. Sources are staged artifacts inside a DS session workspace that the acting principal is a member of; host paths are never accepted. A plan is canonical JSON… |
 | `control-plane/src/notify.rs` | Unit / integration (Rust) | 1 | Durable completion delivery. Receiver acceptance transfers retry ownership to its inbox. |
 | `control-plane/src/postgres_provisioner.rs` | Unit / integration (Rust) | 5 | Owned PostgreSQL databases: one fixed container and volume per catalog resource. Role privileges inside each database are the authorization boundary for SQL. The textual gate in this module only rejects statement shapes that the bounded commands never need; it is not a substitute for those privilege… |
 | `control-plane/src/reads.rs` | Unit / integration (Rust) | 1 | Read requests keep live authorization and durable audit without lifecycle job transitions. |
@@ -368,10 +370,10 @@ Run: `cargo test` in the image build, network off.
 | `control-plane/src/ticket/api.rs` | Unit / integration (Rust) | 2 | `/v1/tickets` routes on the catalog listener. See docs/work-items-api.md. |
 | `control-plane/src/ticket/pg.rs` | Unit / integration (Rust) | 4 | The PostgreSQL backend of the ticket store (`tickets-db`). The tables are in `pg_schema.sql`; docs/ticket-storage-roadmap.md says why the store is moving here. The chain means what it means in SQLite. The writer holds an advisory lock for the length of its transaction, reads the head, and computes e… |
 | `control-plane/src/ticket/shadow.rs` | Unit / integration (Rust) | 2 | The shadow follower (`CONTROL_TICKET_STORE=shadow`): while SQLite is the ticket store, keep `tickets-db` at the same head (docs/ticket-storage-roadmap.md, phase 4). It copies with the importer's step (`pg_import::copy_new`): each new event is appended through the PostgreSQL backend, which applies it… |
-| `control-plane/src/ticket/text.rs` | Unit / integration (Rust) | 5 | Work-item text, ported exactly from docling's `app/tickets.py`. The event log is authoritative, but each item's projection keeps the same markdown body docling wrote, and every read (current checkpoint, digest, notes, proposal) is derived from that body by the same rules. Lengths are counted in char… |
+| `control-plane/src/ticket/text.rs` | Unit / integration (Rust) | 10 | Work-item text, ported exactly from docling's `app/tickets.py`. The event log is authoritative, but each item's projection keeps the same markdown body docling wrote, and every read (current checkpoint, digest, notes, proposal) is derived from that body by the same rules. Lengths are counted in char… |
 | `control-plane/src/tls.rs` | Unit / integration (Rust) | 7 | TLS for this binary's listeners (docs/encryption.md): the certificate the project's issuer wrote for the service, TLS 1.3 and nothing older, and no plaintext beside it. |
 | `control-plane/src/tool_catalog.rs` | Unit / integration (Rust) | 7 | Datastore tool catalog: one manifest and one Cedar policy, filtered per caller. discord-link decides WHO may see a tool (live tier, private research, corpus curator). The caller still intersects the list with what it is wired to reach; deployment wiring never lives here. |
-| `control-plane/src/upload_scan.rs` | Unit / integration (Rust) | 8 | What a session upload contains, decided before the sandbox can read it. The Brotli decoder bundled in the kernel image's `pyarrow` and `duckdb` wheels has an out-of-bounds write (CVE-2026-111497) and no fixed wheel exists. A Parquet file names each column's codec in its footer, which is not compress… |
+| `control-plane/src/upload_scan.rs` | Unit / integration (Rust) | 13 | What a session upload contains, decided before the sandbox can read it. The Brotli decoder bundled in the kernel image's `pyarrow` and `duckdb` wheels has an out-of-bounds write (CVE-2026-111497) and no fixed wheel exists. A Parquet file names each column's codec in its footer, which is not compress… |
 | `control-plane/tests/api.rs` | Unit / integration (Rust) | 6 |  |
 | `control-plane/tests/foundation.rs` | Unit / integration (Rust) | 8 | Milestone-1 closure: observable cancellation, tier-bounded grants, tombstones, protected resources and legacy collection adoption. |
 | `control-plane/tests/goals.rs` | Unit / integration (Rust) | 23 | Disposable-store and loopback HTTP checks for manual goal coordination. |

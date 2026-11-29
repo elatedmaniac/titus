@@ -9,6 +9,7 @@ traceback, so an aborted suite still says how far it got.
 from __future__ import annotations
 
 import linecache
+import os
 import sys
 import traceback
 import unittest
@@ -91,6 +92,35 @@ def section(fn) -> None:
     except Exception:  # noqa: BLE001 — reported and counted, not swallowed
         traceback.print_exc()
         _fail(f"section {getattr(fn, '__name__', fn)} raised")
+
+
+def holds(test, *, examples: int = 100) -> bool:
+    """Run one Hypothesis property (a function decorated with `@given`) as one counted check,
+    labelled with the function's name.
+
+    A boot suite must give the same verdict on every start, so by default the examples are
+    derived from the test itself (`derandomize`) and nothing is read from or written to an
+    example database. `PROPERTY_EXAMPLES=<n>` in the environment switches to `n` freshly
+    random examples per property, for a search run by hand (docs/linting.md)."""
+    # The character tables Hypothesis caches go to the tmpfs: the root filesystem is read-only.
+    os.environ.setdefault("HYPOTHESIS_STORAGE_DIRECTORY", "/tmp/hypothesis")  # noqa: S108
+    from hypothesis import HealthCheck, settings
+
+    explore = os.environ.get("PROPERTY_EXAMPLES", "")
+    label = test.__name__.replace("_", " ")
+    configured = settings(
+        max_examples=int(explore) if explore else examples,
+        derandomize=not explore,
+        database=None,
+        deadline=None,
+        suppress_health_check=list(HealthCheck),
+    )(test)
+    try:
+        configured()
+    except Exception:  # noqa: BLE001 — the falsifying example is printed with the traceback
+        traceback.print_exc()
+        return _fail(label)
+    return _pass(label)
 
 
 def summary() -> int:

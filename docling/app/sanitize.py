@@ -21,6 +21,21 @@ class UnsafeDocument(ValueError):
     """The bytes are refused before any parser sees them."""
 
 
+# What zipfile raises for bytes that are not the archive their headers describe: its own
+# error, the decompressor's, and the plain ones a forged offset, version or flag reaches
+# (a negative seek is a ValueError, an unknown format version a NotImplementedError, an
+# encrypted member a RuntimeError).
+_DAMAGED = (
+    zipfile.BadZipFile,
+    zlib.error,
+    RuntimeError,
+    NotImplementedError,
+    EOFError,
+    ValueError,
+    OSError,
+)
+
+
 def sniff(data: bytes, filename: str = "") -> str:
     """The format the BYTES are, not the one the name claims."""
     head = data[:8]
@@ -49,7 +64,7 @@ def assert_safe_archive(data: bytes, *, _depth: int = 0, _budget: list[int] | No
     try:
         zf = zipfile.ZipFile(io.BytesIO(data))
         infos = zf.infolist()
-    except zipfile.BadZipFile as exc:
+    except _DAMAGED as exc:
         raise UnsafeDocument(f"not a readable archive: {exc}") from exc
 
     if len(infos) > MAX_MEMBERS:
@@ -86,7 +101,7 @@ def assert_safe_archive(data: bytes, *, _depth: int = 0, _budget: list[int] | No
                         body += chunk
         except UnsafeDocument:
             raise
-        except (zipfile.BadZipFile, zlib.error, RuntimeError, NotImplementedError, EOFError) as exc:
+        except _DAMAGED as exc:
             # A size or CRC that does not match the bytes is a forged header.
             raise UnsafeDocument(
                 f"archive member {i.filename!r} does not match its header: {exc}"

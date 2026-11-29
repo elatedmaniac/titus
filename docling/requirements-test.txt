@@ -1,0 +1,4 @@
+# Test only: generated inputs for the property suites under tests/boot (shared/_check.py
+# `holds`). Its own file and its own image layer, so a bump does not reinstall the service's
+# dependencies.
+hypothesis==6.170.15

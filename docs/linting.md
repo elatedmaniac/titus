@@ -235,6 +235,30 @@ commit that file with the fix so the input is replayed first on every later run.
 A new property must be shown to fail: break the code it guards, watch it fail, restore the
 code. One that cannot fail is checking the generator, not the code.
 
+## Property tests in the Python services
+
+The same idea for Python, with [Hypothesis](https://hypothesis.readthedocs.io). A property
+suite is a boot suite like any other (`*_properties_test.py` under a service's `tests/boot`),
+so it ships in the image and runs at every start. Hypothesis is pinned in the service's
+`requirements-test.txt`, installed in an image layer of its own.
+
+A boot suite decides whether a service serves, so it must give the same verdict on every
+start. `holds` in `shared/_check.py` runs each property with examples derived from the test
+itself and no example database: the inputs are the same on every run until the test or the
+Hypothesis version changes. The search for new inputs is a separate, manual run:
+
+```bash
+PROPERTY_EXAMPLES=5000 bash scripts/test.sh boot ds-kernel   # n random inputs per property
+```
+
+When that run finds a failure, Hypothesis prints the smallest input it could reduce it to. Fix
+the code and pin the input on the property with `@example(...)`, so every later run replays it.
+The rule above holds here too: break the guarded code and watch the property fail.
+
+Generators must build the same bytes from the same draws. An archive written with
+`zipfile.writestr(name, ...)` carries the current time and fails as
+`FlakyStrategyDefinition`; give each member a fixed date.
+
 ## Fuzzing the control plane
 
 The property tests above try a few hundred generated inputs per run. The fuzz targets in

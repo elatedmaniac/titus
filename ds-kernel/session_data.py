@@ -399,7 +399,22 @@ def _compact(report, artifact, cached):
 def _select(path, sha, member, sheet, read):
     """Apply `read(table_path, sheet)` to the one table `path` holds: the file itself, a
     workbook, or one member of an archive. An archive with several tables and no `member`
-    gives the selection_required answer instead."""
+    gives the selection_required answer instead.
+
+    The file is untrusted and four decoders read it (csv, zipfile, openpyxl, pyarrow), each
+    with errors of its own for damaged input. All of them leave here as the ValueError every
+    other refusal is, naming the decoder's error."""
+    try:
+        return _selected(path, sha, member, sheet, read)
+    except ValueError:
+        raise
+    except Exception as error:
+        raise ValueError(
+            f"Unreadable table file ({type(error).__name__}: {str(error)[:200]})."
+        ) from error
+
+
+def _selected(path, sha, member, sheet, read):
     if zipfile.is_zipfile(path):
         with zipfile.ZipFile(path) as archive:
             entries = _archive(archive)

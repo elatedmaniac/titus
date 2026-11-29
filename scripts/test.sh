@@ -40,7 +40,8 @@ boot_one() {  # $1 service
     mounts+=(-v "$PWD/$svc/tests:/app/tests:ro" -v "$PWD/shared/selftest.py:/app/app/selftest.py:ro"
              -v "$PWD/shared/_check.py:$site/_check.py:ro")
   fi
-  timeout -k 15 900 docker run --rm --network none "${mounts[@]}" --entrypoint python "$image" -m tests.boot
+  # PROPERTY_EXAMPLES=<n>: the property suites try n random inputs each (docs/linting.md).
+  timeout -k 15 900 docker run --rm --network none "${mounts[@]}" -e PROPERTY_EXAMPLES --entrypoint python "$image" -m tests.boot
 }
 boot_all() { for s in discord-bot docling rag-mcp ds-kernel binary-analysis file-vault; do run "boot:$s" boot_one "$s"; done; }
 
