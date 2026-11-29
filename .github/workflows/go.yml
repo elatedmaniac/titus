@@ -1,0 +1,25 @@
+# The reasoner (discord-bot/reasoner), the repository's Go program: gofmt, go vet, a static
+# build and its tests. As in rust.yml the commands live in the image's own build: this builds
+# the `reasoner` stage of discord-bot/Dockerfile, with the toolchain pinned by digest there.
+on:
+  workflow_dispatch: {}
+  pull_request: {}
+  push:
+    branches:
+    - main
+name: Go
+permissions:
+  contents: read
+concurrency:
+  group: go-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  reasoner:
+    name: go/reasoner
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+    # A commit, not a tag: a tag can be repointed. This is v6.
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - name: gofmt, vet, build and tests (the image's reasoner stage)
+      run: docker build --target reasoner discord-bot
