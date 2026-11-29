@@ -55,7 +55,6 @@
   "revocation_dockerfiles": [
     "discord-bot/Dockerfile",
     "docling/Dockerfile",
-    "ds-kernel/Dockerfile",
     "control-plane/Dockerfile"
   ],
   "network_members": {
@@ -71,10 +70,6 @@
       "docker-compose.yml:alloy",
       "docker-compose.yml:docker-exporter",
       "docker-compose.yml:docker-read-api"
-    ],
-    "docker-compose.yml:ds-net": [
-      "docker-compose.yml:discord-bot",
-      "docker-compose.yml:ds-kernel"
     ],
     "docker-compose.yml:llm-net": [
       "docker-compose.yml:data-broker",

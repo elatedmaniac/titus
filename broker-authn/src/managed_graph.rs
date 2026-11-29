@@ -251,29 +251,6 @@ async fn ready(State(gateway): State<Arc<Gateway>>) -> Result<Json<Value>, Failu
     Ok(Json(json!({"status":"ready"})))
 }
 
-pub async fn serve(address: std::net::SocketAddr) -> Result<(), Box<dyn std::error::Error>> {
-    if std::env::var("GRAPH_RESOLVER_URL").is_err() {
-        return Err("managed graph resolver required".into());
-    }
-    let app = application()?;
-    let listener = tokio::net::TcpListener::bind(address).await?;
-    axum::serve(listener, app)
-        .with_graceful_shutdown(async {
-            // Without a SIGTERM handler the service still stops on ctrl-c.
-            let terminate = async {
-                match tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()) {
-                    Ok(mut signal) => {
-                        signal.recv().await;
-                    }
-                    Err(_) => std::future::pending::<()>().await,
-                }
-            };
-            tokio::select! { _ = tokio::signal::ctrl_c() => {}, () = terminate => {} }
-        })
-        .await?;
-    Ok(())
-}
-
 pub fn application() -> Result<Router, Box<dyn std::error::Error>> {
     Ok(router()?
         .merge(crate::inference::router()?)

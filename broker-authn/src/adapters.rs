@@ -1,20 +1,6 @@
 use crate::runtime::Failure;
 use serde_json::{Value, json};
-use std::{future::Future, io::Read, os::unix::fs::OpenOptionsExt, pin::Pin, time::Duration};
-
-pub enum Command {
-    Read(String, Value),
-    Explain(String, Value),
-    Write(String, Value),
-    Artifact(String),
-}
-
-pub trait Adapter: Send + Sync {
-    fn execute(
-        &self,
-        command: Command,
-    ) -> Pin<Box<dyn Future<Output = Result<Value, Failure>> + Send + '_>>;
-}
+use std::time::Duration;
 
 pub struct GraphAdapter {
     client: reqwest::Client,
@@ -150,79 +136,6 @@ impl GraphAdapter {
             rows.push(Value::Object(row));
         }
         Ok(json!({"rows":rows}))
-    }
-}
-
-impl Adapter for GraphAdapter {
-    fn execute(
-        &self,
-        command: Command,
-    ) -> Pin<Box<dyn Future<Output = Result<Value, Failure>> + Send + '_>> {
-        Box::pin(async move {
-            match command {
-                Command::Read(query, params) => {
-                    Self::rows(&self.post("/tx/commit", Some((query, params))).await?)
-                }
-                Command::Explain(query, params) => {
-                    self.post("/tx/commit", Some((format!("EXPLAIN {query}"), params)))
-                        .await?;
-                    Ok(json!({}))
-                }
-                Command::Write(query, params) => {
-                    let result = self.post("/tx", Some((query, params))).await?;
-                    let commit = result["commit"]
-                        .as_str()
-                        .ok_or(Failure(503, "commit_outcome_unknown"))?;
-                    let parsed = reqwest::Url::parse(commit)
-                        .map_err(|_| Failure(503, "commit_outcome_unknown"))?;
-                    let id = parsed
-                        .path()
-                        .rsplit('/')
-                        .nth(1)
-                        .filter(|s| s.chars().all(|c| c.is_ascii_digit()) && !s.is_empty())
-                        .ok_or(Failure(503, "commit_outcome_unknown"))?;
-                    let rows = Self::rows(&result);
-                    if rows
-                        .as_ref()
-                        .ok()
-                        .and_then(|r| r["rows"].as_array())
-                        .is_none_or(|r| r.len() != 1)
-                    {
-                        let _ = self
-                            .client
-                            .delete(format!("{}/tx/{id}", self.base))
-                            .basic_auth("neo4j", Some(&self.password))
-                            .send()
-                            .await;
-                        return Err(Failure(409, "write_impact"));
-                    }
-                    self.post(&format!("/tx/{id}/commit"), None).await?;
-                    rows
-                }
-                Command::Artifact(_) => Err(Failure(403, "adapter_mismatch")),
-            }
-        })
-    }
-}
-
-pub struct ArtifactAdapter;
-impl Adapter for ArtifactAdapter {
-    fn execute(
-        &self,
-        command: Command,
-    ) -> Pin<Box<dyn Future<Output = Result<Value, Failure>> + Send + '_>> {
-        Box::pin(async move {
-            let Command::Artifact(path) = command else {
-                return Err(Failure(403, "adapter_mismatch"));
-            };
-            tokio::task::spawn_blocking(move || {
-                let file = std::fs::OpenOptions::new().read(true).custom_flags(libc::O_NOFOLLOW).open(path).map_err(|_| Failure(503, "artifact_unavailable"))?;
-                let mut bytes = Vec::new();
-                file.take(8193).read_to_end(&mut bytes).map_err(|_| Failure(503, "artifact_unavailable"))?;
-                if bytes.len() > 8192 { return Err(Failure(502, "output_limit")); }
-                Ok(json!({"text":String::from_utf8(bytes).map_err(|_| Failure(503, "artifact_unavailable"))?}))
-            }).await.map_err(|_| Failure(503, "artifact_unavailable"))?
-        })
     }
 }
 

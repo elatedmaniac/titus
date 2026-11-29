@@ -26,8 +26,7 @@ def main():
         run(["docker", "compose", "--profile", "discord", "config", "--format", "json"])
     )
     volumes = {
-        name: config["volumes"][name]["name"]
-        for name in ["link-data", "roster", "rag-tenants", "control-sockets"]
+        name: config["volumes"][name]["name"] for name in ["link-data", "roster", "rag-tenants"]
     }
     running = run(["docker", "ps", "-q"]).split()
     if running:
@@ -75,30 +74,17 @@ def main():
             )
             if p.returncode:
                 raise RuntimeError("Offline backup failed; ownership was not changed")
-    run(
-        [
-            "docker",
-            "volume",
-            "create",
-            "--label",
-            "com.docker.compose.project=" + config["name"],
-            "--label",
-            "com.docker.compose.volume=control-sockets",
-            volumes["control-sockets"],
-        ]
-    )
     command = ["docker", "run", "--rm", "--network", "none", "--user", "0:0"]
     for name, target in [
         ("link-data", "/data/link"),
         ("roster", "/roster"),
-        ("control-sockets", "/sockets"),
     ]:
         command += ["--mount", "type=volume,source=" + volumes[name] + ",target=" + target]
-    # The native subcommand refuses symlinks, moves UID 10002 files to 10001 and
-    # creates the private socket directory; it runs as root in this one-shot only.
+    # The native subcommand refuses symlinks and moves UID 10002 files to 10001; it runs as
+    # root in this one-shot only.
     run(command + [image, "storage-prepare"])
     print("Offline authority backups saved to " + str(directory))
-    print("Identity ownership and private socket directory prepared; no services started.")
+    print("Identity ownership prepared; no services started.")
 
 
 if __name__ == "__main__":

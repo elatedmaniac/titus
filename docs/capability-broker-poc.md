@@ -6,9 +6,14 @@ This experiment consolidates graph access and owned-artifact reads behind one
 request pipeline. It is a local experiment, not a production endpoint or a
 replacement for the sandbox controller, identity service, or browser egress proxy.
 
-The Rust crate it produced is no longer here. The control plane compiles it in and serves
-it, so it lives at [`broker-authn/`](../../broker-authn) as production code; what remains in
-this folder is the experiment's harness.
+> **Superseded:** this is the record of an experiment whose code is gone. Its harness lived
+> in `security/capability-broker-poc/` and was removed: it copied the identity service from a
+> `discord-link/` source directory this repository does not have (the identity service is
+> part of `control-plane/` now), so it could not start. The commands and paths below are
+> kept as the record of how the measurements were taken; none of them runs here.
+>
+> The Rust crate the experiment produced is production code: the control plane compiles it
+> in and serves it, at [`broker-authn/`](../broker-authn).
 
 Run from the repository root:
 

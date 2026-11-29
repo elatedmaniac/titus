@@ -22,7 +22,7 @@ RUN pip install --no-cache-dir -r /tmp/requirements.txt
 # fallback, which resolves differently depending on how the interpreter was launched.
 RUN python -m ipykernel install --prefix=/usr/local --name python3
 
-# MPLBACKEND: non-interactive by default; app/kernels.py switches each kernel to the inline
+# MPLBACKEND: non-interactive by default; worker/kernels.py switches each kernel to the inline
 # backend so figures come back as PNGs instead of vanishing. The /tmp paths: the root
 # filesystem is read-only at runtime. (Comments sit above the instruction, not inside its
 # continuation, so Semgrep's Dockerfile parser reads the whole file.)
@@ -64,11 +64,7 @@ WORKDIR /app
 RUN mkdir -p /workspace /state && chown ${DS_UID}:${DS_GID} /workspace /state
 USER ${DS_UID}:${DS_GID}
 
-EXPOSE 8100
-
-# /healthz is 503 until the boot suites have passed; see app/selftest.py.
-HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
-    CMD curl -f http://localhost:8100/healthz || exit 1
-
-# Single worker, deliberately.
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8100", "--workers", "1", "--limit-concurrency", "64", "--backlog", "128"]
+# What the sandbox broker starts in every worker container (sandbox-broker/src/lib.rs names
+# the same command explicitly). There is no HEALTHCHECK: a worker has no network, and the
+# broker itself waits for it to answer before a session uses it.
+CMD ["uvicorn", "worker.server:app", "--host", "127.0.0.1", "--port", "8101"]

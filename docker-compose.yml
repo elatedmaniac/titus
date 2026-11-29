@@ -442,7 +442,6 @@ services:
     environment:
       BROKER_MODE: managed-graphs
       GRAPH_RESOLVER_URL: https://127.0.0.1:8120/internal/graphs
-      CONTROL_NATIVE_PROVISIONER: "true"
       CONTROL_RESOURCE_API: "true"
       CONTROL_GOALS_ENABLED: "true"
       # Work items (tickets) as a hash-chained event store under /v1/tickets; needs the catalog API.
@@ -457,7 +456,6 @@ services:
       CONTROL_OPERATION_NOTIFY_URL: ${CONTROL_OPERATION_NOTIFY_URL:-http://172.20.0.21:9102/operations/completed}
       CONTROL_OPERATION_NOTIFY_TOKEN: ${OPERATION_NOTIFY_TOKEN:-}
       CONTROL_NATIVE_DS: "true"
-      CONTROL_DS_BROKER_INPROCESS: "true"
       DS_QUEUE_WAIT_SECONDS: "5"
       DS_STATE_DIR: /state
       DS_WORKSPACE_DIR: /workspace
@@ -475,7 +473,6 @@ services:
       INGEST_DB_EXCHANGE_VOLUME: ${COMPOSE_PROJECT_NAME:-strands-agents}_rag-tenants
       INGEST_DB_STORE_LIMIT: "4"
       INGEST_DB_OWNER_LIMIT: "2"
-      # Legacy ds-kernel rollback only: re-add CONTROL_SANDBOX_SOCKET=/run/control-sockets/sandbox.sock.
       BROKER_IMAGE: strands-agents-ds-kernel
       BROKER_INPUT_VOLUME: ${COMPOSE_PROJECT_NAME:-strands-agents}_agent-workspace
       INFERENCE_MODEL: ${DISCORD_MODEL:-Qwen/Qwen3.8-27B}
@@ -1202,9 +1199,6 @@ services:
       sanctions-api-net:
       # The congress store and graph (read-only roles).
       congress-net:
-      # Let the bot reach the isolated kernel network.
-      ds-net:
-        ipv4_address: 172.22.0.21
       # Connect to document services; inference is broker-only.
       rag-net:
         ipv4_address: 172.24.0.21
@@ -1221,12 +1215,11 @@ services:
       vault-net:
         ipv4_address: 10.77.9.21
 
-  # Legacy supervisor, retained only for rollback of the native DS cutover; the
-  # worker image it builds is still required by the in-process sandbox broker.
-  # Start explicitly with --profile legacy-ds; never alongside CONTROL_NATIVE_DS=true.
-  # Rollback also needs CONTROL_SANDBOX_SOCKET and the control-sockets mount on data-broker.
+  # Never started: this entry exists so `docker compose build ds-kernel` produces the worker
+  # image. The control plane's sandbox broker launches one container from it per session
+  # (sandbox-broker/src/lib.rs), under gVisor with no network.
   ds-kernel:
-    profiles: [legacy-ds]
+    profiles: [build]
     build:
       context: ./ds-kernel
       additional_contexts:
@@ -1236,41 +1229,14 @@ services:
         DS_UID: "10004"
         DS_GID: "1000"
     image: strands-agents-ds-kernel
-    container_name: ds-kernel
-    group_add: ["10001"]
-    depends_on:
-      data-broker:
-        condition: service_healthy
-    volumes:
-      - roster:/roster:ro
-      - agent-workspace:/workspace
-      - session-state:/state
-      - control-sockets:/run/control-sockets:ro
-    environment:
-      AUTH_REVOCATIONS_FILE: /roster/revocations.json
-      DS_PRINCIPALS: ${PRINCIPALS:-}
-      DS_AGENT_TOKEN_PUBLIC_KEY: ${AGENT_TOKEN_PUBLIC_KEY:-}
-      DS_TASK_GRANTS_REQUIRED: "true"
-      DS_BROKER_URL: http://sandbox
-      DS_BROKER_SOCKET: /run/control-sockets/sandbox.sock
-      DS_MAX_SESSIONS: "8"
-      DS_MAX_SESSIONS_PER_OWNER: "2"
-      DS_EXEC_PER_USER: "2"
-      DS_EXEC_STARTS_PER_MINUTE: "30"
-      DS_QUEUE_WAIT_SECONDS: "5"
-      HOME: /tmp
-    networks:
-      ds-net:
-        ipv4_address: 172.22.0.22
+    network_mode: none
     read_only: true
-    tmpfs:
-      - /tmp:size=256m,uid=10004,gid=1000
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     mem_limit: 1g
     cpus: 2
     pids_limit: 128
-    restart: unless-stopped
+    restart: "no"
 
   docker-exporter:
     build:
@@ -1633,7 +1599,6 @@ volumes:
   # Extracted members (a cache, capped at 40 GiB) and analysis scratch (binary-analysis).
   analysis-work:
   rag-mcp-identity:
-  control-sockets:
   inference-identity:
   rag-tenants:
   session-state:
@@ -1800,14 +1765,3 @@ networks:
       config:
         - subnet: 172.26.0.0/16
           gateway: 172.26.0.1
-
-
-  ds-net:
-    name: ds-net
-    driver: bridge
-    # Bot-to-supervisor control only. Untrusted workers join NO networks.
-    internal: true
-    ipam:
-      config:
-        - subnet: 172.22.0.0/16
-          gateway: 172.22.0.1
