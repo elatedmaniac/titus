@@ -16,19 +16,12 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  deploy:
-    name: pages/deploy
+  # Two jobs, as the deploy action documents: it looks the artifact up by listing the run's
+  # artifacts, and in one job that listing can come back empty right after the upload.
+  build:
+    name: pages/build
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: read
-      # What a Pages deployment needs: the write itself, and an OIDC token that proves which
-      # workflow run is deploying.
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
     # Commits, not tags: a tag can be repointed. These are v6, v5.0.0 and v5.0.1.
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -37,5 +30,19 @@ jobs:
     - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
       with:
         path: site
+  deploy:
+    name: pages/deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # What a Pages deployment needs: the write itself, and an OIDC token that proves which
+      # workflow run is deploying. This job checks nothing out.
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
     - id: deployment
       uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
