@@ -18,13 +18,14 @@ is recorded in this document.
 | ruff, ruff format | Python bugs, security call shapes, formatting | `.pre-commit-config.yaml` (`rev`), read by `scripts/lint.sh` |
 | tsc | TypeScript, both front ends, strict | each project's `package-lock.json` |
 | go vet | the reasoner | the Go toolchain |
-| hadolint | Dockerfiles | the pre-commit hook |
+| hadolint | Dockerfiles: lint | `scripts/check-dockerfiles.sh` (image digest) |
+| Trivy (`config`) | Dockerfiles: insecure build configuration | `scripts/check-dockerfiles.sh` (image digest) |
 | clippy, rustfmt | Rust: defaults plus the panic and cast lints, warnings are errors | each crate's toolchain; also run inside the image builds |
 | container-policy | users, privileges and mounts in the compose file | `scripts/container-policy.py` |
 | Semgrep | patterns ruff and clippy cannot see | `scripts/semgrep-rules.py` (`SEMGREP_VERSION`) |
 
-The rule lists and their reasons are in `pyproject.toml` (ruff, mypy) and
-`security/semgrep/community.toml` (Semgrep).
+The rule lists and their reasons are in `pyproject.toml` (ruff, mypy),
+`security/semgrep/community.toml` (Semgrep), `.hadolint.yaml` and `.trivyignore.yaml`.
 
 ## Rules for adding a check
 
@@ -204,6 +205,44 @@ without the admission check; do not start it while this finding is open.
 
 Remove the admission refusal when a fixed wheel is pinned: `polars` reads Brotli with its
 own decoder, and people do have such files.
+
+## Dockerfiles
+
+`scripts/check-dockerfiles.sh` is the one caller of both tools: the commit hook ("Lint
+Dockerfiles", hadolint on the staged files), `scripts/lint.sh` and
+`.github/workflows/containers.yml` (checks `containers/hadolint` and
+`containers/trivy-config`, on every pull request and every push to `main`) run it. It names
+each tool's image by digest and runs it with no network, and it reads every tracked
+Dockerfile whatever its name (`Dockerfile`, `x.Dockerfile`, `Dockerfile.x`).
+
+- `bash scripts/check-dockerfiles.sh hadolint [file...]` lints by `.hadolint.yaml`, the only
+  list of rules turned off for the whole repo. A rule turned off for one line is an inline
+  `# hadolint ignore=<rule>`; the `DL3022` ones mark a `COPY --from` that names a compose
+  `additional_contexts` entry, which hadolint cannot know is a build context.
+- `bash scripts/check-dockerfiles.sh trivy` runs `trivy config` with the checks built into
+  the image, so the result changes only when the image or a Dockerfile does. A finding of
+  any severity fails. `.trivyignore.yaml` lists what is accepted: one check, the files it is
+  accepted for, the reason. No check is turned off for the whole tree.
+
+Trivy was chosen over Checkov by running both here. Checkov reported a checksummed
+`ADD <url>` and a `FROM ${ARG}` as defects, and it filters by severity only with a platform
+API key. Trivy's GitHub Action tags and its 0.69.4 to 0.69.6 images were replaced with
+malware in March 2026 (GHSA-69fq-xp46-6x23); the advisory says images named by digest were
+not affected. The action is not used here, and the scan has no network and no token to lose.
+
+What these do not cover:
+
+- `docker-compose.yml`. Neither Trivy nor Checkov has checks for compose files;
+  `scripts/container-policy.py` is the check for users, privileges and mounts there, and it
+  runs at commit and in `scripts/lint.sh`, not in CI.
+- What is inside an image. Nothing here builds one, so packages in a base image or installed
+  by a build step are not scanned for known vulnerabilities.
+- Where the two tools overlap (an unpinned base image, `sudo`, `cd` in a `RUN`), both report.
+  The tree is clean for both; if one rule ever needs a suppression in both files, turn it
+  off in one tool instead (rule 3 above).
+
+To move either image: change the tag and digest in the script, run both commands, and fix
+or record what the new version reports.
 
 ## Secrets
 

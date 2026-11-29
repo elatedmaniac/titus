@@ -45,6 +45,13 @@ repos:
         pass_filenames: false
         files: '((^|/)Dockerfile$|\.dockerfile$|compose.*\.ya?ml$|\.sh$|^security/container-policy/|^scripts/container-policy\.py$)'
         require_serial: true
+      # The image (pinned by digest) and the rules (.hadolint.yaml) are the ones CI uses.
+      - id: hadolint-docker
+        name: Lint Dockerfiles
+        entry: bash scripts/check-dockerfiles.sh hadolint
+        language: system
+        types: [dockerfile]
+        exclude: \.dockerignore$
       # A tool added to the bot is invisible to the Joern passes until the bridge names it.
       - id: joern-bridge
         name: Joern dispatch bridge matches the bot's tools
@@ -95,14 +102,6 @@ repos:
       - id: ruff
         args: [--fix]
       - id: ruff-format
-
-  - repo: https://github.com/hadolint/hadolint
-    rev: v2.14.0
-    hooks:
-      - id: hadolint-docker
-        exclude: \.dockerignore$
-        # Ignore apt version pinning, adjacent RUN layers, and shell-form healthcheck warnings.
-        args: [--ignore, DL3008, --ignore, DL3059, --ignore, DL3025]
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0

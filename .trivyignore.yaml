@@ -1,0 +1,27 @@
+# Trivy findings accepted for this repo, read by scripts/check-dockerfiles.sh trivy. Each
+# entry names one check, the files it is accepted for, and the reason. A check is never
+# turned off for the whole tree: a new Dockerfile is held to all of them.
+misconfigurations:
+  # DS-0026 (LOW): the Dockerfile has no HEALTHCHECK instruction.
+  - id: DS-0026
+    paths:
+      - control-plane/Dockerfile
+      - monitoring/alloy/Dockerfile
+      - monitoring/loki/Dockerfile
+      - nginx/Dockerfile
+    statement: "The probe is the service's `healthcheck:` in docker-compose.yml."
+  - id: DS-0026
+    paths:
+      - tls-issuer/Dockerfile
+    statement: "A one-shot job (compose `restart: \"no\"`); it exits when the certificates are written."
+  - id: DS-0026
+    paths:
+      - security/capability-broker-poc/diagnostics.Dockerfile
+      - security/capability-broker-poc/oauth.Dockerfile
+    statement: "Proof-of-concept images started by the scripts beside them, never deployed."
+  - id: DS-0026
+    paths:
+      - sandbox-broker/Dockerfile
+      - security/browser-egress/Dockerfile
+      - security/docker-read-api/Dockerfile
+    statement: "Deferred. No probe in the image or in docker-compose.yml; adding one changes the image."

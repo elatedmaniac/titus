@@ -1,0 +1,7 @@
+# Hadolint rules for every Dockerfile here. scripts/check-dockerfiles.sh is the only caller
+# (commit hook, scripts/lint.sh, CI), so this is the only list. A rule turned off for one
+# line is an inline `# hadolint ignore=<rule>` with its reason beside it.
+ignored:
+  - DL3008  # apt packages are installed without a pinned version
+  - DL3059  # consecutive RUN instructions are left as separate layers
+  - DL3025  # healthcheck commands are written in shell form

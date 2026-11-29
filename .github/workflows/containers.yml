@@ -1,0 +1,31 @@
+# The tracked Dockerfiles, checked two ways by scripts/check-dockerfiles.sh, the script the
+# commit hook and scripts/lint.sh run: hadolint lints them by the rules in .hadolint.yaml, and
+# Trivy scans them for insecure build configuration, less what .trivyignore.yaml accepts. Each
+# tool is its own image, pinned by digest in that script and run with no network; no scanner
+# action is used, no token is needed and nothing is sent anywhere. No image is built here.
+on:
+  workflow_dispatch: {}
+  pull_request: {}
+  push:
+    branches:
+    - main
+name: Containers
+permissions:
+  contents: read
+jobs:
+  hadolint:
+    name: containers/hadolint
+    runs-on: ubuntu-latest
+    steps:
+    # A commit, not a tag: a tag can be repointed. This is v6.
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - name: Lint every tracked Dockerfile
+      run: bash scripts/check-dockerfiles.sh hadolint
+  trivy:
+    name: containers/trivy-config
+    runs-on: ubuntu-latest
+    steps:
+    # A commit, not a tag: a tag can be repointed. This is v6.
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - name: Scan every tracked Dockerfile
+      run: bash scripts/check-dockerfiles.sh trivy
