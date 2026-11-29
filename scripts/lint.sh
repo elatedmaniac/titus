@@ -56,22 +56,9 @@ step "tsc settings-ui" settings-ui npm run -s lint
 step "tsc vscode-extension" vscode-extension npm run -s lint
 step "go vet reasoner" discord-bot/reasoner go vet ./...
 
-n_df=0; df_out=""
-while IFS= read -r d; do
-  o=$(docker run --rm -i hadolint/hadolint hadolint --no-color \
-        --ignore DL3008 --ignore DL3059 --ignore DL3025 - < "$d" 2>&1) || true
-  if [ -n "$o" ]; then
-    n_df=$((n_df + $(printf '%s\n' "$o" | grep -c .)))
-    df_out="${df_out}${d#./}\n$(printf '%s\n' "$o" | sed 's/^-:/  line /')\n"
-  fi
-done < <(find . -name "Dockerfile" -not -path "./cedar/*" -not -path "./.venv/*" 2>/dev/null)
-
-if [ "$n_df" -gt 0 ]; then
-  rc=1; echo "hadolint: $n_df finding(s)"
-  [ "$verbose" = 1 ] && printf "$df_out" | sed 's/^/  /'
-else
-  echo "hadolint: clean"
-fi
+# Dockerfiles: lint, then the build-configuration scan (the image versions are pinned there).
+step hadolint . bash scripts/check-dockerfiles.sh hadolint
+step "trivy config" . bash scripts/check-dockerfiles.sh trivy
 rust_out=$(bash "$PROJECT/scripts/lint-rust.sh" 2>&1)
 rust_rc=$?
 if [ "$rust_rc" -ne 0 ]; then

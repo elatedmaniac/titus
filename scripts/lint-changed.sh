@@ -65,9 +65,8 @@ case "$f" in
     emit ruff "$out"
     ;;
   *Dockerfile|*.dockerfile)
-    # Use the cached linter image and the repository warning exclusions.
-    out="$(docker run --rm -i hadolint/hadolint hadolint --no-color \
-             --ignore DL3008 --ignore DL3059 --ignore DL3025 - < "$f" 2>&1)" || true
+    # The pinned linter image and the rules in .hadolint.yaml.
+    out="$(bash "$PROJECT/scripts/check-dockerfiles.sh" hadolint "$rel" 2>&1)" || true
     emit hadolint "$out"
     ;;
 esac
