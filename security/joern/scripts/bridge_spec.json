@@ -505,6 +505,39 @@
    ],
    "async": true
   },
+  "dataset_prepare": {
+   "call": "tools.dataset_prepare",
+   "params": [
+    "filename",
+    "member",
+    "sheet",
+    "drop_duplicates",
+    "columns"
+   ],
+   "async": true
+  },
+  "dataset_rank": {
+   "call": "tools.dataset_rank",
+   "params": [
+    "filename",
+    "target",
+    "positive",
+    "member",
+    "sheet"
+   ],
+   "async": true
+  },
+  "dataset_baseline": {
+   "call": "tools.dataset_baseline",
+   "params": [
+    "filename",
+    "target",
+    "positive",
+    "member",
+    "sheet"
+   ],
+   "async": true
+  },
   "ticket_start": {
    "call": "tools.ticket_start",
    "params": [

@@ -7199,6 +7199,163 @@ async def dataset_profile(
     return "Dataset profile; statistics apply only to stated scan coverage:\n" + _untrusted(encoded)
 
 
+_ANALYSIS_REPORT_CHARS = 12_000
+
+
+async def _worker_report(function: str, arguments: dict, *, label: str, statuses: set[str]):
+    """Run one fixed function of the worker's session_analysis module and return its report.
+
+    `function` is a literal chosen by the calling handler. The arguments travel as one JSON
+    string literal that the worker parses, so no argument is ever Python syntax."""
+    code = (
+        "import json as _analysis_json\nimport session_analysis as _session_analysis\n"
+        f"print(_analysis_json.dumps(_session_analysis.{function}("
+        f"**_analysis_json.loads({json.dumps(arguments)!r}))))"
+    )
+    ctx = current()
+    try:
+        response = await _ds.post("/exec", json={"session": ctx.thread_id, "code": code})
+    except httpx.HTTPError as exc:
+        return _down(label, exc)
+    if response.status_code >= 400:
+        return Failure(
+            f"{label} admission failed ({response.status_code}).",
+            _status_outcome(response.status_code),
+        )
+    ctx.loop.cells_run += 1
+    result = response.json()
+    if result.get("error") or result.get("timed_out") or result.get("truncated"):
+        return Failure(
+            f"{label} did not finish. " + str(result.get("error") or "Worker limit reached.")[:500],
+            "error",
+        )
+    try:
+        report = json.loads(result.get("stdout", ""))
+        if report.get("status") not in statuses:
+            raise ValueError("Missing status")
+        if len(json.dumps(report, ensure_ascii=True)) > _ANALYSIS_REPORT_CHARS:
+            raise ValueError("Oversized report")
+    except (ValueError, TypeError, AttributeError):
+        return Failure(f"{label} returned an invalid report; do not assume it succeeded.", "error")
+    return report
+
+
+def _table_selection(filename, member, sheet, *texts) -> Failure | None:
+    """Refuse a filename with a directory, and any selection or column argument that is not
+    a bounded string (None is allowed for each of `member`, `sheet` and `texts`)."""
+    if (
+        not isinstance(filename, str)
+        or len(filename) > 255
+        or filename != filename.rsplit("/", 1)[-1]
+    ):
+        return Failure("Select a session filename without directories.", "invalid")
+    if any(
+        value is not None and (not isinstance(value, str) or len(value) > 512)
+        for value in (member, sheet, *texts)
+    ):
+        return Failure("Invalid member, sheet, target or positive value.", "invalid")
+    return None
+
+
+async def dataset_prepare(
+    filename: str,
+    member: str | None = None,
+    sheet: str | None = None,
+    drop_duplicates: bool = True,
+    columns: list[str] | None = None,
+) -> str:
+    """Fixed worker code; arguments are JSON data, never interpolated Python syntax."""
+    if refused := _table_selection(filename, member, sheet):
+        return refused
+    if type(drop_duplicates) is not bool:
+        return Failure("drop_duplicates must be true or false.", "invalid")
+    if columns is not None and (
+        not isinstance(columns, list)
+        or not 1 <= len(columns) <= 128
+        or any(not isinstance(c, str) or len(c) > 512 for c in columns)
+    ):
+        return Failure("columns must list 1 to 128 column names.", "invalid")
+    if not toolauthz.may_invoke(current().google_email, "dataset_prepare"):
+        return Failure("Dataset preparation is not authorized.", "refused")
+    report = await _worker_report(
+        "prepare",
+        {
+            "filename": filename,
+            "member": member,
+            "sheet": sheet,
+            "drop_duplicates": drop_duplicates,
+            "columns": columns,
+        },
+        label="Dataset preparation",
+        statuses={"prepared"},
+    )
+    if isinstance(report, Failure):
+        return report
+    return "Prepared table; the source file is unchanged:\n" + _untrusted(
+        json.dumps(report, ensure_ascii=True)
+    )
+
+
+async def _against_target(tool, function, lead, label, status, filename, target, positive, member, sheet):  # fmt: skip
+    if refused := _table_selection(filename, member, sheet, positive):
+        return refused
+    if not isinstance(target, str) or not target or len(target) > 512:
+        return Failure("Name the target column.", "invalid")
+    if not toolauthz.may_invoke(current().google_email, tool):
+        return Failure(f"{label} is not authorized.", "refused")
+    report = await _worker_report(
+        function,
+        {
+            "filename": filename,
+            "target": target,
+            "positive": positive,
+            "member": member,
+            "sheet": sheet,
+        },
+        label=label,
+        statuses={status},
+    )
+    if isinstance(report, Failure):
+        return report
+    return lead + _untrusted(json.dumps(report, ensure_ascii=True))
+
+
+async def dataset_rank(
+    filename: str,
+    target: str,
+    positive: str | None = None,
+    member: str | None = None,
+    sheet: str | None = None,
+) -> str:
+    """Fixed worker code; arguments are JSON data, never interpolated Python syntax."""
+    return await _against_target(
+        "dataset_rank",
+        "rank",
+        "Feature ranking; an association in the scanned rows, not a cause:\n",
+        "Feature ranking",
+        "ranked",
+        filename, target, positive, member, sheet,
+    )  # fmt: skip
+
+
+async def dataset_baseline(
+    filename: str,
+    target: str,
+    positive: str | None = None,
+    member: str | None = None,
+    sheet: str | None = None,
+) -> str:
+    """Fixed worker code; arguments are JSON data, never interpolated Python syntax."""
+    return await _against_target(
+        "dataset_baseline",
+        "baseline",
+        "Baseline model under a fixed protocol; compare metrics with the reference:\n",
+        "Baseline model",
+        "modelled",
+        filename, target, positive, member, sheet,
+    )  # fmt: skip
+
+
 async def dataset_trend(
     filename: str,
     year_column: str,
@@ -10223,6 +10380,58 @@ _DS = [
         ["filename"],
     ),
     _fn(
+        "dataset_prepare",
+        "Make a cleaned copy of a session table with fixed code: exact duplicate rows removed "
+        "(first kept) and missing-value markers blanked. Returns the new filename and what "
+        "changed; the source is never modified and every kept cell is written as the source "
+        "spells it. Use it when dataset_profile reports duplicates or missing markers, then "
+        "analyse the prepared file. It refuses a table too long or too wide to read whole.",
+        {
+            "filename": {"type": "string"},
+            "member": {"type": "string"},
+            "sheet": {"type": "string"},
+            "drop_duplicates": {"type": "boolean"},
+            "columns": {
+                "type": "array",
+                "items": {"type": "string", "maxLength": 512},
+                "minItems": 1,
+                "maxItems": 128,
+            },
+        },
+        ["filename"],
+    ),
+    _fn(
+        "dataset_rank",
+        "Rank the numeric columns of a session table by how well each alone separates a target "
+        "column, with fixed rank-based statistics (AUC for a two-valued target, Spearman for a "
+        "numeric one). State positive when the target's two values are not true/false or 1/0. "
+        "Use it instead of writing correlation code.",
+        {
+            "filename": {"type": "string"},
+            "target": {"type": "string", "maxLength": 512},
+            "positive": {"type": "string", "maxLength": 512},
+            "member": {"type": "string"},
+            "sheet": {"type": "string"},
+        },
+        ["filename", "target"],
+    ),
+    _fn(
+        "dataset_baseline",
+        "Fit and cross-validate a plain baseline model for a target column with a fixed "
+        "protocol (5 folds, duplicates kept within one fold, a reference model for "
+        "comparison). Returns validated metrics and standardized coefficients. Run "
+        "dataset_prepare first on a table with duplicates. It refuses a table too long to read "
+        "whole; dataset_prepare cannot shorten one.",
+        {
+            "filename": {"type": "string"},
+            "target": {"type": "string", "maxLength": 512},
+            "positive": {"type": "string", "maxLength": 512},
+            "member": {"type": "string"},
+            "sheet": {"type": "string"},
+        },
+        ["filename", "target"],
+    ),
+    _fn(
         "run_python",
         "Use dataset_profile on selected or changed data before analysis. Run Python and get its output. VARIABLES PERSIST between calls: a DataFrame "
         "you loaded is still there in the next call, so do not re-import or re-read a "
@@ -11184,6 +11393,9 @@ def tool_enabled(name: str) -> bool:
         "run_python",
         "save_notebook",
         "dataset_profile",
+        "dataset_prepare",
+        "dataset_rank",
+        "dataset_baseline",
         "dataset_trend",
         "dataset_forecast",
     }:
@@ -11772,6 +11984,9 @@ _EXCLUSIVE = {
     "binary_inspect": "sandbox",
     "binary_extract": "sandbox",
     "dataset_profile": "sandbox",
+    "dataset_prepare": "sandbox",
+    "dataset_rank": "sandbox",
+    "dataset_baseline": "sandbox",
     "dataset_trend": "sandbox",
     "dataset_forecast": "sandbox",
     "run_python": "sandbox",
@@ -11881,6 +12096,9 @@ _ROLE_DATASCI = frozenset(
         # compute over it
         "run_python",
         "dataset_profile",
+        "dataset_prepare",
+        "dataset_rank",
+        "dataset_baseline",
         "dataset_trend",
         "dataset_forecast",
         "save_notebook",

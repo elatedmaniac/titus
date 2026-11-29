@@ -278,7 +278,7 @@ Which tools record facts, and how answers are checked against them: [claim-check
 |---|---|---|
 | core | always offered | goal_milestone, goal_plan, preference_note, rag_read_document, rag_search, report_publish, research_brief, rule_propose, source_describe, source_fetch, ticket_ask, ticket_close, ticket_handoff, ticket_log, ticket_recall, ticket_start, ticket_update, web_fetch, web_search |
 | browser | Drive a web browser for pages that need clicks, typing or JavaScript. | browser_click, browser_navigate, browser_type, browser_wait_for |
-| compute | Run Python in the sandbox: profile, trend and forecast data, save notebooks. | dataset_forecast, dataset_profile, dataset_trend, run_python, save_notebook |
+| compute | Run Python in the sandbox: profile, prepare, rank, model, trend and forecast data, save notebooks. | dataset_baseline, dataset_forecast, dataset_prepare, dataset_profile, dataset_rank, dataset_trend, run_python, save_notebook |
 | corpus | Add to, list, or remove from the research library; arXiv search and feeds. | arxiv_search, feed_status, rag_delete, rag_ingest_arxiv, rag_ingest_attachment, rag_ingest_url, rag_list |
 | datasets | Find and fetch public datasets (Kaggle, Hugging Face) and JSON data APIs. | data_api_get, dataset_fetch, dataset_files, dataset_search |
 | graph | Graph, collection and database resources: query, write, provision, import, share. | collection_delete_points, collection_info, collection_query, collection_upsert, database_backup, database_mutate, database_plan, database_query, database_restore, database_schema, graph_create, graph_list, graph_query, graph_recover, graph_schema, graph_status, graph_write, import_approve, import_cancel, import_execute, import_plan, import_status, operation_cancel, resource_create, resource_list, resource_permissions, resource_purge, resource_recover, resource_share, resource_status, resource_unshare |
@@ -314,10 +314,13 @@ Which tools record facts, and how answers are checked against them: [claim-check
 | database_query | graph | admin | - | - |
 | database_restore | graph | admin | yes | - |
 | database_schema | graph | admin | - | - |
+| dataset_baseline | compute | operator | - | - |
 | dataset_fetch | datasets | operator | yes | - |
 | dataset_files | datasets | operator | - | - |
 | dataset_forecast | compute | operator | - | - |
+| dataset_prepare | compute | operator | - | - |
 | dataset_profile | compute | operator | - | - |
+| dataset_rank | compute | operator | - | - |
 | dataset_search | datasets | operator | - | - |
 | dataset_trend | compute | operator | - | - |
 | economy_snapshot | macro | operator | - | - |

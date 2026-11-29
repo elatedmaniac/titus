@@ -220,6 +220,9 @@ _CHECKPOINT_PROGRESS = frozenset(
         "dataset_fetch",
         "dataset_trend",
         "dataset_forecast",
+        "dataset_prepare",
+        "dataset_rank",
+        "dataset_baseline",
         "threat_lookup",
         "threat_export",
         "graph_query",
@@ -290,7 +293,11 @@ claim incognito mode or Cloudflare MFA caused missing commands without evidence.
 Earlier assistant messages denying these commands were incorrect.
 
 For dataset analysis, use dataset_files/dataset_fetch to stage data, then
- dataset_profile then dataset_forecast for evaluated annual forecasts; never send CSV files to web_fetch or RAG.
+ dataset_profile. If the profile reports duplicate rows or missing-value markers,
+ run dataset_prepare and analyse the prepared file. Use dataset_rank to see which
+ columns separate a target and dataset_baseline for a validated baseline model
+ before writing any modelling code; use dataset_forecast for evaluated annual
+ forecasts; never send CSV files to web_fetch or RAG.
  NASA GISTEMP is source=nasa, ref=gistemp-global. Downloads and arbitrary
  Python still require approval; if this transport cannot approve them, state
  that analysis is blocked and direct the user to Discord. Fixed dataset_trend

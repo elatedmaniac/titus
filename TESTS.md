@@ -46,7 +46,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | binary-analysis | 6 | 0 + 6 suites | 0 |
 | file-vault | 2 | 0 + 2 suites | 0 |
 | docling-ingest, qdrant | 2 | 0 + 2 suites | 0 |
-| ds-kernel | 8 | 35 + 3 suites | 0 |
+| ds-kernel | 11 | 86 + 3 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 57 | 0 |
 | data-broker (control plane) | 46 | 249 | 16 |
@@ -295,11 +295,14 @@ Run: `scripts/test.sh boot ds-kernel` (builds its own `:boot` tag; the live imag
 
 | File | Type | Tests | Covers |
 |---|---|---|---|
+| `ds-kernel/tests/boot/analysis_baseline_test.py` | Unit / boot | 15 | dataset_baseline's worker code: what it learns, what it cannot, and what it refuses. |
+| `ds-kernel/tests/boot/analysis_prepare_test.py` | Unit / boot | 16 | dataset_prepare's worker code: duplicates, missing markers, column choice and reuse. |
+| `ds-kernel/tests/boot/analysis_rank_test.py` | Unit / boot | 15 | dataset_rank's worker code against scikit-learn and scipy, and what it refuses. |
 | `ds-kernel/tests/boot/audit_hook_test.py` | Unit / boot | suite | The kernel audit hook: where it is installed, and what a cell cannot do to it. |
 | `ds-kernel/tests/boot/forecast_test.py` | Unit / boot | 6 | Forecast validation excludes future data and preserves input meaning. |
 | `ds-kernel/tests/boot/map_assets_test.py` | Unit / boot | 4 | General map renderer: real projected polygon background, hashes and archive bounds. |
 | `ds-kernel/tests/boot/paths_test.py` | Unit / boot | suite | ds-kernel path construction: ownership, collisions, containment. |
-| `ds-kernel/tests/boot/session_data_test.py` | Unit / boot | 14 | Independently expected statistics, parsing limits and safe archive selection. |
+| `ds-kernel/tests/boot/session_data_test.py` | Unit / boot | 19 | Independently expected statistics, parsing limits and safe archive selection. |
 | `ds-kernel/tests/boot/session_maps_test.py` | Unit / boot | 5 | Reusable geographic rendering, precision and session-file boundaries. |
 | `ds-kernel/tests/boot/trend_test.py` | Unit / boot | 6 | Known annual trends, malformed inputs and complete-scan boundaries. |
 | `ds-kernel/tests/boot/worker_transport_test.py` | Unit / boot | suite | Large RPC replies must survive short writes from unbuffered Docker stdout. |

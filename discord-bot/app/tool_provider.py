@@ -70,9 +70,19 @@ DOMAINS: dict[str, tuple[str, frozenset[str]]] = {
         frozenset({"dataset_search", "dataset_files", "dataset_fetch", "data_api_get"}),
     ),
     "compute": (
-        "Run Python in the sandbox: profile, trend and forecast data, save notebooks.",
+        "Run Python in the sandbox: profile, prepare, rank, model, trend and forecast data, "
+        "save notebooks.",
         frozenset(
-            {"dataset_trend", "dataset_forecast", "dataset_profile", "run_python", "save_notebook"}
+            {
+                "dataset_trend",
+                "dataset_forecast",
+                "dataset_profile",
+                "dataset_prepare",
+                "dataset_rank",
+                "dataset_baseline",
+                "run_python",
+                "save_notebook",
+            }
         ),
     ),
     "graph": (

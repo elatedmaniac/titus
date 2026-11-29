@@ -36,10 +36,13 @@ predicate toolHandler(string file, string name) {
   file = "tools.py" and name = "congress_graph" or
   file = "tools.py" and name = "congress_votes" or
   file = "tools.py" and name = "data_api_get" or
+  file = "tools.py" and name = "dataset_baseline" or
   file = "tools.py" and name = "dataset_fetch" or
   file = "tools.py" and name = "dataset_files" or
   file = "tools.py" and name = "dataset_forecast" or
+  file = "tools.py" and name = "dataset_prepare" or
   file = "tools.py" and name = "dataset_profile" or
+  file = "tools.py" and name = "dataset_rank" or
   file = "tools.py" and name = "dataset_search" or
   file = "tools.py" and name = "dataset_trend" or
   file = "tools.py" and name = "economy_snapshot" or
