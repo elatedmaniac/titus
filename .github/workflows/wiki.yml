@@ -1,0 +1,56 @@
+# The GitHub wiki is a copy of the tracked docs: scripts/wiki.py builds one page per doc and
+# this pushes the result, so a page edited on the wiki is overwritten by the next push to main.
+# The wiki's git repository exists only once a first page has been created in the web UI;
+# until then the second checkout fails and says so.
+on:
+  workflow_dispatch: {}
+  push:
+    branches:
+    - main
+    paths:
+    - '**.md'
+    - scripts/wiki.py
+    - scripts/docs-index.py
+    - .github/workflows/wiki.yml
+name: Wiki
+permissions:
+  contents: read
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+jobs:
+  publish:
+    name: wiki/publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # A wiki push is a write to the repository's contents; nothing else here writes.
+      contents: write
+    steps:
+    # Side by side, not nested: docs-index.py lists every Markdown file of its checkout, and
+    # the wiki's pages must not be among them.
+    # A commit, not a tag: a tag can be repointed. This is v6.
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        path: repo
+        persist-credentials: false
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: ${{ github.repository }}.wiki
+        path: wiki
+    - name: Build the pages
+      run: python3 repo/scripts/wiki.py wiki
+    - name: Push what changed
+      working-directory: wiki
+      env:
+        SOURCE: ${{ github.sha }}
+      run: |
+        git add --all
+        if git diff --cached --quiet; then
+          echo "The wiki already matches the docs."
+          exit 0
+        fi
+        git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "Docs at ${SOURCE}"
+        git push
