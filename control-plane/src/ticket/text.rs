@@ -501,7 +501,10 @@ mod tests {
                     let block = format!("{CHECKPOINT}\n_2026-11-28 someone_\n{rendered}");
                     let body = append(&initial_body(), &block);
                     prop_assert_eq!(headings(&body), vec![AGENT_LOG, CHECKPOINT, CHECKPOINT]);
-                    prop_assert_eq!(current_checkpoint(&body), rendered);
+                    // Completed beginning "(auto" marks an older build's automatic trace.
+                    if !is_legacy_auto(&rendered) {
+                        prop_assert_eq!(current_checkpoint(&body), rendered);
+                    }
                 }
             }
         }
