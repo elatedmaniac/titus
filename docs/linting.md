@@ -197,8 +197,7 @@ What is left: a Brotli Parquet file that never passes admission, because noteboo
 built it inside its own session or decoded it out of some other format. Such a file could
 run code in that one worker, which already runs that session's code and can reach nothing
 else. `session_data.open_parquet` in the kernel refuses Brotli too, for the profile and map
-helpers. The legacy `ds-kernel` service (`--profile legacy-ds`) has its own upload route
-without the admission check; do not start it while this finding is open.
+helpers.
 
 Remove the admission refusal when a fixed wheel is pinned: `polars` reads Brotli with its
 own decoder, and people do have such files.

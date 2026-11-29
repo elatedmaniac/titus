@@ -152,9 +152,6 @@ IDENTITY_CLIENTS = {
 }
 # Tracked files that may still spell the plaintext address, and why.
 IDENTITY_PLAINTEXT_ALLOWED = {
-    # The configuration check of the standalone broker binary, which the control plane's
-    # image does not ship: it accepts this one legacy value or an https:// authority.
-    "broker-authn/src/production.rs",
     # The fixture of a Semgrep rule: the URL is what the rule must match.
     "security/semgrep/project/python/httpx-url-not-fixed.py",
 }

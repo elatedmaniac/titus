@@ -47,101 +47,35 @@ pub struct Supervisor {
     budget: Arc<Semaphore>,
     queue_wait: Duration,
 }
-/// Worker lifecycle transport: the in-process broker, or the legacy socket during migration.
-enum Backend {
-    InProcess(sandbox_broker::Service),
-    Socket(reqwest::Client),
-}
+/// Worker lifecycle: the sandbox broker, in this process.
+struct Backend(sandbox_broker::Service);
 impl Backend {
-    async fn rpc(
-        client: &reqwest::Client,
-        method: Method,
-        path: &str,
-        body: Option<Value>,
-    ) -> Result<Value> {
-        let mut request = client.request(method, format!("http://sandbox{path}"));
-        if let Some(body) = body {
-            request = request.json(&body)
-        }
-        let mut response = request.send().await.map_err(|_| Error::Unavailable)?;
-        if !response.status().is_success() {
+    async fn create(&self, owner: &str, session: &str) -> Result<String> {
+        let key = self
+            .0
+            .create(owner, session)
+            .await
+            .map_err(|(status, _)| busy_or_unavailable(status))?;
+        if !valid_worker(&key) {
             return Err(Error::Unavailable);
         }
-        let mut bytes = Vec::new();
-        while let Some(part) = response.chunk().await.map_err(|_| Error::Unavailable)? {
-            if bytes.len() + part.len() > 64 * 1024 * 1024 {
-                return Err(Error::Unavailable);
-            }
-            bytes.extend_from_slice(&part);
-        }
-        serde_json::from_slice(&bytes).map_err(|_| Error::Unavailable)
-    }
-    fn worker_key(value: &Value) -> Result<String> {
-        value["id"]
-            .as_str()
-            .filter(|v| valid_worker(v))
-            .map(str::to_owned)
-            .ok_or(Error::Unavailable)
-    }
-    async fn create(&self, owner: &str, session: &str) -> Result<String> {
-        match self {
-            Self::InProcess(service) => {
-                let key = service
-                    .create(owner, session)
-                    .await
-                    .map_err(|(status, _)| busy_or_unavailable(status))?;
-                if !valid_worker(&key) {
-                    return Err(Error::Unavailable);
-                }
-                Ok(key)
-            }
-            Self::Socket(client) => Self::worker_key(
-                &Self::rpc(
-                    client,
-                    Method::POST,
-                    "/workers",
-                    Some(json!({"owner":owner,"session":session})),
-                )
-                .await?,
-            ),
-        }
+        Ok(key)
     }
     async fn call(&self, worker: &str, action: &str, code: &str) -> Result<Value> {
-        match self {
-            Self::InProcess(service) => service
-                .call(worker, action, code)
-                .await
-                .map_err(|(status, _)| busy_or_unavailable(status)),
-            Self::Socket(client) => {
-                Self::rpc(
-                    client,
-                    Method::POST,
-                    &format!("/workers/{worker}/call"),
-                    Some(json!({"action":action,"code":code})),
-                )
-                .await
-            }
-        }
+        self.0
+            .call(worker, action, code)
+            .await
+            .map_err(|(status, _)| busy_or_unavailable(status))
     }
     async fn retire(&self, worker: &str) -> Result<bool> {
-        match self {
-            Self::InProcess(service) => service
-                .retire(worker)
-                .await
-                .map_err(|(status, _)| busy_or_unavailable(status)),
-            Self::Socket(client) => {
-                let value =
-                    Self::rpc(client, Method::DELETE, &format!("/workers/{worker}"), None).await?;
-                Ok(value["stopped"] == true)
-            }
-        }
+        self.0
+            .retire(worker)
+            .await
+            .map_err(|(status, _)| busy_or_unavailable(status))
     }
-    /// Workers the broker still tracks; `None` when the transport cannot enumerate them.
-    async fn live(&self) -> Option<Vec<String>> {
-        match self {
-            Self::InProcess(service) => Some(service.live().await),
-            Self::Socket(_) => None,
-        }
+    /// The workers the broker still tracks.
+    async fn live(&self) -> Vec<String> {
+        self.0.live().await
     }
 }
 fn busy_or_unavailable(status: u16) -> Error {
@@ -361,32 +295,11 @@ fn queue_wait(configured: Option<&str>) -> Result<Duration> {
     Ok(Duration::from_secs_f64(seconds))
 }
 impl Supervisor {
-    /// Legacy entry: the socket transport named by `CONTROL_SANDBOX_SOCKET`.
-    pub fn open() -> Result<Arc<Self>> {
-        Self::open_with(None)
-    }
-    /// Prefer the in-process broker; the socket is only a migration fallback.
+    /// Open the supervisor over the sandbox broker this process already holds.
     pub fn open_with(service: Option<sandbox_broker::Service>) -> Result<Arc<Self>> {
         let state =
             PathBuf::from(std::env::var("DS_STATE_DIR").unwrap_or_else(|_| "/state".into()));
-        let inprocess_required =
-            std::env::var("CONTROL_DS_BROKER_INPROCESS").as_deref() == Ok("true");
-        let socket = std::env::var("CONTROL_SANDBOX_SOCKET").ok();
-        let backend = if inprocess_required {
-            Backend::InProcess(service.ok_or(Error::Unavailable)?)
-        } else if let Some(socket) = socket {
-            Backend::Socket(
-                reqwest::Client::builder()
-                    .unix_socket(socket)
-                    .no_proxy()
-                    .redirect(reqwest::redirect::Policy::none())
-                    .timeout(Duration::from_secs(155))
-                    .build()
-                    .map_err(|_| Error::Unavailable)?,
-            )
-        } else {
-            Backend::InProcess(service.ok_or(Error::Unavailable)?)
-        };
+        let backend = Backend(service.ok_or(Error::Unavailable)?);
         let registry = IdentityDatabase::writer(state.join("sessions.sqlite3"))?;
         {
             let db = registry.lock()?;
@@ -562,7 +475,7 @@ impl Supervisor {
                 .iter()
                 .map(|(id, worker, _, _)| (id.clone(), worker.clone()))
                 .collect::<Vec<_>>(),
-            live.as_deref(),
+            Some(&live),
         );
         let mut map = self.sessions.lock().await;
         for (id, worker, owner, created) in &rows {

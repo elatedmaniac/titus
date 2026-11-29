@@ -46,10 +46,10 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | binary-analysis | 6 | 0 + 6 suites | 0 |
 | file-vault | 2 | 0 + 2 suites | 0 |
 | docling-ingest, qdrant | 2 | 0 + 2 suites | 0 |
-| ds-kernel | 9 | 28 + 3 suites | 0 |
+| ds-kernel | 8 | 26 + 3 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 57 | 0 |
-| data-broker (control plane) | 47 | 254 | 16 |
+| data-broker (control plane) | 46 | 249 | 16 |
 | data-broker (control plane), live | 17 | 0 + 17 suites | 0 |
 | congress-sync | 8 | 39 | 5 |
 | sandbox-broker | 1 | 3 | 0 |
@@ -299,7 +299,6 @@ Run: `scripts/test.sh boot ds-kernel` (builds its own `:boot` tag; the live imag
 | `ds-kernel/tests/boot/forecast_test.py` | Unit / boot | 6 | Forecast validation excludes future data and preserves input meaning. |
 | `ds-kernel/tests/boot/map_assets_test.py` | Unit / boot | 4 | General map renderer: real projected polygon background, hashes and archive bounds. |
 | `ds-kernel/tests/boot/paths_test.py` | Unit / boot | suite | ds-kernel path construction: ownership, collisions, containment. |
-| `ds-kernel/tests/boot/publish_paths_test.py` | Unit / boot | 2 | Artifact publication refuses paths that leave the session directory, malformed exports and an over-quota workspace (moved from security/tests/unit_security.py). |
 | `ds-kernel/tests/boot/session_data_test.py` | Unit / boot | 6 | Independently expected statistics, parsing limits and safe archive selection. |
 | `ds-kernel/tests/boot/session_maps_test.py` | Unit / boot | 5 | Reusable geographic rendering, precision and session-file boundaries. |
 | `ds-kernel/tests/boot/trend_test.py` | Unit / boot | 5 | Known annual trends, malformed inputs and complete-scan boundaries. |
@@ -376,7 +375,6 @@ Run: `cargo test` in the image build, network off.
 | `control-plane/tests/imports.rs` | Unit / integration (Rust) | 7 (1 ignored) | Approved dataset imports: plan digests, approval binding, checkpointed resumption and cancellation, exercised with a fake source directory and a recording sink. |
 | `control-plane/tests/kernel.rs` | Unit / integration (Rust) | 23 |  |
 | `control-plane/tests/postgres.rs` | Unit / integration (Rust) | 2 (1 ignored) | Live provisioning check for owned PostgreSQL databases. Run from inside the control-plane's Docker network (the database host name `managed-db-<id>` only resolves there), with `CONTROL_DOCKER_SOCKET`, `INGEST_DB_NETWORK` (an internal network), `INGEST_DB_EXCHANGE_VOLUME` (the volume that holds `INGE… |
-| `control-plane/tests/proof.rs` | Unit / integration (Rust) | 5 | An agent proof, as a caller of the standalone broker signed one, against the verifier compiled into this binary (`broker_authn::agent_proof::verify`): a valid proof passes once; a changed body, a rewritten `body_sha256`, another signing key, a replay and an expired proof do not. |
 | `control-plane/tests/readiness.rs` | Unit / integration (Rust) | 2 | Readiness and grant-time tier bounds through the HTTP surface. |
 | `control-plane/tests/ticket_contract.rs` | Unit / integration (Rust) | 13 (11 ignored) | The ticket store's contract, as one script of operations whose every answer is written down. The SQLite backend runs it in the image build. The PostgreSQL backend must give the same answer at every step, end on the same chain head, and hold the same tickets; those tests need a server and are ignored… |
 | `control-plane/tests/ticket_metrics.rs` | Unit / integration (Rust) | 1 | The ticket gauges and close-time histogram in the Prometheus output. Kept in its own test binary because the metrics are process-wide. |

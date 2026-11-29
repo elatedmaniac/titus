@@ -197,8 +197,7 @@ flowchart LR
 
 ### Identity
 
-Every identity route is native Rust behind `CONTROL_IDENTITY=true`
-(`CONTROL_EMBEDDED_IDENTITY` is still accepted as an alias). The old
+Every identity route is native Rust behind `CONTROL_IDENTITY=true`. The old
 `CONTROL_NATIVE_IDENTITY_READS`, `_WRITES` and `_API` flags are gone; there is no
 Python fallback, and a route without a Rust handler answers 501
 `route_not_migrated` (currently none). Startup creates or migrates the identity
@@ -302,12 +301,11 @@ notebook saving and artifact publication, using the existing `sessions` table an
 Cedar policy. Session runtime and cell history are persisted in
 `sessions.sqlite3`; after a restart, workers are reconciled with the broker, saves
 still work, and the next admission reports `kernel_reset: true` rather than
-pretending Python memory survived. The sandbox broker runs in-process
-(`CONTROL_DS_BROKER_INPROCESS=true`); the `control-sockets` volume is no longer
-mounted by the control plane. Workers are unchanged: gVisor `runsc-bounded`, no
-network, read-only root, dropped capabilities, verified cgroup limits, no
-credentials. `ds-kernel` exists only under the `legacy-ds` Compose profile for
-rollback and must never run alongside the native supervisor on the same volumes.
+pretending Python memory survived. The sandbox broker runs in the control plane's
+process; there is no other transport to it. Workers are unchanged: gVisor
+`runsc-bounded`, no network, read-only root, dropped capabilities, verified cgroup
+limits, no credentials. `ds-kernel/` is the worker image only: its Compose entry is
+under the `build` profile, which builds the image and never starts a container.
 
 Cutover procedure (already applied): stop `ds-kernel` and every writer of
 `agent-workspace`/`session-state`, run
@@ -317,16 +315,11 @@ recreate `data-broker` and `discord-bot`.
 
 ### Rollback
 
-Each milestone keeps its predecessor: the pre-migration image is tagged
-`vulkan-rollback:data-broker-before-native-all`, volume snapshots and DS
-preparation receipts live under `~/vulkan-backups/<timestamp>-*`, and the legacy
-supervisor is the `legacy-ds` profile. To return to it: stop `data-broker`,
-re-add `CONTROL_SANDBOX_SOCKET=/run/control-sockets/sandbox.sock` and the
-`control-sockets:/run/control-sockets` mount to the `data-broker` service, set
-`CONTROL_NATIVE_DS=false` and `DISCORD_DS_KERNEL_URL=http://ds-kernel:8100`,
-rerun `scripts/prepare-native-ds.py` with a new backup directory so the legacy
-UID can write files created by Rust, then
-`docker compose --profile discord --profile legacy-ds up -d data-broker ds-kernel discord-bot`.
+The pre-migration image is tagged `vulkan-rollback:data-broker-before-native-all`,
+and volume snapshots and DS preparation receipts live under
+`~/vulkan-backups/<timestamp>-*`. The legacy Python session supervisor and the
+socket it used were removed from the repository, so there is no supported way back
+to it from current images; rollback of a change is `git revert` and a rebuild.
 The Python identity service has no rollback path other than the rollback image
 and the `before-native-all` volume snapshots. Catalog schema migrations are
 additive; the compatibility views keep older readers working.
