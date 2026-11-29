@@ -166,6 +166,16 @@ def target_of(table, target: str, positive: str | None):
     return kind, values
 
 
+def _described(target, kind, label, y):
+    present = [v for v in y if v is not None]
+    described = {"name": target, "kind": kind, "positive": label}
+    if kind == "binary":
+        described["counts"] = {"positive": sum(present), "negative": len(present) - sum(present)}
+    else:
+        described["distinct"] = len(set(present))
+    return described
+
+
 def _auc(x, y):
     """Area under the ROC curve of one feature against a boolean target, from average ranks:
     the Mann-Whitney statistic scaled to 0..1."""
@@ -277,15 +287,9 @@ def rank(
             )
     # A stable sort: equal strengths stay in file order.
     features.sort(key=lambda f: -abs(f["auc"] - 0.5) if kind == "binary" else -abs(f["spearman"]))
-    present = [v for v in y if v is not None]
-    described = {"name": target, "kind": kind, "positive": label}
-    if kind == "binary":
-        described["counts"] = {"positive": sum(present), "negative": len(present) - sum(present)}
-    else:
-        described["distinct"] = len(set(present))
     report = {
         "status": "ranked",
-        "target": described,
+        "target": _described(target, kind, label, y),
         "statistic": "auc" if kind == "binary" else "spearman",
         "coverage": table.coverage,
         "rows": table.rows,
@@ -295,3 +299,199 @@ def rank(
     }
     _save(artifact, report)
     return _bounded(report, artifact.name, False, "features", "features_omitted", RANKED_IN_REPLY)
+
+
+FOLDS = 5
+COEFFICIENTS_IN_REPLY = 15
+_PROTOCOLS = {
+    "classification": "Median imputation and standardisation are fitted on each training part, "
+    "then logistic regression with balanced class weights; the reference predicts the class "
+    "prior. 5 folds, stratified, rows with identical features kept in one fold, seed 0.",
+    "regression": "Median imputation and standardisation are fitted on each training part, "
+    "then ridge regression (alpha 1); the reference predicts the training mean. 5 folds, rows "
+    "with identical features kept in one fold, seed 0.",
+}
+
+
+def _groups(features):
+    """One group number per row; rows with identical feature values share a number. A missing
+    cell is compared as +inf, which the loader never yields as a value."""
+    import numpy as np
+
+    filled = np.where(np.isnan(features), np.inf, features)
+    return np.unique(filled, axis=0, return_inverse=True)[1].reshape(-1)
+
+
+def _splits(features, target, task):
+    """The (train, test) row indices of each fold. Rows with identical features never sit on
+    both sides, so a duplicated row cannot be tested on a model that trained on its twin."""
+    from sklearn.model_selection import GroupKFold, StratifiedGroupKFold
+
+    groups = _groups(features)
+    if task == "classification":
+        splitter = StratifiedGroupKFold(n_splits=FOLDS, shuffle=True, random_state=0)
+    else:
+        splitter = GroupKFold(n_splits=FOLDS)
+    yield from splitter.split(features, target, groups)
+
+
+def _pipeline(task, reference):
+    from sklearn.dummy import DummyClassifier, DummyRegressor
+    from sklearn.impute import SimpleImputer
+    from sklearn.linear_model import LogisticRegression, Ridge
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    if task == "classification":
+        model = (
+            DummyClassifier(strategy="prior")
+            if reference
+            else LogisticRegression(class_weight="balanced", max_iter=1000)
+        )
+    else:
+        model = DummyRegressor(strategy="mean") if reference else Ridge(alpha=1.0)
+    # A column with no value in a training part is kept (as zeros), so every fold and the
+    # final fit see the same columns.
+    return make_pipeline(
+        SimpleImputer(strategy="median", keep_empty_features=True), StandardScaler(), model
+    )
+
+
+def _scores(task, model, features, target):
+    from sklearn import metrics
+
+    if task == "classification":
+        probability = model.predict_proba(features)[:, 1]
+        return {
+            "roc_auc": metrics.roc_auc_score(target, probability),
+            "average_precision": metrics.average_precision_score(target, probability),
+            "balanced_accuracy": metrics.balanced_accuracy_score(target, probability >= 0.5),
+        }
+    predicted = model.predict(features)
+    return {
+        "r2": metrics.r2_score(target, predicted),
+        "mae": metrics.mean_absolute_error(target, predicted),
+    }
+
+
+def _summary(folds):
+    return {
+        name: {
+            "mean": round(sum(f[name] for f in folds) / len(folds), 4),
+            "min": round(min(f[name] for f in folds), 4),
+            "max": round(max(f[name] for f in folds), 4),
+        }
+        for name in folds[0]
+    }
+
+
+def baseline(
+    filename: str,
+    target: str,
+    *,
+    positive: str | None = None,
+    member: str | None = None,
+    sheet: str | None = None,
+):
+    """Fit and cross-validate a plain model for the target under one fixed protocol, beside a
+    reference model that knows nothing about the features."""
+    import numpy as np
+
+    table = session_data.load_table(filename, member=member, sheet=sheet)
+    if table.coverage != "complete":
+        raise ValueError(
+            f"Only the first {table.rows} rows fit the read limits, and a model validated on a "
+            "prefix says nothing about the file. Reduce the table first (dataset_prepare with "
+            "fewer columns, or a smaller derived table)."
+        )
+    kind, y, label = _target(table, target, positive)
+    task = "classification" if kind == "binary" else "regression"
+    options = {
+        "source_sha256": table.sha256,
+        "member": member,
+        "sheet": sheet,
+        "target": target,
+        "positive": label,
+        "version": VERSION,
+        "loader_version": session_data.VERSION,
+    }
+    artifact = Path(f"baseline-{_key(options)}.json")
+    if (saved := _cached(artifact, options)) is not None:
+        return _bounded(
+            saved, artifact.name, True, "coefficients", "coefficients_omitted",
+            COEFFICIENTS_IN_REPLY,
+        )  # fmt: skip
+    keep = [i for i, v in enumerate(y) if v is not None]
+    used, skipped = [], []
+    for column in table.columns:
+        if column.name == target:
+            continue
+        present = {column.values[i] for i in keep} - {None}
+        if not present:
+            reason = "all_missing"
+        elif column.kind != "numeric":
+            reason = "not_numeric"
+        elif len(present) < 2:
+            reason = "constant"
+        else:
+            used.append(column)
+            continue
+        skipped.append({"name": column.name, "reason": reason})
+    if not used:
+        raise ValueError("No usable numeric feature column beside the target.")
+    features = np.array(
+        [[np.nan if c.values[i] is None else c.values[i] for c in used] for i in keep], dtype=float
+    )
+    outcome = np.array([y[i] for i in keep], dtype=int if task == "classification" else float)
+    groups = _groups(features)
+    if task == "classification":
+        counts = {"positive": int(outcome.sum()), "negative": int(len(outcome) - outcome.sum())}
+        distinct = {
+            name: len(set(groups[outcome == flag]))
+            for name, flag in (("positive", 1), ("negative", 0))
+        }
+        if min(distinct.values()) < FOLDS:
+            raise ValueError(
+                f"Too few rows of one class for {FOLDS} folds: {counts['positive']} positive and "
+                f"{counts['negative']} negative ({distinct['positive']} and "
+                f"{distinct['negative']} with distinct features)."
+            )
+    elif len(set(groups)) < FOLDS:
+        raise ValueError(f"Too few rows with distinct features for {FOLDS} folds.")
+    sizes = np.bincount(groups)
+    scored, referenced = [], []
+    for train, test in _splits(features, outcome, task):
+        if task == "classification" and len(set(outcome[test])) < 2:
+            raise ValueError("A fold held one class only; the classes are too unevenly grouped.")
+        for reference, results in ((False, scored), (True, referenced)):
+            model = _pipeline(task, reference).fit(features[train], outcome[train])
+            results.append(_scores(task, model, features[test], outcome[test]))
+    final = _pipeline(task, False).fit(features, outcome)
+    weights = np.ravel(final[-1].coef_)
+    coefficients = sorted(
+        (
+            {"name": c.name, "standardized": round(float(w), 4)}
+            for c, w in zip(used, weights, strict=True)
+        ),
+        key=lambda entry: -abs(entry["standardized"]),
+    )
+    report = {
+        "status": "modelled",
+        "task": task,
+        "target": _described(target, kind, label, y),
+        "rows": len(keep),
+        "rows_dropped_missing_target": table.rows - len(keep),
+        "features_used": len(used),
+        "skipped": skipped,
+        "duplicate_rows_grouped": int(sizes[sizes > 1].sum()),
+        "folds": FOLDS,
+        "metrics": _summary(scored),
+        "reference": _summary(referenced),
+        "coefficients": coefficients,
+        "protocol": _PROTOCOLS[task],
+        "provenance": options,
+    }
+    _save(artifact, report)
+    return _bounded(
+        report, artifact.name, False, "coefficients", "coefficients_omitted", COEFFICIENTS_IN_REPLY
+    )

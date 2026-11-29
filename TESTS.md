@@ -46,7 +46,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | binary-analysis | 6 | 0 + 6 suites | 0 |
 | file-vault | 2 | 0 + 2 suites | 0 |
 | docling-ingest, qdrant | 2 | 0 + 2 suites | 0 |
-| ds-kernel | 10 | 61 + 3 suites | 0 |
+| ds-kernel | 11 | 73 + 3 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 57 | 0 |
 | data-broker (control plane) | 46 | 249 | 16 |
@@ -295,6 +295,7 @@ Run: `scripts/test.sh boot ds-kernel` (builds its own `:boot` tag; the live imag
 
 | File | Type | Tests | Covers |
 |---|---|---|---|
+| `ds-kernel/tests/boot/analysis_baseline_test.py` | Unit / boot | 12 | dataset_baseline's worker code: what it learns, what it cannot, and what it refuses. |
 | `ds-kernel/tests/boot/analysis_prepare_test.py` | Unit / boot | 12 | dataset_prepare's worker code: duplicates, missing markers, column choice and reuse. |
 | `ds-kernel/tests/boot/analysis_rank_test.py` | Unit / boot | 11 | dataset_rank's worker code against scikit-learn and scipy, and what it refuses. |
 | `ds-kernel/tests/boot/audit_hook_test.py` | Unit / boot | suite | The kernel audit hook: where it is installed, and what a cell cannot do to it. |
