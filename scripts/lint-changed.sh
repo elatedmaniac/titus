@@ -14,7 +14,7 @@ f="${1:-}"
 [ -z "$f" ] || f=$(realpath -m -- "$f")
 [ -n "$f" ] && [ -f "$f" ] || exit 0
 case "$f" in "$PROJECT"/*) ;; *) exit 0 ;; esac                       # ours only
-case "$f" in *"/cedar/"*|*"/cedar-examples/"*|*"/.venv/"*) exit 0 ;; esac
+case "$f" in *"/.venv/"*) exit 0 ;; esac
 
 rel="${f#"$PROJECT"/}"
 

@@ -33,11 +33,9 @@ const COMMANDS: [&str; 6] = [
     "storage-prepare",
 ];
 
-/// `CONTROL_IDENTITY` (or the legacy `CONTROL_EMBEDDED_IDENTITY`) turns the 8110 listener on.
+/// `CONTROL_IDENTITY` turns the 8110 listener on.
 pub fn identity_enabled() -> bool {
-    ["CONTROL_IDENTITY", "CONTROL_EMBEDDED_IDENTITY"]
-        .iter()
-        .any(|name| std::env::var(name).as_deref() == Ok("true"))
+    std::env::var("CONTROL_IDENTITY").as_deref() == Ok("true")
 }
 
 /// Run an operator subcommand; `None` means the arguments were not one.
@@ -996,8 +994,8 @@ fn walk(root: &Path, out: &mut Vec<PathBuf>) -> Outcome {
     Ok(())
 }
 
-/// Move identity files from the retired UID 10002 to the control plane's 10001 and
-/// make the private socket directory; runs as root inside a throwaway container.
+/// Move identity files from the retired UID 10002 to the control plane's 10001; runs as
+/// root inside a throwaway container.
 fn storage_prepare() -> Outcome {
     use std::os::unix::fs::MetadataExt;
     for root in ["/data/link", "/roster"] {
@@ -1016,10 +1014,6 @@ fn storage_prepare() -> Outcome {
             }
         }
     }
-    std::os::unix::fs::chown("/sockets", Some(10001), Some(10001))
-        .map_err(|_| refused("socket directory ownership change failed"))?;
-    std::fs::set_permissions("/sockets", std::fs::Permissions::from_mode(0o2750))
-        .map_err(|_| refused("socket directory mode change failed"))?;
     Ok(())
 }
 

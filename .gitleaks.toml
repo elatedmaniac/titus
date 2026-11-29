@@ -127,12 +127,6 @@ paths = ['''^discord-bot/app/bot\.py$''']
 regexTarget = "secret"
 regexes = ['''^since_hours=24$''']
 
-[[rules.allowlists]]
-description = "Recorded source SHA-256, not an API credential"
-condition = "AND"
-paths = ['''^docs/research/docker-read-api-verification\.md$''']
-regexTarget = "secret"
-regexes = ['''^36ef6cde2b461b8542b966304b9b722401550e1c99eed456cf2baef19343ce91$''']
 
 [[rules.allowlists]]
 description = "Claim-eval subject keys are public identifiers (CVE, ATT&CK, LEI, UEI, ICIJ node, award), not credentials"
@@ -223,6 +217,9 @@ description = "An identifier, not a value: a dotted name or member access (titus
 regexTarget = "secret"
 regexes = ['''^[A-Za-z_]+(?:\.[A-Za-z_]+)+$''', '''^[a-z]+(?:_[a-z]+)+$''']
 
+# security/capability-broker-poc is no longer in the tree, but CI also scans every commit, and
+# the folder's fixtures (placeholder tokens such as "synthetic-...") are still in history. Its
+# path stays in the three allowlists below for that scan.
 [[rules.allowlists]]
 description = "Hyphenated words with no digit, in test code only: a placeholder there, and a possible passphrase anywhere else"
 condition = "AND"

@@ -58,7 +58,6 @@ run(
 metadata = _control.inspect(args.container)
 env = _control.env(args.container, metadata)
 assert env.get("CONTROL_NATIVE_DS") == "true", "Native DS is not enabled on the control plane"
-assert env.get("CONTROL_DS_BROKER_INPROCESS") == "true", "In-process broker expected"
 volumes = _control.mounts(args.container, metadata)
 assert not run(["docker", "ps", "-q", "--filter", "label=strands.sandbox-broker"]).strip(), (
     "Wait for active worker sessions"

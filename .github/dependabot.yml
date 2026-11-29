@@ -126,7 +126,6 @@ updates:
       - /nginx
       - /qdrant
       - /rag-mcp
-      - /sandbox-broker
       - /security/browser-egress
       - /security/docker-read-api
       - /tls-issuer
