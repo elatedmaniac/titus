@@ -103,6 +103,11 @@ fn canonical(value: &Value) -> String {
     }
 }
 
+#[cfg(feature = "fuzzing")]
+pub(crate) fn canonical_for_fuzzing(value: &Value) -> String {
+    canonical(value)
+}
+
 fn now() -> u64 {
     jsonwebtoken::get_current_timestamp()
 }
@@ -767,5 +772,131 @@ mod tests {
             consume(&db, alice, "rag_delete", "not-an-id"),
             Err(Error::Invalid)
         ));
+    }
+
+    mod properties {
+        use super::*;
+        use crate::test_strategies::{json, object, reversed};
+        use proptest::prelude::*;
+
+        proptest! {
+            #[test]
+            fn canonical_arguments_do_not_depend_on_key_order(value in json()) {
+                prop_assert_eq!(canonical(&value), canonical(&reversed(&value)));
+            }
+
+            // The stored arguments are compared as this text when an approval is consumed.
+            #[test]
+            fn canonical_arguments_read_back_as_the_value(a in json(), b in json()) {
+                let read: Value = serde_json::from_str(&canonical(&a)).unwrap();
+                prop_assert_eq!(&read, &a);
+                prop_assert_eq!(a == b, canonical(&a) == canonical(&b));
+            }
+
+            #[test]
+            fn a_card_line_is_bounded(value in json(), long in ".{1400,1700}") {
+                prop_assert!(line(&value).chars().count() <= CARD_VALUE + 1);
+                prop_assert!(line(&Value::String(long)).chars().count() <= CARD_VALUE + 1);
+            }
+
+            #[test]
+            fn only_a_well_formed_id_is_valid(
+                id in prop_oneof![
+                    "APR-[0-9a-f]{12}",
+                    "APR-[0-9a-f]{10,14}",
+                    "APR-[0-9a-fA-Fg-z]{12}",
+                    "[A-Z]{3}-[0-9a-f]{12}",
+                    ".{0,20}",
+                ]
+            ) {
+                let bytes = id.as_bytes();
+                let expected = bytes.len() == 16
+                    && bytes.starts_with(b"APR-")
+                    && bytes[4..].iter().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(b));
+                prop_assert_eq!(valid_id(&id), expected);
+            }
+
+            // A human approves the bound fields, so a pinned call must bind exactly the
+            // fields its gate names, each equal to the argument it stands for, and a shared
+            // write must come from the curator. Calls are built from each gated tool's own
+            // manifest entry, mostly right and wrong in one or two places.
+            #[test]
+            fn a_pinned_call_binds_what_its_gate_names(
+                which in any::<prop::sample::Index>(),
+                choices in proptest::collection::vec(any::<u8>(), 48),
+                curator in any::<bool>(),
+            ) {
+                let manifest: Value =
+                    serde_json::from_str(include_str!("../tools/datastore.json")).unwrap();
+                let gated: Vec<&Value> = manifest["tools"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .filter(|tool| tool["gate"].is_object())
+                    .collect();
+                prop_assert!(gated.len() >= 7, "the manifest lost its gated tools");
+                let tool = gated[which.index(gated.len())];
+                let pool = [
+                    json!("private"), json!("shared"), json!("d-91"), json!("TKT-0013"),
+                    json!("https://arxiv.org/pdf/2401.00001"), json!({}), json!(7), json!(""),
+                ];
+                let mut choices = choices.into_iter();
+                let mut next = move || usize::from(choices.next().unwrap_or(0));
+                let mut args = Map::new();
+                for name in tool["spec"]["parameters"]["properties"].as_object().unwrap().keys() {
+                    if next() % 8 != 0 {
+                        args.insert(name.clone(), pool[next() % pool.len()].clone());
+                    }
+                }
+                if next() % 16 == 0 {
+                    args.insert("unknown".into(), json!(true));
+                }
+                let entries = tool["gate"]["bind"].as_array().unwrap();
+                let mut bind = Map::new();
+                for entry in entries {
+                    if next() % 8 == 0 {
+                        continue;
+                    }
+                    let stands_for = entry["arg"].as_str().and_then(|arg| args.get(arg));
+                    let value = match stands_for.or(entry.get("default")) {
+                        Some(value) if next() % 4 != 0 => value.clone(),
+                        _ => pool[next() % pool.len()].clone(),
+                    };
+                    bind.insert(entry["field"].as_str().unwrap().into(), value);
+                }
+                if next() % 16 == 0 {
+                    bind.insert("unknown".into(), json!(true));
+                }
+
+                if pin(tool, &args, &bind, curator).is_ok() {
+                    let fields: BTreeSet<&str> =
+                        entries.iter().filter_map(|entry| entry["field"].as_str()).collect();
+                    prop_assert_eq!(bind.keys().map(String::as_str).collect::<BTreeSet<_>>(), fields);
+                    for entry in entries {
+                        if let Some(arg) = entry["arg"].as_str() {
+                            let expected = args.get(arg).or(entry.get("default"));
+                            prop_assert_eq!(bind.get(entry["field"].as_str().unwrap()), expected);
+                        }
+                    }
+                    prop_assert!(!args.contains_key("unknown"));
+                    if tool["curated"] == true {
+                        let scope = args["scope"].as_str();
+                        prop_assert!(scope == Some("private") || (scope == Some("shared") && curator));
+                    }
+                }
+            }
+
+            // Arguments of any shape are pinned or refused, never a panic.
+            #[test]
+            fn any_arguments_are_pinned_or_refused(
+                tool in prop::sample::select(vec!["rag_delete", "ticket_close", "graph_write"]),
+                args in object(),
+                bind in object(),
+                curator in any::<bool>(),
+            ) {
+                let catalog = catalog();
+                let _ = pin(catalog.tool(tool).unwrap(), &args, &bind, curator);
+            }
+        }
     }
 }

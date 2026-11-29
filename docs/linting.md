@@ -219,6 +219,44 @@ The other Rust crates (`nginx/runtime`, `nginx/ws-guard`, `llama-cpp/launch`,
 `security/docker-read-api`, `security/browser-egress`) are checked only when their image is
 built.
 
+## Property tests in the control plane
+
+Some control-plane tests generate their inputs (`proptest`, a dev-dependency; it is not in
+the shipped binary). They sit in a `properties` module inside the test module of the code
+they check and run with every other test, in the image's `check` stage. Shared generators
+(JSON values, awkward strings) are in `control-plane/src/test_strategies.rs`.
+
+A property states something that must hold for every input, for example "a Parquet footer
+with a Brotli column is refused whatever bytes sit in front of it", or "an approved call
+binds exactly the fields its gate names". When one fails, proptest prints the smallest input
+it could reduce the failure to and writes it under `control-plane/proptest-regressions/`;
+commit that file with the fix so the input is replayed first on every later run.
+
+A new property must be shown to fail: break the code it guards, watch it fail, restore the
+code. One that cannot fail is checking the generator, not the code.
+
+## Fuzzing the control plane
+
+The property tests above try a few hundred generated inputs per run. The fuzz targets in
+`control-plane/fuzz` let libFuzzer search instead: it keeps every input that reaches code
+no earlier input reached and mutates from there, millions of inputs a minute.
+
+- **Entry points** are in `control-plane/src/fuzzing.rs`, compiled only with the crate's
+  `fuzzing` feature (the release build takes no features; the `check` stage lints and
+  compiles it with `--all-features`). Each takes bytes, drives one reader of untrusted
+  input and panics when a stated property fails. `bash scripts/fuzz.sh list` names them.
+- **Running:** `bash scripts/fuzz.sh <target> [seconds]` or `all`. The targets need a
+  nightly compiler, so the script runs them in a nightly Rust image pinned by digest, with
+  the repository mounted read-only. Nothing else in the repository uses nightly.
+- **On a schedule:** `.github/workflows/fuzz.yml` runs every target weekly and on request,
+  keeping each corpus between runs. It is not a pull-request check.
+- **A crash** is written to `control-plane/fuzz/artifacts/<target>/` (in CI, an artifact of
+  the run). Write an ordinary test that fails on that input, fix the code, and move the
+  input into `control-plane/fuzz/seeds/<target>/`: every run replays the seeds first.
+- **A new target** is a function in `fuzzing.rs`, a two-line file in `fuzz/fuzz_targets/`, a
+  `[[bin]]` entry in `fuzz/Cargo.toml` and its name in the workflow's matrix (the workflow
+  fails if the matrix and the script's list differ).
+
 ## Dockerfiles
 
 `scripts/check-dockerfiles.sh` is the one caller of both tools: the commit hook ("Lint

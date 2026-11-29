@@ -401,4 +401,112 @@ mod tests {
     fn note_escaping_neutralises_headings() {
         assert_eq!(escape_note("# fake\n  ## x"), "\\# fake\n  \\## x");
     }
+
+    mod properties {
+        use super::*;
+        use proptest::prelude::*;
+
+        /// Text made of the pieces this module's patterns look for, and anything else.
+        fn markdown() -> impl Strategy<Value = String> {
+            let piece = prop_oneof![
+                Just("\n".to_string()),
+                Just("## ".to_string()),
+                Just("### Checkpoint".to_string()),
+                Just("### Note".to_string()),
+                Just("### Auto trace".to_string()),
+                Just("### Close proposed".to_string()),
+                Just("- Completed: (auto) ran".to_string()),
+                Just("- Completed: done".to_string()),
+                Just("- Current state: ".to_string()),
+                Just("_2026-11-28 a_".to_string()),
+                Just("- a b: closed (x)".to_string()),
+                Just("#".to_string()),
+                Just(" ".to_string()),
+                Just("\r".to_string()),
+                Just("\u{2028}".to_string()),
+                Just("\u{b}".to_string()),
+                "[a-z é漢🙂]{0,6}",
+                any::<String>(),
+            ];
+            proptest::collection::vec(piece, 0..24).prop_map(|pieces| pieces.concat())
+        }
+
+        fn headings(body: &str) -> Vec<String> {
+            sections(body).into_iter().map(|s| s.heading).collect()
+        }
+
+        proptest! {
+            #[test]
+            fn any_body_can_be_read(body in markdown(), limit in 0usize..4000) {
+                let header = Header {
+                    id: "TKT-0001",
+                    status: "open",
+                    close_proposed_at: "x",
+                    summary: &body,
+                    exit_criteria: &body,
+                    constraints: std::slice::from_ref(&body),
+                    success_definition: &body,
+                };
+                let _ = (sections(&body), current_checkpoint(&body), close_proposal(&body, "x"));
+                prop_assert!(recent_notes(&body).len() <= 5);
+                // The model's checkpoint is never cut; everything after it fits the limit.
+                let fixed = format!(
+                    "TKT-0001 [open] — close proposed, awaiting the owner or an admin\ncurrent checkpoint:\n{}",
+                    current_checkpoint(&body)
+                );
+                let pointer = "\nOlder notes exist; ask the user or see the ticket.";
+                prop_assert!(chars(&digest(&header, &body, limit)) <= limit.max(chars(&fixed) + chars(pointer)));
+            }
+
+            #[test]
+            fn trimmed_text_fits_its_limit_on_one_line(text in markdown(), limit in 2usize..400) {
+                let cut = trim(&text, limit);
+                prop_assert!(chars(&cut) <= limit);
+                prop_assert!(!cut.contains('\n'));
+            }
+
+            // A note is text from a person or a tool result. Stored, it stays one Note
+            // section: it cannot start a section of its own or stand in for the checkpoint.
+            #[test]
+            fn a_note_cannot_forge_a_section(said in markdown()) {
+                let block = format!("{NOTE}\n- 2026-11-28 someone: {}", escape_note(&said));
+                let body = append(&initial_body(), &block);
+                prop_assert_eq!(headings(&body), vec![AGENT_LOG, CHECKPOINT, NOTE]);
+                prop_assert_eq!(current_checkpoint(&body), "");
+            }
+
+            #[test]
+            fn recent_notes_are_the_newest_five(count in 0usize..12) {
+                let body = (0..count).fold(initial_body(), |body, i| {
+                    append(&body, &format!("{NOTE}\n- 2026-11-28 someone: note {i}"))
+                });
+                let expected: Vec<String> = (0..count)
+                    .rev()
+                    .take(5)
+                    .map(|i| format!("2026-11-28 someone: note {i}"))
+                    .collect();
+                prop_assert_eq!(recent_notes(&body), expected);
+            }
+
+            // A checkpoint's fields are written on one line each, so no field can start a
+            // section, and the stored checkpoint reads back as what was rendered.
+            #[test]
+            fn a_checkpoint_field_cannot_forge_a_section(
+                done in markdown(), state in markdown(), next in markdown(),
+                questions in proptest::collection::vec(markdown(), 0..3),
+                evidence in proptest::collection::vec(markdown(), 0..3),
+            ) {
+                if let Some(rendered) = render_handoff(&done, &state, &next, &questions, &evidence) {
+                    prop_assert!(rendered.lines().count() <= 5);
+                    let block = format!("{CHECKPOINT}\n_2026-11-28 someone_\n{rendered}");
+                    let body = append(&initial_body(), &block);
+                    prop_assert_eq!(headings(&body), vec![AGENT_LOG, CHECKPOINT, CHECKPOINT]);
+                    // Completed beginning "(auto" marks an older build's automatic trace.
+                    if !is_legacy_auto(&rendered) {
+                        prop_assert_eq!(current_checkpoint(&body), rendered);
+                    }
+                }
+            }
+        }
+    }
 }

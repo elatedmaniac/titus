@@ -1218,3 +1218,9 @@ pub(crate) mod identity_dashboard;
 pub(crate) mod tool_catalog;
 
 pub(crate) mod approvals;
+
+#[cfg(feature = "fuzzing")]
+pub mod fuzzing;
+
+#[cfg(test)]
+pub(crate) mod test_strategies;
