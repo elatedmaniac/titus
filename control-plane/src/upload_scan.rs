@@ -460,6 +460,12 @@ impl<'a> Thrift<'a> {
     }
 }
 
+/// The footer walk alone, for the fuzz target that feeds it bytes directly.
+#[cfg(feature = "fuzzing")]
+pub(crate) fn footer_has_brotli(footer: &[u8]) -> Option<bool> {
+    Thrift::new(footer).file_metadata()
+}
+
 #[cfg(test)]
 // Fixture bytes are built by hand: the casts and slices here are on values the test chose.
 #[allow(

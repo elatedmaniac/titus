@@ -1,0 +1,52 @@
+# Coverage-guided fuzz targets for the control plane (docs/linting.md). A crate and a
+# workspace of its own: it needs a nightly compiler and is never part of the image build.
+# Run with scripts/fuzz.sh.
+[package]
+name = "titus-control-plane-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "=0.4.13"
+titus-control-plane = { path = "..", features = ["fuzzing"] }
+
+[workspace]
+
+[[bin]]
+name = "upload"
+path = "fuzz_targets/upload.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parquet_footer"
+path = "fuzz_targets/parquet_footer.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "canonical_json"
+path = "fuzz_targets/canonical_json.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "approval_pin"
+path = "fuzz_targets/approval_pin.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ticket_text"
+path = "fuzz_targets/ticket_text.rs"
+test = false
+doc = false
+bench = false

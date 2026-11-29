@@ -13,14 +13,15 @@ pub(crate) fn text() -> impl Strategy<Value = String> {
     ]
 }
 
-/// Any JSON value without floating-point numbers, up to four levels deep. Floats are left
-/// out because this build of serde_json does not promise to parse back the float it wrote.
+/// Any JSON value, up to four levels deep.
 pub(crate) fn json() -> impl Strategy<Value = Value> {
     let leaf = prop_oneof![
         Just(Value::Null),
         any::<bool>().prop_map(Value::Bool),
         any::<i64>().prop_map(|n| Value::Number(Number::from(n))),
         any::<u64>().prop_map(|n| Value::Number(Number::from(n))),
+        // Every finite float, including subnormals and the largest magnitudes.
+        any::<f64>().prop_filter_map("finite", |n| Number::from_f64(n).map(Value::Number)),
         text().prop_map(Value::String),
     ];
     leaf.prop_recursive(4, 48, 6, |inner| {

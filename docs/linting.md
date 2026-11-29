@@ -235,6 +235,28 @@ commit that file with the fix so the input is replayed first on every later run.
 A new property must be shown to fail: break the code it guards, watch it fail, restore the
 code. One that cannot fail is checking the generator, not the code.
 
+## Fuzzing the control plane
+
+The property tests above try a few hundred generated inputs per run. The fuzz targets in
+`control-plane/fuzz` let libFuzzer search instead: it keeps every input that reaches code
+no earlier input reached and mutates from there, millions of inputs a minute.
+
+- **Entry points** are in `control-plane/src/fuzzing.rs`, compiled only with the crate's
+  `fuzzing` feature (the release build takes no features; the `check` stage lints and
+  compiles it with `--all-features`). Each takes bytes, drives one reader of untrusted
+  input and panics when a stated property fails. `bash scripts/fuzz.sh list` names them.
+- **Running:** `bash scripts/fuzz.sh <target> [seconds]` or `all`. The targets need a
+  nightly compiler, so the script runs them in a nightly Rust image pinned by digest, with
+  the repository mounted read-only. Nothing else in the repository uses nightly.
+- **On a schedule:** `.github/workflows/fuzz.yml` runs every target weekly and on request,
+  keeping each corpus between runs. It is not a pull-request check.
+- **A crash** is written to `control-plane/fuzz/artifacts/<target>/` (in CI, an artifact of
+  the run). Write an ordinary test that fails on that input, fix the code, and move the
+  input into `control-plane/fuzz/seeds/<target>/`: every run replays the seeds first.
+- **A new target** is a function in `fuzzing.rs`, a two-line file in `fuzz/fuzz_targets/`, a
+  `[[bin]]` entry in `fuzz/Cargo.toml` and its name in the workflow's matrix (the workflow
+  fails if the matrix and the script's list differ).
+
 ## Dockerfiles
 
 `scripts/check-dockerfiles.sh` is the one caller of both tools: the commit hook ("Lint

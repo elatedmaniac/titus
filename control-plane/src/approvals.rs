@@ -103,6 +103,11 @@ fn canonical(value: &Value) -> String {
     }
 }
 
+#[cfg(feature = "fuzzing")]
+pub(crate) fn canonical_for_fuzzing(value: &Value) -> String {
+    canonical(value)
+}
+
 fn now() -> u64 {
     jsonwebtoken::get_current_timestamp()
 }

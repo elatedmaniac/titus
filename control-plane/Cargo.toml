@@ -21,7 +21,9 @@ cedar-policy = "=4.11.1"
 # System SQLite: the identity database is shared with host maintenance tooling.
 rusqlite = { version = "=0.32.1", features = ["backup"] }
 serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = "=1.0.151"
+# float_roundtrip: a number is parsed to the nearest float, so the text this service writes
+# reads back as the same value. Canonical forms and their digests depend on that.
+serde_json = { version = "=1.0.151", features = ["float_roundtrip"] }
 sha2 = "=0.10.9"
 uuid = { version = "=1.18.1", features = ["v4", "v5", "serde"] }
 tokio = { version = "=1.53.1", features = ["macros", "rt-multi-thread", "signal", "sync", "net", "time", "fs", "io-util"] }
@@ -45,6 +47,9 @@ flate2 = { version = "=1.1.11", default-features = false, features = ["rust_back
 zip = { version = "=9.6.0", default-features = false, features = ["deflate"] }
 
 [features]
+# Entry points for the fuzz targets in fuzz/ (src/fuzzing.rs). Never on in the shipped
+# binary: the release build takes no features.
+fuzzing = []
 parquet-imports = ["dep:parquet", "dep:arrow-array", "dep:arrow-schema"]
 
 [lints.rust]
