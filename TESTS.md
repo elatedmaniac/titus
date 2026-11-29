@@ -46,7 +46,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | binary-analysis | 6 | 0 + 6 suites | 0 |
 | file-vault | 2 | 0 + 2 suites | 0 |
 | docling-ingest, qdrant | 2 | 0 + 2 suites | 0 |
-| ds-kernel | 8 | 38 + 3 suites | 0 |
+| ds-kernel | 9 | 50 + 3 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 57 | 0 |
 | data-broker (control plane) | 46 | 249 | 16 |
@@ -295,6 +295,7 @@ Run: `scripts/test.sh boot ds-kernel` (builds its own `:boot` tag; the live imag
 
 | File | Type | Tests | Covers |
 |---|---|---|---|
+| `ds-kernel/tests/boot/analysis_prepare_test.py` | Unit / boot | 12 | dataset_prepare's worker code: duplicates, missing markers, column choice and reuse. |
 | `ds-kernel/tests/boot/audit_hook_test.py` | Unit / boot | suite | The kernel audit hook: where it is installed, and what a cell cannot do to it. |
 | `ds-kernel/tests/boot/forecast_test.py` | Unit / boot | 6 | Forecast validation excludes future data and preserves input meaning. |
 | `ds-kernel/tests/boot/map_assets_test.py` | Unit / boot | 4 | General map renderer: real projected polygon background, hashes and archive bounds. |

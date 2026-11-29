@@ -442,6 +442,7 @@ class Column:
     kind: str  # "numeric" | "boolean" | "text"
     values: list  # float | bool | str, with None for a missing cell
     missing: int
+    blanked: int  # of `missing`: cells that held something (a marker, an unreadable number)
 
 
 @dataclass(frozen=True)
@@ -466,7 +467,8 @@ def _column(values, name):
         for kind, index in typed.cells:
             number = numbers[index] if kind == "value" else None
             out.append(number if number is not None and math.isfinite(number) else None)
-        return Column(name, "numeric", out, sum(v is None for v in out))
+        missing = sum(v is None for v in out)
+        return Column(name, "numeric", out, missing, missing - typed.blank)
     text = []
     for kind, index in typed.cells:
         if kind == "blank" or (kind == "marker" and typed.nulled):
@@ -474,12 +476,13 @@ def _column(values, name):
         else:
             # Outside a numeric or timestamp column a marker spelling is a value.
             text.append(index if kind == "marker" else typed.strings[index])
+    missing = sum(v is None for v in text)
     present = {v.lower() for v in text if v is not None}
     for pair in _BOOLEAN_PAIRS:
         if present and present <= pair.keys():
             out = [None if v is None else pair[v.lower()] for v in text]
-            return Column(name, "boolean", out, sum(v is None for v in out))
-    return Column(name, "text", text, sum(v is None for v in text))
+            return Column(name, "boolean", out, missing, missing - typed.blank)
+    return Column(name, "text", text, missing, missing - typed.blank)
 
 
 def load_table(filename: str, *, member: str | None = None, sheet: str | None = None) -> Table:
