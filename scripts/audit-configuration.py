@@ -31,7 +31,6 @@ def audit(root=ROOT, store=None):
         "ds-kernel/app",
         "rag-mcp/app",
         "monitoring",
-        "data-broker",
         "control-plane/src",
         "sandbox-broker/src",
         "broker-authn/src",

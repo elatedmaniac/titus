@@ -4,7 +4,7 @@
 line-length = 100
 target-version = "py312"
 # security/semgrep/project holds rule fixtures: violations and undefined names on purpose.
-exclude = [".venv", "cedar", "cedar-examples", ".agents", "security/semgrep/project"]
+exclude = [".venv", ".agents", "security/semgrep/project"]
 
 [tool.ruff.lint]
 # Check syntax, common bugs, typing, simplification, comprehensions, returns, and paths.
@@ -48,7 +48,6 @@ ignore = [
 # every subprocess call whatever its argv, S607 on every program found through PATH, and
 # S108 on scratch paths. A shell is still refused here (S602/S604/S605).
 "scripts/**/*.py" = ["S603", "S607", "S108"]
-"security/capability-broker-poc/**/*.py" = ["S603", "S607", "S108"]
 "security/joern/scripts/*.py" = ["S607"]
 
 [tool.mypy]

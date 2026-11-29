@@ -158,10 +158,6 @@ class Settings(BaseSettings):
     ticket_backend: Literal["docling", "control-plane"] = "control-plane"
     goals_enabled: bool = False
     graph_broker_url: str = ""
-    data_broker_url: str = ""
-    data_broker_key_file: Path = Path("/run/data-broker-agent/signing.pem")
-    data_broker_queries_file: Path = Path("/run/data-broker-agent/queries.json")
-    data_broker_ca_file: Path | None = None
     # Proves graph requests come from this bot; a file shared with discord-link only.
     graph_actor_token_file: Path = Path("/run/secrets/graph-actor-token")
 

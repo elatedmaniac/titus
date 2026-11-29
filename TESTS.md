@@ -38,7 +38,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 
 | Container | Files | Tests | Ignored / env-gated |
 |---|---|---|---|
-| discord-bot | 120 | 352 + 83 suites | 0 |
+| discord-bot | 119 | 352 + 82 suites | 0 |
 | discord-bot (+ docling-test) | 1 | 0 + 1 suites | 0 |
 | discord-bot (reasoner build stage) | 3 | 20 | 0 |
 | docling-ingest | 28 | 14 + 25 suites | 0 |
@@ -101,7 +101,6 @@ Run: `scripts/test.sh boot discord-bot`; also at container start.
 | `discord-bot/tests/boot/contracts_test.py` | Unit / boot | 30 | Evidence contracts, table-driven: each adapter, given one request, projects exactly the facts its record states and leaves a receipt; a mismatched, malformed or incomplete record admits nothing and is never read as absence. The generic contract core (schema, identity, mutation, cancellation) first, … |
 | `discord-bot/tests/boot/corpus_scope_test.py` | Unit / boot | suite | Corpus scope: every search and ingest tool can target the shared or the private corpus. |
 | `discord-bot/tests/boot/corpus_upload_test.py` | Unit / boot | suite | Discord attachments into the corpus, and scan-aware status for every poller. |
-| `discord-bot/tests/boot/data_broker_test.py` | Unit / boot | suite | Trusted identity and signed broker requests, including denial without fallback. |
 | `discord-bot/tests/boot/data_sources_test.py` | Unit / boot | suite | SDK discovery and the surrounding session/transport boundaries, without network. |
 | `discord-bot/tests/boot/deauth_test.py` | Unit / boot | suite | Revocation cancels only the affected user's active Discord handler. |
 | `discord-bot/tests/boot/derived_claims_test.py` | Unit / boot | suite | Derived claims: a count of trades meeting a qualifier, a sum over awards or filings, the change between two closes. Each is computed at check time from the recorded facts and added to the model as a fact derived from them, so it is proved or contradicted with the parts named, goes stale with them, a… |
@@ -377,7 +376,7 @@ Run: `cargo test` in the image build, network off.
 | `control-plane/tests/imports.rs` | Unit / integration (Rust) | 7 (1 ignored) | Approved dataset imports: plan digests, approval binding, checkpointed resumption and cancellation, exercised with a fake source directory and a recording sink. |
 | `control-plane/tests/kernel.rs` | Unit / integration (Rust) | 23 |  |
 | `control-plane/tests/postgres.rs` | Unit / integration (Rust) | 2 (1 ignored) | Live provisioning check for owned PostgreSQL databases. Run from inside the control-plane's Docker network (the database host name `managed-db-<id>` only resolves there), with `CONTROL_DOCKER_SOCKET`, `INGEST_DB_NETWORK` (an internal network), `INGEST_DB_EXCHANGE_VOLUME` (the volume that holds `INGE… |
-| `control-plane/tests/proof.rs` | Unit / integration (Rust) | 5 | The agent proof the bot signs for a broker call (`discord-bot/app/data_broker.py` `_proof`) against the verifier compiled into this binary (`broker_authn::agent_proof::verify`): a valid proof passes once; a changed body, a rewritten `body_sha256`, another signing key, a replay and an expired proof d… |
+| `control-plane/tests/proof.rs` | Unit / integration (Rust) | 5 | An agent proof, as a caller of the standalone broker signed one, against the verifier compiled into this binary (`broker_authn::agent_proof::verify`): a valid proof passes once; a changed body, a rewritten `body_sha256`, another signing key, a replay and an expired proof do not. |
 | `control-plane/tests/readiness.rs` | Unit / integration (Rust) | 2 | Readiness and grant-time tier bounds through the HTTP surface. |
 | `control-plane/tests/ticket_contract.rs` | Unit / integration (Rust) | 13 (11 ignored) | The ticket store's contract, as one script of operations whose every answer is written down. The SQLite backend runs it in the image build. The PostgreSQL backend must give the same answer at every step, end on the same chain head, and hold the same tickets; those tests need a server and are ignored… |
 | `control-plane/tests/ticket_metrics.rs` | Unit / integration (Rust) | 1 | The ticket gauges and close-time histogram in the Prometheus output. Kept in its own test binary because the metrics are process-wide. |

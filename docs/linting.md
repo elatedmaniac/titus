@@ -124,11 +124,8 @@ step that uses the network; the scan reads local files only. It needs no token. 
 pinned version and `uvx` otherwise. A failing job is shown on the pull request; it stops a
 merge only where the repository's plan allows required status checks.
 
-`.semgrepignore` lists what is not scanned: tests, evals, the proof-of-concept's Python, prose
-docs, build output and third-party trees. Tests exercise the dangerous cases on purpose; ruff
-still checks them. Lockfiles are not ignored: the dependency scan reads them. The Rust
-crate that began in the proof of concept is `broker-authn/` now, outside the ignored folder:
-the control plane compiles it in, so it is scanned and linted.
+`.semgrepignore` lists what is not scanned: tests, evals, prose docs and build output. Tests exercise the dangerous cases on purpose; ruff
+still checks them. Lockfiles are not ignored: the dependency scan reads them.
 
 ### Known limits
 

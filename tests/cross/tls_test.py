@@ -963,7 +963,7 @@ class BrokerClients(unittest.TestCase):
     def test_no_tracked_source_dials_these_listeners_in_plaintext(self):
         found = subprocess.run(
             ["git", "grep", "-l", "-E", "http://data-broker:(8113|8100)"]
-            + ["--", ":!*.md", ":!*/tests/*", ":!security/capability-broker-poc/*"],
+            + ["--", ":!*.md", ":!*/tests/*"],
             cwd=ROOT,
             capture_output=True,
             text=True,
@@ -1083,7 +1083,7 @@ class IdentityClients(unittest.TestCase):
     def test_no_tracked_source_dials_the_identity_service_in_plaintext(self):
         found = subprocess.run(
             ["git", "grep", "-l", "-E", rf"http://({self.host}|127\.0\.0\.1):8110"]
-            + ["--", ":!*.md", ":!*/tests/*", ":!security/capability-broker-poc/*"],
+            + ["--", ":!*.md", ":!*/tests/*"],
             cwd=ROOT,
             capture_output=True,
             text=True,

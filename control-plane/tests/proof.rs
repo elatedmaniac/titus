@@ -9,8 +9,7 @@
     clippy::cast_possible_wrap,
     clippy::cast_sign_loss
 )]
-//! The agent proof the bot signs for a broker call (`discord-bot/app/data_broker.py`
-//! `_proof`) against the verifier compiled into this binary
+//! An agent proof, as a caller of the standalone broker signed one, against the verifier compiled into this binary
 //! (`broker_authn::agent_proof::verify`): a valid proof passes once; a changed body, a
 //! rewritten `body_sha256`, another signing key, a replay and an expired proof do not.
 use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
@@ -61,7 +60,7 @@ fn digest(v: &[u8]) -> String {
     format!("{:x}", Sha256::digest(v))
 }
 
-/// The claims `data_broker._proof` writes, for `body`.
+/// The claims such a proof carries, for `body`.
 fn claims(body: &[u8]) -> Value {
     let now = jsonwebtoken::get_current_timestamp();
     json!({

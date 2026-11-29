@@ -127,12 +127,6 @@ paths = ['''^discord-bot/app/bot\.py$''']
 regexTarget = "secret"
 regexes = ['''^since_hours=24$''']
 
-[[rules.allowlists]]
-description = "Recorded source SHA-256, not an API credential"
-condition = "AND"
-paths = ['''^docs/research/docker-read-api-verification\.md$''']
-regexTarget = "secret"
-regexes = ['''^36ef6cde2b461b8542b966304b9b722401550e1c99eed456cf2baef19343ce91$''']
 
 [[rules.allowlists]]
 description = "Claim-eval subject keys are public identifiers (CVE, ATT&CK, LEI, UEI, ICIJ node, award), not credentials"
@@ -226,7 +220,7 @@ regexes = ['''^[A-Za-z_]+(?:\.[A-Za-z_]+)+$''', '''^[a-z]+(?:_[a-z]+)+$''']
 [[rules.allowlists]]
 description = "Hyphenated words with no digit, in test code only: a placeholder there, and a possible passphrase anywhere else"
 condition = "AND"
-paths = ['''(?:^|/)tests?/''', '''^security/capability-broker-poc/''']
+paths = ['''(?:^|/)tests?/''']
 regexTarget = "secret"
 regexes = ['''^[A-Za-z]+(?:[-._][A-Za-z]+)+$''']
 
@@ -260,7 +254,7 @@ regexes = ['''^[A-Za-z_]+(?:\.[A-Za-z_]+)+$''', '''^[a-z]+(?:_[a-z]+)+$''']
 [[rules.allowlists]]
 description = "Hyphenated words with no digit, in test code only: a placeholder there, and a possible passphrase anywhere else"
 condition = "AND"
-paths = ['''(?:^|/)tests?/''', '''^security/capability-broker-poc/''']
+paths = ['''(?:^|/)tests?/''']
 regexTarget = "secret"
 regexes = ['''^[A-Za-z]+(?:[-._][A-Za-z]+)+$''']
 
@@ -281,6 +275,6 @@ regexes = ['''^[A-Za-z_]+(?:\.[A-Za-z_]+)+$''', '''^[a-z]+(?:_[a-z]+)+$''']
 [[rules.allowlists]]
 description = "Hyphenated words with no digit, in test code only: a placeholder there, and a possible passphrase anywhere else"
 condition = "AND"
-paths = ['''(?:^|/)tests?/''', '''^security/capability-broker-poc/''']
+paths = ['''(?:^|/)tests?/''']
 regexTarget = "secret"
 regexes = ['''^[A-Za-z]+(?:[-._][A-Za-z]+)+$''']
