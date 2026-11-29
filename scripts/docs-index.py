@@ -39,6 +39,16 @@ TICKED = re.compile(r"`([\w.-]+/[\w./-]*[\w-])`")
 PLACEHOLDER = re.compile(r"[<>*{}]|NNNN|OWNER|\.\.\.|/x$")
 KIND = re.compile(r"<!--\s*kind:\s*(\w+)\s*-->")
 SKIP_DIRS = {"control-plane/tests/fixtures"}
+KIND_ORDER = [
+    "overview",
+    "generated",
+    "reference",
+    "rationale",
+    "runbook",
+    "plan",
+    "history",
+    "superseded",
+]
 
 
 def tracked_docs() -> list[Path]:
@@ -153,16 +163,7 @@ def render(docs: list[Path]) -> str:
         link = Path(rel).relative_to("docs").as_posix() if rel.startswith("docs/") else f"../{rel}"
         summary = summary_of(text).replace("|", "\\|")
         rows.append((kind_of(text, p), rel, title_of(text, p), link, summary))
-    order = [
-        "overview",
-        "generated",
-        "reference",
-        "rationale",
-        "runbook",
-        "plan",
-        "history",
-        "superseded",
-    ]
+    order = KIND_ORDER
     rows.sort(key=lambda r: (order.index(r[0]) if r[0] in order else len(order), r[1]))
     L = [
         "# Documentation index",

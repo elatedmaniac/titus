@@ -10,7 +10,7 @@ Set a doc's kind with `<!-- kind: runbook -->` near its top.
 
 | doc | about |
 |---|---|
-| [Titus](../README.md) `README.md` | A self-hosted, containerized agent platform with a Discord interface, local inference, document retrieval, and isolated Python/data tools. |
+| [Titus](../README.md) `README.md` | A research agent you host yourself. |
 | [Congress store and graph](../congress/README.md) `congress/README.md` | Everyone who has served in the House or Senate since the 100th Congress (1987): their terms, parties, districts, social accounts, committee and subcommittee seats, caucuses, sponsored bills and every roll-call vote. |
 | [Titus Agent — VS Code extension](../vscode-extension/README.md) `vscode-extension/README.md` | Debug the research agent from VS Code: its logs, what each request did (tool calls with latency, approvals, the claim check's verdicts), and sessions you can drive and approve. |
 
@@ -32,6 +32,7 @@ Set a doc's kind with `<!-- kind: runbook -->` near its top.
 | [Channel registry](channel-registry.md) `docs/channel-registry.md` | Where the Discord bot answers, and where Python runs without an approval card. |
 | [Claim checking over tool facts](claim-checking.md) `docs/claim-checking.md` | The Discord bot checks its own answers against the structured data its tools returned in the same message. |
 | [Claim-checker evaluation](claims-eval.md) `docs/claims-eval.md` | Data in `discord-bot/evals/claims/` for `discord-bot/evals/eval_claims.py`, which measures `app/reasoning.py` on cases it was not fitted to. |
+| [The control plane](control-plane.md) `docs/control-plane.md` | One Rust process (the Compose service `data-broker`) owns identity, authorization, the resource catalog, provisioning, the inference gateway and the sandbox supervisor. |
 | [Data sources: declarative specs and adapter classes](data-sources.md) `docs/data-sources.md` | Structured public databases come before web search for any number or series. |
 | [Approved dataset imports](dataset-imports.md) `docs/dataset-imports.md` | Imports move staged session artifacts into an owned database, graph or collection through an immutable plan, a digest-bound approval and a checkpointed durable operation. |
 | [Encryption: in transit and at rest](encryption.md) `docs/encryption.md` | What is encrypted, by what mechanism, where to read the live state, and what is not covered. |
@@ -52,8 +53,12 @@ Set a doc's kind with `<!-- kind: runbook -->` near its top.
 
 | doc | about |
 |---|---|
+| [Access, onboarding and offboarding](access-and-onboarding.md) `docs/access-and-onboarding.md` | How a person is invited, signs in, is banned or removed, and how Discord shows each tier only its own commands. |
+| [Contributing](contributing.md) `docs/contributing.md` | What to run before a change is proposed, where the tests live, and how the documentation and the wiki are produced. |
 | [Identity task-signer rotation](identity-key-rotation.md) `docs/identity-key-rotation.md` | The control plane signs every identity assertion, task grant and dashboard grant with an Ed25519 seed. |
+| [Inference identity and key rotation](inference-identity.md) `docs/inference-identity.md` | How the bot is allowed to reach the model, which keys that takes, how they rotate, and what to run to enroll, revoke or recover them. |
 | [Sanctions cache: OpenSanctions on premise (yente)](sanctions-cache.md) `docs/sanctions-cache.md` | A local copy of the OpenSanctions datasets (sanctions lists, politically exposed persons, wanted and debarred lists, and others) that can be searched and matched by name without a call to a paid API. |
+| [Setup and configuration](setup.md) `docs/setup.md` | What a host needs before the stack starts, the order to configure it in, and where each kind of setting lives. |
 | [Joern analysis of the harness](../security/joern/README.md) `security/joern/README.md` | Use `scripts/package_analyzer.py` for new analysis. |
 
 ## Plan
