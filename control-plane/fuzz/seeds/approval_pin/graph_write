@@ -1,0 +1,1 @@
+{"args": {"cypher": "RETURN 1", "graph_id": "g1", "request_id": "r1"}, "bind": {"resource_id": "g1", "cypher": "RETURN 1", "parameters": {}}}

@@ -1,0 +1,5 @@
+# Written by a run: the grown corpus, crash inputs and the build.
+/corpus/
+/artifacts/
+/target/
+/coverage/
