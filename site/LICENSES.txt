@@ -1,0 +1,5 @@
+This directory is the static page served at https://elatedmaniac.io/, published a second
+time by GitHub Pages for this repository (.github/workflows/pages.yml).
+
+The fonts in fonts/ are under the SIL Open Font License 1.1; see fonts/OFL-Orbitron.txt and
+fonts/OFL-Space-Grotesk.txt. The repository's Apache-2.0 license does not cover them.
