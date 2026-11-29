@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1
 # The file vault: resumable uploads into a content-addressed store (docs/file-vault.md).
 # It stores bytes and never reads them, so it needs Python and nothing else.
-FROM python:3.14.10-slim-bookworm@sha256:3fe1a0b6c2d6b2ebb572906cdabeca75aeb558c0c17db5ffefbcf8094871c32b
+FROM python:3.15.2-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c
 # Where this interpreter keeps site-packages. It is spelled out because COPY needs a
 # literal path; the check fails the build when a base-image bump changes the Python
 # minor version, instead of copying the shared modules somewhere nothing imports from.
-ARG PYTHON_SITE=/usr/local/lib/python3.14/site-packages
+ARG PYTHON_SITE=/usr/local/lib/python3.15/site-packages
 RUN test "$(python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')" = "$PYTHON_SITE"
 
 ENV PYTHONUNBUFFERED=1 \
