@@ -51,6 +51,11 @@ class TrendTests(unittest.TestCase):
         self.assertEqual(r["unobserved_years"], 1)
         self.assertEqual(r["slope_per_decade"], 20)
 
+    def test_profile_missing_markers_are_missing_values(self):
+        Path("series.csv").write_text("Year,value\n2000,1\n2001, ? \n2002,5\n2003,7\n2004,--\n")
+        r = data.trend(**{**self.args, "end_year": 2004, "targets": [2005]})
+        self.assertEqual((r["n"], r["missing_values"]), (3, 2))
+
     def test_duplicate_nonfinite_and_invalid_records(self):
         for text in (
             "2000,1\n2000,2\n2002,5",

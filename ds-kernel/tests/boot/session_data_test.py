@@ -80,11 +80,112 @@ class ProfileTests(unittest.TestCase):
             report = data.profile("values.csv")
         self.assertEqual(report["coverage"], "prefix_sample")
         self.assertIsNone(report["rows_total"])
-        self.assertEqual(report["columns"][0]["nonfinite"], 2)
+        # The text "NaN" is a missing-value marker; inf is a nonfinite number.
+        self.assertEqual(report["columns"][0]["nonfinite"], 1)
+        self.assertEqual(report["columns"][0]["missing_markers"], {"NaN": 1})
+        pl.DataFrame({"value": [1.0, float("nan"), 3.0]}).write_parquet("nan.parquet")
+        native = data.profile("nan.parquet")["columns"][0]
+        self.assertEqual((native["nonfinite"], native["missing_markers"]), (1, {}))
         pl.DataFrame({f"feature_{i}": [i] for i in range(150)}).write_parquet("wide.parquet")
         report = data.profile("wide.parquet")
         self.assertEqual(report["columns_skipped"], 22)
         self.assertLess(len(json.dumps(report)), 7000)
+
+    def column(self, report, name):
+        return next(c for c in report["columns"] if c["name"] == name)
+
+    def test_question_mark_markers_in_numeric_column(self):
+        rows = [f"{i},{i * 2}" for i in range(20)] + ["20,?", "21, ? ", "22,"]
+        Path("loc.csv").write_text("loc,uniq_Op\n" + "\n".join(rows) + "\n")
+        report = data.profile("loc.csv")
+        column = self.column(report, "uniq_Op")
+        self.assertEqual(column["type"], "numeric")
+        self.assertEqual(column["missing_markers"], {"?": 2})
+        self.assertEqual((column["nulls"], column["present"], column["valid"]), (3, 20, 20))
+        self.assertEqual(column["statistics"]["max"], 38.0)
+        self.assertTrue(any("'uniq_Op'" in w and "'?'" in w for w in report["warnings"]))
+        self.assertEqual(report["provenance"]["null_tokens"], ["", None])
+        self.assertIn("?", report["provenance"]["missing_markers"])
+
+    def test_na_is_a_value_in_a_text_column(self):
+        Path("regions.csv").write_text("region,sales\nNA,1\nEU,2\nNA,3\nAPAC,4\n")
+        report = data.profile("regions.csv")
+        region = self.column(report, "region")
+        self.assertEqual(region["type"], "string")
+        self.assertEqual((region["nulls"], region["present"], region["distinct"]), (0, 4, 3))
+        self.assertEqual(region["missing_markers"], {})
+        self.assertEqual(region["suspected_missing_markers"], {"NA": 2})
+        self.assertEqual(report["warnings"], [])
+        # A column made only of markers has no numbers beside them: kept as values too.
+        Path("codes.csv").write_text("country\nNA\nNA\n")
+        only = data.profile("codes.csv")["columns"][0]
+        self.assertEqual((only["type"], only["nulls"], only["present"]), ("string", 0, 2))
+
+    def test_mostly_numeric_column_is_numeric_with_warning(self):
+        values = [str(i) for i in range(200)] + ["n.a.", "1.2.3"]
+        Path("near.csv").write_text("reading\n" + "\n".join(values) + "\n")
+        report = data.profile("near.csv")
+        column = report["columns"][0]
+        self.assertEqual(column["type"], "numeric")
+        self.assertEqual(column["invalid"], 2)
+        self.assertEqual(column["invalid_examples"], ["1.2.3", "n.a."])
+        self.assertEqual((column["valid"], column["statistics"]["max"]), (200, 199.0))
+        self.assertTrue(any("'reading'" in w and "2 non-numeric" in w for w in report["warnings"]))
+
+    def test_genuinely_mixed_column_stays_text(self):
+        values = [str(i) for i in range(90)] + [f"code-{i}" for i in range(10)]
+        Path("mixed.csv").write_text("value\n" + "\n".join(values) + "\n")
+        report = data.profile("mixed.csv")
+        column = report["columns"][0]
+        self.assertEqual(column["type"], "string")
+        self.assertNotIn("invalid", column)
+        self.assertEqual(report["warnings"], [])
+
+    def test_duplicate_rows_counted(self):
+        Path("dupes.csv").write_text("a,b\n1,x\n1,x\n2,y\n1,x\n3,z\n")
+        report = data.profile("dupes.csv")
+        self.assertEqual(report["duplicates"]["rows"], 2)
+        self.assertAlmostEqual(report["duplicates"]["fraction"], 0.4)
+        self.assertEqual(report["duplicates"]["scope"], "all rows")
+        self.assertIn("2 exact duplicate row(s): 40.0% of 5 scanned rows.", report["warnings"])
+        Path("unique.csv").write_text("a,b\n1,x\n1,y\n2,x\n")
+        report = data.profile("unique.csv")
+        self.assertEqual((report["duplicates"]["rows"], report["duplicates"]["fraction"]), (0, 0))
+        self.assertEqual(report["warnings"], [])
+
+    def test_duplicates_over_truncated_scan(self):
+        # Rows 4 and 5 repeat row 1 but lie beyond the row limit, so only one duplicate counts.
+        Path("dupes.csv").write_text("a\n1\n1\n2\n1\n1\n")
+        with patch.object(data, "MAX_ROWS", 3):
+            report = data.profile("dupes.csv")
+        self.assertEqual(report["coverage"], "prefix_sample")
+        self.assertEqual(report["duplicates"]["rows"], 1)
+        self.assertAlmostEqual(report["duplicates"]["fraction"], 1 / 3)
+        self.assertEqual(report["duplicates"]["scope"], "scanned rows only")
+
+    def test_warnings_bounded_and_survive_compaction(self):
+        wide = {f"c{i}": ["?"] + [str(j) for j in range(400)] for i in range(60)}
+        pl.DataFrame(wide).write_csv("wide.csv")
+        report = data.profile("wide.csv")
+        self.assertEqual(len(report["warnings"]), 9)
+        self.assertIn("52 more column(s)", report["warnings"][-1])
+        self.assertLess(len(json.dumps(report)), 12_000)
+
+    def test_profile_from_older_logic_is_not_reused(self):
+        Path("values.csv").write_text("value\n1\n?\n")
+        with patch.object(data, "VERSION", "1"):
+            old = data.profile("values.csv")
+        fresh = data.profile("values.csv")
+        self.assertFalse(fresh["cached"])
+        self.assertNotEqual(old["artifact"], fresh["artifact"])
+        # A file at the current key whose recorded provenance differs is recomputed, not served.
+        stored = json.loads(Path(fresh["artifact"]).read_text())
+        stored["provenance"]["version"] = "1"
+        stored["duplicates"] = "skipped"
+        Path(fresh["artifact"]).write_text(json.dumps(stored))
+        again = data.profile("values.csv")
+        self.assertFalse(again["cached"])
+        self.assertEqual(again["duplicates"]["rows"], 0)
 
     def test_brotli_parquet_is_refused_before_a_page_is_decoded(self):
         frame = pl.DataFrame({"value": list(range(50))})
