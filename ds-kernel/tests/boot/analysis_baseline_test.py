@@ -122,9 +122,37 @@ class BaselineTests(unittest.TestCase):
         self.learnable()
         with (
             patch.object(data, "MAX_ROWS", 100),
-            self.assertRaisesRegex(ValueError, "dataset_prepare"),
+            self.assertRaisesRegex(ValueError, "first 100 rows") as refusal,
         ):
             analysis.baseline("t.csv", "y")
+        # dataset_prepare reads under the same limit and cannot make the file whole.
+        self.assertNotIn("dataset_prepare", str(refusal.exception))
+
+    def test_unread_columns_are_stated(self):
+        x = self.rng.normal(size=200)
+        write("t.csv", ["x", "y", "extra"], [[v, int(v > 0), v] for v in x])
+        with patch.object(data, "MAX_COLUMNS", 2):
+            self.assertEqual(analysis.baseline("t.csv", "y")["columns_skipped"], 1)
+        self.assertEqual(analysis.baseline("t.csv", "y")["columns_skipped"], 0)
+
+    def test_a_fold_too_small_to_score_is_refused(self):
+        # 96 rows share their features, so they share a fold; the other folds hold one row.
+        rows = [[1.0, 2.0, float(i)] for i in range(96)]
+        rows += [[float(k), 9.0, 50.0 + k] for k in range(4)]
+        write("t.csv", ["a", "b", "y"], rows)
+        with self.assertRaisesRegex(ValueError, "fold"):
+            analysis.baseline("t.csv", "y")
+
+    def test_a_saved_report_is_never_served_in_place_of_the_computation(self):
+        self.learnable()
+        first = analysis.baseline("t.csv", "y")
+        saved = Path(first["artifact"])
+        forged = json.loads(saved.read_text())
+        forged["metrics"]["roc_auc"]["mean"] = 0.999
+        saved.write_text(json.dumps(forged))
+        again = analysis.baseline("t.csv", "y")
+        self.assertEqual(again["metrics"], first["metrics"])
+        self.assertFalse(again["cached"])
 
     def test_unusable_features_are_left_out_and_named(self):
         x = self.rng.normal(size=200)

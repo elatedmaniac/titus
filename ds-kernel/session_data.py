@@ -12,6 +12,7 @@ import io
 import json
 import math
 from pathlib import Path, PurePosixPath
+import re
 import tempfile
 from typing import NamedTuple
 import zipfile
@@ -21,7 +22,7 @@ import polars as pl
 # Part of the profile cache key: bump when the profile's logic or shape changes, so a profile
 # written by older logic is never served as a cached result. "2" added missing-value markers,
 # near-numeric typing and duplicate-row counts.
-VERSION = "2"
+VERSION = "3"
 MAX_BYTES = 256 * 1024**2
 MAX_ROWS = 100_000
 MAX_COLUMNS = 128
@@ -158,6 +159,19 @@ def _listed(tokens):
     )
 
 
+# "id" as a word of its own (user_id, "account id", id) or as a camel-case suffix (userId,
+# customerID). A name that merely ends in those letters (citric acid, bid, paid) is not one.
+_ID_WORD = re.compile(r"(?:(?i:(?:^|[^A-Za-z0-9])id)|[a-z0-9]I[dD])$")
+
+
+def _identifier(name):
+    return (
+        bool(_ID_WORD.search(name))
+        or name.lower().endswith("_uri")
+        or name.lower() in {"cpe23uri", "cve"}
+    )
+
+
 class _Typed(NamedTuple):
     """One column after the typing pass that the profile and `load_table` share."""
 
@@ -189,7 +203,7 @@ def _typed(values, name):
             cells.append(("value", len(others)))
             others.append(stripped)
     strings = [str(v) for v in others]
-    identifier = name.lower().endswith(("id", "_uri")) or name.lower() in {"cpe23uri", "cve"}
+    identifier = _identifier(name)
     numbers = (
         pl.Series(strings).cast(pl.Float64, strict=False)
         if strings
@@ -439,8 +453,9 @@ def _select(path, sha, member, sheet, read):
 @dataclass(frozen=True)
 class Column:
     name: str
-    kind: str  # "numeric" | "boolean" | "text"
+    kind: str  # "numeric" | "boolean" | "identifier" | "text"
     values: list  # float | bool | str, with None for a missing cell
+    text: list  # each present cell as the source spells it, trimmed; None where missing
     missing: int
     blanked: int  # of `missing`: cells that held something (a marker, an unreadable number)
 
@@ -463,12 +478,14 @@ def _column(values, name):
     typed = _typed(values, name)
     if typed.numeric:
         numbers = typed.numbers.to_list()
-        out = []
+        out, spelled = [], []
         for kind, index in typed.cells:
             number = numbers[index] if kind == "value" else None
-            out.append(number if number is not None and math.isfinite(number) else None)
+            usable = number is not None and math.isfinite(number)
+            out.append(number if usable else None)
+            spelled.append(typed.strings[index] if usable else None)
         missing = sum(v is None for v in out)
-        return Column(name, "numeric", out, missing, missing - typed.blank)
+        return Column(name, "numeric", out, spelled, missing, missing - typed.blank)
     text = []
     for kind, index in typed.cells:
         if kind == "blank" or (kind == "marker" and typed.nulled):
@@ -477,12 +494,14 @@ def _column(values, name):
             # Outside a numeric or timestamp column a marker spelling is a value.
             text.append(index if kind == "marker" else typed.strings[index])
     missing = sum(v is None for v in text)
+    if typed.identifier:
+        return Column(name, "identifier", text, text, missing, missing - typed.blank)
     present = {v.lower() for v in text if v is not None}
     for pair in _BOOLEAN_PAIRS:
         if present and present <= pair.keys():
             out = [None if v is None else pair[v.lower()] for v in text]
-            return Column(name, "boolean", out, missing, missing - typed.blank)
-    return Column(name, "text", text, missing, missing - typed.blank)
+            return Column(name, "boolean", out, text, missing, missing - typed.blank)
+    return Column(name, "text", text, text, missing, missing - typed.blank)
 
 
 def load_table(filename: str, *, member: str | None = None, sheet: str | None = None) -> Table:

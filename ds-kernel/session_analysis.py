@@ -4,7 +4,9 @@ its limits and its typing of a column are the profile's."""
 
 from __future__ import annotations
 
+from contextlib import suppress
 import csv
+from decimal import Decimal, InvalidOperation
 import hashlib
 import json
 from pathlib import Path
@@ -20,16 +22,27 @@ def _key(options):
     return hashlib.sha256(json.dumps(options, sort_keys=True).encode()).hexdigest()[:12]
 
 
-def _cell(value):
-    """A typed value as CSV text. Numbers are written in one canonical form, so 1 and 1.0
-    in the source are the same cell here."""
-    if value is None:
-        return ""
-    if isinstance(value, bool):
-        return "true" if value else "false"
-    if isinstance(value, float):
-        return str(int(value)) if value.is_integer() and abs(value) < 1e15 else repr(value)
-    return value
+def _exact(text, value):
+    """Does the float `value` hold exactly the number `text` spells, with no leading zero
+    that the spelling alone carries (02139)? Only then may two spellings count as one value."""
+    digits = text.lstrip("+-")
+    if len(digits) > 1 and digits[0] == "0" and digits[1] not in ".eE":
+        return False
+    try:
+        return Decimal(text) == Decimal(repr(value))
+    except InvalidOperation:
+        return False
+
+
+def _complete(table, what):
+    """Refuse a table that was not read whole: a copy or a model made from the first rows
+    would pass afterwards for the whole file."""
+    if table.coverage != "complete":
+        raise ValueError(
+            f"Only the first {table.rows} rows fit the read limits ({session_data.MAX_ROWS} "
+            f"rows, {session_data.MAX_CELLS} cells), so {what} would describe a prefix as if it "
+            "were the file. Reduce the file to fewer rows first, with run_python."
+        )
 
 
 def _replace(target, write):
@@ -58,17 +71,35 @@ def prepare(
     ):
         raise ValueError("columns must be a non-empty list of column names.")
     table = session_data.load_table(filename, member=member, sheet=sheet)
+    _complete(table, "the prepared copy")
+    if table.columns_skipped:
+        width = len(table.columns) + table.columns_skipped
+        raise ValueError(
+            f"The table has {width} columns and only the first {len(table.columns)} are read. "
+            "Rows that differ in an unread column would be removed as duplicates; reduce the "
+            "file to fewer columns first, with run_python."
+        )
     names = [c.name for c in table.columns]
     if columns is not None and (unknown := sorted(set(columns) - set(names))):
         raise ValueError("Unknown column(s): " + json.dumps(unknown[:20]))
     kept = [c for c in table.columns if columns is None or c.name in columns]
     seen, out = set(), []
-    for row in zip(*(c.values for c in kept), strict=True):
+    for values, spelled in zip(
+        zip(*(c.values for c in kept), strict=True),
+        zip(*(c.text for c in kept), strict=True),
+        strict=True,
+    ):
         if drop_duplicates:
-            if row in seen:
+            # Two numeric cells are one value only when each spelling is exactly its number;
+            # 9007199254740993 and a zip code's leading zero are compared as written.
+            key = tuple(
+                v if not isinstance(v, float) or _exact(t, v) else t
+                for v, t in zip(values, spelled, strict=True)
+            )
+            if key in seen:
                 continue
-            seen.add(row)
-        out.append(row)
+            seen.add(key)
+        out.append(spelled)
     options = {
         "source_sha256": table.sha256,
         "member": member,
@@ -78,12 +109,13 @@ def prepare(
         "drop_duplicates": drop_duplicates,
         "columns": [c.name for c in kept] if columns is not None else None,
     }
-    target = Path(f"prepared-{_key(options)}.csv")
+    key = _key(options)
+    target = Path(f"prepared-{key}.csv")
 
     def write(stream):
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow([c.name for c in kept])
-        writer.writerows([_cell(v) for v in row] for row in out)
+        writer.writerows(["" if v is None else v for v in row] for row in out)
 
     with tempfile.TemporaryDirectory() as directory:
         staged = Path(directory) / "table.csv"
@@ -98,27 +130,51 @@ def prepare(
     )
     if not cached:
         _replace(target, write)
-    return {
+    blanked = {c.name: c.blanked for c in kept if c.blanked}
+    report = {
         "status": "prepared",
         "output": target.name,
         "coverage": table.coverage,
         "rows_in": table.rows,
         "rows_out": len(out),
         "duplicates_removed": table.rows - len(out),
-        "cells_blanked": {c.name: c.blanked for c in kept if c.blanked},
+        "cells_blanked": blanked,
         "columns_kept": [c.name for c in kept],
         "provenance": {**options, "output_sha256": digest},
+    }
+    artifact = Path(f"prepared-{key}.json")
+    _save(artifact, report)
+    # The reply names at most LISTED_IN_REPLY columns; the artifact holds every one.
+    reply = {
+        **report,
+        "cells_blanked": {
+            "cells": sum(blanked.values()),
+            "columns": len(blanked),
+            "by_column": dict(list(blanked.items())[:LISTED_IN_REPLY]),
+        },
+        "columns_kept": {"count": len(kept), "names": [c.name for c in kept][:LISTED_IN_REPLY]},
+        "provenance": {**report["provenance"], "columns": None if columns is None else len(kept)},
+        "artifact": artifact.name,
         "cached": cached,
     }
+    while len(json.dumps(reply)) > REPLY_CHARS and reply["columns_kept"]["names"]:
+        reply["columns_kept"]["names"].pop()
+        if reply["cells_blanked"]["by_column"]:
+            reply["cells_blanked"]["by_column"].popitem()
+    return reply
 
 
 REPLY_CHARS = 6500  # the size session_data._compact keeps a reply under
 RANKED_IN_REPLY = 25
+LISTED_IN_REPLY = 20
 MIN_ROWS = 10  # usable rows a feature needs, per class for a two-valued target
 
 
 def _number(value):
-    return _cell(value) if isinstance(value, float) else str(value)
+    """A target value as its label: 1.0 is "1", as a caller would write the class."""
+    if isinstance(value, float):
+        return str(int(value)) if value.is_integer() and abs(value) < 1e15 else repr(value)
+    return str(value)
 
 
 def _target(table, target, positive):
@@ -189,21 +245,16 @@ def _auc(x, y):
 
 
 def _save(target, report):
-    def write(stream):
-        json.dump(report, stream, allow_nan=False)
-
-    _replace(target, write)
-
-
-def _cached(target, options):
-    if target.is_file() and not target.is_symlink() and target.stat().st_size < 1024**2:
-        try:
-            saved = json.loads(target.read_text())
-            if saved["provenance"] == options:
-                return saved
-        except (ValueError, KeyError, TypeError):
-            pass
-    return None
+    """Write the full report as a session file. True when the file already there holds
+    exactly this report, in which case it is left alone. A saved report is never read back
+    as a result: session files are writable by notebook code, so every call recomputes."""
+    encoded = json.dumps(report, allow_nan=False)
+    if target.is_file() and not target.is_symlink() and target.stat().st_size < 4 * 1024**2:
+        with suppress(OSError, UnicodeDecodeError):
+            if target.read_text() == encoded:
+                return True
+    _replace(target, lambda stream: stream.write(encoded))
+    return False
 
 
 def _bounded(report, artifact, cached, listed, omitted, limit):
@@ -239,8 +290,6 @@ def rank(
         "loader_version": session_data.VERSION,
     }
     artifact = Path(f"rank-{_key(options)}.json")
-    if (saved := _cached(artifact, options)) is not None:
-        return _bounded(saved, artifact.name, True, "features", "features_omitted", RANKED_IN_REPLY)
     from scipy.stats import spearmanr
 
     features, skipped = [], []
@@ -253,6 +302,8 @@ def rank(
         gaps = sum(v is None and t is not None for v, t in zip(column.values, y, strict=True))
         if column.missing == table.rows:
             reason = "all_missing"
+        elif column.kind == "identifier":
+            reason = "identifier_name"
         elif column.kind != "numeric":
             reason = "not_numeric"
         elif len({v for v, _ in pairs}) < 2:
@@ -263,6 +314,9 @@ def rank(
             or len(pairs) < MIN_ROWS
         ):
             reason = "too_few_rows"
+        elif kind == "numeric" and len({t for _, t in pairs}) < 2:
+            # Where this feature has values the target does not vary: no rank correlation.
+            reason = "constant_target"
         else:
             reason = None
         if reason:
@@ -293,12 +347,13 @@ def rank(
         "statistic": "auc" if kind == "binary" else "spearman",
         "coverage": table.coverage,
         "rows": table.rows,
+        "columns_skipped": table.columns_skipped,
         "features": features,
         "skipped": skipped,
         "provenance": options,
     }
-    _save(artifact, report)
-    return _bounded(report, artifact.name, False, "features", "features_omitted", RANKED_IN_REPLY)
+    cached = _save(artifact, report)
+    return _bounded(report, artifact.name, cached, "features", "features_omitted", RANKED_IN_REPLY)
 
 
 FOLDS = 5
@@ -398,12 +453,7 @@ def baseline(
     import numpy as np
 
     table = session_data.load_table(filename, member=member, sheet=sheet)
-    if table.coverage != "complete":
-        raise ValueError(
-            f"Only the first {table.rows} rows fit the read limits, and a model validated on a "
-            "prefix says nothing about the file. Reduce the table first (dataset_prepare with "
-            "fewer columns, or a smaller derived table)."
-        )
+    _complete(table, "the model")
     kind, y, label = _target(table, target, positive)
     task = "classification" if kind == "binary" else "regression"
     options = {
@@ -416,11 +466,6 @@ def baseline(
         "loader_version": session_data.VERSION,
     }
     artifact = Path(f"baseline-{_key(options)}.json")
-    if (saved := _cached(artifact, options)) is not None:
-        return _bounded(
-            saved, artifact.name, True, "coefficients", "coefficients_omitted",
-            COEFFICIENTS_IN_REPLY,
-        )  # fmt: skip
     keep = [i for i, v in enumerate(y) if v is not None]
     used, skipped = [], []
     for column in table.columns:
@@ -429,6 +474,8 @@ def baseline(
         present = {column.values[i] for i in keep} - {None}
         if not present:
             reason = "all_missing"
+        elif column.kind == "identifier":
+            reason = "identifier_name"
         elif column.kind != "numeric":
             reason = "not_numeric"
         elif len(present) < 2:
@@ -463,6 +510,11 @@ def baseline(
     for train, test in _splits(features, outcome, task):
         if task == "classification" and len(set(outcome[test])) < 2:
             raise ValueError("A fold held one class only; the classes are too unevenly grouped.")
+        if task == "regression" and len(test) < 2:
+            raise ValueError(
+                "A fold held fewer than two rows, so it cannot be scored: too many rows share "
+                "the same features."
+            )
         for reference, results in ((False, scored), (True, referenced)):
             model = _pipeline(task, reference).fit(features[train], outcome[train])
             results.append(_scores(task, model, features[test], outcome[test]))
@@ -484,6 +536,7 @@ def baseline(
         "features_used": len(used),
         "skipped": skipped,
         "duplicate_rows_grouped": int(sizes[sizes > 1].sum()),
+        "columns_skipped": table.columns_skipped,
         "folds": FOLDS,
         "metrics": _summary(scored),
         "reference": _summary(referenced),
@@ -491,7 +544,7 @@ def baseline(
         "protocol": _PROTOCOLS[task],
         "provenance": options,
     }
-    _save(artifact, report)
+    cached = _save(artifact, report)
     return _bounded(
-        report, artifact.name, False, "coefficients", "coefficients_omitted", COEFFICIENTS_IN_REPLY
+        report, artifact.name, cached, "coefficients", "coefficients_omitted", COEFFICIENTS_IN_REPLY
     )

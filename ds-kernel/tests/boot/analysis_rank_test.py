@@ -6,12 +6,14 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 from scipy import stats
 from sklearn.metrics import roc_auc_score
 
 import session_analysis as analysis
+import session_data as data
 
 
 def write(name, header, rows):
@@ -139,6 +141,38 @@ class RankTests(unittest.TestCase):
         report = analysis.rank("t.csv", "y")
         self.assertIn({"name": "sparse", "reason": "too_few_rows"}, report["skipped"])
         self.assertEqual([f["name"] for f in report["features"]], ["full"])
+
+    def test_a_prefix_sample_and_unread_columns_are_stated(self):
+        write("t.csv", ["a", "y", "extra"], [[i, i % 2, i] for i in range(60)])
+        with patch.object(data, "MAX_ROWS", 40), patch.object(data, "MAX_COLUMNS", 2):
+            report = analysis.rank("t.csv", "y")
+        self.assertEqual((report["coverage"], report["rows"]), ("prefix_sample", 40))
+        self.assertEqual(report["columns_skipped"], 1)
+
+    def test_a_feature_seen_only_where_the_target_is_constant_is_skipped(self):
+        # Spearman is undefined there; the other features are still ranked.
+        rows = [[i, i if i < 15 else "", 7.0 if i < 15 else float(i)] for i in range(60)]
+        write("t.csv", ["full", "early", "y"], rows)
+        report = analysis.rank("t.csv", "y")
+        self.assertEqual([f["name"] for f in report["features"]], ["full"])
+        self.assertEqual(report["skipped"], [{"name": "early", "reason": "constant_target"}])
+
+    def test_an_identifier_column_is_skipped_as_one(self):
+        write("t.csv", ["x", "user_id", "y"], [[i, 1000 + i, i % 2] for i in range(40)])
+        report = analysis.rank("t.csv", "y")
+        self.assertEqual(report["skipped"], [{"name": "user_id", "reason": "identifier_name"}])
+
+    def test_a_saved_report_is_never_served_in_place_of_the_computation(self):
+        write("t.csv", ["x", "y"], [[i, int(i >= 20)] for i in range(40)])
+        first = analysis.rank("t.csv", "y")
+        saved = Path(first["artifact"])
+        forged = json.loads(saved.read_text())
+        forged["features"][0]["auc"] = 0.123
+        saved.write_text(json.dumps(forged))
+        again = analysis.rank("t.csv", "y")
+        self.assertEqual(again["features"][0]["auc"], 1.0)
+        self.assertFalse(again["cached"])
+        self.assertEqual(json.loads(saved.read_text())["features"][0]["auc"], 1.0)
 
     def test_column_names_round_trip_exactly(self):
         header = ["v(g)", "a b", 'q"x', "y"]

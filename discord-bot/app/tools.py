@@ -10383,8 +10383,9 @@ _DS = [
         "dataset_prepare",
         "Make a cleaned copy of a session table with fixed code: exact duplicate rows removed "
         "(first kept) and missing-value markers blanked. Returns the new filename and what "
-        "changed; the source is never modified. Use it when dataset_profile reports duplicates "
-        "or missing markers, then analyse the prepared file.",
+        "changed; the source is never modified and every kept cell is written as the source "
+        "spells it. Use it when dataset_profile reports duplicates or missing markers, then "
+        "analyse the prepared file. It refuses a table too long or too wide to read whole.",
         {
             "filename": {"type": "string"},
             "member": {"type": "string"},
@@ -10419,7 +10420,8 @@ _DS = [
         "Fit and cross-validate a plain baseline model for a target column with a fixed "
         "protocol (5 folds, duplicates kept within one fold, a reference model for "
         "comparison). Returns validated metrics and standardized coefficients. Run "
-        "dataset_prepare first on a table with duplicates or more rows than the limit.",
+        "dataset_prepare first on a table with duplicates. It refuses a table too long to read "
+        "whole; dataset_prepare cannot shorten one.",
         {
             "filename": {"type": "string"},
             "target": {"type": "string", "maxLength": 512},

@@ -2,6 +2,7 @@
 
 import csv
 import hashlib
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -44,7 +45,7 @@ class PrepareTests(unittest.TestCase):
     def test_missing_markers_are_blanked_and_counted(self):
         Path("t.csv").write_text("x,label\n1,a\n?,b\n3,c\n?,d\n")
         report = analysis.prepare("t.csv")
-        self.assertEqual(report["cells_blanked"], {"x": 2})
+        self.assertEqual(report["cells_blanked"]["by_column"], {"x": 2})
         self.assertEqual(
             rows(report["output"]), [["x", "label"], ["1", "a"], ["", "b"], ["3", "c"], ["", "d"]]
         )
@@ -52,13 +53,13 @@ class PrepareTests(unittest.TestCase):
     def test_a_marker_spelling_in_a_text_column_is_kept(self):
         Path("t.csv").write_text("country\nNA\nZA\n")
         report = analysis.prepare("t.csv")
-        self.assertEqual(report["cells_blanked"], {})
+        self.assertEqual(report["cells_blanked"]["by_column"], {})
         self.assertEqual(rows(report["output"]), [["country"], ["NA"], ["ZA"]])
 
     def test_columns_selects_and_keeps_file_order(self):
         Path("t.csv").write_text("a,b,c\n1,2,3\n")
         report = analysis.prepare("t.csv", columns=["c", "a"])
-        self.assertEqual(report["columns_kept"], ["a", "c"])
+        self.assertEqual(report["columns_kept"]["names"], ["a", "c"])
         self.assertEqual(rows(report["output"]), [["a", "c"], ["1", "3"]])
         with self.assertRaisesRegex(ValueError, "nope"):
             analysis.prepare("t.csv", columns=["a", "nope"])
@@ -100,11 +101,57 @@ class PrepareTests(unittest.TestCase):
         )
         self.assertEqual(provenance["version"], analysis.VERSION)
 
-    def test_a_prefix_sample_is_labelled(self):
+    def test_a_prefix_sample_is_refused(self):
+        # A cleaned copy of the first rows would read back as a complete table.
         Path("t.csv").write_text("a\n1\n2\n3\n")
-        with patch.object(data, "MAX_ROWS", 2):
-            report = analysis.prepare("t.csv")
-        self.assertEqual((report["coverage"], report["rows_in"]), ("prefix_sample", 2))
+        with patch.object(data, "MAX_ROWS", 2), self.assertRaisesRegex(ValueError, "first 2 rows"):
+            analysis.prepare("t.csv")
+        self.assertEqual(list(Path().glob("prepared-*")), [])
+
+    def test_a_table_wider_than_the_column_limit_is_refused(self):
+        # Rows that differ only in an unread column would be removed as duplicates.
+        Path("t.csv").write_text("a,b,c\n1,1,1\n1,1,2\n")
+        with (
+            patch.object(data, "MAX_COLUMNS", 2),
+            self.assertRaisesRegex(ValueError, "3 columns.*first 2|first 2.*3 columns"),
+        ):
+            analysis.prepare("t.csv")
+
+    def test_cells_are_written_as_the_source_spells_them(self):
+        Path("t.csv").write_text(
+            "card,zip,flag\n9007199254740993,02139,Yes\n9007199254740992,02139,No\n"
+            "1234567890123456789,2139,Yes\n"
+        )
+        report = analysis.prepare("t.csv")
+        self.assertEqual(report["duplicates_removed"], 0)
+        self.assertEqual(
+            rows(report["output"])[1:],
+            [
+                ["9007199254740993", "02139", "Yes"],
+                ["9007199254740992", "02139", "No"],
+                ["1234567890123456789", "2139", "Yes"],
+            ],
+        )
+
+    def test_a_leading_zero_keeps_two_spellings_apart(self):
+        Path("t.csv").write_text("zip\n02139\n2139\n02139\n")
+        report = analysis.prepare("t.csv")
+        self.assertEqual(report["duplicates_removed"], 1)
+        self.assertEqual(rows(report["output"]), [["zip"], ["02139"], ["2139"]])
+
+    def test_the_reply_is_bounded(self):
+        names = [f"column_with_a_long_name_number_{i:03d}_padding" for i in range(128)]
+        Path("t.csv").write_text(",".join(names) + "\n" + ",".join(["1"] * 128) + "\n"
+                                 + ",".join(["?"] * 128) + "\n" + ",".join(["2"] * 128) + "\n")  # fmt: skip
+        report = analysis.prepare("t.csv", columns=names)
+        self.assertLessEqual(len(json.dumps(report)), 6500)
+        self.assertEqual(report["columns_kept"]["count"], 128)
+        self.assertEqual(report["cells_blanked"]["columns"], 128)
+        self.assertEqual(report["cells_blanked"]["cells"], 128)
+        full = json.loads(Path(report["artifact"]).read_text())
+        self.assertEqual(full["columns_kept"], names)
+        self.assertEqual(len(full["cells_blanked"]), 128)
+        self.assertRegex(report["artifact"], r"^prepared-[0-9a-f]{12}\.json$")
 
     def test_source_is_never_modified(self):
         Path("t.csv").write_text("a\n?\n1\n1\n")

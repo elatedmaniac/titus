@@ -201,6 +201,27 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual((table.coverage, table.rows, table.columns_skipped), ("complete", 3, 0))
         self.assertEqual(table.sha256, data.profile("t.csv")["provenance"]["sha256"])
 
+    def test_only_a_whole_word_id_makes_a_column_an_identifier(self):
+        # "citric acid", "bid" and "paid" end in "id" and are measurements.
+        header = ["citric acid", "bid", "paid", "user_id", "userId", "ID", "id"]
+        rows = [",".join(str(i + k) for k in range(7)) for i in range(20)]
+        Path("t.csv").write_text(",".join(header) + "\n" + "\n".join(rows) + "\n")
+        profiled = {c["name"]: c["type"] for c in data.profile("t.csv")["columns"]}
+        loaded = {c.name: c.kind for c in data.load_table("t.csv").columns}
+        for name in header[:3]:
+            with self.subTest(column=name):
+                self.assertEqual((profiled[name], loaded[name]), ("numeric", "numeric"))
+        for name in header[3:]:
+            with self.subTest(column=name):
+                self.assertEqual((profiled[name], loaded[name]), ("identifier", "identifier"))
+
+    def test_load_table_keeps_each_cell_as_written(self):
+        Path("t.csv").write_text("zip,flag,n\n02139,Yes,1.50\n 2139 ,No,?\n,Yes,3\n")
+        zip_, flag, n = data.load_table("t.csv").columns
+        self.assertEqual(zip_.text, ["02139", "2139", None])
+        self.assertEqual(flag.text, ["Yes", "No", "Yes"])
+        self.assertEqual((n.values, n.text), ([1.5, None, 3.0], ["1.50", None, "3"]))
+
     def test_load_table_reports_a_prefix(self):
         Path("t.csv").write_text("a\n1\n2\n3\n")
         with patch.object(data, "MAX_ROWS", 2):
