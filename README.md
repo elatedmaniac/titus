@@ -473,7 +473,7 @@ question fixtures in the service `evals/` directories. Never stage run outputs.
 Local agents can start at `.agents/benchmarks/README.md`; this private context
 is not included in clones or container images and needs a separate backup.
 
-Dataset tools stage approved inputs in session workers; NASA GISTEMP is available as `source=nasa`, `ref=gistemp-global`. The fixed `dataset_trend` tool fits annual CSV observations and reports conditional projections with input hashes and coverage.
+Dataset tools stage approved inputs in session workers; NASA GISTEMP is available as `source=nasa`, `ref=gistemp-global`. The fixed `dataset_trend` tool fits annual CSV observations and reports conditional projections with input hashes and coverage. Three more tools run fixed code in the worker (`ds-kernel/session_analysis.py`) instead of code the model writes: `dataset_prepare` writes a copy of a table without exact duplicate rows and with missing-value markers blanked; `dataset_rank` ranks numeric columns against a target with rank-based statistics; `dataset_baseline` cross-validates a plain model for a target under one fixed protocol, beside a reference model, keeping rows with identical features in one fold.
 
 People's own third-party API keys (SerpApi, QuiverQuant, Tavily, FRED, api.data.gov, LDA and
 keyed YAML sources) are registered with `/keys set` or the VS Code command and sealed in the
