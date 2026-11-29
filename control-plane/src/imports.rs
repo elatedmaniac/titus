@@ -1764,4 +1764,32 @@ mod tests {
             .is_err()
         );
     }
+
+    mod properties {
+        use super::*;
+        use crate::test_strategies::{json, reversed};
+        use proptest::prelude::*;
+
+        proptest! {
+            #[test]
+            fn canonical_json_does_not_depend_on_key_order(value in json()) {
+                prop_assert_eq!(canonical(&value), canonical(&reversed(&value)));
+            }
+
+            #[test]
+            fn canonical_json_reads_back_as_the_value_and_is_its_own_canonical_form(value in json()) {
+                let text = canonical(&value);
+                let read: Value = serde_json::from_str(&text).unwrap();
+                prop_assert_eq!(&read, &value);
+                prop_assert_eq!(canonical(&read), text);
+            }
+
+            // A plan's approval is bound to this digest: two plans share one only if equal.
+            #[test]
+            fn different_values_have_different_canonical_forms(a in json(), b in json()) {
+                prop_assert_eq!(a == b, canonical(&a) == canonical(&b));
+                prop_assert_eq!(a == b, digest(&canonical(&a)) == digest(&canonical(&b)));
+            }
+        }
+    }
 }

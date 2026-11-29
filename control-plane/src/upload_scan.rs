@@ -744,4 +744,102 @@ mod tests {
         assert_eq!(verdict(b"{\"a\": 1}"), Ok(()));
         assert_eq!(verdict(b"PA"), Ok(()));
     }
+
+    mod properties {
+        use super::*;
+        use proptest::{collection::vec, prelude::*};
+
+        /// Bytes that begin and end with the markers the scanner branches on.
+        fn marked() -> impl Strategy<Value = Vec<u8>> {
+            let marker = || {
+                prop_oneof![
+                    Just(&b""[..]),
+                    Just(&PARQUET[..]),
+                    Just(&PARQUET_ENCRYPTED[..]),
+                    Just(&ZIP[..]),
+                    Just(&ZIP_EMPTY[..]),
+                    Just(&GZIP[..]),
+                ]
+            };
+            (marker(), vec(any::<u8>(), 0..1024), marker())
+                .prop_map(|(head, body, tail)| [head, &body, tail].concat())
+        }
+
+        /// A well-formed upload of each kind the scanner opens.
+        fn well_formed() -> impl Strategy<Value = Vec<u8>> {
+            let codecs = vec(0i64..=8, 1..=14);
+            prop_oneof![
+                codecs.clone().prop_map(|c| parquet_bytes(&footer(&c))),
+                codecs
+                    .clone()
+                    .prop_map(|c| zipped(&[("a.bin", &parquet_bytes(&footer(&c)))])),
+                codecs.prop_map(|c| gzipped(&parquet_bytes(&footer(&c)))),
+                vec(any::<u8>(), 0..256).prop_map(|b| zipped(&[("a.txt", &b), ("b.txt", &b)])),
+                vec(any::<u8>(), 0..256).prop_map(|b| gzipped(&b)),
+            ]
+        }
+
+        proptest! {
+            #[test]
+            fn any_bytes_get_one_verdict(bytes in prop_oneof![vec(any::<u8>(), 0..2048), marked()]) {
+                prop_assert_eq!(verdict(&bytes), verdict(&bytes));
+            }
+
+            #[test]
+            fn a_damaged_upload_gets_one_verdict(
+                mut bytes in well_formed(),
+                edits in vec((any::<prop::sample::Index>(), any::<u8>()), 1..8),
+                cut in any::<prop::sample::Index>(),
+                truncate in any::<bool>(),
+            ) {
+                for (at, byte) in edits {
+                    let at = at.index(bytes.len());
+                    bytes[at] = byte;
+                }
+                if truncate {
+                    bytes.truncate(cut.index(bytes.len()));
+                }
+                prop_assert_eq!(verdict(&bytes), verdict(&bytes));
+            }
+
+            #[test]
+            fn any_footer_bytes_are_walked_to_an_end(bytes in vec(any::<u8>(), 0..4096)) {
+                let _ = Thrift::new(&bytes).file_metadata();
+            }
+
+            #[test]
+            fn a_brotli_column_is_refused_wherever_it_sits(
+                codecs in vec(0i64..=8, 1..=14),
+                front in vec(any::<u8>(), 0..600),
+            ) {
+                // 4 is CompressionCodec.BROTLI in parquet.thrift, written out so that this
+                // test does not move with the constant it checks.
+                let brotli = codecs.contains(&4);
+                let file = parquet_bytes(&footer(&codecs));
+                let expected = if brotli { Err(Refusal::BrotliParquet) } else { Ok(()) };
+                prop_assert_eq!(verdict(&file), expected);
+                // Bytes in front may make the upload something else that is refused, but
+                // they never get a Brotli column admitted.
+                if brotli {
+                    prop_assert!(verdict(&[front, file].concat()).is_err());
+                }
+            }
+
+            #[test]
+            fn a_parquet_file_in_an_archive_is_refused(
+                codecs in vec(0i64..=8, 1..=14),
+                others in vec(vec(any::<u8>(), 0..64), 0..4),
+                place in any::<prop::sample::Index>(),
+            ) {
+                let parquet = parquet_bytes(&footer(&codecs));
+                let names: Vec<String> = (0..=others.len()).map(|i| format!("m{i}")).collect();
+                let mut members: Vec<&[u8]> = others.iter().map(Vec::as_slice).collect();
+                members.insert(place.index(others.len() + 1), &parquet);
+                let pairs: Vec<(&str, &[u8])> =
+                    names.iter().map(String::as_str).zip(members).collect();
+                prop_assert!(verdict(&zipped(&pairs)).is_err());
+                prop_assert!(verdict(&gzipped(&parquet)).is_err());
+            }
+        }
+    }
 }

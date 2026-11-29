@@ -72,4 +72,6 @@ strip = true
 lto = "thin"
 
 [dev-dependencies]
+# Property tests: generated inputs for the parsers and canonical forms (docs/linting.md).
+proptest = { version = "=1.12.0", default-features = false, features = ["std"] }
 tower = { version = "=0.5.3", features = ["util"] }

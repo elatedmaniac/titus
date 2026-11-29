@@ -219,6 +219,22 @@ The other Rust crates (`nginx/runtime`, `nginx/ws-guard`, `llama-cpp/launch`,
 `security/docker-read-api`, `security/browser-egress`) are checked only when their image is
 built.
 
+## Property tests in the control plane
+
+Some control-plane tests generate their inputs (`proptest`, a dev-dependency; it is not in
+the shipped binary). They sit in a `properties` module inside the test module of the code
+they check and run with every other test, in the image's `check` stage. Shared generators
+(JSON values, awkward strings) are in `control-plane/src/test_strategies.rs`.
+
+A property states something that must hold for every input, for example "a Parquet footer
+with a Brotli column is refused whatever bytes sit in front of it", or "an approved call
+binds exactly the fields its gate names". When one fails, proptest prints the smallest input
+it could reduce the failure to and writes it under `control-plane/proptest-regressions/`;
+commit that file with the fix so the input is replayed first on every later run.
+
+A new property must be shown to fail: break the code it guards, watch it fail, restore the
+code. One that cannot fail is checking the generator, not the code.
+
 ## Dockerfiles
 
 `scripts/check-dockerfiles.sh` is the one caller of both tools: the commit hook ("Lint
