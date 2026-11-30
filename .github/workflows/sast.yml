@@ -24,6 +24,8 @@ jobs:
     steps:
     # A commit, not a tag: a tag can be repointed. This is v6.
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
     # The checkout belongs to another user inside the container; Semgrep lists files with git.
     - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
     - name: Fetch the community rules the lock names

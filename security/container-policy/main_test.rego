@@ -81,15 +81,15 @@ test_graph_leaf_volumes if {
  blocked(object.union(safe_service,{"id":"docker-compose.yml:offshore-graph","mounts":[m]}))
 }
 # CP025: a Neo4j server answers bolt only over TLS; other images are not asked.
-graph := object.union(safe_service, {"id": "docker-compose.yml:congress-graph", "image": "neo4j:5.26.33-community@sha256:0000"})
+graph := object.union(safe_service, {"id": "docker-compose.yml:congress-graph", "image": "neo4j:5.26.33-community@sha256:0000000000000000000000000000000000000000000000000000000000000000"})
 test_graph_requires_tls if { count(violations(fixture(object.union(graph, {"bolt_tls": "REQUIRED"})))) == 0 }
 test_graph_without_the_setting if { blocked(object.union(graph, {"bolt_tls": null})) }
 test_graph_missing_the_setting if { blocked(graph) }
 test_graph_optional_tls if { blocked(object.union(graph, {"bolt_tls": "OPTIONAL"})) }
 test_graph_plaintext if { blocked(object.union(graph, {"bolt_tls": "DISABLED"})) }
 test_other_images_need_no_bolt_setting if {
- count(violations(fixture(object.union(safe_service, {"image": "neo4j/mcp:v1.6.0@sha256:0000"})))) == 0
- count(violations(fixture(object.union(safe_service, {"image": "postgres:18-bookworm@sha256:0000"})))) == 0
+ count(violations(fixture(object.union(safe_service, {"image": "neo4j/mcp:v1.6.0@sha256:0000000000000000000000000000000000000000000000000000000000000000"})))) == 0
+ count(violations(fixture(object.union(safe_service, {"image": "postgres:18-bookworm@sha256:0000000000000000000000000000000000000000000000000000000000000000"})))) == 0
 }
 test_published_ca_has_one_writer if {
  m := {"type":"volume","source":"ca-pub","target":"/certs","read_only":true,"propagation":"","escapes_repository":false}

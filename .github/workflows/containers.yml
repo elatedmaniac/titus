@@ -19,6 +19,8 @@ jobs:
     steps:
     # A commit, not a tag: a tag can be repointed. This is v6.
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
     - name: Lint every tracked Dockerfile
       run: bash scripts/check-dockerfiles.sh hadolint
   trivy:
@@ -27,5 +29,7 @@ jobs:
     steps:
     # A commit, not a tag: a tag can be repointed. This is v6.
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
     - name: Scan every tracked Dockerfile
       run: bash scripts/check-dockerfiles.sh trivy
