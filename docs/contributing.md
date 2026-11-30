@@ -15,7 +15,7 @@ Docker build toolchains.
 
 ```sh
 pre-commit run --all-files
-python -m unittest discover -s tests/cross -p '*_test.py'
+bash scripts/test.sh cross
 bash scripts/test.sh status
 bash scripts/test.sh
 ```

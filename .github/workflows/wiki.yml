@@ -34,7 +34,9 @@ jobs:
       with:
         path: repo
         persist-credentials: false
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    # This checkout keeps its token: the last step pushes with it. The job uploads no artifact
+    # that could carry the token out.
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # zizmor: ignore[artipacked]
       with:
         repository: ${{ github.repository }}.wiki
         path: wiki
