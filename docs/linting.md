@@ -196,8 +196,16 @@ open. Two controls stand in for the fix.
 What is left: a Brotli Parquet file that never passes admission, because notebook code
 built it inside its own session or decoded it out of some other format. Such a file could
 run code in that one worker, which already runs that session's code and can reach nothing
-else. `session_data.open_parquet` in the kernel refuses Brotli too, for the profile and map
-helpers.
+else. `ds-kernel/session_parquet.py` refuses Brotli too, for the profile and map helpers.
+
+Those helpers never parse Parquet in the kernel's own process. Arrow's reader ends the
+process on some malformed files (a footer naming a compression codec that does not exist is
+one): it throws a C++ exception that nothing turns into a Python one. So the helpers start a
+child that opens the file, refuses Brotli, decodes it and hands back Arrow record batches; a
+child that dies is reported as an unreadable file. The cost is one interpreter start per
+Parquet load, and a `subprocess.Popen` line in the kernel's audit log for each of the first
+three. `ds-kernel/tests/boot/loader_properties_test.py` pins one such file, found by the
+random search described under "Property tests in the Python services".
 
 Remove the admission refusal when a fixed wheel is pinned: `polars` reads Brotli with its
 own decoder, and people do have such files.

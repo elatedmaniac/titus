@@ -126,12 +126,14 @@ def load(filename: str | Path, *, expected_sha="", **point_columns) -> gpd.GeoDa
             raise ValueError("Need 1–5,000 GeoJSON features.")
         frame = gpd.GeoDataFrame.from_features(payload["features"], crs=4326)
     elif path.suffix.lower() == ".parquet":
-        from session_data import open_parquet
+        from session_parquet import facts
 
-        metadata = open_parquet(path).metadata
-        if metadata.num_rows > MAX_ROWS:
+        # pandas and geopandas read the file in this process, so a child reads it first: a
+        # file that would end the reader ends the child (session_parquet).
+        described = facts(path, max_rows=MAX_ROWS)
+        if described["rows"] > MAX_ROWS:
             raise ValueError("Map input exceeds 100,000 rows.")
-        if b"geo" in (metadata.metadata or {}):
+        if described["geo"]:
             frame = gpd.read_parquet(path)
         else:
             frame = points(pd.read_parquet(path), **point_columns)
