@@ -19,6 +19,8 @@ import zipfile
 
 import polars as pl
 
+import session_parquet
+
 # Part of the profile cache key: bump when the profile's logic or shape changes, so a profile
 # written by older logic is never served as a cached result. "2" added missing-value markers,
 # near-numeric typing and duplicate-row counts.
@@ -86,38 +88,12 @@ def _archive(source):
     return entries
 
 
-def open_parquet(path):
-    """A Parquet file whose pages this process is willing to decode.
-
-    The Brotli decoder bundled in the pyarrow and duckdb wheels has an out-of-bounds write
-    (CVE-2026-111497) and no fixed wheel exists. The footer names each column chunk's codec
-    and is read without decompressing anything, so a Brotli file is refused before a page is
-    touched. Notebook code that calls pandas or duckdb on a file directly does not pass
-    through here: docs/linting.md, "Dependencies".
-    """
-    import pyarrow.parquet as pq
-
-    table = pq.ParquetFile(path)
-    meta = table.metadata
-    for group in range(meta.num_row_groups):
-        row_group = meta.row_group(group)
-        for column in range(row_group.num_columns):
-            if row_group.column(column).compression.upper() == "BROTLI":
-                raise ValueError(
-                    "Brotli-compressed Parquet is refused; rewrite it with zstd or snappy."
-                )
-    return table
-
-
 def _table(path, sheet):
     """Yield header and rows without materializing the entire source."""
     with path.open("rb") as stream:
         magic = stream.read(4)
     if magic == b"PAR1":
-        table = open_parquet(path)
-        yield table.schema_arrow.names
-        for batch in table.iter_batches(batch_size=256):
-            yield from zip(*(column.to_pylist() for column in batch.columns), strict=True)
+        yield from session_parquet.rows(path)
     elif zipfile.is_zipfile(path):
         import openpyxl
 
@@ -401,8 +377,8 @@ def _select(path, sha, member, sheet, read):
     workbook, or one member of an archive. An archive with several tables and no `member`
     gives the selection_required answer instead.
 
-    The file is untrusted and four decoders read it (csv, zipfile, openpyxl, pyarrow), each
-    with errors of its own for damaged input. All of them leave here as the ValueError every
+    The file is untrusted and four decoders read it (csv, zipfile, openpyxl, and pyarrow in a
+    child process), each with errors of its own for damaged input. All of them leave here as the ValueError every
     other refusal is, naming the decoder's error."""
     try:
         return _selected(path, sha, member, sheet, read)

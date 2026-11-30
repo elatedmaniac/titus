@@ -4,13 +4,16 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import geopandas as gpd
 import pandas as pd
 from shapely.geometry import LineString, Point, box
 import session_maps as maps
+import session_parquet as parquet
 
 
 class SessionMapsTests(unittest.TestCase):
@@ -96,6 +99,9 @@ class SessionMapsTests(unittest.TestCase):
             self.assertEqual(loaded.label.iloc[0], "Approximate area")
             self.assertTrue(loaded.approximate.iloc[0])
             self.assertEqual(maps.render(loaded, basemap=self.base, show=False)["approximate"], 1)
+        aborts = [sys.executable, "-c", "import os, signal; os.kill(os.getpid(), signal.SIGABRT)"]
+        with patch.object(parquet, "CHILD", aborts), self.assertRaisesRegex(ValueError, "SIGABRT"):
+            maps.load("areas.parquet", label="name", approximate="uncertain")
         Path("bad.json").write_text("[]")
         with self.assertRaises(ValueError):
             maps.load("bad.json")
