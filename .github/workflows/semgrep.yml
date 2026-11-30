@@ -25,6 +25,8 @@ jobs:
     steps:
     # A commit, not a tag: a tag can be repointed. This is v6.
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
     # Without the token `semgrep ci` prints "run semgrep login", scans nothing and exits 0,
     # so this required check would pass having checked nothing. Dependabot's pull requests
     # read the Dependabot copy of the secret. A pull request from a fork is never given
