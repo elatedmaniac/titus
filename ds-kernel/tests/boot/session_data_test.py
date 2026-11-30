@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -10,6 +11,7 @@ import zipfile
 
 import polars as pl
 import session_data as data
+import session_parquet as parquet
 
 
 class ProfileTests(unittest.TestCase):
@@ -251,8 +253,27 @@ class ProfileTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Brotli"):
             data.profile("brotli.parquet")
         with self.assertRaisesRegex(ValueError, "Brotli"):
-            data.open_parquet("brotli.parquet")
-        self.assertEqual(data.open_parquet("zstd.parquet").metadata.num_rows, 50)
+            parquet.facts("brotli.parquet")
+        self.assertEqual(parquet.facts("zstd.parquet"), {"rows": 50, "geo": False})
+
+    def test_a_parquet_reader_that_dies_is_a_refusal(self):
+        pl.DataFrame({"value": [1, 2, 3]}).write_parquet("three.parquet")
+        aborts = [sys.executable, "-c", "import os, signal; os.kill(os.getpid(), signal.SIGABRT)"]
+        # One batch, then a failing exit: a stream that ends cleanly from a reader that did not.
+        cut_short = [
+            sys.executable,
+            "-c",
+            "import pyarrow as pa, sys; t = pa.table({'value': [1]}); "
+            "w = pa.ipc.new_stream(sys.stdout.buffer, t.schema); w.write_table(t); w.close(); "
+            "sys.stdout.flush(); sys.exit(9)",
+        ]
+        for argv, how in ((aborts, "SIGABRT"), (cut_short, "exit 9")):
+            with self.subTest(how=how), patch.object(parquet, "CHILD", argv):
+                with self.assertRaisesRegex(ValueError, how):
+                    data.profile("three.parquet")
+                with self.assertRaisesRegex(ValueError, how):
+                    parquet.facts("three.parquet")
+        self.assertEqual(data.profile("three.parquet")["rows_scanned"], 3)
 
     def test_xlsx_and_timestamp(self):
         import openpyxl

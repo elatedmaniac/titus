@@ -1,6 +1,7 @@
 """Properties of the dataset loader over generated files, where the other suites use chosen
 ones: any file is read or refused, and a table that is read is the table that was written."""
 
+import base64
 import contextlib
 import csv
 import io
@@ -28,6 +29,21 @@ _loose = st.one_of(
     st.builds(lambda body: b"PAR1" + body + b"PAR1", st.binary(max_size=200)),
     st.builds(lambda body: b"PK\x03\x04" + body, st.binary(max_size=200)),
     st.text(max_size=300).map(lambda text: text.encode("utf-8", "surrogatepass")),
+)
+
+
+# A three-row table written by pyarrow 26 with one byte of its footer changed (offset 134 to
+# 0x24), so a column chunk names a compression codec that does not exist. Arrow's reader
+# answers that by ending the process, which is why Parquet is read in a child.
+_STOPS_THE_READER = base64.b64decode(
+    "UEFSMRUEFTAVMEwVBhUAEgAAAQAAAAAAAAACAAAAAAAAAAMAAAAAAAAAFQAVFBUULBUGFRAVBhUGHBgIAwAAAAAA"
+    "AAAYCAEAAAAAAAAAFgAoCAMAAAAAAAAAGAgBAAAAAAAAABERAAAAAgAAAAYBAgMkABUEGSw1ABgGc2NoZW1hFQIA"
+    "FQQkAhgBYQAWBhkcGRwmABwVBBk1AAYQGRgBYRUAFgYW3gEW3gEmVCYIHBgIAwAAAAAAAAAYCAEAAAAAAAAAFgAo"
+    "CAMAAAAAAAAAGAgBAAAAAAAAABERABksFQQVABUCABUAFRAVAgA8KQYZJgAGAAAAFt4BFgYmCBbeAQAZHBgMQVJS"
+    "T1c6c2NoZW1hGKwBLy8vLy8zZ0FBQUFRQUFBQUFBQUtBQXdBQmdBRkFBZ0FDZ0FBQUFBQkJBQU1BQUFBQ0FBSUFB"
+    "QUFCQUFJQUFBQUJBQUFBQUVBQUFBVUFBQUFFQUFVQUFnQUJnQUhBQXdBQUFBUUFCQUFBQUFBQUFFQ0VBQUFBQndB"
+    "QUFBRUFBQUFBQUFBQUFFQUFBQmhBQUFBQ0FBTUFBZ0FCd0FJQUFBQUFBQUFBVUFBQUFBPQAYIHBhcnF1ZXQtY3Bw"
+    "LWFycm93IHZlcnNpb24gMjYuMC4xGRwcAAAAdgEAAFBBUjE="
 )
 
 
@@ -124,6 +140,7 @@ def _refused(call):
 @example(b'"', "table.csv")  # an unclosed quote: csv.Error once escaped as itself
 @example(b"PK\x01\x02" + bytes(57) + b"PK\x05\x06" + bytes(8) + b"=" + bytes(9), "table.csv")
 @example(b"a\n\x00", "table.csv")
+@example(_STOPS_THE_READER, "table.parquet")
 def any_file_is_loaded_or_refused(content, filename):
     Path(filename).write_bytes(content)
     try:
