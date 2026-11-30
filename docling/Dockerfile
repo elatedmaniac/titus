@@ -1,4 +1,9 @@
 FROM python:3.14.10-slim-bookworm@sha256:3fe1a0b6c2d6b2ebb572906cdabeca75aeb558c0c17db5ffefbcf8094871c32b
+# Debian security updates the pinned base image has not picked up. A fixable HIGH or CRITICAL
+# finding stops a deploy (`scripts/test.sh scan`); drop a package once the base carries it.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade libpam-modules libpam-modules-bin libpam-runtime libpam0g libzstd1 zlib1g \
+    && rm -rf /var/lib/apt/lists/*
 # Where this interpreter keeps site-packages. It is spelled out because COPY needs a
 # literal path; the check fails the build when a base-image bump changes the Python
 # minor version, instead of copying the shared modules somewhere nothing imports from.
@@ -81,6 +86,9 @@ COPY --chown=ingest:ingest tests /app/tests
 COPY --chown=ingest:ingest evals /app/evals
 WORKDIR /app
 # Numeric so the uid resolves under userns remapping (hadolint DL3066).
+# pip is a build tool here: nothing installs at run time, and the msgpack, urllib3 and
+# setuptools copies it vendors are what a scan of the image reports.
+RUN python -m pip uninstall --yes --root-user-action=ignore pip setuptools
 USER 10001
 
 EXPOSE 8090

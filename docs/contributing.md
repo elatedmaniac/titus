@@ -26,6 +26,40 @@ changes, run `bash scripts/lint-rust.sh <changed-files...>` and the affected
 crate's pinned Docker build checks. Compose supplies shared build contexts;
 standalone builds need equivalent `--build-context` arguments.
 
+## Deploying a change
+
+`bash scripts/deploy.sh <compose service>...` takes each service through the same gates in the
+same order and stops at the first that fails.
+
+```mermaid
+flowchart LR
+    B[build the image] --> S{scan<br/>fixable HIGH or CRITICAL?}
+    S -->|none| T{boot suites<br/>in the built image}
+    S -. found .-> X([stopped: nothing started])
+    T -->|pass| U[compose up] --> V[scripts/test.sh status]
+    T -. fail .-> X
+```
+
+- **Scan.** `bash scripts/test.sh scan <service|image>` runs Trivy (the image pinned in
+  `scripts/check-dockerfiles.sh`) on the built image and fails on a HIGH or CRITICAL
+  vulnerability for which a fixed version exists. A finding with no fix available does not
+  stop a deploy, because no change to the image would remove it; Trivy still counts those when
+  run without `--ignore-unfixed`.
+- **Accepting a finding.** `.trivyignore.yaml`, under `vulnerabilities:`, names the advisory,
+  the package it is accepted for, the reason, and `expired_at`. After that date the entry no
+  longer applies and the deploy stops again, so an acceptance is a postponement with a date
+  and never a permanent exemption.
+- **Fixing one.** A Debian package: add it to the `--only-upgrade` line at the top of the
+  image's final stage. A Python package: raise its pin. pip itself is removed from the
+  finished Python images, since the packages it vendors were most of what the first scan
+  reported and nothing installs at run time.
+- **The worker image** (`ds-kernel`) is scanned and tested on its own tag before the tag the
+  control plane launches is rebuilt.
+
+The scan needs the network to fetch Trivy's advisory database, kept in the `trivy-db` volume.
+Its result depends on the day it runs: an image that passed last week can fail today without
+a commit, which is the point of running it at each deploy.
+
 ## Secrets in commits
 
 The secrets hook scans **staged additions**, even with `--all-files`, using a

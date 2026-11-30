@@ -24,6 +24,11 @@ RUN npm install -g --omit=optional --ignore-scripts /tmp/rea-agents-6.8.0.tgz \
 
 
 FROM node:26.13.1-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc
+# Debian security updates the pinned base image has not picked up. A fixable HIGH or CRITICAL
+# finding stops a deploy (`scripts/test.sh scan`); drop a package once the base carries it.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade libzstd1 zlib1g \
+    && rm -rf /var/lib/apt/lists/*
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
@@ -74,6 +79,10 @@ RUN ln -s /usr/bin/python3 /usr/local/bin/python
 # both created here so a fresh volume starts owned by this user.
 RUN useradd --uid 10015 --no-create-home --shell /usr/sbin/nologin rea \
     && mkdir -p /results /work && chown 10015:10015 /results /work
+# npm and corepack are build tools: REA is copied in already installed, and the copies of
+# undici and brace-expansion npm carries are what a scan of the image reports.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+    /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 USER 10015
 EXPOSE 8130
 

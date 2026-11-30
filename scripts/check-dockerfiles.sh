@@ -4,6 +4,10 @@
 # scripts/lint.sh and .github/workflows/containers.yml all call this script, so they run one
 # image, pinned by digest, with one configuration. Both run with no network: hadolint has
 # nothing to fetch and Trivy uses the checks built into its image.
+#
+# `image` scans built images for known vulnerabilities and fails on a HIGH or CRITICAL one
+# that has a fixed version, less what .trivyignore.yaml accepts. It is the one mode with a
+# network: Trivy fetches its advisory database, kept in the `trivy-db` volume between runs.
 set -euo pipefail
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$root"
@@ -46,5 +50,33 @@ case "$mode" in
       --workdir /repo "$TRIVY" config --skip-check-update --skip-version-check \
       --disable-telemetry --ignorefile /trivyignore.yaml --exit-code 1 .
     ;;
-  *) echo 'Usage: bash scripts/check-dockerfiles.sh hadolint [file...] | trivy' >&2; exit 2 ;;
+  image)
+    [ "$#" -gt 0 ] || { echo 'Usage: bash scripts/check-dockerfiles.sh image <image>...' >&2; exit 2; }
+    # Trivy reads a saved archive, so it needs no Docker socket.
+    work=$(mktemp -d)
+    trap 'rm -rf "$work"' EXIT
+    chmod a+rx "$work"
+    status=0
+    for ref in "$@"; do
+      # A bare repository name saves every tag it has, and Trivy reads one image per archive.
+      case "${ref##*/}" in *:* | *@*) ;; *) ref="$ref:latest" ;; esac
+      docker save "$ref" --output "$work/image.tar" || exit 1
+      chmod a+r "$work/image.tar"
+      found=0
+      docker run --rm --read-only --cap-drop ALL --security-opt no-new-privileges \
+        --tmpfs /tmp --env TRIVY_CACHE_DIR=/cache --volume trivy-db:/cache \
+        --volume "$work:/in:ro" --volume "$root/.trivyignore.yaml:/trivyignore.yaml:ro" \
+        "$TRIVY" image --quiet --skip-version-check --disable-telemetry --scanners vuln \
+        --severity HIGH,CRITICAL --ignore-unfixed --ignorefile /trivyignore.yaml \
+        --exit-code 3 --input /in/image.tar || found=$?
+      # 3 is the code asked for above; anything else is a scan that did not run.
+      case "$found" in
+        0) echo "scan $ref: no fixable HIGH or CRITICAL finding" ;;
+        3) echo "scan $ref: FAILED (fixable HIGH or CRITICAL findings above)"; status=1 ;;
+        *) echo "scan $ref: FAILED (the scan did not complete, exit $found)"; status=1 ;;
+      esac
+    done
+    exit "$status"
+    ;;
+  *) echo 'Usage: bash scripts/check-dockerfiles.sh hadolint [file...] | trivy | image <image>...' >&2; exit 2 ;;
 esac

@@ -1,6 +1,11 @@
 # The project's certificate issuer: a one-shot that holds the CA key and writes one server
 # certificate per line of leaves.conf (docs/encryption.md). It needs OpenSSL and a shell.
 FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
+# Debian security updates the pinned base image has not picked up. A fixable HIGH or CRITICAL
+# finding stops a deploy (`scripts/test.sh scan`); drop a package once the base carries it.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade libpam-modules libpam-modules-bin libpam-runtime libpam0g libzstd1 zlib1g \
+    && rm -rf /var/lib/apt/lists/*
 
 RUN apt-get update && apt-get install -y --no-install-recommends openssl \
     && rm -rf /var/lib/apt/lists/*
