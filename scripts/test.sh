@@ -43,6 +43,20 @@ boot_one() {  # $1 service
   # PROPERTY_EXAMPLES=<n>: the property suites try n random inputs each (docs/linting.md).
   timeout -k 15 900 docker run --rm --network none "${mounts[@]}" -e PROPERTY_EXAMPLES --entrypoint python "$image" -m tests.boot
 }
+# The image a compose service runs, or the argument itself when it already names an image.
+image_of() {
+  docker image inspect "$1" >/dev/null 2>&1 && { echo "$1"; return; }
+  docker compose --profile discord --profile build --profile test config --format json 2>/dev/null \
+    | python3 -c 'import json,sys; c=json.load(sys.stdin); s=c["services"][sys.argv[1]]
+print(s.get("image") or c["name"] + "-" + sys.argv[1])  # compose names an image it builds itself' "$1" 2>/dev/null
+}
+# Fail on a HIGH or CRITICAL vulnerability with a fixed version in a built image.
+scan_one() {  # $1 compose service or image
+  local image; image=$(image_of "$1")
+  [ -n "$image" ] || { echo "  scan:$1 no such compose service or image"; rc=1; return; }
+  bash scripts/check-dockerfiles.sh image "$image" | sed 's/^/  /'
+  [ "${PIPESTATUS[0]}" -eq 0 ] || rc=1
+}
 boot_all() { for s in discord-bot docling rag-mcp ds-kernel binary-analysis file-vault; do run "boot:$s" boot_one "$s"; done; }
 
 # Read each service health verdict.
@@ -243,6 +257,8 @@ case "${1:-all}" in
              run ablation docker run --rm --network none -v "$PWD/scripts:/s:ro" -w /s/ablation \
                  --entrypoint python "$DOCLING_IMAGE" /s/unittest-summary.py /s/ablation - "test_*.py" ;;
   lint)      lint ;;
+  scan)      shift; [ "$#" -gt 0 ] || { echo 'usage: scripts/test.sh scan <service|image>...'; exit 2; }
+             for s in "$@"; do scan_one "$s"; done ;;
   congress)  congress_db ;;
   control-plane) control_plane_live ;;
   boundaries) shift; python3 tests/cross/rust_boundaries_test.py "$@"; rc=$? ;;
@@ -338,6 +354,6 @@ case "${1:-all}" in
     else printf '  %-14s skipped (nginx not running)\n' artifacts; fi
     echo; echo "  running services, as they report themselves:"; status
     echo; echo "  the live tier -- docling-test -- is: bash scripts/test.sh live; control-plane checks live in control-plane/tests/live/" ;;
-  *) echo "usage: $0 [all|lint|cross|boot [service]|status|live [service]|bot|artifacts|eval <prompt>|routing [args]|claims <step> [args]|cpg-graph <step> [args]|content-graph <step> [args]|gateway --output <directory>|boundaries --output <directory>|probe]"; exit 2 ;;
+  *) echo "usage: $0 [all|lint|cross|boot [service]|scan <service|image>...|status|live [service]|bot|artifacts|eval <prompt>|routing [args]|claims <step> [args]|cpg-graph <step> [args]|content-graph <step> [args]|gateway --output <directory>|boundaries --output <directory>|probe]"; exit 2 ;;
 esac
 exit $rc

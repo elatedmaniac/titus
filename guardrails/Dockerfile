@@ -3,6 +3,11 @@
 # Models are fetched at BUILD time; at run time the container sits on an internal-only
 # network with the Hugging Face hub offline, so nothing can be downloaded or sent out.
 FROM python:3.14.10-slim-bookworm@sha256:3fe1a0b6c2d6b2ebb572906cdabeca75aeb558c0c17db5ffefbcf8094871c32b
+# Debian security updates the pinned base image has not picked up. A fixable HIGH or CRITICAL
+# finding stops a deploy (`scripts/test.sh scan`); drop a package once the base carries it.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade libpam-modules libpam-modules-bin libpam-runtime libpam0g libzstd1 zlib1g \
+    && rm -rf /var/lib/apt/lists/*
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
@@ -39,6 +44,9 @@ ENV HF_HUB_OFFLINE=1 \
 
 # 10014: next in the per-service uid series.
 RUN useradd --uid 10014 --no-create-home --shell /usr/sbin/nologin guards
+# pip is a build tool here: nothing installs at run time, and the msgpack, urllib3 and
+# setuptools copies it vendors are what a scan of the image reports.
+RUN python -m pip uninstall --yes --root-user-action=ignore pip setuptools
 USER 10014
 EXPOSE 8120
 

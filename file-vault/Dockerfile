@@ -2,6 +2,11 @@
 # The file vault: resumable uploads into a content-addressed store (docs/file-vault.md).
 # It stores bytes and never reads them, so it needs Python and nothing else.
 FROM python:3.15.2-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c
+# Debian security updates the pinned base image has not picked up. A fixable HIGH or CRITICAL
+# finding stops a deploy (`scripts/test.sh scan`); drop a package once the base carries it.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade libpam-modules libpam-modules-bin libpam-runtime libpam0g libzstd1 zlib1g \
+    && rm -rf /var/lib/apt/lists/*
 # Where this interpreter keeps site-packages. It is spelled out because COPY needs a
 # literal path; the check fails the build when a base-image bump changes the Python
 # minor version, instead of copying the shared modules somewhere nothing imports from.
@@ -27,6 +32,9 @@ COPY tests /app/tests
 # created here so a fresh volume starts owned by this user.
 RUN useradd --uid 10016 --no-create-home --shell /usr/sbin/nologin vault \
     && mkdir -p /vault && chown 10016:10016 /vault && chmod 0755 /vault
+# pip is a build tool here: nothing installs at run time, and the msgpack, urllib3 and
+# setuptools copies it vendors are what a scan of the image reports.
+RUN python -m pip uninstall --yes --root-user-action=ignore pip
 USER 10016
 EXPOSE 8140
 
