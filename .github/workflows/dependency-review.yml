@@ -15,6 +15,8 @@ jobs:
     steps:
     # A commit, not a tag: a tag can be repointed. This is v6.
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
     # v5.0.1
     - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec
       with:
