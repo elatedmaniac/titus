@@ -104,6 +104,9 @@ with zipfile.ZipFile(buf, "w") as z:
     z.writestr("etc/config.ini", b"host=example.net\n")
     z.writestr("../../escape.txt", b"x")
 _, zfile = put(buf.getvalue())
+# The folder is shared by every file whose hash starts with the same two characters, and this
+# zip's hash changes with the clock (zipfile stamps each member), so compare before and after.
+beside = sorted(p.name for p in zfile.parent.iterdir())
 got = triage.contents(zfile)
 check("a zip is read as a container", got["readable"], True)
 names = sorted(m["path"] for m in got["shown"])
@@ -113,7 +116,7 @@ check("the largest comes first", got["largest"][0]["path"], "bin/loader")
 check(
     "nothing was extracted beside the file",
     sorted(p.name for p in zfile.parent.iterdir()),
-    [zfile.name],
+    beside,
 )
 check_true("a member name that climbs out of the archive is only a name",
            not Path("/tmp/escape.txt").exists() and not (zfile.parent.parent / "escape.txt").exists())  # fmt: skip
