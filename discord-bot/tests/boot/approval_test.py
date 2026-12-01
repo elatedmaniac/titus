@@ -53,6 +53,8 @@ READ_ONLY = [
     "offshore_contractors",
     "sanctions_screen",
     "research_brief",
+    # Reads the host clock: nothing leaves, nothing is stored.
+    "time_now",
     # Third-party catalogue metadata. No corpus write, no money, no bytes
     # stored -- nothing durable outside the turn, so nothing to approve.
     "dataset_search",

@@ -53,6 +53,7 @@ BOOKKEEPING = frozenset(
         "research_brief",
         "report_publish",
         "preference_note",
+        "time_now",
     }
 )
 _SOURCE = re.compile(r"^(?:[0-9a-f]+/)?S\d+ ([a-z_]+)\(")

@@ -184,6 +184,7 @@ SPECS: dict[str, ToolSpec] = {
         T("preference_note", "reader", "internal", private=True),
         T("ticket_recall", "reader", "internal"),
         T("research_brief", "reader", "internal"),
+        T("time_now", "reader", "internal"),
         T("rule_propose", "operator", "internal"),
         T("ticket_update", "operator", "internal"),
         T("ticket_close", "operator", "internal", server_gated=True),

@@ -28,6 +28,7 @@ for group in (
     tools._MACRO,
     tools._TRAVEL,
     tools._VIDEO,
+    tools._TIME,
     tools._INTEGRITY,
     tools._OFFSHORE,
     tools._SANCTIONS,

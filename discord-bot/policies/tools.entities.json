@@ -1374,5 +1374,18 @@
         "id": "operator"
       }
     ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
+      "id": "time_now"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "reader"
+      }
+    ]
   }
 ]
