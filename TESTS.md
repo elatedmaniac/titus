@@ -38,7 +38,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 
 | Container | Files | Tests | Ignored / env-gated |
 |---|---|---|---|
-| discord-bot | 119 | 352 + 82 suites | 0 |
+| discord-bot | 120 | 367 + 82 suites | 0 |
 | discord-bot (+ docling-test) | 1 | 0 + 1 suites | 0 |
 | discord-bot (reasoner build stage) | 3 | 20 | 0 |
 | docling-ingest | 29 | 14 + 26 suites | 0 |
@@ -92,6 +92,7 @@ Run: `scripts/test.sh boot discord-bot`; also at container start.
 | `discord-bot/tests/boot/claims_feedback_test.py` | Unit / boot | suite | The feedback turn (OODA): a draft whose claims fail sends the agent back to its tools once, with the verdicts as its observation; the new draft is checked against the enlarged research and kept only when verified better. Approvals are denied during that turn so it cannot suspend. |
 | `discord-bot/tests/boot/claims_revise_test.py` | Unit / boot | suite | Claims first, verify-then-render: a draft whose claims fail is rendered again from its verdicts and checked again; the revision is kept only when it fails fewer claims and contradicts nothing new, and the footer says the answer was revised. |
 | `discord-bot/tests/boot/claims_semantics_test.py` | Unit / boot | suite | The check of an answer's claims against tool facts: the brief, corruption (companies, money, leaks) and cyber (CVE, KEV, ATT&CK) claims, typed values, the reading guard, the footer, absence claims, roles and polarity, faithful translation. The engine bridge is reasoning_engine_test; what each tool r… |
+| `discord-bot/tests/boot/clock_test.py` | Unit / boot | 15 | The time tool: now in a zone, a date some offset away, a weekday, a clock time, a duration. |
 | `discord-bot/tests/boot/command_policy_test.py` | Unit / boot | suite | Menus are tier-scoped; forged/stale Discord roles never authorize dispatch. |
 | `discord-bot/tests/boot/command_surface_test.py` | Unit / boot | suite | The slash-command surface: eleven top-level entries, a bounded set of leaves, every old top-level name gone so the guild sync removes it, admin hidden by default. |
 | `discord-bot/tests/boot/concurrency_test.py` | Unit / boot | suite | Does the agent loop run a BATCH of tool calls concurrently, and only when safe? |

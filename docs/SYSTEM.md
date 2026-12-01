@@ -276,7 +276,7 @@ Which tools record facts, and how answers are checked against them: [claim-check
 
 | domain | summary | tools |
 |---|---|---|
-| core | always offered | goal_milestone, goal_plan, preference_note, rag_read_document, rag_search, report_publish, research_brief, rule_propose, source_describe, source_fetch, ticket_ask, ticket_close, ticket_handoff, ticket_log, ticket_recall, ticket_start, ticket_update, web_fetch, web_search |
+| core | always offered | goal_milestone, goal_plan, preference_note, rag_read_document, rag_search, report_publish, research_brief, rule_propose, source_describe, source_fetch, ticket_ask, ticket_close, ticket_handoff, ticket_log, ticket_recall, ticket_start, ticket_update, time_now, web_fetch, web_search |
 | browser | Drive a web browser for pages that need clicks, typing or JavaScript. | browser_click, browser_navigate, browser_type, browser_wait_for |
 | compute | Run Python in the sandbox: profile, prepare, rank, model, trend and forecast data, save notebooks. | dataset_baseline, dataset_forecast, dataset_prepare, dataset_profile, dataset_rank, dataset_trend, run_python, save_notebook |
 | corpus | Add to, list, or remove from the research library; arXiv search and feeds. | arxiv_search, feed_status, rag_delete, rag_ingest_arxiv, rag_ingest_attachment, rag_ingest_url, rag_list |
@@ -394,6 +394,7 @@ Which tools record facts, and how answers are checked against them: [claim-check
 | ticket_recall | core | reader | - | yes |
 | ticket_start | core | operator | - | yes |
 | ticket_update | core | operator | - | yes |
+| time_now | core | reader | - | - |
 | web_fetch | core | operator | - | - |
 | web_search | core | operator | - | - |
 | youtube_search | video | operator | - | - |

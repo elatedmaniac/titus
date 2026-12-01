@@ -35,6 +35,7 @@ import serpapi
 from . import (
     browser,
     callauthz,
+    clock,
     feeds,
     goal_runtime,
     goal_steps,
@@ -6440,6 +6441,55 @@ async def research_brief() -> str:
     return _untrusted(brief)
 
 
+async def time_now(
+    zone: str = "",
+    years: int = 0,
+    months: int = 0,
+    weeks: int = 0,
+    days: int = 0,
+    hours: int = 0,
+    minutes: int = 0,
+    weekday: str = "",
+    at: str = "",
+    until: str = "",
+) -> str:
+    """The date and time now, and the date an offset, weekday or clock time away (app.clock).
+    The zone is the one asked for, else the person's stated time zone, else UTC."""
+    source = ""
+    if not zone:
+        stated = next(
+            (
+                p.value
+                for p, _at in preferences.listing(current().google_email)
+                if p.key == "timezone"
+            ),
+            None,
+        )
+        zone = str(stated) if stated else "UTC"
+        source = (
+            "Zone: your stated time zone."
+            if stated
+            else "Zone: no time zone stated, so UTC; pass zone, or ask where they are."
+        )
+    try:
+        resolved = clock.resolve(
+            clock.now(),
+            zone,
+            years=years,
+            months=months,
+            weeks=weeks,
+            days=days,
+            hours=hours,
+            minutes=minutes,
+            weekday=weekday,
+            at=at,
+            until=until,
+        )
+    except ValueError as exc:
+        return Failure(f"time_now: {exc}.", "invalid")
+    return "\n".join(filter(None, [clock.render(resolved), source]))
+
+
 async def rule_propose(
     name: str,
     rule: str,
@@ -9468,6 +9518,54 @@ _OFFSHORE = [
     ),
 ]
 
+
+def _offset(unit: str) -> dict:
+    """An offset argument, bounded by what app.clock will resolve."""
+    return {"type": "integer", "minimum": -clock.LIMITS[unit], "maximum": clock.LIMITS[unit]}
+
+
+_TIME = [
+    _fn(
+        "time_now",
+        "The current date and time, and dates relative to it. You have no clock: call this "
+        "before anything that depends on today ('tonight', 'this weekend', 'in two weeks', "
+        "'next Friday at 7pm', 'how long until'). No arguments: now, in the person's time "
+        "zone. Dates come back as YYYY-MM-DD for use in other tools. Reads a clock; nothing "
+        "is fetched.",
+        {
+            "zone": {
+                "type": "string",
+                "description": "IANA zone to answer for: where the event is, e.g. "
+                "America/New_York for a Broadway show. Default: the person's stated zone.",
+            },
+            "years": {**_offset("years"), "description": "Move the date; negative goes back."},
+            "months": {
+                **_offset("months"),
+                "description": "Keeps the day number, or the last day of a shorter month.",
+            },
+            "weeks": _offset("weeks"),
+            "days": {**_offset("days"), "description": "Calendar days: the clock time is kept."},
+            "hours": {**_offset("hours"), "description": "Elapsed time."},
+            "minutes": {**_offset("minutes"), "description": "Elapsed time."},
+            "weekday": {
+                "type": "string",
+                "enum": list(clock.WEEKDAYS),
+                "description": "The first such day on or after the moved date.",
+            },
+            "at": {
+                "type": "string",
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+                "description": "24-hour clock time on that date, e.g. 19:00 for 7pm.",
+            },
+            "until": {
+                "type": "string",
+                "description": "ISO date or date-time to measure to: 2026-12-25 or 2026-12-25T19:00.",
+            },
+        },
+        [],
+    ),
+]
+
 _REASONING = [
     _fn(
         "research_brief",
@@ -12089,6 +12187,7 @@ _ROLE_RESEARCH = frozenset(
         "goal_milestone",
         "report_publish",
         "preference_note",
+        "time_now",
     }
 )
 _ROLE_DATASCI = frozenset(
@@ -12122,6 +12221,7 @@ _ROLE_DATASCI = frozenset(
         "ticket_log",
         "ticket_handoff",
         "ticket_recall",
+        "time_now",
     }
 )
 _ROLE_ORCHESTRATOR = frozenset(
@@ -12137,6 +12237,7 @@ _ROLE_ORCHESTRATOR = frozenset(
         "rag_search",
         "rag_list",
         "feed_status",
+        "time_now",
     }
 )
 ROLES: dict[str, frozenset[str]] = {
@@ -12228,6 +12329,7 @@ def build_tools(tier: str = "admin", role: str = "") -> list[dict]:
         tools += _SANCTIONS
     tools += _TICKET
     tools += _REASONING
+    tools += _TIME
     tools += _INTEL
     if settings.ds_kernel_url:
         tools += _DS
@@ -12260,6 +12362,7 @@ def all_schemas() -> list[dict]:
     groups: tuple[list[dict], ...]
     groups = (_RAG, _WEB, _MARKETS, _MACRO, _TRAVEL, _VIDEO, _INTEGRITY, _POLITICS, _OFFSHORE)
     groups += (_SANCTIONS,)
+    groups += (_TIME,)
     groups += (_TICKET, _REASONING, _INTEL, _DS, _BINARY, _BROWSER, _GRAPH, _GRAPH_PROVISIONING)
     groups += (_RESOURCE_TOOLS,)
     return [t["function"] for g in groups for t in g]

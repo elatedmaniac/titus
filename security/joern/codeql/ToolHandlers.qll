@@ -102,6 +102,7 @@ predicate toolHandler(string file, string name) {
   file = "tools.py" and name = "ticket_recall" or
   file = "tools.py" and name = "ticket_start" or
   file = "tools.py" and name = "ticket_update" or
+  file = "tools.py" and name = "time_now" or
   file = "tools.py" and name = "web_fetch" or
   file = "tools.py" and name = "web_search" or
   file = "tools.py" and name = "youtube_search"

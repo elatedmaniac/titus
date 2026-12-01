@@ -132,6 +132,8 @@ async def dispatch(name, args):
         return await tools.ticket_recall(ref=args["ref"], query=args["query"], before=args["before"])
     if name == "research_brief":
         return await tools.research_brief()
+    if name == "time_now":
+        return await tools.time_now(zone=args["zone"], years=args["years"], months=args["months"], weeks=args["weeks"], days=args["days"], hours=args["hours"], minutes=args["minutes"], weekday=args["weekday"], at=args["at"], until=args["until"])
     if name == "rule_propose":
         return await tools.rule_propose(name=args["name"], rule=args["rule"], meaning=args["meaning"], args=args["args"], kinds=args["kinds"], single=args["single"])
     if name == "ticket_update":
@@ -283,6 +285,7 @@ async def model(prompt):
     await dispatch("preference_note", {"key": prompt, "value": prompt})
     await dispatch("ticket_recall", {"ref": prompt, "query": prompt, "before": prompt})
     await dispatch("research_brief", {})
+    await dispatch("time_now", {"zone": prompt, "years": prompt, "months": prompt, "weeks": prompt, "days": prompt, "hours": prompt, "minutes": prompt, "weekday": prompt, "at": prompt, "until": prompt})
     await dispatch("rule_propose", {"name": prompt, "rule": prompt, "meaning": prompt, "args": prompt, "kinds": prompt, "single": prompt})
     await dispatch("ticket_update", {"reason": prompt, "status": prompt, "goal": prompt, "done_when": prompt, "constraints": prompt})
     await dispatch("ticket_close", {"outcome": prompt, "evidence": prompt})

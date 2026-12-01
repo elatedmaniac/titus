@@ -613,6 +613,22 @@
    "params": [],
    "async": true
   },
+  "time_now": {
+   "call": "tools.time_now",
+   "params": [
+    "zone",
+    "years",
+    "months",
+    "weeks",
+    "days",
+    "hours",
+    "minutes",
+    "weekday",
+    "at",
+    "until"
+   ],
+   "async": true
+  },
   "rule_propose": {
    "call": "tools.rule_propose",
    "params": [

@@ -46,6 +46,8 @@ CORE: frozenset[str] = frozenset(
         # Reasons over what any domain's tools recorded, so it belongs to none of them.
         "research_brief",
         "rule_propose",
+        # The model has no clock: every question about "today" starts here.
+        "time_now",
     }
 )
 
