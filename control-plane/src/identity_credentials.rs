@@ -416,11 +416,21 @@ impl Credentials {
             }
             _ => return Err((StatusCode::SERVICE_UNAVAILABLE, "unavailable")),
         };
+        Self::deliver(out, &key).await
+    }
+
+    /// The network half of `send`: resolve, refuse an address that is not public, connect
+    /// to that address only, and carry the answer back with the key replaced.
+    async fn deliver(
+        out: credential_egress::Outbound,
+        key: &str,
+    ) -> std::result::Result<Response, (StatusCode, &'static str)> {
         let unreachable = (StatusCode::BAD_GATEWAY, "provider unreachable");
         let _slot = SENDS
             .acquire()
             .await
             .map_err(|_| (StatusCode::SERVICE_UNAVAILABLE, "unavailable"))?;
+        let timeout = out.timeout;
         let sent = async {
             let address = tokio::net::lookup_host((out.host.as_str(), 443))
                 .await
@@ -476,7 +486,7 @@ impl Credentials {
             }
             Ok(answer)
         };
-        tokio::time::timeout(out.timeout, sent)
+        tokio::time::timeout(timeout, sent)
             .await
             .map_err(|_| (StatusCode::GATEWAY_TIMEOUT, "provider timed out"))?
     }
@@ -695,6 +705,36 @@ mod tests {
                 "{name} {req}"
             );
         }
+    }
+
+    /// The network half against a real provider, with a made-up key: FRED answers 400 and
+    /// names the key it was given, so this shows the request arrived with the key in place
+    /// and that the echo does not come back. Needs the internet:
+    /// `cargo test --lib a_request_reaches_the_provider -- --ignored`.
+    #[tokio::test]
+    #[ignore = "needs the internet"]
+    async fn a_request_reaches_the_provider_with_the_key_and_the_echo_is_replaced() {
+        let key = "made-up-".repeat(4);
+        let key = key.as_str();
+        let placeholder = "tkp_0123456789abcdef0123456789abcdef01234567";
+        let out = credential_egress::plan(
+            &json!({"placeholder": placeholder, "method": "GET", "timeout": 30,
+                    "url": format!("https://api.stlouisfed.org/fred/series?series_id=GDP&file_type=json&api_key={placeholder}"),
+                    "headers": {"accept": "application/json"}}),
+            key,
+            &["api.stlouisfed.org".to_owned()],
+        )
+        .unwrap();
+        let answer = Credentials::deliver(out, key).await.unwrap();
+        assert_eq!(answer.headers()["x-upstream-status"], "400");
+        let body = axum::body::to_bytes(answer.into_body(), 65536)
+            .await
+            .unwrap();
+        let text = String::from_utf8_lossy(&body);
+        // "not set" would mean the key never arrived; this wording means a key did.
+        assert!(text.contains("api_key is not a 32 character"), "{text}");
+        assert!(!text.contains(key), "{text}");
+        println!("{text}");
     }
 
     #[test]
