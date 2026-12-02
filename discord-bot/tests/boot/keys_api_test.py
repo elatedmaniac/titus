@@ -58,7 +58,7 @@ class Store:
             {"name": n, "created_ns": 5, "verified_ns": None} for (e, n) in self.rows if e == email
         ]
 
-    async def credential_set(self, email, name, value):
+    async def credential_set(self, email, name, value, hosts=None):
         self._check()
         self.rows[(email, name)] = value
         return {"name": name}
@@ -72,9 +72,6 @@ class Store:
         for k in gone:
             del self.rows[k]
         return {"removed": len(gone)}
-
-    async def credential_open(self, email, name):
-        return self.rows[(email, name)]
 
 
 class KeysApi(unittest.IsolatedAsyncioTestCase):

@@ -1,10 +1,11 @@
 """Bring-your-own API keys: whose key a third-party tool runs under (docs/byok.md).
 
 A person registers a provider key with `/keys set` (or the VS Code command); the control
-plane seals it per principal and the bot opens it for one call at a time, caching the
-plaintext briefly in memory. Resolution order for a tool's key:
+plane seals it per principal and never gives it back. A tool that runs under a person's own
+key gets a placeholder for it, and the request leaves through the control plane, which puts
+the key in (`credential_egress`). Resolution order for a tool's key:
 
-1. the current person's own key, when they registered one;
+1. the current person's own key, when they registered one (a placeholder, never the key);
 2. for an unmetered provider (Tavily, FRED, api.data.gov, LDA), the operator's key from the
    environment, as before;
 3. nothing: the tool says it is not configured for this person.
@@ -28,6 +29,7 @@ from typing import TYPE_CHECKING, Any
 
 import httpx
 
+from . import credential_egress
 from .config import settings
 from .context import current
 
@@ -112,9 +114,7 @@ LIMITS = {
     "lda": 128,
 }
 SOURCE_LIMIT = 256
-CACHE_SECONDS = 300.0
 
-_cache: dict[tuple[str, str], tuple[str, float]] = {}
 _link: LinkClient | None = None
 
 
@@ -186,9 +186,8 @@ def held() -> frozenset[str]:
 
 
 def forget(email: str) -> None:
-    """Drop cached plaintext for one person (after a set or clear)."""
-    for key in [k for k in _cache if k[0] == email]:
-        _cache.pop(key, None)
+    """Stop routing one person's placeholders (after a set or clear)."""
+    credential_egress.forget(email)
 
 
 async def prefetch() -> frozenset[str]:
@@ -199,55 +198,40 @@ async def prefetch() -> frozenset[str]:
         return frozenset()
     if "names" in ctx.credentials:
         return frozenset(ctx.credentials["names"])
-    found: set[str] = set()
+    found: dict[str, int] = {}
     try:
         rows = await _client().credentials_list(ctx.google_email)
-        found = {
-            str(r.get("name", ""))
-            for r in rows
-            if valid_name(str(r.get("name", ""))) and r.get("status") != "invalid"
-        }
-    except (httpx.HTTPError, ValueError, KeyError) as exc:
+        for r in rows:
+            name = str(r.get("name", ""))
+            if not valid_name(name) or r.get("status") == "invalid":
+                continue
+            if name not in PROVIDERS and not r.get("hosts"):
+                # Stored before a source's key was bound to its hosts: it cannot be sent
+                # anywhere until the person stores it again.
+                log.warning("credential_unbound rid=%s name=%s", ctx.request_id, name)
+                continue
+            found[name] = int(r.get("created_ns") or 0)
+    except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
         log.warning("credentials_list_failed rid=%s kind=%s", ctx.request_id, type(exc).__name__)
     ctx.credentials["names"] = frozenset(found)
+    ctx.credentials["stored"] = found
     return frozenset(found)
 
 
 async def get(name: str) -> str:
-    """The current person's own key for `name`, "" when they have none."""
+    """A placeholder for the current person's own key `name`, "" when they have none. The
+    key itself never reaches this process: a request carrying the placeholder is sent by
+    the control plane (`credential_egress`)."""
     ctx = _context()
     if ctx is None or not valid_name(name):
         return ""
-    if "names" in ctx.credentials and name not in ctx.credentials["names"]:
+    if "names" not in ctx.credentials:
+        await prefetch()
+    if name not in ctx.credentials["names"]:
         return ""
-    key = (ctx.google_email, name)
-    hit = _cache.get(key)
-    now = time.monotonic()
-    if hit and hit[1] > now:
-        return hit[0]
-    try:
-        value = await _client().credential_open(ctx.google_email, name)
-    except httpx.HTTPStatusError as exc:
-        if exc.response.status_code == 404:
-            return ""
-        log.warning(
-            "credential_open_refused rid=%s name=%s status=%s",
-            ctx.request_id,
-            name,
-            exc.response.status_code,
-        )
-        return ""
-    except (httpx.HTTPError, ValueError, KeyError) as exc:
-        log.warning(
-            "credential_open_failed rid=%s name=%s kind=%s",
-            ctx.request_id,
-            name,
-            type(exc).__name__,
-        )
-        return ""
-    if value:
-        _cache[key] = (value, now + CACHE_SECONDS)
-    return value
+    return credential_egress.placeholder(
+        ctx.google_email, name, ctx.credentials.get("stored", {}).get(name, 0)
+    )
 
 
 async def resolve(name: str) -> str:
@@ -258,9 +242,23 @@ async def resolve(name: str) -> str:
     return operator_fallback(name)
 
 
+def bound_hosts(name: str) -> list[str] | None:
+    """The hosts a YAML source's key is stored with (the spec's own); None for a listed
+    provider, whose hosts the control plane fixes. ValueError for a source there is no spec
+    for: its key could be sent nowhere."""
+    if name in PROVIDERS:
+        return None
+    from . import source_specs
+
+    spec = source_specs.get(name.removeprefix("source:"))
+    if spec is None:
+        raise ValueError(f"there is no source {name.removeprefix('source:')!r}")
+    return sorted({h.lower() for h in spec.hosts})
+
+
 async def remember(email: str, name: str, value: str) -> dict[str, Any]:
-    """Store a person's key (after `valid_value`); the cache forgets any older one."""
-    out = await _client().credential_set(email, name, value)
+    """Store a person's key (after `valid_value`); older placeholders stop routing."""
+    out = await _client().credential_set(email, name, value, bound_hosts(name))
     forget(email)
     return out
 

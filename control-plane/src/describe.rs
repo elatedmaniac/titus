@@ -418,7 +418,7 @@ pub const ROUTES: &[Route] = &[
     Route::new(
         "identity",
         "POST",
-        "/internal/credentials/open",
+        "/internal/credentials/send",
         Auth::Workload,
     ),
     Route::new("identity", "GET", "/principals", Auth::Workload),

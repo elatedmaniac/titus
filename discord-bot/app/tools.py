@@ -69,7 +69,7 @@ from . import (
 from .config import settings
 from . import bolt
 from . import kinds
-from . import user_credentials
+from . import credential_egress, user_credentials
 from . import tool_specs as _specs  # noqa: E402 — the one tool registration
 
 
@@ -133,14 +133,16 @@ _ds = httpx.AsyncClient(
     verify=project_tls.verify(settings.ds_kernel_url),
     event_hooks={"request": [_acting_user(DS_KERNEL_AUDIENCE)]},
 )
-_tavily = httpx.AsyncClient(base_url="https://api.tavily.com", timeout=60.0)
-_quiver = httpx.AsyncClient(
+# A person's own key is a placeholder here; a request carrying one leaves through the control
+# plane, which puts the key in (credential_egress). The same holds for _lda, _fec, _congress.
+_tavily = credential_egress.client(base_url="https://api.tavily.com", timeout=60.0)
+_quiver = credential_egress.client(
     base_url="https://api.quiverquant.com/beta/",
     timeout=30.0,
     follow_redirects=False,
     headers={"Accept": "application/json", "User-Agent": "titus-research-agent/1"},
 )
-_fred = httpx.AsyncClient(
+_fred = credential_egress.client(
     base_url="https://api.stlouisfed.org/fred/",
     timeout=30.0,
     follow_redirects=False,
@@ -1807,6 +1809,9 @@ def _serp(key: str) -> Any:
     client = _serp_clients.get(digest)
     if client is None:
         client = _serp_clients[digest] = serpapi.Client(api_key=key, timeout=30)
+        if credential_egress.owner(key):
+            # A person's own key: the session's requests leave through the control plane.
+            client.session.mount("https://", credential_egress.RequestsAdapter())
     return client
 
 
@@ -1826,6 +1831,7 @@ async def _serp_search(
     """
     query = {k: v for k, v in params.items() if v not in (None, "")}
     key = await user_credentials.resolve("serpapi")
+    credential_egress.note_loop()
 
     def call() -> tuple[int, bytes]:
         try:
@@ -3056,19 +3062,19 @@ async def federal_awards(
 # without one they run on the shared DEMO_KEY, 30 requests an hour for everyone using it.
 
 _DATA_GOV_DEMO_KEY = "DEMO_KEY"
-_lda = httpx.AsyncClient(
+_lda = credential_egress.client(
     base_url="https://lda.gov/api/v1/",
     timeout=30.0,
     follow_redirects=False,
     headers={"Accept": "application/json", "User-Agent": "titus-research-agent/1"},
 )
-_fec = httpx.AsyncClient(
+_fec = credential_egress.client(
     base_url="https://api.open.fec.gov/v1/",
     timeout=45.0,
     follow_redirects=False,
     headers={"Accept": "application/json", "User-Agent": "titus-research-agent/1"},
 )
-_congress = httpx.AsyncClient(
+_congress = credential_egress.client(
     base_url="https://api.congress.gov/v3/",
     # Connects fast, so a silent read is an outage: give up at 15 s, not 30.
     timeout=httpx.Timeout(15.0, connect=5.0),
@@ -5147,7 +5153,9 @@ async def _web_fetch_tavily(url: str) -> str:
     if not key:
         return _down("Web fetch", RuntimeError("docling unreachable and no Tavily key"))
     try:
-        r = await _tavily.post("/extract", json={"api_key": key, "urls": [url]})
+        r = await _tavily.post(
+            "/extract", headers={"Authorization": f"Bearer {key}"}, json={"urls": [url]}
+        )
         r.raise_for_status()
     except httpx.HTTPError as exc:
         return _down("Web fetch", exc)

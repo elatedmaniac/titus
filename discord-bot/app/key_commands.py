@@ -91,6 +91,7 @@ class KeyModal(discord.ui.Modal):
         problem = user_credentials.valid_value(self.name, value)
         if problem:
             raise ValueError(f"Not stored: {problem}.")
+        user_credentials.bound_hosts(self.name)  # a source with no spec is refused here
         outcome = await user_credentials.checked_probe(ctx.google_email, self.name, value)
         if outcome == "refused":
             raise ValueError(f"Not stored: {label(self.name)} refused that key (401/403).")

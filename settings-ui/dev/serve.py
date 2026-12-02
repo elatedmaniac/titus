@@ -76,9 +76,10 @@ class FakeLink:
     async def credentials_list(self, email):
         return [dict(r) for (e, _n), r in sorted(self.rows.items()) if e == email]
 
-    async def credential_set(self, email, name, value):
+    async def credential_set(self, email, name, value, hosts=None):
         self.rows[(email, name)] = {
             "name": name,
+            "hosts": hosts,
             "created_ns": time.time_ns(),
             "verified_ns": None,
             "status": "stored",
@@ -102,14 +103,6 @@ class FakeLink:
         for k in gone:
             del self.rows[k]
         return {"removed": len(gone)}
-
-    async def credential_open(self, email, name):
-        row = self.rows.get((email, name))
-        if row is None:
-            raise httpx.HTTPStatusError(
-                "404", request=httpx.Request("POST", "http://x"), response=httpx.Response(404)
-            )
-        return row["_value"]
 
 
 async def fake_probe(name: str, value: str):
