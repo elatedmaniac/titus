@@ -538,6 +538,15 @@
    ],
    "async": true
   },
+  "dataset_query": {
+   "call": "tools.dataset_query",
+   "params": [
+    "sql",
+    "limit",
+    "save_as"
+   ],
+   "async": true
+  },
   "ticket_start": {
    "call": "tools.ticket_start",
    "params": [

@@ -198,6 +198,27 @@ recreate `data-broker` and `discord-bot`.
 
 Dataset tools stage approved inputs in session workers; NASA GISTEMP is available as `source=nasa`, `ref=gistemp-global`. The fixed `dataset_trend` tool fits annual CSV observations and reports conditional projections with input hashes and coverage. Three more tools run fixed code in the worker (`ds-kernel/session_analysis.py`) instead of code the model writes: `dataset_prepare` writes a copy of a table without exact duplicate rows and with missing-value markers blanked; `dataset_rank` ranks numeric columns against a target with rank-based statistics; `dataset_baseline` cross-validates a plain model for a target under one fixed protocol, beside a reference model, keeping rows with identical features in one fold.
 
+`dataset_query` runs one SQL statement the model writes, in DuckDB, over the session's files
+(`ds-kernel/session_query.py`). It needs no approval where `run_python` does, because of what
+the engine is allowed rather than what the statement says:
+
+- The statement must parse as a single `SELECT` (`DESCRIBE` and `SUMMARIZE` are that type);
+  anything that creates, copies, attaches, sets or installs is rejected before it runs.
+- The engine may open only the regular top-level session files the statement names
+  (`allowed_paths`), with all other file and network access off and the configuration locked.
+  A wildcard, a directory, a symlink or a URL is a permission error.
+- A Parquet file is listed only if `session_parquet` accepts its footer (no Brotli; see
+  [linting.md](linting.md), "Dependencies").
+- The engine runs in a child process with a time limit, a memory limit and no spill directory,
+  so a statement or file that ends or stalls it is a rejected call, not a lost session.
+
+`save_as` writes the whole answer to a new session file (zstd Parquet or CSV); an existing
+file is never replaced. The limits are constants at the top of the module.
+
+DuckDB is the analysis engine for session files only. The services' own stores stay on SQLite
+and PostgreSQL: they are written a row at a time by several processes or connections, which
+DuckDB's one-writer, column-oriented design is not built for.
+
 ## Rollback
 
 The pre-migration image is tagged `vulkan-rollback:data-broker-before-native-all`,

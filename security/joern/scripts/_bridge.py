@@ -116,6 +116,8 @@ async def dispatch(name, args):
         return await tools.dataset_rank(filename=args["filename"], target=args["target"], positive=args["positive"], member=args["member"], sheet=args["sheet"])
     if name == "dataset_baseline":
         return await tools.dataset_baseline(filename=args["filename"], target=args["target"], positive=args["positive"], member=args["member"], sheet=args["sheet"])
+    if name == "dataset_query":
+        return await tools.dataset_query(sql=args["sql"], limit=args["limit"], save_as=args["save_as"])
     if name == "ticket_start":
         return await tools.ticket_start(goal=args["goal"], done_when=args["done_when"], constraints=args["constraints"], ref=args["ref"])
     if name == "ticket_log":
@@ -277,6 +279,7 @@ async def model(prompt):
     await dispatch("dataset_prepare", {"filename": prompt, "member": prompt, "sheet": prompt, "drop_duplicates": prompt, "columns": prompt})
     await dispatch("dataset_rank", {"filename": prompt, "target": prompt, "positive": prompt, "member": prompt, "sheet": prompt})
     await dispatch("dataset_baseline", {"filename": prompt, "target": prompt, "positive": prompt, "member": prompt, "sheet": prompt})
+    await dispatch("dataset_query", {"sql": prompt, "limit": prompt, "save_as": prompt})
     await dispatch("ticket_start", {"goal": prompt, "done_when": prompt, "constraints": prompt, "ref": prompt})
     await dispatch("ticket_log", {"kind": prompt, "text": prompt, "evidence": prompt})
     await dispatch("ticket_ask", {"text": prompt, "answer_type": prompt, "options": prompt, "to": prompt, "milestone": prompt, "default": prompt})

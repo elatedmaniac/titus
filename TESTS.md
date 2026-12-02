@@ -46,7 +46,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | binary-analysis | 6 | 0 + 6 suites | 0 |
 | file-vault | 2 | 0 + 2 suites | 0 |
 | docling-ingest, qdrant | 2 | 0 + 2 suites | 0 |
-| ds-kernel | 12 | 87 + 4 suites | 0 |
+| ds-kernel | 13 | 100 + 4 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 57 | 0 |
 | data-broker (control plane) | 47 | 281 | 17 |
@@ -308,6 +308,7 @@ Run: `scripts/test.sh boot ds-kernel` (builds its own `:boot` tag; the live imag
 | `ds-kernel/tests/boot/paths_test.py` | Unit / boot | suite | ds-kernel path construction: ownership, collisions, containment. |
 | `ds-kernel/tests/boot/session_data_test.py` | Unit / boot | 20 | Independently expected statistics, parsing limits and safe archive selection. |
 | `ds-kernel/tests/boot/session_maps_test.py` | Unit / boot | 5 | Reusable geographic rendering, precision and session-file boundaries. |
+| `ds-kernel/tests/boot/session_query_test.py` | Unit / boot | 13 | dataset_query's worker code: one read-only SQL statement over the session's own files, run by DuckDB in a child process, and what it refuses. |
 | `ds-kernel/tests/boot/trend_test.py` | Unit / boot | 6 | Known annual trends, malformed inputs and complete-scan boundaries. |
 | `ds-kernel/tests/boot/worker_transport_test.py` | Unit / boot | suite | Large RPC replies must survive short writes from unbuffered Docker stdout. |
 
