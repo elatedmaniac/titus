@@ -89,6 +89,7 @@ CREATE TABLE IF NOT EXISTS principal_credential (
     name TEXT NOT NULL, payload TEXT NOT NULL,
     created_ns INTEGER NOT NULL, verified_ns INTEGER,
     status TEXT NOT NULL DEFAULT 'stored',
+    hosts TEXT,
     PRIMARY KEY (principal, name)
 );
 CREATE TABLE IF NOT EXISTS access_sync (
@@ -173,6 +174,8 @@ const LATER_COLUMNS: &[(&str, &str, &str)] = &[
         "status",
         "TEXT NOT NULL DEFAULT 'stored'",
     ),
+    // The hosts a YAML source's key may be sent to, a JSON list; NULL for a listed provider.
+    ("principal_credential", "hosts", "TEXT"),
     ("invitation", "notify_discord_id", "TEXT"),
     ("invitation", "notified_at", "INTEGER"),
     ("invitation", "invitation_id", "TEXT"),

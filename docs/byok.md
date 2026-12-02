@@ -28,8 +28,8 @@ answered.
 | `lda` | lobbying filings | no | the operator's key, else anonymous |
 | `source:<id>` | `source_fetch` for a YAML source with `auth` | no | the environment variable the spec names |
 
-Resolution is `user_credentials.resolve(name)`: the person's own key, else the operator
-fallback, else "". Metered providers skip the fallback (`METERED`); `metered_operator_keys:
+Resolution is `user_credentials.resolve(name)`: a placeholder for the person's own key
+(below), else the operator fallback, else "". Metered providers skip the fallback (`METERED`); `metered_operator_keys:
 true` in `config.yaml` re-enables it for evals and the boot suites only, and compose passes
 no `SERP_API_KEY` or `QUIVERQUANT_API_KEY` to the bot.
 
@@ -64,11 +64,77 @@ live binding (unlinked, banned, privacy-blocked or offboarding people are refuse
 
 | Route | Body | Returns |
 |---|---|---|
-| `PUT /internal/credentials` | `{email, name, value}` | `{name, created_ns}`; audit `credential.set` (name only) |
+| `PUT /internal/credentials` | `{email, name, value}`, and `hosts` for a `source:<id>` | `{name, created_ns}`; audit `credential.set` (name only) |
 | `PATCH /internal/credentials` | `{email, name, status}` | `status` `verified` (sets `verified_ns`) or `invalid`; `{name, status, verified_ns}` |
 | `DELETE /internal/credentials` | `{email, name \| "*"}` | `{removed}`; audit `credential.clear` |
-| `POST /internal/credentials` | `{email}` | `{credentials: [{name, created_ns, verified_ns}]}` |
-| `POST /internal/credentials/open` | `{email, name}` | `{name, value}` for one call; 404 when none |
+| `POST /internal/credentials` | `{email}` | `{credentials: [{name, created_ns, verified_ns, status, hosts}]}` |
+| `POST /internal/credentials/send` | a request to send under the key (below) | the provider's answer |
+
+No route returns a stored key.
+
+## Key substitution
+
+The bot never holds a stored key. A key is in the bot's memory once, while the person is
+registering it (the modal's value, the probe, the `PUT`); after that only the control plane
+can read it, and it uses it only to send requests.
+
+```mermaid
+sequenceDiagram
+    participant T as Tool (bot)
+    participant E as credential_egress (bot)
+    participant C as Control plane
+    participant P as Provider
+    T->>E: GET api.stlouisfed.org/...?api_key=tkp_3f9c...
+    Note over E: a placeholder: this person's, this turn's?
+    E->>C: POST /internal/credentials/send {email, name, placeholder, method, url, headers}
+    Note over C: person live? host bound to this key?<br/>placeholder a whole value? address public?
+    C->>P: GET ...?api_key=(the key)
+    P-->>C: 200 + body
+    Note over C: any echo of the key replaced
+    C-->>E: 200, x-upstream-status: 200, body
+    E-->>T: the provider's response
+```
+
+- **Placeholder.** `user_credentials.get` returns `tkp_` and 40 hex digits: an HMAC, under a
+  secret made at process start, of the person, the provider name and when the key was
+  stored. It is stable while the key is, so caches keyed on "which key" (QuiverQuant's plan
+  probe, the SerpApi client per key) keep working, and it means nothing outside the process.
+- **Bot side** (`discord-bot/app/credential_egress.py`). The provider clients in `tools.py`
+  and the keyed source fetch in `query_api.py` use `credential_egress.Transport`: a request
+  carrying a placeholder is described to the control plane instead of being sent; any other
+  request (an operator fallback key, or none) goes out directly as before. A placeholder
+  routes only in a turn of the person it was issued to. The SerpApi client is synchronous
+  (`requests`), so its session gets `RequestsAdapter`, which takes the same path.
+- **Control plane** (`control-plane/src/credential_egress.rs`, the pure rules;
+  `identity_credentials.rs::send`, the network half). The request is refused unless:
+  - the person is live (the same rule as every credential route);
+  - the URL is `https` on the default port, with no user part or fragment, on a host the
+    key is bound to. A listed provider's hosts are fixed in `PROVIDERS`; a `source:<id>` key
+    is bound to the hosts the bot sends with the `PUT` (the spec's own `hosts`,
+    `user_credentials.bound_hosts`), stored beside it;
+  - the placeholder is a whole query value, or a whole header value optionally after one
+    scheme word (`Bearer <key>`), and appears nowhere else: not in the path, a longer value
+    or the body;
+  - the name resolves to a public address. The control plane sits on internal networks the
+    bot is not on, so this is what keeps the route from being a way into them; the
+    connection is pinned to the address that was checked.
+  Redirects are not followed. The answer is the provider's status in `x-upstream-status`,
+  its `content-type` and `retry-after`, and its body with any copy of the key replaced by
+  `[credential]`. The body is asked for unencoded so the replacement sees it; an encoded
+  one is refused. Limits: 32 KiB request body, 25 MiB response (`RESPONSE_MAX`; a longer
+  one is refused, never truncated), 120 s, 8 requests in flight.
+
+What this does and does not change:
+
+| | Before | Now |
+|---|---|---|
+| A stored key in the bot's memory | for 300 s after each use | never |
+| A key in a bot log line, traceback or trace | possible (`api_key=` in a URL) | the placeholder at most |
+| A compromised bot process | reads every active person's keys | can spend a key at its provider's hosts, for a person it can name; cannot read or move it |
+| Operator fallback keys | in the bot's environment | unchanged: still in the bot's environment |
+
+A `source:<id>` key stored before this shipped has no hosts: it is not counted as held
+(`user_credentials.prefetch` logs `credential_unbound`) until the person stores it again.
 
 Each row carries `status`: `stored`, `verified` (a probe passed) or `invalid` (the provider
 refused it on use: `user_credentials.mark_refused`, called where a tool sees the provider's
@@ -82,9 +148,8 @@ and says so; nothing is refused for lack of a probe. Outcomes are counted in
 `discord_bot_credential_probes_total{provider,outcome}` (`ok`, `refused`, `unreachable`,
 `budget`).
 
-Opens are counted in `control_plane_credential_opens_total{name}`; there is no audit row per
-open. The bot caches an opened value in memory for 300 s per `(email, name)` and forgets it
-on set or clear (`user_credentials._cache`).
+Each request sent under a key is counted in `control_plane_credential_opens_total{name}`;
+there is no audit row per request.
 
 ## What is shared regardless of key
 
@@ -94,7 +159,12 @@ public and the cache saves quota, so this is deliberate.
 
 ## Tests
 
-`discord-bot/tests/boot/user_credentials_test.py` (resolution order, cache, per-person tool
-list, YAML source host binding, the workbench never resolving a person's key),
-`key_commands_test.py`, `keys_api_test.py`; `control-plane/src/identity_credentials.rs`
-unit tests (seal round trip and AAD binding, allowlist, cascade).
+`discord-bot/tests/boot/user_credentials_test.py` (resolution order, placeholders per person
+and per stored key, no stored value reachable from the bot, per-person tool list, a source
+key stored with its hosts, the workbench never resolving a person's key),
+`credential_egress_test.py` (which requests leave through the control plane, a placeholder
+routing only for its person, refusals as httpx errors, the SerpApi session),
+`key_commands_test.py`, `keys_api_test.py`; `control-plane/src/credential_egress.rs` unit
+tests (where the key may be placed, host binding, public addresses, the echo replacement)
+and `identity_credentials.rs` (seal round trip and AAD binding, allowlist, cascade, source
+hosts, no route returning a key).

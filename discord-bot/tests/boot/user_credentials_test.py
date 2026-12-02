@@ -1,7 +1,7 @@
 """Bring-your-own API keys (app/user_credentials, docs/byok.md): a person's own key first,
-the operator's only for an unmetered provider, metered providers never fall back; the
-plaintext cache and its expiry; per-person tool visibility; a YAML source's user key goes
-to that source's hosts only; the rules workbench never resolves a person's key."""
+the operator's only for an unmetered provider, metered providers never fall back; a person's
+key is only ever a placeholder here; per-person tool visibility; a YAML source's user key is
+stored with that source's hosts; the rules workbench never resolves a person's key."""
 
 from _check import run_unittest  # noqa: E402
 
@@ -14,6 +14,7 @@ os.environ.setdefault("DISCORD_MODEL_API_KEY", "unused")
 
 import httpx  # noqa: E402
 
+from app import credential_egress as egress  # noqa: E402
 from app import query_api, rules_api, source_specs, tools, user_credentials as uc  # noqa: E402
 from app.config import settings  # noqa: E402
 from app.context import RequestContext, bind  # noqa: E402
@@ -36,11 +37,15 @@ def context(**over):
 
 
 class FakeLink:
-    """The control plane's credential routes, in memory."""
+    """The control plane's credential routes, in memory. Like the real one it has no route
+    that returns a stored value."""
 
     def __init__(self, rows: dict[str, str] | None = None) -> None:
         self.rows = dict(rows or {})
-        self.opens = 0
+        self.hosts: dict[str, list[str] | None] = {
+            n: ["comtradeapi.un.org"] for n in self.rows if n.startswith("source:")
+        }
+        self.stored = 1
         self.down = False
 
     def _check(self):
@@ -49,21 +54,22 @@ class FakeLink:
 
     async def credentials_list(self, email):
         self._check()
-        return [{"name": n, "created_ns": 1, "verified_ns": None} for n in sorted(self.rows)]
+        return [
+            {
+                "name": n,
+                "created_ns": self.stored,
+                "verified_ns": None,
+                "hosts": self.hosts.get(n),
+            }
+            for n in sorted(self.rows)
+        ]
 
-    async def credential_open(self, email, name):
-        self._check()
-        self.opens += 1
-        if name not in self.rows:
-            raise httpx.HTTPStatusError(
-                "404", request=httpx.Request("POST", "http://x"), response=httpx.Response(404)
-            )
-        return self.rows[name]
-
-    async def credential_set(self, email, name, value):
+    async def credential_set(self, email, name, value, hosts=None):
         self._check()
         self.rows[name] = value
-        return {"name": name, "created_ns": 2}
+        self.hosts[name] = hosts
+        self.stored += 1
+        return {"name": name, "created_ns": self.stored}
 
     async def credential_clear(self, email, name="*"):
         self._check()
@@ -79,7 +85,7 @@ class FakeLink:
 
 class Resolution(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
-        uc._cache.clear()
+        egress._owners.clear()
         self.link = FakeLink({"fred": "fred-own-key1", "serpapi": "serp-own-key1"})
         self.patches = [
             patch.object(uc, "_link", self.link),
@@ -97,9 +103,14 @@ class Resolution(unittest.IsolatedAsyncioTestCase):
         with bind(context()):
             await uc.prefetch()
             self.assertEqual(uc.names(), frozenset({"fred", "serpapi"}))
-            self.assertEqual(await uc.resolve("fred"), "fred-own-key1")
+            # Their own key is a placeholder that routes to it; never the value.
+            fred = await uc.resolve("fred")
+            self.assertEqual(egress.owner(fred), ("person@example.com", "fred"))
+            self.assertRegex(fred, r"^tkp_[0-9a-f]{40}$")
             self.assertEqual(await uc.resolve("tavily"), "tavily-operator")
-            self.assertEqual(await uc.resolve("serpapi"), "serp-own-key1")
+            self.assertEqual(
+                egress.owner(await uc.resolve("serpapi")), ("person@example.com", "serpapi")
+            )
             # Metered: no key of their own, nothing -- the operator's quota is not spent.
             self.assertEqual(await uc.resolve("quiverquant"), "")
             self.assertEqual(uc.held(), frozenset({"fred", "serpapi", "tavily"}))
@@ -113,24 +124,35 @@ class Resolution(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(uc.operator_fallback("serpapi"), "serp-operator")
         self.assertEqual(uc.operator_fallback("serpapi"), "")
 
-    async def test_cache_serves_repeat_opens_and_forgets_on_change(self):
+    async def test_a_placeholder_is_stable_while_the_key_is_and_per_person(self):
+        with bind(context()):
+            first = await uc.resolve("fred")  # no prefetch: get() asks for the names itself
+            self.assertEqual(await uc.resolve("fred"), first)
+            self.assertNotEqual(await uc.resolve("serpapi"), first)
+            # A name the person did not register has no placeholder.
+            self.assertEqual(await uc.get("lda"), "")
+            # Storing or clearing a key stops the old placeholders routing.
+            await uc.remember("person@example.com", "fred", "fred-new-key12")
+            self.assertIsNone(egress.owner(first))
+        with bind(context(request_id="req-2")):
+            # The key was stored again: a new placeholder, so "which key" caches start over.
+            second = await uc.resolve("fred")
+            self.assertNotEqual(second, first)
+            self.assertEqual(await uc.clear("person@example.com", "fred"), 1)
+            self.assertIsNone(egress.owner(second))
+        with bind(context(google_email="other@example.com", request_id="req-3")):
+            self.assertNotIn(await uc.resolve("fred"), (first, second))
+
+    async def test_no_stored_value_is_reachable_from_this_process(self):
+        self.assertFalse(hasattr(uc, "_cache"))
+        from app.identity import LinkClient
+
+        self.assertFalse(hasattr(LinkClient, "credential_open"))
         with bind(context()):
             await uc.prefetch()
-            await uc.resolve("fred")
-            await uc.resolve("fred")
-            self.assertEqual(self.link.opens, 1)
-            # A name the prefetch did not list is not even asked for.
-            self.assertEqual(await uc.get("lda"), "")
-            self.assertEqual(self.link.opens, 1)
-            uc._cache[("person@example.com", "fred")] = ("stale", 0.0)
-            self.assertEqual(await uc.resolve("fred"), "fred-own-key1")
-            self.assertEqual(self.link.opens, 2)
-            await uc.remember("person@example.com", "fred", "fred-new-key12")
-            self.assertEqual(uc._cache, {})
-            self.assertEqual(await uc.resolve("fred"), "fred-new-key12")
-            self.assertEqual(await uc.clear("person@example.com", "fred"), 1)
-            # The turn's name set is fixed at prefetch; the value cache is gone.
-            self.assertEqual(uc._cache, {})
+            held = [await uc.resolve(n) for n in ("fred", "serpapi")]
+        for value in self.link.rows.values():
+            self.assertNotIn(value, " ".join(held))
 
     async def test_control_plane_down_leaves_operator_fallbacks(self):
         self.link.down = True
@@ -163,7 +185,6 @@ class Resolution(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(tools.tool_enabled("places_search"))
             self.assertFalse(tools.tool_enabled("quiver_data"))
         self.link.rows = {}
-        uc._cache.clear()
         with bind(context(google_email="other@example.com", request_id="req-2")):
             await uc.prefetch()
             names = {t["function"]["name"] for t in tools.build_tools("operator")}
@@ -183,10 +204,10 @@ class Resolution(unittest.IsolatedAsyncioTestCase):
 
 
 class Sources(unittest.IsolatedAsyncioTestCase):
-    """A YAML source's user key is `source:<id>`, sent to the spec's hosts only."""
+    """A YAML source's user key is `source:<id>`, stored with the spec's hosts."""
 
     def setUp(self):
-        uc._cache.clear()
+        egress._owners.clear()
         self.link = FakeLink({"source:comtrade": "user-comtrade-key"})
         p = patch.object(uc, "_link", self.link)
         p.start()
@@ -204,17 +225,64 @@ class Sources(unittest.IsolatedAsyncioTestCase):
                 await uc.prefetch()
                 self.assertTrue(spec.user_keyed())
                 token = await query_api.credential(spec)
-                self.assertEqual(token, "user-comtrade-key")
+                self.assertEqual(egress.owner(token), ("person@example.com", "source:comtrade"))
                 url = query_api.url_for(spec, op, params, token)
                 self.assertTrue(url.startswith(spec.keyed_base_url))
                 self.assertEqual(
                     query_api.headers_for(spec, token), {"Ocp-Apim-Subscription-Key": token}
                 )
-                # The person's key never appears in a URL for a header-auth source.
-                self.assertNotIn("user-comtrade-key", url)
+                # Not even the placeholder appears in a URL for a header-auth source.
+                self.assertNotIn(token, url)
             # Outside a turn the operator's (empty) environment applies: public preview.
             self.assertEqual(await query_api.credential(spec), "")
             self.assertTrue(query_api.url_for(spec, op, params).startswith(spec.base_url))
+
+    async def test_a_source_key_is_stored_with_the_specs_hosts(self):
+        spec = source_specs.get("comtrade")
+        self.assertEqual(uc.bound_hosts("source:comtrade"), sorted(spec.hosts))
+        self.assertIsNone(uc.bound_hosts("fred"))
+        with self.assertRaises(ValueError):
+            uc.bound_hosts("source:nosuchsource")
+        await uc.remember("person@example.com", "source:comtrade", "another-key-123")
+        self.assertEqual(self.link.hosts["source:comtrade"], sorted(spec.hosts))
+        await uc.remember("person@example.com", "fred", "fred-key-12345")
+        self.assertIsNone(self.link.hosts["fred"])
+
+    async def test_a_source_key_stored_without_hosts_is_not_used(self):
+        # A row from before keys were bound to hosts: the control plane would refuse to
+        # send it anywhere, so the turn does not count it as held.
+        self.link.hosts["source:comtrade"] = None
+        with bind(context()):
+            self.assertEqual(await uc.prefetch(), frozenset())
+            self.assertEqual(await query_api.credential(source_specs.get("comtrade")), "")
+
+    async def test_a_keyed_fetch_leaves_through_the_control_plane(self):
+        spec = source_specs.get("comtrade")
+        op = spec.operations["flows"]
+        params = {"reporterCode": "156", "cmdCode": "0201", "flowCode": "M", "period": "2023"}
+        sent = []
+
+        async def credential_send(described, timeout):
+            sent.append(described)
+            return httpx.Response(
+                200,
+                headers={"x-upstream-status": "200", "content-type": "application/json"},
+                content=b'{"data": []}',
+            )
+
+        self.link.credential_send = credential_send
+        with patch.object(egress, "_link", self.link), bind(context()):
+            await uc.prefetch()
+            token = await query_api.credential(spec)
+            body = await query_api._get(spec, op, query_api.url_for(spec, op, params, token), token)
+        self.assertEqual(body, b'{"data": []}')
+        (described,) = sent
+        self.assertEqual(
+            (described["email"], described["name"]), ("person@example.com", "source:comtrade")
+        )
+        self.assertEqual(described["headers"]["ocp-apim-subscription-key"], token)
+        self.assertTrue(described["url"].startswith(spec.keyed_base_url))
+        self.assertNotIn("user-comtrade-key", str(described))
 
     def test_rules_workbench_drafts_never_carry_a_persons_key(self):
         # A draft naming a shipped source's secret stays bound to that source's hosts, and
@@ -285,15 +353,16 @@ class Budget(unittest.IsolatedAsyncioTestCase):
         )
 
     async def test_provider_refusal_marks_the_key_invalid(self):
-        uc._cache.clear()
+        egress._owners.clear()
         link = FakeLink({"fred": "fred-own-key1"})
         with patch.object(uc, "_link", link), bind(context()):
             await uc.prefetch()
-            self.assertEqual(await uc.resolve("fred"), "fred-own-key1")
+            placeholder = await uc.resolve("fred")
+            self.assertEqual(egress.owner(placeholder), ("person@example.com", "fred"))
             await uc.mark_refused("fred")
             self.assertEqual(link.statuses, [("fred", "invalid")])
             self.assertNotIn("fred", uc.names())
-            self.assertEqual(uc._cache, {})
+            self.assertIsNone(egress.owner(placeholder))
             # Not the operator's key either: the person replaces theirs.
             with patch.object(settings, "fred_api_key", "fred-operator"):
                 self.assertEqual(await uc.resolve("fred"), "fred-operator")

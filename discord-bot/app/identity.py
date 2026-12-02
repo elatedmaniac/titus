@@ -61,10 +61,14 @@ class LinkClient:
         out = await self._credentials("POST", "/internal/credentials", {"email": email})
         return list(out.get("credentials") or [])
 
-    async def credential_set(self, email: str, name: str, value: str) -> dict:
-        return await self._credentials(
-            "PUT", "/internal/credentials", {"email": email, "name": name, "value": value}
-        )
+    async def credential_set(
+        self, email: str, name: str, value: str, hosts: list[str] | None = None
+    ) -> dict:
+        """`hosts` for a YAML source's key: the only hosts it will ever be sent to."""
+        body: dict = {"email": email, "name": name, "value": value}
+        if hosts is not None:
+            body["hosts"] = hosts
+        return await self._credentials("PUT", "/internal/credentials", body)
 
     async def credential_status(self, email: str, name: str, status: str) -> dict:
         """`verified` after a probe passed, `invalid` after the provider refused it on use."""
@@ -77,12 +81,12 @@ class LinkClient:
             "DELETE", "/internal/credentials", {"email": email, "name": name}
         )
 
-    async def credential_open(self, email: str, name: str) -> str:
-        """The plaintext for one call; raises HTTPStatusError 404 when none is on file."""
-        out = await self._credentials(
-            "POST", "/internal/credentials/open", {"email": email, "name": name}
+    async def credential_send(self, described: dict, timeout: float) -> httpx.Response:
+        """Have the control plane send one request under a person's key
+        (app/credential_egress.py); the answer as it came, whatever its status."""
+        return await self._client.post(
+            "/internal/credentials/send", json=described, timeout=timeout
         )
-        return str(out.get("value") or "")
 
     async def tokens(
         self, discord_id: str, audiences: list[str], *, rid: str = ""

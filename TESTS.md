@@ -38,7 +38,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 
 | Container | Files | Tests | Ignored / env-gated |
 |---|---|---|---|
-| discord-bot | 120 | 367 + 82 suites | 0 |
+| discord-bot | 121 | 382 + 82 suites | 0 |
 | discord-bot (+ docling-test) | 1 | 0 + 1 suites | 0 |
 | discord-bot (reasoner build stage) | 3 | 20 | 0 |
 | docling-ingest | 29 | 14 + 26 suites | 0 |
@@ -49,7 +49,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | ds-kernel | 12 | 87 + 4 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 57 | 0 |
-| data-broker (control plane) | 46 | 269 | 16 |
+| data-broker (control plane) | 47 | 280 | 16 |
 | data-broker (control plane), live | 17 | 0 + 17 suites | 0 |
 | congress-sync | 8 | 39 | 5 |
 | sandbox-broker | 1 | 3 | 0 |
@@ -102,6 +102,7 @@ Run: `scripts/test.sh boot discord-bot`; also at container start.
 | `discord-bot/tests/boot/contracts_test.py` | Unit / boot | 30 | Evidence contracts, table-driven: each adapter, given one request, projects exactly the facts its record states and leaves a receipt; a mismatched, malformed or incomplete record admits nothing and is never read as absence. The generic contract core (schema, identity, mutation, cancellation) first, … |
 | `discord-bot/tests/boot/corpus_scope_test.py` | Unit / boot | suite | Corpus scope: every search and ingest tool can target the shared or the private corpus. |
 | `discord-bot/tests/boot/corpus_upload_test.py` | Unit / boot | suite | Discord attachments into the corpus, and scan-aware status for every poller. |
+| `discord-bot/tests/boot/credential_egress_test.py` | Unit / boot | 11 | Key substitution (app/credential_egress, docs/byok.md): a request carrying a person's placeholder leaves through the control plane and no other request does; a placeholder routes only for the person it was issued to; the control plane's refusals become httpx errors a tool already reports; the SerpAp… |
 | `discord-bot/tests/boot/data_sources_test.py` | Unit / boot | suite | SDK discovery and the surrounding session/transport boundaries, without network. |
 | `discord-bot/tests/boot/deauth_test.py` | Unit / boot | suite | Revocation cancels only the affected user's active Discord handler. |
 | `discord-bot/tests/boot/derived_claims_test.py` | Unit / boot | suite | Derived claims: a count of trades meeting a qualifier, a sum over awards or filings, the change between two closes. Each is computed at check time from the recorded facts and added to the model as a fact derived from them, so it is proved or contradicted with the parts named, goes stale with them, a… |
@@ -194,7 +195,7 @@ Run: `scripts/test.sh boot discord-bot`; also at container start.
 | `discord-bot/tests/boot/turn_record_test.py` | Unit / boot | suite | The ticket record: a turn in a ticket's thread stores what it was given and chains a `turn` event with the stored digest; approvals asked during it are events too; nothing is recorded for a DM, a reader, a thread with no ticket or a turn still waiting on a person; and a failure here never reaches th… |
 | `discord-bot/tests/boot/turn_recovery_test.py` | Unit / boot | suite | Two ways a turn used to get stuck, and how it now recovers: a refused action retried (each retry is answered without a card and counted; the loop guard ends the turn at the limit), and an ingest whose wait ran out (the wait is a setting; the job is remembered and the next corpus search says when it … |
 | `discord-bot/tests/boot/upstream_cache_test.py` | Unit / boot | suite | The upstream cache: hits, stale-while-revalidate, stale-if-error, negatives, coalescing. |
-| `discord-bot/tests/boot/user_credentials_test.py` | Unit / boot | 12 | Bring-your-own API keys (app/user_credentials, docs/byok.md): a person's own key first, the operator's only for an unmetered provider, metered providers never fall back; the plaintext cache and its expiry; per-person tool visibility; a YAML source's user key goes to that source's hosts only; the rul… |
+| `discord-bot/tests/boot/user_credentials_test.py` | Unit / boot | 16 | Bring-your-own API keys (app/user_credentials, docs/byok.md): a person's own key first, the operator's only for an unmetered provider, metered providers never fall back; a person's key is only ever a placeholder here; per-person tool visibility; a YAML source's user key is stored with that source's … |
 | `discord-bot/tests/boot/wakeup_delivery_test.py` | Unit / boot | 5 | Durable callback acceptance, delivery retry, duplicate suppression and lease recovery. |
 | `discord-bot/tests/boot/workload_identity_test.py` | Unit / boot | suite | Identity calls carry a per-request workload token; static secrets are a logged fallback. |
 
@@ -345,12 +346,13 @@ Run: `cargo test` in the image build, network off.
 |---|---|---|---|
 | `control-plane/src/approvals.rs` | Unit / integration (Rust) | 13 | Human approvals for gated catalog tools, held by discord-link. A record pins one tool call: the canonical arguments and the target fields a service can check (`bind`). It is approved or declined once, then consumed once when a task bundle is minted for it. The bot reports who clicked; Discord clicks… |
 | `control-plane/src/browser_identity.rs` | Unit / integration (Rust) | 1 | Access browser verification with bounded key refresh and no header-only fallback. |
+| `control-plane/src/credential_egress.rs` | Unit / integration (Rust) | 9 | What may leave under a person's key (docs/byok.md, "Key substitution"). The bot never receives a stored key. It builds the request it wants sent with a placeholder where the key belongs and posts that description to `/internal/credentials/send`; this module decides whether the request may go and put… |
 | `control-plane/src/describe.rs` | Unit / integration (Rust) | 2 | What this control plane mounts, for `control-plane --print-routes` and docs/SYSTEM.md. The tables below are checked against the router and match-arm sources by the tests at the bottom: add a route without listing it here (or the reverse) and `cargo test` fails, so the generated system description ca… |
 | `control-plane/src/graph_provisioner.rs` | Unit / integration (Rust) | 2 | Native lifecycle handlers over the existing provisioner graphs table. |
 | `control-plane/src/identity_access_sync.rs` | Unit / integration (Rust) | 6 | Keeps the Cloudflare Access group "Titus invited" equal to the roster. Access is the door to the agent host; the allow policy on that application includes this group and excludes the offboarded group. The roster (`auth_principals`) is the invitation list, so the group is derived from it here and nev… |
 | `control-plane/src/identity_api.rs` | Unit / integration (Rust) | 2 (1 ignored) | Native identity mutations and signing over the established authority tables. |
 | `control-plane/src/identity_cli.rs` | Unit / integration (Rust) | 4 | Operator subcommands that replaced the Python one-shots run inside the image: token minting, key generation, inference issuer/workload keys, privacy maintenance, the identity migration journal and offline storage preparation. Every command reads the same environment and stdin contract as its predece… |
-| `control-plane/src/identity_credentials.rs` | Unit / integration (Rust) | 7 | Bring-your-own API keys: a person's third-party credentials, sealed per principal in the identity store and opened for the bot one call at a time. The bot never holds a long-lived copy: it asks `/internal/credentials/open` with the person's verified email (the identity both Discord and the session A… |
+| `control-plane/src/identity_credentials.rs` | Unit / integration (Rust) | 9 | Bring-your-own API keys: a person's third-party credentials, sealed per principal in the identity store and put into the bot's outgoing requests here. No route returns a stored key. The bot describes the request it wants sent, with a placeholder where the key belongs, to `/internal/credentials/send`… |
 | `control-plane/src/identity_inference.rs` | Unit / integration (Rust) | 1 | Workload OAuth and automatic issuer rotation on the existing private stores. |
 | `control-plane/src/identity_ops.rs` | Unit / integration (Rust) | 4 | The last identity routes that still ran in Python: health, retired graph admission, audit and onboarding reads, the bot's role projection, and the private broker authority document. Plus the native startup self-test. |
 | `control-plane/src/identity_reads.rs` | Unit / integration (Rust) | 1 (1 ignored) | Native read-only compatibility endpoints over the authoritative identity tables. |

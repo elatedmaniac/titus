@@ -12,7 +12,9 @@ import re
 from typing import Any
 from urllib.parse import urlencode
 
-from . import data_sources
+import httpx
+
+from . import credential_egress, data_sources
 from .source_specs import Operation, SourceSpec
 
 
@@ -169,7 +171,39 @@ class RateLimited(SourceError):
     pass
 
 
+_keyed = credential_egress.client(follow_redirects=False)
+
+
+async def _get_keyed(spec: SourceSpec, op: Operation, url: str, token: str) -> bytes:
+    """One page under the person's own key: `token` is a placeholder, and the request leaves
+    through the control plane, which sends it only to the hosts the key was stored with."""
+    data_sources.check_url(spec.id, url)
+    headers = {"User-Agent": "strands-agents-data/1.0", **headers_for(spec, token)}
+    try:
+        # The URL is the spec's own endpoint (url_for), checked against its hosts above.
+        # nosemgrep: project.python.httpx-url-not-fixed
+        r = await _keyed.get(url, headers=headers, timeout=spec.limits.seconds)
+    except credential_egress.Refused as exc:
+        raise SourceError(f"The source could not be asked under your key: {exc}.") from None
+    except httpx.HTTPError as exc:
+        raise SourceError(f"The source is unreachable ({exc}).") from None
+    if r.status_code == 429:
+        raise RateLimited(
+            "The source is rate limiting (HTTP 429); wait a minute before the next call."
+        )
+    if len(r.content) > spec.limits.bytes:
+        raise SourceError("The response exceeds the source's byte limit; narrow it.")
+    if r.status_code not in REPORTED:
+        raise SourceError(f"The source refused the query: HTTP {r.status_code}")
+    if r.status_code != 200:
+        message = error_in(op, r.content) or f"HTTP {r.status_code}"
+        raise SourceError(f"The source refused the query: {message}")
+    return r.content
+
+
 async def _get(spec: SourceSpec, op: Operation, url: str, token: str = "") -> bytes:
+    if credential_egress.owner(token):
+        return await _get_keyed(spec, op, url, token)
     data = bytearray()
     async with (
         asyncio.timeout(spec.limits.seconds),

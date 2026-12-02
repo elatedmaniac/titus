@@ -1211,6 +1211,8 @@ pub(crate) mod identity_google;
 
 pub(crate) mod identity_credentials;
 
+pub(crate) mod credential_egress;
+
 pub(crate) mod identity_access_sync;
 
 pub(crate) mod identity_dashboard;

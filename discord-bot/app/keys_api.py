@@ -85,6 +85,10 @@ async def set_key(request: Request) -> JSONResponse:
     problem = user_credentials.valid_value(name, value)
     if problem:
         return _error(400, problem)
+    try:
+        user_credentials.bound_hosts(name)
+    except ValueError as exc:
+        return _error(400, str(exc))
     outcome = await user_credentials.checked_probe(email, name, value)
     if outcome == "refused":
         return _error(422, "the provider refused that key")
