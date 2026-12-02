@@ -49,7 +49,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | ds-kernel | 12 | 87 + 4 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 57 | 0 |
-| data-broker (control plane) | 47 | 280 | 16 |
+| data-broker (control plane) | 47 | 281 | 17 |
 | data-broker (control plane), live | 17 | 0 + 17 suites | 0 |
 | congress-sync | 8 | 39 | 5 |
 | sandbox-broker | 1 | 3 | 0 |
@@ -352,7 +352,7 @@ Run: `cargo test` in the image build, network off.
 | `control-plane/src/identity_access_sync.rs` | Unit / integration (Rust) | 6 | Keeps the Cloudflare Access group "Titus invited" equal to the roster. Access is the door to the agent host; the allow policy on that application includes this group and excludes the offboarded group. The roster (`auth_principals`) is the invitation list, so the group is derived from it here and nev… |
 | `control-plane/src/identity_api.rs` | Unit / integration (Rust) | 2 (1 ignored) | Native identity mutations and signing over the established authority tables. |
 | `control-plane/src/identity_cli.rs` | Unit / integration (Rust) | 4 | Operator subcommands that replaced the Python one-shots run inside the image: token minting, key generation, inference issuer/workload keys, privacy maintenance, the identity migration journal and offline storage preparation. Every command reads the same environment and stdin contract as its predece… |
-| `control-plane/src/identity_credentials.rs` | Unit / integration (Rust) | 9 | Bring-your-own API keys: a person's third-party credentials, sealed per principal in the identity store and put into the bot's outgoing requests here. No route returns a stored key. The bot describes the request it wants sent, with a placeholder where the key belongs, to `/internal/credentials/send`… |
+| `control-plane/src/identity_credentials.rs` | Unit / integration (Rust) | 10 (1 ignored) | Bring-your-own API keys: a person's third-party credentials, sealed per principal in the identity store and put into the bot's outgoing requests here. No route returns a stored key. The bot describes the request it wants sent, with a placeholder where the key belongs, to `/internal/credentials/send`… |
 | `control-plane/src/identity_inference.rs` | Unit / integration (Rust) | 1 | Workload OAuth and automatic issuer rotation on the existing private stores. |
 | `control-plane/src/identity_ops.rs` | Unit / integration (Rust) | 4 | The last identity routes that still ran in Python: health, retired graph admission, audit and onboarding reads, the bot's role projection, and the private broker authority document. Plus the native startup self-test. |
 | `control-plane/src/identity_reads.rs` | Unit / integration (Rust) | 1 (1 ignored) | Native read-only compatibility endpoints over the authoritative identity tables. |
