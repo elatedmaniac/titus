@@ -176,6 +176,7 @@ SPECS: dict[str, ToolSpec] = {
         T("dataset_prepare", "operator", "prose", private=True),
         T("dataset_rank", "operator", "prose", private=True),
         T("dataset_baseline", "operator", "prose", private=True),
+        T("dataset_query", "operator", "prose", private=True),
         T("ticket_start", "operator", "internal"),
         T("ticket_log", "operator", "internal"),
         T("ticket_ask", "operator", "internal"),

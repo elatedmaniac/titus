@@ -223,6 +223,7 @@ _CHECKPOINT_PROGRESS = frozenset(
         "dataset_prepare",
         "dataset_rank",
         "dataset_baseline",
+        "dataset_query",
         "threat_lookup",
         "threat_export",
         "graph_query",
@@ -300,7 +301,8 @@ a showtime) and say which date you used. Never state today's date from memory.
 
 For dataset analysis, use dataset_files/dataset_fetch to stage data, then
  dataset_profile. If the profile reports duplicate rows or missing-value markers,
- run dataset_prepare and analyse the prepared file. Use dataset_rank to see which
+ run dataset_prepare and analyse the prepared file. Use dataset_query (SQL) to
+ filter, join, aggregate or reshape session files. Use dataset_rank to see which
  columns separate a target and dataset_baseline for a validated baseline model
  before writing any modelling code; use dataset_forecast for evaluated annual
  forecasts; never send CSV files to web_fetch or RAG.

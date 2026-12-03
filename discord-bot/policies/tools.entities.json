@@ -767,6 +767,19 @@
   {
     "uid": {
       "type": "Tool",
+      "id": "dataset_query"
+    },
+    "attrs": {},
+    "parents": [
+      {
+        "type": "ToolGroup",
+        "id": "operator"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Tool",
       "id": "dataset_forecast"
     },
     "attrs": {},

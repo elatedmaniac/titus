@@ -64,6 +64,7 @@ COPY --chown=${DS_UID}:${DS_GID} session_maps.py ${PYTHON_SITE}/session_maps.py
 COPY --chown=${DS_UID}:${DS_GID} session_data.py ${PYTHON_SITE}/session_data.py
 COPY --chown=${DS_UID}:${DS_GID} session_parquet.py ${PYTHON_SITE}/session_parquet.py
 COPY --chown=${DS_UID}:${DS_GID} session_analysis.py ${PYTHON_SITE}/session_analysis.py
+COPY --chown=${DS_UID}:${DS_GID} session_query.py ${PYTHON_SITE}/session_query.py
 COPY --chown=${DS_UID}:${DS_GID} map_assets.py ${PYTHON_SITE}/map_assets.py
 # The authorization policy, read at boot by app/authz.py.
 COPY --chown=${DS_UID}:${DS_GID} policies /app/policies

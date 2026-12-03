@@ -7260,13 +7260,20 @@ async def dataset_profile(
 _ANALYSIS_REPORT_CHARS = 12_000
 
 
-async def _worker_report(function: str, arguments: dict, *, label: str, statuses: set[str]):
-    """Run one fixed function of the worker's session_analysis module and return its report.
+async def _worker_report(
+    function: str,
+    arguments: dict,
+    *,
+    label: str,
+    statuses: set[str],
+    module: str = "session_analysis",
+):
+    """Run one fixed function of a worker module and return its report.
 
-    `function` is a literal chosen by the calling handler. The arguments travel as one JSON
-    string literal that the worker parses, so no argument is ever Python syntax."""
+    `function` and `module` are literals chosen by the calling handler. The arguments travel
+    as one JSON string literal that the worker parses, so no argument is ever Python syntax."""
     code = (
-        "import json as _analysis_json\nimport session_analysis as _session_analysis\n"
+        f"import json as _analysis_json\nimport {module} as _session_analysis\n"
         f"print(_analysis_json.dumps(_session_analysis.{function}("
         f"**_analysis_json.loads({json.dumps(arguments)!r}))))"
     )
@@ -7412,6 +7419,39 @@ async def dataset_baseline(
         "modelled",
         filename, target, positive, member, sheet,
     )  # fmt: skip
+
+
+async def dataset_query(sql: str, limit: int = 50, save_as: str | None = None) -> str:
+    """Fixed worker code; the statement is JSON data, never Python syntax, and runs in an
+    engine that can open only the session files it names (ds-kernel/session_query.py)."""
+    if not isinstance(sql, str) or not sql.strip() or len(sql) > 8000:
+        return Failure("Send one SELECT statement of at most 8000 characters.", "invalid")
+    if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 200:
+        return Failure("limit must be a whole number from 1 to 200.", "invalid")
+    if save_as is not None and (
+        not isinstance(save_as, str) or len(save_as) > 255 or save_as != save_as.rsplit("/", 1)[-1]
+    ):
+        return Failure("save_as must be a session filename without directories.", "invalid")
+    if not toolauthz.may_invoke(current().google_email, "dataset_query"):
+        return Failure("Dataset queries are not authorized.", "refused")
+    report = await _worker_report(
+        "query",
+        {"sql": sql, "limit": limit, "save_as": save_as},
+        label="Dataset query",
+        statuses={"queried", "rejected"},
+        module="session_query",
+    )
+    if isinstance(report, Failure):
+        return report
+    if report["status"] == "rejected":
+        return Failure(
+            "Query rejected; correct the statement and send it again: "
+            + _untrusted(str(report.get("message"))[:800]),
+            "invalid",
+        )
+    return "Query result; `rows` holds the first rows only when more_rows is true:\n" + _untrusted(
+        json.dumps(report, ensure_ascii=True)
+    )
 
 
 async def dataset_trend(
@@ -10538,6 +10578,24 @@ _DS = [
         ["filename", "target"],
     ),
     _fn(
+        "dataset_query",
+        "Run one read-only SQL statement (DuckDB dialect) over session data files and get "
+        "the first rows back. Name a file in quotes as a table: SELECT region, sum(amount) "
+        "FROM 'sales.csv' GROUP BY ALL. Reads CSV, Parquet and JSON files in the session by "
+        "exact filename (no wildcards, directories or URLs); for a workbook or archive, make "
+        "a CSV with dataset_prepare first. Joins, window functions, DESCRIBE SELECT ... and "
+        "SUMMARIZE 'file' work. Use it to filter, join, aggregate and reshape instead of "
+        "writing Python. save_as writes the whole answer to a new session file (.parquet or "
+        ".csv) that later calls can read; source files are never changed. It cannot create "
+        "tables, write elsewhere or reach the network.",
+        {
+            "sql": {"type": "string", "maxLength": 8000},
+            "limit": {"type": "integer", "minimum": 1, "maximum": 200},
+            "save_as": {"type": "string", "maxLength": 255},
+        },
+        ["sql"],
+    ),
+    _fn(
         "run_python",
         "Use dataset_profile on selected or changed data before analysis. Run Python and get its output. VARIABLES PERSIST between calls: a DataFrame "
         "you loaded is still there in the next call, so do not re-import or re-read a "
@@ -11502,6 +11560,7 @@ def tool_enabled(name: str) -> bool:
         "dataset_prepare",
         "dataset_rank",
         "dataset_baseline",
+        "dataset_query",
         "dataset_trend",
         "dataset_forecast",
     }:
@@ -12093,6 +12152,7 @@ _EXCLUSIVE = {
     "dataset_prepare": "sandbox",
     "dataset_rank": "sandbox",
     "dataset_baseline": "sandbox",
+    "dataset_query": "sandbox",
     "dataset_trend": "sandbox",
     "dataset_forecast": "sandbox",
     "run_python": "sandbox",
@@ -12206,6 +12266,7 @@ _ROLE_DATASCI = frozenset(
         "dataset_prepare",
         "dataset_rank",
         "dataset_baseline",
+        "dataset_query",
         "dataset_trend",
         "dataset_forecast",
         "save_notebook",
