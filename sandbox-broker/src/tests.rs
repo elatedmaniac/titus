@@ -88,3 +88,28 @@ fn verifies_actual_limits_and_rejects_missing_or_empty_groups() {
     assert!(verify_limits(&root, "../bad").is_err());
     std::fs::remove_dir_all(root).unwrap();
 }
+#[test]
+fn preflight_names_a_missing_runtime_and_an_unmounted_cgroup_root() {
+    let registered = json!({"Runtimes":{"runc":{},"runsc-bounded":{"path":"/x"}}});
+    assert_eq!(runtime_problem(&registered), None);
+    for info in [
+        json!({"Runtimes":{"runc":{},"runsc":{}}}),
+        json!({"Runtimes":["runsc-bounded"]}),
+        json!({}),
+    ] {
+        let problem = runtime_problem(&info).unwrap();
+        assert!(problem.contains(RUNTIME), "{problem}");
+    }
+    // The worker template names the same runtime the preflight looks for.
+    let body: Create = serde_json::from_value(json!({"owner":"u","session":"s"})).unwrap();
+    assert_eq!(
+        worker_spec("i", "v", "production", &body)["HostConfig"]["Runtime"],
+        RUNTIME
+    );
+
+    let root = std::env::temp_dir().join(format!("broker-preflight-{}", std::process::id()));
+    assert!(cgroup_problem(&root).is_some());
+    std::fs::create_dir_all(root.join("user.slice")).unwrap();
+    assert_eq!(cgroup_problem(&root), None);
+    std::fs::remove_dir_all(root).unwrap();
+}

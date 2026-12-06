@@ -1189,6 +1189,7 @@ mod browser_identity;
 mod identity_projection;
 pub mod identity_writes;
 
+pub mod selftest;
 mod session_auth;
 mod session_files;
 pub mod session_supervisor;

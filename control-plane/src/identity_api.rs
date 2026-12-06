@@ -287,7 +287,7 @@ impl IdentityApi {
             _ => return Err(Error::Unavailable),
         };
         let health = crate::identity_ops::selftest(&signer, ttl, &revocations, mode);
-        if mode == "require" && !crate::identity_ops::healthy(&health) {
+        if mode == "require" && !crate::selftest::healthy(&health) {
             eprintln!("identity self-test failed: {health}");
             return Err(Error::Unavailable);
         }

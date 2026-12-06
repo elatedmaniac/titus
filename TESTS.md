@@ -49,10 +49,10 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | ds-kernel | 13 | 100 + 4 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 57 | 0 |
-| data-broker (control plane) | 47 | 281 | 17 |
+| data-broker (control plane) | 48 | 283 | 17 |
 | data-broker (control plane), live | 17 | 0 + 17 suites | 0 |
 | congress-sync | 8 | 39 | 5 |
-| sandbox-broker | 1 | 3 | 0 |
+| sandbox-broker | 1 | 4 | 0 |
 | nginx | 2 | 6 | 1 |
 | nginx ws-guard | 1 | 17 | 0 |
 | docker-read-api | 1 | 3 | 0 |
@@ -368,8 +368,9 @@ Run: `cargo test` in the image build, network off.
 | `control-plane/src/reads.rs` | Unit / integration (Rust) | 1 | Read requests keep live authorization and durable audit without lifecycle job transitions. |
 | `control-plane/src/resource_auth.rs` | Unit / integration (Rust) | 1 | Resource delegations are checked against the existing live identity database. |
 | `control-plane/src/safe.rs` | Unit / integration (Rust) | 3 | Conversions and slices that cannot wrap or panic. Cargo.toml turns on the cast, slice and `expect` lints; an `as` between integer widths or a `text[a..b]` is refused, and these are what the code uses instead. |
+| `control-plane/src/selftest.rs` | Unit / integration (Rust) | 1 | The boot self-test report every listener publishes under `selftest` in `/healthz`, and the rule for whether a report lets the listener serve. |
 | `control-plane/src/session_files.rs` | Unit / integration (Rust) | 1 | Controller-owned workspace access anchored to directory descriptors. |
-| `control-plane/src/session_supervisor.rs` | Unit / integration (Rust) | 4 | Native DS supervisor; only isolated broker workers execute Python. Session membership, worker bindings and retained cell history live in the existing `sessions.sqlite3`. Workers are ephemeral: after a restart their Python memory is gone, so reconciled sessions report `kernel_reset` until their next … |
+| `control-plane/src/session_supervisor.rs` | Unit / integration (Rust) | 5 | Native DS supervisor; only isolated broker workers execute Python. Session membership, worker bindings and retained cell history live in the existing `sessions.sqlite3`. Workers are ephemeral: after a restart their Python memory is gone, so reconciled sessions report `kernel_reset` until their next … |
 | `control-plane/src/task_auth.rs` | Unit / integration (Rust) | 2 | Existing task-grant contract, with live roster and revocation projections. |
 | `control-plane/src/ticket/api.rs` | Unit / integration (Rust) | 2 | `/v1/tickets` routes on the catalog listener. See docs/work-items-api.md. |
 | `control-plane/src/ticket/pg.rs` | Unit / integration (Rust) | 4 | The PostgreSQL backend of the ticket store (`tickets-db`). The tables are in `pg_schema.sql`; docs/ticket-storage-roadmap.md says why the store is moving here. The chain means what it means in SQLite. The writer holds an advisory lock for the length of its transaction, reads the head, and computes e… |
@@ -438,7 +439,7 @@ Run: `cargo test`.
 
 | File | Type | Tests | Covers |
 |---|---|---|---|
-| `sandbox-broker/src/tests.rs` | Unit (Rust) | 3 |  |
+| `sandbox-broker/src/tests.rs` | Unit (Rust) | 4 |  |
 
 ### nginx
 
