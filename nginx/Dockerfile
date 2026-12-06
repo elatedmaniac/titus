@@ -39,7 +39,7 @@ RUN for name in AGENT_HOST DASHBOARD_HOST LINK_HOST ONBOARDING_HOST QDRANT_HOST 
     done \
     && if grep -n '@[A-Z_]*@' ./*.conf; then echo "nginx: unfilled token" >&2; exit 1; fi
 
-FROM dhi.io/nginx:1-debian13@sha256:3c8eab3648ffaeeccdf11301763f6c7fb7a07df5a2f76b33ae7b08000dca8f82
+FROM dhi.io/nginx:1-debian13@sha256:59efd54ca22cdb2a73283fb1ff3567300c124cb7fa47ae0f9abeb36ffd0ceab3
 ARG DASHBOARD_HOST
 # The health probe and the WebSocket guard address the dashboard server by its name.
 ENV NGINX_HEALTH_HOST=${DASHBOARD_HOST} WS_GUARD_HOST=${DASHBOARD_HOST}
