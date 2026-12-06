@@ -1,3 +1,61 @@
+# The host toolchain for working on this repo (https://mise.jdx.dev): `mise install`, then
+# `mise run setup`. Services build and run in containers and need none of this; these are the
+# tools the checks call on the host (scripts/lint.sh, .pre-commit-config.yaml). What mise
+# cannot install (Docker, gVisor, direnv, pass) is checked by `mise run doctor`.
+#
+# The Go and Rust lines and the exact Node release are the ones the images build with;
+# tests/cross/toolchain_test.py fails when a Dockerfile moves and this file does not.
+
 [tools]
-go = "latest"
-ollama = "latest"
+go = "1.27"                     # discord-bot/Dockerfile (reasoner stage); `go vet`
+node = "26.13.1"                # discord-bot/Dockerfile; settings-ui, onboarding-ui, vscode-extension
+rust = { version = "1.100", components = "clippy,rustfmt" }  # every Rust image stage
+python = "3.12"                 # the floor for host scripts (pyproject.toml: ruff target-version)
+uv = "0.9"                      # uvx runs the pinned ruff, mypy and semgrep
+pre-commit = "4"
+
+[tasks.setup]
+description = "After cloning: install the git hooks and the front ends' dependencies"
+run = [
+  "pre-commit install",
+  "npm --prefix settings-ui ci",
+  "npm --prefix onboarding-ui ci",
+  "npm --prefix vscode-extension ci",
+  "python3 scripts/doctor.py",
+]
+
+[tasks.doctor]
+description = "Check this host for what the repo needs, and say how to fix what is missing"
+run = "python3 scripts/doctor.py"
+
+[tasks.lint]
+description = "Every linter, one line each (add -- -v for the findings)"
+run = "bash scripts/lint.sh"
+
+[tasks.test]
+description = "Cross-service contracts, every image's boot suites, nginx"
+run = "bash scripts/test.sh"
+
+[tasks."test:cross"]
+description = "Host-side contract tests only (no containers)"
+run = "bash scripts/test.sh cross"
+
+[tasks."test:ui"]
+description = "The front ends' unit tests"
+run = [
+  "npm --prefix settings-ui test",
+  "npm --prefix onboarding-ui test",
+  "npm --prefix vscode-extension test",
+]
+
+[tasks.docs]
+description = "Regenerate docs/SYSTEM.md, docs/INDEX.md and TESTS.md"
+run = [
+  "python3 scripts/describe.py",
+  "python3 scripts/docs-index.py",
+  "python3 scripts/tests-index.py",
+]
+
+[tasks.status]
+description = "Each running service's verdict from /healthz"
+run = "bash scripts/test.sh status"

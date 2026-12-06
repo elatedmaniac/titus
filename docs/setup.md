@@ -5,6 +5,23 @@
 What a host needs before the stack starts, the order to configure it in, and where each kind
 of setting lives. The services this starts are listed in [SYSTEM.md](SYSTEM.md).
 
+## Working on the code
+
+Linting, the host-side tests and commits need a toolchain but no running stack. `mise.toml`
+pins it to the versions the images build with (`tests/cross/toolchain_test.py` holds the two
+together), and names the common commands as tasks:
+
+```sh
+mise install        # Go, Node, Rust with clippy and rustfmt, Python, uv, pre-commit
+mise run setup      # git hooks, the front ends' dependencies, then the host check
+mise run doctor     # what this host has and what is missing, with the fix for each
+mise tasks          # lint, test, test:cross, test:ui, docs, status
+```
+
+Without mise, install those tools yourself and run `python3 scripts/doctor.py`; it checks the
+same list. Docker is needed for the checks too: Gitleaks, hadolint and Trivy run from pinned
+images. `.editorconfig` carries the indentation and line endings the formatters expect.
+
 ## Local setup
 
 You need Linux, Docker with Compose/BuildKit named-context support, a compatible
@@ -22,7 +39,9 @@ The nginx build pulls a pinned Docker Hardened Image from `dhi.io`; use
    shell-source `.env`; it is configuration data.
 3. Configure required credentials, file-mounted secrets, identity audiences and
    container runtimes before starting services. Do not commit live settings.
-4. Install pre-commit and run `pre-commit install` in each clone.
+4. Run `mise run setup` in each clone (or `pre-commit install` by hand).
+5. Run `mise run doctor`: its second list is what this section needs (Compose, the
+   `runsc-bounded` runtime, direnv, pass, `.env`).
 
 ```sh
 docker compose --profile discord up --build -d

@@ -49,7 +49,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | ds-kernel | 13 | 100 + 4 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 57 | 0 |
-| data-broker (control plane) | 49 | 289 | 17 |
+| data-broker (control plane) | 49 | 291 | 17 |
 | data-broker (control plane), live | 17 | 0 + 17 suites | 0 |
 | congress-sync | 8 | 39 | 5 |
 | sandbox-broker | 1 | 4 | 0 |
@@ -61,7 +61,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | broker-authn | 4 | 12 | 0 |
 | joern | 7 | 99 | 5 |
 | Semgrep project rules | 1 | 1 | 0 |
-| host (cross-service) | 12 | 97 + 4 suites | 1 |
+| host (cross-service) | 13 | 103 + 4 suites | 1 |
 | research-graph (host) | 1 | 13 | 0 |
 | host scripts | 2 | 7 | 0 |
 | docker-exporter | 1 | 10 | 0 |
@@ -356,7 +356,7 @@ Run: `cargo test` in the image build, network off.
 | `control-plane/src/identity_cli.rs` | Unit / integration (Rust) | 4 | Operator subcommands that replaced the Python one-shots run inside the image: token minting, key generation, inference issuer/workload keys, privacy maintenance, the identity migration journal and offline storage preparation. Every command reads the same environment and stdin contract as its predece… |
 | `control-plane/src/identity_credentials.rs` | Unit / integration (Rust) | 10 (1 ignored) | Bring-your-own API keys: a person's third-party credentials, sealed per principal in the identity store and put into the bot's outgoing requests here. No route returns a stored key. The bot describes the request it wants sent, with a placeholder where the key belongs, to `/internal/credentials/send`… |
 | `control-plane/src/identity_inference.rs` | Unit / integration (Rust) | 1 | Workload OAuth and automatic issuer rotation on the existing private stores. |
-| `control-plane/src/identity_invite_page.rs` | Unit / integration (Rust) | 6 | The onboarding page's server side (docs/access-and-onboarding.md, "Onboarding page"). An invitation names a Discord account. The bot asks for a page link for it (`POST /invite-pages`), which carries a single secret; only its hash is stored, on the invitation row, so the link dies with the invitation… |
+| `control-plane/src/identity_invite_page.rs` | Unit / integration (Rust) | 8 | The onboarding page's server side (docs/access-and-onboarding.md, "Onboarding page"). An invitation names a Discord account. The bot asks for a page link for it (`POST /invite-pages`), which carries a single secret; only its hash is stored, on the invitation row, so the link dies with the invitation… |
 | `control-plane/src/identity_ops.rs` | Unit / integration (Rust) | 4 | The last identity routes that still ran in Python: health, retired graph admission, audit and onboarding reads, the bot's role projection, and the private broker authority document. Plus the native startup self-test. |
 | `control-plane/src/identity_reads.rs` | Unit / integration (Rust) | 1 (1 ignored) | Native read-only compatibility endpoints over the authoritative identity tables. |
 | `control-plane/src/identity_signing.rs` | Unit / integration (Rust) | 2 | Existing Ed25519 wire contracts, without exporting private key material. The issuer may hold several seeds at once: the first configured key signs, every configured key is published for verification. Rotation adds the next key behind the current one, waits for every consumer to trust the published s… |
@@ -534,6 +534,7 @@ Run: `scripts/test.sh cross` (contracts, alerting, container policy, env loading
 | `tests/cross/secret_patterns_test.py` | Cross-service | 2 | The secret scan finds each credential shape this project handles, wherever it appears. |
 | `tests/cross/status_line_test.py` | Cross-service | 4 | `scripts/test.sh status` prints one line per service from its /healthz answer (scripts/status-line.py): the boot verdict where the service reports one, and a plain statement where it reports none. |
 | `tests/cross/tls_test.py` | Cross-service | 55 | TLS between containers (docs/encryption.md), held as properties of the source. |
+| `tests/cross/toolchain_test.py` | Cross-service | 6 | mise.toml gives a contributor the toolchain the images build with. The versions are written in both places (a Dockerfile cannot read mise.toml), so this fails when one moves alone. |
 | `tests/cross/wiki_test.py` | Cross-service | 9 | The wiki built from the tracked docs: one page per doc, and every link leaves the page whole. |
 
 ### research-graph (host)

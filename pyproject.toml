@@ -2,6 +2,7 @@
 # packaging metadata; ruff is the sole consumer of this file.
 [tool.ruff]
 line-length = 100
+# The oldest Python the host scripts run on (mise.toml pins it; the images run newer ones).
 target-version = "py312"
 # security/semgrep/project holds rule fixtures: violations and undefined names on purpose.
 exclude = [".venv", ".agents", "security/semgrep/project"]
