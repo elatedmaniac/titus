@@ -61,7 +61,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | broker-authn | 4 | 12 | 0 |
 | joern | 7 | 99 | 5 |
 | Semgrep project rules | 1 | 1 | 0 |
-| host (cross-service) | 11 | 94 + 4 suites | 1 |
+| host (cross-service) | 12 | 97 + 4 suites | 1 |
 | research-graph (host) | 1 | 13 | 0 |
 | host scripts | 2 | 7 | 0 |
 | docker-exporter | 1 | 10 | 0 |
@@ -522,6 +522,7 @@ Run: `scripts/test.sh cross` (contracts, alerting, container policy, env loading
 | File | Type | Tests | Covers |
 |---|---|---|---|
 | `tests/cross/alerting_test.py` | Cross-service | 9 (1 env-gated) | Alert delivery: configs parse, rules behave, and Alertmanager refuses to run without a target. |
+| `tests/cross/ci_paths_test.py` | Cross-service | 3 | A workflow that builds one image stage runs only when that stage's inputs change, and its path filter names every input: each file the stage copies in, its Dockerfile, and the workflow file itself. An input missing from the filter would let a change skip its check. |
 | `tests/cross/container_policy_test.py` | Cross-service | 10 | Scanner normalization and failure controls. Explicit invocation; requires Conftest image. |
 | `tests/cross/contracts_test.py` | Cross-service | suite | Check source contracts shared by multiple services using the standard library. |
 | `tests/cross/docker_read_api_test.py` | Cross-service | suite | Check gateway contracts and cgroup measurements against a synthetic Docker socket. |

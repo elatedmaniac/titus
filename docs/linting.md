@@ -213,9 +213,15 @@ own decoder, and people do have such files.
 ## Compiled code in CI
 
 `.github/workflows/rust.yml` (check `rust/control-plane`) and `.github/workflows/go.yml`
-(check `go/reasoner`) run on every pull request and every push to `main`. Neither holds a
-command of its own: each builds one stage of the image the code ships in, so a pull request
-and a deploy run the same checks on the same pinned toolchain.
+(check `go/reasoner`) run on a pull request or a push to `main` that changes an input of the
+stage they build. Neither holds a command of its own: each builds one stage of the image the
+code ships in, so a pull request and a deploy run the same checks on the same pinned toolchain.
+
+The inputs are what the stage copies in, its Dockerfile and the workflow file; each
+workflow's `paths` filter lists them, and `tests/cross/ci_paths_test.py` fails when the
+Dockerfile copies something the filter does not name. Both checks can be filtered this way
+because neither is a required check. A required check cannot: a workflow that does not run
+leaves its check waiting, and the pull request cannot merge.
 
 - `rust/control-plane` builds the `check` stage of `control-plane/Dockerfile`: `cargo fmt
   --check`, clippy with warnings as errors, and the tests of `control-plane`, `broker-authn`

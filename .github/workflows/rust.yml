@@ -5,10 +5,26 @@
 # between a pull request and a deploy. Nothing is pushed and no token is used.
 on:
   workflow_dispatch: {}
-  pull_request: {}
+  # Only when an input of the check stage changes: what control-plane/Dockerfile copies in,
+  # that file, or this one (tests/cross/ci_paths_test.py holds the list to the Dockerfile).
+  # This check is not a required one; a required check must not be filtered this way, because
+  # a workflow that does not run leaves its required check waiting and blocks the merge.
+  pull_request:
+    paths:
+    - control-plane/**
+    - sandbox-broker/**
+    - broker-authn/**
+    - ds-kernel/policies/**
+    - .github/workflows/rust.yml
   push:
     branches:
     - main
+    paths:
+    - control-plane/**
+    - sandbox-broker/**
+    - broker-authn/**
+    - ds-kernel/policies/**
+    - .github/workflows/rust.yml
 name: Rust
 permissions:
   contents: read
