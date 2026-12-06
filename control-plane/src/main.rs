@@ -156,8 +156,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         None
     };
     if std::env::var("CONTROL_NATIVE_DS").as_deref() == Ok("true") {
+        let health = match &sandbox {
+            Some(service) => titus_control_plane::session_supervisor::boot_selftest(service).await,
+            None => return Err("sandbox broker initialization failed".into()),
+        };
+        if !titus_control_plane::selftest::healthy(&health) {
+            eprintln!("native DS self-test failed: {health}");
+            return Err("native DS self-test failed".into());
+        }
         let supervisor =
-            titus_control_plane::session_supervisor::Supervisor::open_with(sandbox.clone())
+            titus_control_plane::session_supervisor::Supervisor::open_with(sandbox.clone(), health)
                 .map_err(|_| "native DS initialization failed")?;
         let router = titus_control_plane::session_supervisor::router(supervisor.clone());
         let listener = titus_control_plane::tls::Listener::bind("0.0.0.0:8100", tls()?).await?;

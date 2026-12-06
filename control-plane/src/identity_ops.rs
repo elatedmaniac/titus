@@ -70,7 +70,7 @@ pub(crate) fn secured(mut response: Response, google_connection: bool) -> Respon
 /// Startup invariants the retired service refused to serve without.
 pub(crate) fn selftest(signer: &Signer, ttl: u64, revocations: &Path, mode: &str) -> Value {
     if mode == "off" {
-        return json!({"status":"off","mode":mode,"passed":0,"failed":0,"suites":{}});
+        return crate::selftest::off(mode);
     }
     let started = std::time::Instant::now();
     let claims = |audience: &str| {
@@ -141,33 +141,11 @@ pub(crate) fn selftest(signer: &Signer, ttl: u64, revocations: &Path, mode: &str
             }),
         ),
     ];
-    let mut suites = serde_json::Map::new();
-    let (mut passed, mut failed) = (0u64, 0u64);
-    for (name, check) in &checks {
-        let problem = check();
-        let ok = problem.is_none();
-        if ok {
-            passed += 1;
-        } else {
-            failed += 1;
-        }
-        let mut entry = json!({"ok":ok,"passed":u8::from(ok),"failed":u8::from(!ok),"seconds":0.0});
-        if let Some(problem) = problem {
-            entry["problem"] = problem.into();
-        }
-        suites.insert((*name).to_owned(), entry);
-    }
-    json!({
-        "status": if failed == 0 {"ok"} else {"fail"},
-        "mode": mode,
-        "passed": passed,
-        "failed": failed,
-        "seconds": (started.elapsed().as_secs_f64() * 10.0).round() / 10.0,
-        "suites": suites,
-    })
-}
-pub(crate) fn healthy(status: &Value) -> bool {
-    status["status"] == "ok" || status["status"] == "off" || status["mode"] == "warn"
+    crate::selftest::report(
+        mode,
+        started,
+        checks.iter().map(|(name, check)| (*name, check())),
+    )
 }
 
 fn optional_text(
@@ -514,7 +492,7 @@ impl IdentityApi {
         let now = jsonwebtoken::get_current_timestamp();
         match path {
             "/healthz" => {
-                let ok = healthy(&self.health);
+                let ok = crate::selftest::healthy(&self.health);
                 let body = json!({"status":if ok {"ok"} else {"unhealthy"},"version":VERSION,"selftest":self.health,"selftest_live":Value::Null});
                 return if ok {
                     Ok(body)
@@ -638,6 +616,7 @@ mod tests {
     }
     #[test]
     fn selftest_reports_each_invariant() {
+        use crate::selftest::healthy;
         let signer = Signer::seeds(
             &[base64::Engine::encode(
                 &base64::engine::general_purpose::URL_SAFE_NO_PAD,
