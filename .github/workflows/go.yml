@@ -3,10 +3,20 @@
 # the `reasoner` stage of discord-bot/Dockerfile, with the toolchain pinned by digest there.
 on:
   workflow_dispatch: {}
-  pull_request: {}
+  # Only when an input of the reasoner stage changes (tests/cross/ci_paths_test.py). Not a
+  # required check: see the note in rust.yml before filtering one that is.
+  pull_request:
+    paths:
+    - discord-bot/reasoner/**
+    - discord-bot/Dockerfile
+    - .github/workflows/go.yml
   push:
     branches:
     - main
+    paths:
+    - discord-bot/reasoner/**
+    - discord-bot/Dockerfile
+    - .github/workflows/go.yml
 name: Go
 permissions:
   contents: read

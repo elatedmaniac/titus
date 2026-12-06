@@ -250,6 +250,7 @@ case "${1:-all}" in
              run container-pol python3 scripts/unittest-summary.py tests/cross - container_policy_test.py
              run secret-patterns python3 scripts/unittest-summary.py tests/cross - secret_patterns_test.py
              run tls python3 scripts/unittest-summary.py tests/cross - tls_test.py
+             run ci-paths python3 scripts/unittest-summary.py tests/cross - ci_paths_test.py
              run env-loading python3 tests/cross/env_loading_test.py
              run offshore-dl python3 scripts/unittest-summary.py tests/cross - offshore_download_test.py
              run tests-index python3 scripts/tests-index.py --check
