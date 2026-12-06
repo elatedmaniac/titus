@@ -1,0 +1,31 @@
+# Editor defaults (https://editorconfig.org). The formatters decide the rest: ruff for Python
+# (pyproject.toml), rustfmt, gofmt.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.py]
+max_line_length = 100
+
+[*.{ts,tsx,js,mjs,json,yml,yaml,toml,css,html}]
+indent_size = 2
+
+[*.go]
+indent_style = tab
+
+[*.md]
+# Two trailing spaces are a line break in Markdown.
+trim_trailing_whitespace = false
+max_line_length = 100
+
+# Built output and lock files are written by tools.
+[{nginx/settings/**,nginx/tickets/**,nginx/onboarding/**,*.lock,package-lock.json}]
+indent_size = unset
+trim_trailing_whitespace = unset
+insert_final_newline = unset
