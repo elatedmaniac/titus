@@ -116,6 +116,13 @@ async fn dispatch(identity: Arc<Identity>, request: Request) -> Response {
         .await
         .unwrap_or_else(|_| error(StatusCode::SERVICE_UNAVAILABLE));
     }
+    if crate::identity_invite_page::matches(&parts.method, &parts.uri) {
+        return identity
+            .writes
+            .clone()
+            .invite_page(parts.headers, parts.uri, body.to_vec(), permit)
+            .await;
+    }
     if crate::identity_writes::IdentityWrites::matches(&parts.method, &parts.uri) {
         return identity
             .writes

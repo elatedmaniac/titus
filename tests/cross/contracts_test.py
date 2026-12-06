@@ -347,6 +347,39 @@ def main() -> int:
         True,
     )
 
+    # The onboarding page (docs/access-and-onboarding.md) is the one public host: every
+    # request for the page is admitted by the invitation gate, the page's calls reach only
+    # the identity service's invite-page routes, and the link's secret is not logged.
+    onboarding = conf[conf.index("server_name @ONBOARDING_HOST@") :]
+    onboarding = onboarding[: onboarding.index("# Drop requests for unknown hostnames.")]
+    page = re.search(r"\n        location / \{(.*?)\n        \}", onboarding, re.S)
+    page = page.group(1) if page else ""
+    check("the onboarding page is served only past the invitation gate",
+          "auth_request /_invited;" in page and "root /srv/onboarding;" in page, True)  # fmt: skip
+    gate = re.search(r"location = /_invited \{(.*?)\n        \}", onboarding, re.S)
+    check("the gate is internal and asks the identity service's session route",
+          bool(gate) and "internal;" in gate.group(1)
+          and "proxy_pass $link_upstream/invite-page/session;" in gate.group(1), True)  # fmt: skip
+    check("the onboarding host proxies only the invite-page routes",
+          sorted(set(re.findall(r"proxy_pass \$link_upstream(/[a-z/-]+)", onboarding))),
+          ["/invite-page/enter", "/invite-page/link", "/invite-page/session"])  # fmt: skip
+    types = re.search(r"types \{([^}]*)\}", page)
+    check("the onboarding page serves html, js and css with their own MIME types",
+          set(re.findall(r"(\S+)\s+(?:html|js|css);", types.group(1))) if types else set(),
+          {"text/html", "application/javascript", "text/css"})  # fmt: skip
+    check("the onboarding page allows scripts and styles from itself only",
+          "script-src 'self'; style-src 'self'; connect-src 'self'" in ((policy(page) or [None, ""])[1]),
+          True)  # fmt: skip
+    check("the onboarding page ships only typed assets",
+          {p.suffix for p in (ROOT / "nginx/onboarding").iterdir()}, {".html", ".js", ".css"})  # fmt: skip
+    check("the image carries the onboarding page",
+          "COPY onboarding /srv/onboarding" in whole(ROOT / "nginx/Dockerfile"), True)  # fmt: skip
+    check("the access log names an onboarding link's route, not its secret",
+          '~^/i/   "/i/-";' in conf and "$request_method $log_uri $server_protocol" in conf
+          and "$request_method $uri " not in conf, True)  # fmt: skip
+    check("the onboarding host is not behind the Access credential check",
+          "cf_access_denied" in onboarding, False)  # fmt: skip
+
     # The settings page answers at /settings as well, and a browser landing anywhere else
     # on the agent host is sent there unless it came from Discord.
     agent_block = conf[conf.index("server_name @AGENT_HOST@") :]

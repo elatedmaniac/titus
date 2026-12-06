@@ -32,6 +32,8 @@ pub enum Auth {
     Bearer,
     /// A browser session behind Cloudflare Access.
     BrowserSession,
+    /// The secret of an onboarding page link: in the address once, then an HttpOnly cookie.
+    Invitation,
 }
 impl Auth {
     pub fn is_public(self) -> bool {
@@ -51,6 +53,7 @@ impl Auth {
             Auth::WorkloadAndAdminLink => "workload token + admin link token".into(),
             Auth::Bearer => "bearer (inline)".into(),
             Auth::BrowserSession => "browser session (Cloudflare Access)".into(),
+            Auth::Invitation => "invitation link".into(),
         }
     }
 }
@@ -335,6 +338,10 @@ pub const ROUTES: &[Route] = &[
     Route::new("identity", "POST", "/approvals/list", Auth::Workload),
     Route::new("identity", "POST", "/privacy", Auth::Workload),
     Route::new("identity", "POST", "/invitations", Auth::Workload),
+    Route::new("identity", "POST", "/invite-pages", Auth::Workload),
+    Route::new("identity", "GET", "/invite-page/enter", Auth::Invitation),
+    Route::new("identity", "GET", "/invite-page/session", Auth::Invitation),
+    Route::new("identity", "POST", "/invite-page/link", Auth::Invitation),
     Route::new(
         "identity",
         "POST",
@@ -503,6 +510,7 @@ pub const ENVIRONMENT: &[&str] = &[
     "LINK_INFERENCE_MAX_TOKENS",
     "LINK_INFERENCE_MODEL",
     "LINK_INVITATION_TTL_HOURS",
+    "LINK_ONBOARDING_URL",
     "LINK_PRINCIPALS",
     "LINK_PUBLIC_CORPUS_OWNER",
     "LINK_PUBLIC_URL",
@@ -583,6 +591,7 @@ mod tests {
             "identity_api.rs",
             "identity_google.rs",
             "identity_credentials.rs",
+            "identity_invite_page.rs",
         ] {
             let src = source(file);
             for c in literal.captures_iter(&src) {

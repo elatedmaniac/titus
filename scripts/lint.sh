@@ -53,6 +53,7 @@ else
 fi
 
 step "tsc settings-ui" settings-ui npm run -s lint
+step "tsc onboarding-ui" onboarding-ui npm run -s lint
 step "tsc vscode-extension" vscode-extension npm run -s lint
 step "go vet reasoner" discord-bot/reasoner go vet ./...
 

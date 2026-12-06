@@ -37,6 +37,13 @@ struct Cache {
     expires: Instant,
     retry: Instant,
 }
+/// The Google OAuth client this deployment was given; absent, Google consent is off.
+pub(crate) fn client_file() -> PathBuf {
+    PathBuf::from(
+        std::env::var("LINK_BROKER_GOOGLE_CLIENT_FILE")
+            .unwrap_or_else(|_| "/run/google-oauth/client.json".into()),
+    )
+}
 pub(crate) struct Google {
     browser: BrowserIdentity,
     client: reqwest::Client,
@@ -120,10 +127,7 @@ impl Google {
             }),
             refresh: Mutex::new(()),
             origin,
-            client_file: PathBuf::from(
-                std::env::var("LINK_BROKER_GOOGLE_CLIENT_FILE")
-                    .unwrap_or_else(|_| "/run/google-oauth/client.json".into()),
-            ),
+            client_file: client_file(),
             key_file: PathBuf::from(
                 std::env::var("LINK_BROKER_GOOGLE_TOKEN_KEY_FILE")
                     .unwrap_or_else(|_| "/run/google-oauth/token-key".into()),

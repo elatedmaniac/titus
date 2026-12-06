@@ -14,6 +14,9 @@ security/semgrep/
 # Built from settings-ui/src by `npm run build`; the source is what is checked.
 nginx/settings/main.js
 nginx/tickets/tickets.js
+# Built from onboarding-ui/src the same way; most of it is the React runtime.
+nginx/onboarding/main.js
+*.test.tsx
 
 # Tests and evals exercise the dangerous cases on purpose (forged
 # tokens, refused URLs, injected SQL). ruff still checks them (pyproject.toml).

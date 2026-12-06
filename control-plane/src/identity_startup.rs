@@ -186,6 +186,9 @@ const LATER_COLUMNS: &[(&str, &str, &str)] = &[
     // The Google address the admin invited; a first link completes on sign-in only for it.
     ("invitation", "email", "TEXT"),
     ("invitation_record", "email", "TEXT"),
+    // The onboarding page link: its secret's hash and the Discord name the page shows.
+    ("invitation", "page_token_sha256", "TEXT"),
+    ("invitation", "page_tag", "TEXT"),
     ("binding", "given_name", "TEXT"),
     ("binding", "full_name", "TEXT"),
     ("binding", "picture", "TEXT"),

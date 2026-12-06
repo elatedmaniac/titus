@@ -1040,7 +1040,7 @@ class IdentityClients(unittest.TestCase):
                 ):
                     with self.subTest(file=name, line=line):
                         self.assertIn(line, block)
-        self.assertEqual(seen, 3)
+        self.assertEqual(seen, 7)
 
     def test_the_websocket_guard_reaches_its_authorizer_only_over_verified_tls(self):
         main = (ROOT / "nginx/ws-guard/src/main.rs").read_text()

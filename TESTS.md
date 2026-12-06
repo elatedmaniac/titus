@@ -38,7 +38,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 
 | Container | Files | Tests | Ignored / env-gated |
 |---|---|---|---|
-| discord-bot | 121 | 382 + 82 suites | 0 |
+| discord-bot | 121 | 385 + 82 suites | 0 |
 | discord-bot (+ docling-test) | 1 | 0 + 1 suites | 0 |
 | discord-bot (reasoner build stage) | 3 | 20 | 0 |
 | docling-ingest | 29 | 14 + 26 suites | 0 |
@@ -49,7 +49,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | ds-kernel | 13 | 100 + 4 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 57 | 0 |
-| data-broker (control plane) | 48 | 283 | 17 |
+| data-broker (control plane) | 49 | 289 | 17 |
 | data-broker (control plane), live | 17 | 0 + 17 suites | 0 |
 | congress-sync | 8 | 39 | 5 |
 | sandbox-broker | 1 | 4 | 0 |
@@ -67,6 +67,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | docker-exporter | 1 | 10 | 0 |
 | VS Code extension (host Node) | 10 | 86 | 0 |
 | Settings page (host Node) | 4 | 31 | 0 |
+| Onboarding page (host Node) | 3 | 36 | 0 |
 | prometheus | 1 | 0 + 1 suites | 0 |
 
 ## Index
@@ -140,7 +141,7 @@ Run: `scripts/test.sh boot discord-bot`; also at container start.
 | `discord-bot/tests/boot/member_lookup_test.py` | Unit / boot | suite | member_lookup end to end: the congress store first (roster match, state delegation, fallback when the store is down), the FEC namesake match, and the congress.gov / OpenFEC crosswalk against canned upstream envelopes (ids, facts, key headers, filters). |
 | `discord-bot/tests/boot/numeric_test.py` | Unit / boot | suite | The numeric slice: a number is read with the precision and the modifiers the sentence wrote, so a rounded figure in prose is not a contradiction and a nudged one still is. |
 | `discord-bot/tests/boot/offshore_test.py` | Unit / boot | suite | Offshore Leaks tools: query parameters, escaping, fallbacks and wording, with the graph stubbed. |
-| `discord-bot/tests/boot/onboard_test.py` | Unit / boot | 30 | /onboard, /onboard_status and /offboard: admin-only, invite before role, nothing leaks publicly. |
+| `discord-bot/tests/boot/onboard_test.py` | Unit / boot | 33 | /onboard, /onboard_status and /offboard: admin-only, invite before role, nothing leaks publicly. |
 | `discord-bot/tests/boot/operation_watch_test.py` | Unit / boot | suite | A running operation is remembered for its thread and reported there once, on the callback. |
 | `discord-bot/tests/boot/operational_test.py` | Unit / boot | 12 | Admission evidence scope, semantic checks, extraction failures and zero-tool turns. |
 | `discord-bot/tests/boot/output_truncation_test.py` | Unit / boot | 7 | A response that overruns the output limit is recovered: the model is steered to smaller steps and the leg continues; only repeated overruns end it as an error. |
@@ -355,6 +356,7 @@ Run: `cargo test` in the image build, network off.
 | `control-plane/src/identity_cli.rs` | Unit / integration (Rust) | 4 | Operator subcommands that replaced the Python one-shots run inside the image: token minting, key generation, inference issuer/workload keys, privacy maintenance, the identity migration journal and offline storage preparation. Every command reads the same environment and stdin contract as its predece… |
 | `control-plane/src/identity_credentials.rs` | Unit / integration (Rust) | 10 (1 ignored) | Bring-your-own API keys: a person's third-party credentials, sealed per principal in the identity store and put into the bot's outgoing requests here. No route returns a stored key. The bot describes the request it wants sent, with a placeholder where the key belongs, to `/internal/credentials/send`… |
 | `control-plane/src/identity_inference.rs` | Unit / integration (Rust) | 1 | Workload OAuth and automatic issuer rotation on the existing private stores. |
+| `control-plane/src/identity_invite_page.rs` | Unit / integration (Rust) | 6 | The onboarding page's server side (docs/access-and-onboarding.md, "Onboarding page"). An invitation names a Discord account. The bot asks for a page link for it (`POST /invite-pages`), which carries a single secret; only its hash is stored, on the invitation row, so the link dies with the invitation… |
 | `control-plane/src/identity_ops.rs` | Unit / integration (Rust) | 4 | The last identity routes that still ran in Python: health, retired graph admission, audit and onboarding reads, the bot's role projection, and the private broker authority document. Plus the native startup self-test. |
 | `control-plane/src/identity_reads.rs` | Unit / integration (Rust) | 1 (1 ignored) | Native read-only compatibility endpoints over the authoritative identity tables. |
 | `control-plane/src/identity_signing.rs` | Unit / integration (Rust) | 2 | Existing Ed25519 wire contracts, without exporting private key material. The issuer may hold several seeds at once: the first configured key signs, every configured key is published for verification. Rotation adds the next key behind the current one, waits for every consumer to trust the published s… |
@@ -586,6 +588,16 @@ Run: `npm test` (vitest) in settings-ui: the renderer never uses markup; a value
 | `settings-ui/test/no-markup.test.ts` | Unit (TypeScript) | 2 |  |
 | `settings-ui/test/ticket-format.test.ts` | Unit (TypeScript) | 18 | The bot's reason replaces the general line for a stopped goal only. |
 | `settings-ui/test/upload.test.ts` | Unit (TypeScript) | 6 |  |
+
+### Onboarding page (host Node)
+
+Run: `npm test` (vitest) in onboarding-ui: what the page shows for each invitation state, its two calls, and that it holds no token and no inline script or style.
+
+| File | Type | Tests | Covers |
+|---|---|---|---|
+| `onboarding-ui/test/api.test.ts` | Unit (TypeScript) | 13 |  |
+| `onboarding-ui/test/no-inline.test.ts` | Unit (TypeScript) | 6 | The page is served under `script-src 'self'; style-src 'self'` and must never hold a token. |
+| `onboarding-ui/test/view.test.ts` | Unit (TypeScript) | 17 |  |
 
 ### prometheus
 

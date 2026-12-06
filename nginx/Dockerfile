@@ -24,12 +24,13 @@ FROM rust:1.100-bookworm@sha256:ade39a710ef85f3506cffcfec3e8a24ba090badef1dff2fb
 ARG AGENT_HOST
 ARG DASHBOARD_HOST
 ARG LINK_HOST
+ARG ONBOARDING_HOST
 ARG QDRANT_HOST
 ARG NEO4J_HOST
 WORKDIR /conf
 COPY nginx.conf dashboards.conf dashboard-access.conf dashboard-proxy.conf ./
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
-RUN for name in AGENT_HOST DASHBOARD_HOST LINK_HOST QDRANT_HOST NEO4J_HOST; do \
+RUN for name in AGENT_HOST DASHBOARD_HOST LINK_HOST ONBOARDING_HOST QDRANT_HOST NEO4J_HOST; do \
         value="${!name}"; \
         if ! printf '%s' "$value" | grep -Eq '^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$'; then \
             echo "nginx: build argument $name must be a hostname (set it in .env)" >&2; exit 1; \
@@ -50,6 +51,8 @@ COPY --from=config /conf/nginx.conf /etc/nginx/nginx.conf
 COPY settings /srv/settings
 # The tickets page, built by the same package (nginx/tickets/).
 COPY tickets /srv/tickets
+# The onboarding page (onboarding-ui/, `npm run build` writes nginx/onboarding/).
+COPY onboarding /srv/onboarding
 COPY --from=config /conf/dashboards.conf /conf/dashboard-access.conf /conf/dashboard-proxy.conf /etc/nginx/
 
 EXPOSE 8080
