@@ -60,26 +60,6 @@ scan_one() {  # $1 compose service or image
 boot_all() { for s in discord-bot docling rag-mcp ds-kernel binary-analysis file-vault; do run "boot:$s" boot_one "$s"; done; }
 
 # Read each service health verdict.
-STATUS_PY=$(cat <<'EOS'
-import json, sys
-c = sys.argv[1]
-d = json.load(sys.stdin)
-b = d.get("selftest") or {}
-l = d.get("selftest_live")
-line = "  %-18s %-10s boot %s (%s passed, %s failed, mode=%s)" % (
-    c, d.get("status", "?"), b.get("status", "?"), b.get("passed", 0), b.get("failed", 0), b.get("mode", "?"))
-if b.get("flaky"):
-    line += "  FLAKY: " + ",".join(b["flaky"])
-if l is not None:
-    line += "   live %s (%s passed, %s failed)" % (l.get("status", "?"), l.get("passed", 0), l.get("failed", 0))
-    for name, st in (l.get("suites") or {}).items():
-        if not st.get("ok"):
-            line += "\n%22slive FAIL %s" % ("", name)
-    if l.get("error"):
-        line += "\n%22s%s" % ("", l["error"])
-print(line)
-EOS
-)
 FILE_PY=$(cat <<'EOS'
 import json, sys
 c = sys.argv[1]
@@ -99,7 +79,7 @@ status() {
   for c in docling-ingest:8090 docling-test:8090 binary-analysis:8130 file-vault:8140; do
     port=${c#*:}; c=${c%%:*}
     running "$c" || continue
-    docker exec "$c" python -c 'import urllib.request,sys;print(urllib.request.urlopen(sys.argv[1],timeout=10).read().decode())' "http://localhost:$port/healthz" 2>/dev/null | python3 -c "$STATUS_PY" "$c" 2>/dev/null \
+    docker exec "$c" python -c 'import urllib.request,sys;print(urllib.request.urlopen(sys.argv[1],timeout=10).read().decode())' "http://localhost:$port/healthz" 2>/dev/null | python3 scripts/status-line.py "$c" 2>/dev/null \
       || printf '  %-18s UNHEALTHY (no /healthz answer)\n' "$c"
   done
   # The control plane has no interpreter: read its identity and DS verdicts from its network namespace.
@@ -115,7 +95,7 @@ if sys.argv[1].startswith("https://"):
     context=ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT); context.minimum_version=ssl.TLSVersion.TLSv1_3
     context.load_verify_locations("/certs/ca.crt")
 print(urllib.request.urlopen(sys.argv[1],timeout=10,context=context).read().decode())' "$url/healthz" 2>/dev/null \
-        | python3 -c "$STATUS_PY" "control-plane:${url##*:}" 2>/dev/null \
+        | python3 scripts/status-line.py "control-plane:${url##*:}" 2>/dev/null \
         || printf '  %-18s UNHEALTHY (no /healthz answer)\n' "control-plane:${url##*:}"
     done
   fi
@@ -250,6 +230,7 @@ case "${1:-all}" in
              run container-pol python3 scripts/unittest-summary.py tests/cross - container_policy_test.py
              run secret-patterns python3 scripts/unittest-summary.py tests/cross - secret_patterns_test.py
              run tls python3 scripts/unittest-summary.py tests/cross - tls_test.py
+             run status-line python3 scripts/unittest-summary.py tests/cross - status_line_test.py
              run env-loading python3 tests/cross/env_loading_test.py
              run offshore-dl python3 scripts/unittest-summary.py tests/cross - offshore_download_test.py
              run tests-index python3 scripts/tests-index.py --check
