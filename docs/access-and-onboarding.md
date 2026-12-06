@@ -16,21 +16,75 @@ server-only; DM setup buttons and plain-text research remain available.
 
 ## Onboarding
 
-Onboarding (`/admin onboard user tier email`) sends one private **Get started**
-link by DM and a private receipt to the inviting admin; it posts no channel
-announcement. Give the invitee's Google address: the link then completes on
-sign-in for that address alone and any other address is refused. Without it the
-browser asks the invitee to confirm the accounts before binding them. If DMs are blocked,
-the admin asks the invited user to run `/login` for their own private link.
-The private receipt and `/admin onboard-status` show a non-secret invitation ID,
-recipient, Discord origin, UTC creation/expiry, delivery result and lifecycle
-state. Reissued invitations keep their earlier records as superseded.
-Users complete Google sign-in, a Cloudflare second factor (biometrics, a
-security key or an authenticator app) in the browser; an invited address links on sign-in, and other first links and every re-link ask for confirmation. If Cloudflare enrollment ends in its launcher, reopen the same
-private link. Links last 24 hours and are single-use; `/login` remains the server recovery command.
-Admins use `/admin onboard-status` to see delivery and linking history; the inviting
-admin receives the existing completion DM. Google/MFA screens are outside the
-application timeline, so an issued link is not evidence of a browser visit.
+`/admin onboard user tier email` records the invitation, grants the server role, and sends the
+invitee one DM with an **Open setup page** button. The inviting admin gets a private receipt;
+nothing is posted in the channel. The setup instructions are on the page, not in Discord.
+Give the invitee's Google address: the link then completes on sign-in for that address alone
+and any other address is refused. Without it the browser asks the invitee to confirm the
+accounts before binding them. If DMs are blocked, the admin asks the invited user to run
+`/login` in the server, which gives the same page link privately.
+
+The private receipt and `/admin onboard-status` show a non-secret invitation ID, recipient,
+Discord origin, UTC creation/expiry, delivery result and lifecycle state. Reissued invitations
+keep their earlier records as superseded. The inviting admin receives a DM naming the Google
+account once it is linked. Google/MFA screens are outside the application timeline, so an
+issued link is not evidence of a browser visit.
+
+### Onboarding page
+
+The page is a React app (`onboarding-ui/`, built into `nginx/onboarding/`) on its own host,
+`ONBOARDING_HOST`. All of its wording is in `onboarding-ui/src/copy.ts`; after a change run
+`npm test && npm run build` there and rebuild the `nginx` image.
+
+```mermaid
+sequenceDiagram
+    participant A as Admin (Discord)
+    participant B as Bot
+    participant I as Identity service
+    participant P as Onboarding page (public)
+    participant L as Link host (Cloudflare Access)
+    A->>B: /admin onboard
+    B->>I: POST /invitations, POST /invite-pages
+    I-->>B: page link (secret in the path)
+    B-->>P: invitee opens the link from the DM
+    P->>I: GET /i/<secret>: cookie set, redirect to /
+    P->>I: POST /api/onboarding/link
+    I-->>P: single-use /link address
+    P->>L: Sign in with Google, second factor
+    L->>I: /link binds the accounts
+    L-->>P: Continue setup
+```
+
+This host is the one public hostname: an invitee has no Cloudflare Access identity yet, so
+Access cannot be what admits them. What does is the invitation:
+
+- The bot asks the identity service for a page link for a live, unused invitation. The link
+  carries a random secret; the service stores only its hash, on the invitation row, so the
+  link stops working when the invitation expires, is revoked or is reissued, and a newer page
+  link replaces an older one.
+- Opening the link moves the secret into an `HttpOnly`, host-bound cookie and redirects to
+  `/`, so it does not stay in the address bar. nginx logs the route, not the secret.
+- nginx serves the page's files only when the identity service accepts the cookie
+  (`auth_request`); anyone else gets a short "needs an invitation" notice and no page.
+- The cookie proves possession of the invitation link and nothing more. Binding a Google
+  account still happens only on the Access-protected `/link`, under the same rules as before:
+  an invited address links on sign-in, any other first link and every re-link asks for
+  confirmation. The page's **Sign in with Google** button requests the same single-use link
+  `/login` used to hand out in Discord (same hourly limit), and navigates to it.
+- Once linked, the page offers **Connect Google data** when the deployment has a Google OAuth
+  client; that consent runs on the link host, behind Access.
+
+Someone with no live invitation (a re-link after `/logout`, or a deployment with
+`LINK_ONBOARDING_URL` unset) gets the single-use link directly from `/login` and the
+**Get started** button, as before. Links last 24 hours and are single-use; `/login` remains
+the server recovery command. If Cloudflare enrollment ends in its launcher, go back to the
+page and press the button again.
+
+To publish the page, add `ONBOARDING_HOST` as a public hostname on the tunnel, pointing at
+nginx like the other hosts, with **no** Access application on it. The identity service's
+routes for the page and what authenticates each are in the route table in
+`control-plane/src/describe.rs`; nginx's side is the `@ONBOARDING_HOST@` server in
+`nginx/nginx.conf`.
 
 ## Bans
 

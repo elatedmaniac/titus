@@ -189,6 +189,12 @@ SECTIONS: list[tuple[str, str, str, tuple[str, ...]]] = [
         ("settings-ui/test/*.test.ts",),
     ),
     (
+        "Onboarding page (host Node)",
+        "Unit (TypeScript)",
+        "`npm test` (vitest) in onboarding-ui: what the page shows for each invitation state, its two calls, and that it holds no token and no inline script or style.",
+        ("onboarding-ui/test/*.test.ts", "onboarding-ui/test/*.test.tsx"),
+    ),
+    (
         "prometheus",
         "Alert rule test",
         "`promtool test rules`.",

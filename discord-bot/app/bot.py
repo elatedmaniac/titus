@@ -1488,10 +1488,34 @@ async def _admin_actor(
     return by, token
 
 
-def _setup_link_view(url: str) -> discord.ui.View:
+def _setup_link_view(url: str, label: str = "Get started") -> discord.ui.View:
     view = discord.ui.View(timeout=3600)
-    view.add_item(discord.ui.Button(label="Get started", style=discord.ButtonStyle.link, url=url))
+    view.add_item(discord.ui.Button(label=label, style=discord.ButtonStyle.link, url=url))
     return view
+
+
+PAGE_BUTTON = "Open setup page"
+
+
+def _page_invitation(tier: str, expires_at: int) -> str:
+    """The DM for an invitation whose setup happens on the onboarding page: the page carries
+    the instructions, so this says only what the button is and how long it works."""
+    return (
+        f"You've been invited to Titus as a **{tier}**.\n"
+        f"Press **{PAGE_BUTTON}** below: the page connects your Google account and walks "
+        "you through sign-in. The link is yours alone; never share it.\n"
+        f"It works until <t:{expires_at}:f>. For a fresh one, run `/login` in the server."
+    )
+
+
+async def _invite_page(user: discord.abc.User) -> tuple[str, int] | None:
+    """The onboarding page link for `user`, or None when there is none to give (no live
+    invitation, no page configured, or the identity service did not answer)."""
+    try:
+        return await bot.link.invite_page(str(user.id), f"{user.display_name} (@{user.name})")
+    except Exception as exc:  # noqa: BLE001 — the direct link still works without the page.
+        log.warning("invite page unavailable error=%s", type(exc).__name__)
+        return None
 
 
 async def _setup_event(discord_id: str, event: str) -> bool:
@@ -1674,15 +1698,21 @@ async def onboard_cmd(
 
     dm = False
     try:
-        url, expires_at = await bot.link.mint_link(
-            str(user.id), f"{user.display_name} (@{user.name})"
-        )
-        await user.send(
-            _onboard_instructions(
-                level, dm=True, lifetime=_link_lifetime(expires_at), email=address
-            ),
-            view=_setup_link_view(url),
-        )
+        page = await _invite_page(user)
+        if page:
+            await user.send(
+                _page_invitation(level, page[1]), view=_setup_link_view(page[0], PAGE_BUTTON)
+            )
+        else:
+            url, expires_at = await bot.link.mint_link(
+                str(user.id), f"{user.display_name} (@{user.name})"
+            )
+            await user.send(
+                _onboard_instructions(
+                    level, dm=True, lifetime=_link_lifetime(expires_at), email=address
+                ),
+                view=_setup_link_view(url),
+            )
         dm = True
     except (discord.HTTPException, LinkUnavailable):
         pass
@@ -2271,6 +2301,20 @@ async def _send_link(interaction: discord.Interaction, *, allow_dm: bool = False
                 content="Join the configured Discord server before linking."
             )
             return
+
+    # An invited person sets up on the onboarding page; everyone else (a re-link, a
+    # deployment without the page) gets the single-use link directly.
+    page = await _invite_page(interaction.user)
+    if page:
+        await _setup_event(str(interaction.user.id), "setup_requested")
+        await interaction.edit_original_response(
+            content=(
+                f"Press **{PAGE_BUTTON}** to connect your Google account. The link is yours "
+                f"alone; never share it. It works until <t:{page[1]}:f>."
+            ),
+            view=_setup_link_view(page[0], PAGE_BUTTON),
+        )
+        return
 
     tag = f"{interaction.user.display_name} (@{interaction.user.name})"
     try:

@@ -84,6 +84,8 @@ class Onboard(unittest.IsolatedAsyncioTestCase):
             mint_link=AsyncMock(
                 return_value=("https://link.example.com/link?t=private-test-token", LINK_EXPIRES)
             ),
+            # No onboarding page unless a test gives one: the direct link is the fallback.
+            invite_page=AsyncMock(return_value=None),
             resolve=AsyncMock(side_effect=resolve),
             tokens=AsyncMock(return_value={"discord-link": "tok"}),
             invite=AsyncMock(side_effect=invite),
@@ -280,6 +282,57 @@ class Onboard(unittest.IsolatedAsyncioTestCase):
         self.assertIn("Invitation ID", self.texts(inter)[-1])
         self.assertIn("VALID · UNUSED", self.texts(inter)[-1])
         self.assertIn("DM SENT", self.texts(inter)[-1])
+
+    async def test_invitation_dm_carries_the_onboarding_page_and_no_direct_link(self):
+        inter, friend = interaction(self.role), member(42)
+        page = "https://onboarding.example.com/i/private-page-secret"
+        self.link.invite_page.return_value = (page, 1_800_000_000)
+        await gateway.onboard_cmd.callback(inter, friend, None, "friend@example.com")
+        self.link.invite_page.assert_awaited_once_with("42", "user42 (@user42)")
+        # The page starts the Google link itself; the bot mints none.
+        self.link.mint_link.assert_not_awaited()
+        dm = friend.send.call_args
+        self.assertIn("**reader**", dm.args[0])
+        self.assertIn("<t:1800000000:f>", dm.args[0])
+        # The setup instructions live on the page, not in Discord.
+        for moved in ("Biometrics", "manual setup key", "Confirm link"):
+            self.assertNotIn(moved, dm.args[0])
+        (button,) = dm.kwargs["view"].children
+        self.assertEqual((button.label, button.url), (gateway.PAGE_BUTTON, page))
+        # The secret is in the button only: not in the DM text, not in the admin's receipt.
+        self.assertNotIn("private-page-secret", dm.args[0])
+        self.assertNotIn("private-page-secret", str(inter.edit_original_response.call_args))
+        self.link.onboarding_event.assert_awaited_once_with("42", "dm_delivered")
+        inter.channel.send.assert_not_called()
+
+    async def test_login_gives_an_invited_person_the_page_and_others_the_direct_link(self):
+        inter = interaction(self.role)
+        inter.user = member(42)
+        page = "https://onboarding.example.com/i/private-page-secret"
+        self.link.invite_page.return_value = (page, 1_800_000_000)
+        await gateway.link_cmd.callback(inter)
+        self.link.mint_link.assert_not_awaited()
+        sent = inter.edit_original_response.call_args.kwargs
+        self.assertEqual([b.url for b in sent["view"].children], [page])
+        self.assertNotIn("private-page-secret", sent["content"])
+        inter.response.defer.assert_awaited_once_with(ephemeral=True, thinking=True)
+
+        # No live invitation (a re-link): the single-use link, as before.
+        again = interaction(self.role)
+        again.user = member(42)
+        self.link.invite_page.return_value = None
+        await gateway.link_cmd.callback(again)
+        self.link.mint_link.assert_awaited_once()
+
+    async def test_page_failure_falls_back_to_the_direct_link(self):
+        inter, friend = interaction(self.role), member(42)
+        self.link.invite_page.side_effect = RuntimeError("identity down")
+        await gateway.onboard_cmd.callback(inter, friend, None)
+        self.link.mint_link.assert_awaited_once()
+        self.assertEqual(
+            friend.send.call_args.kwargs["view"].children[0].url,
+            self.link.mint_link.return_value[0],
+        )
 
     async def test_invited_address_reaches_identity_dm_and_receipt(self):
         inter, friend = interaction(self.role), member(42)

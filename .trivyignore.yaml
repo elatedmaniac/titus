@@ -216,3 +216,20 @@ vulnerabilities:
       - "opt/ghidra/Ghidra/Framework/Generic/lib/bcprov-jdk18on-1.84.jar"
     statement: "binary-analysis: a jar shipped inside Ghidra 12.1.4; replaced only by a Ghidra release. The sidecar runs Ghidra headless under gVisor on a network with no route out and never starts Ghidra Server."
     expired_at: 2027-01-31
+  # OpenSSL 3.5.9 in the nginx base image (dhi.io/nginx:1-debian13; its newest build, of
+  # 2026-11-29, still ships 3.5.9). Both advisories are denial of service in OpenSSL's QUIC
+  # stack. nginx here has no QUIC listener (plain HTTP on 8080 behind cloudflared) and uses
+  # OpenSSL only as a TLS 1.3 client over TCP to internal services. Scoped to this package
+  # version: a base image with 3.5.10 makes these entries inert, and a new pin should follow.
+  - id: CVE-2026-107494
+    purls:
+      - "pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1%2Bdhi2"
+      - "pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1%2Bdhi2"
+    statement: "nginx: QUIC-only denial of service; this nginx serves no QUIC. Fixed in openssl 3.5.10, not yet in the pinned base image. Re-pin nginx/Dockerfile when the base carries it."
+    expired_at: 2026-12-20
+  - id: CVE-2026-124709
+    purls:
+      - "pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1%2Bdhi2"
+      - "pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1%2Bdhi2"
+    statement: "nginx: QUIC-only denial of service; this nginx serves no QUIC. Fixed in openssl 3.5.10, not yet in the pinned base image. Re-pin nginx/Dockerfile when the base carries it."
+    expired_at: 2026-12-20

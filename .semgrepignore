@@ -14,6 +14,8 @@ security/semgrep/
 # Built from settings-ui/src by `npm run build`; the source is what is checked.
 nginx/settings/main.js
 nginx/tickets/tickets.js
+# Built from onboarding-ui/src the same way; most of it is the React runtime.
+nginx/onboarding/main.js
 
 # Tests and evals exercise the dangerous cases on purpose (forged
 # tokens, refused URLs, injected SQL). ruff still checks them (pyproject.toml).
@@ -25,6 +27,7 @@ test/
 test_*.py
 *_test.py
 *.test.ts
+*.test.tsx
 
 # Prose. Commands in a runbook are examples for a person on the internal network.
 docs/

@@ -84,11 +84,11 @@ repos:
         pass_filenames: false
         files: '^nginx/.*\.conf$'
       - id: tsc
-        name: TypeScript type check (settings-ui, vscode-extension)
-        entry: bash -c 'for d in settings-ui vscode-extension; do (cd "$d" && npm run -s lint) || exit 1; done'
+        name: TypeScript type check (settings-ui, onboarding-ui, vscode-extension)
+        entry: bash -c 'for d in settings-ui onboarding-ui vscode-extension; do (cd "$d" && npm run -s lint) || exit 1; done'
         language: system
         pass_filenames: false
-        files: '^(settings-ui|vscode-extension)/.*\.(ts|json)$'
+        files: '^(settings-ui|onboarding-ui|vscode-extension)/.*\.(tsx?|json)$'
       - id: go-vet
         name: go vet (reasoner)
         entry: bash -c 'cd discord-bot/reasoner && go vet ./...'

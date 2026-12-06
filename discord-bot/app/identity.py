@@ -207,6 +207,20 @@ class LinkClient:
         body = r.json()
         return body["url"], int(body.get("expires_at") or 0)
 
+    async def invite_page(self, discord_id: str, discord_tag: str) -> tuple[str, int] | None:
+        """The onboarding page link for an invited account: its URL and the invitation's expiry.
+
+        None when the account has no live invitation (it is linked already, or was never
+        invited) or the deployment has no onboarding page; the caller then uses `mint_link`."""
+        r = await self._client.post(
+            "/invite-pages", json={"discord_id": discord_id, "discord_tag": discord_tag}
+        )
+        if r.status_code in (404, 410):
+            return None
+        r.raise_for_status()
+        body = r.json()
+        return body["url"], int(body.get("expires_at") or 0)
+
     async def onboarding_event(self, discord_id: str, event: str) -> None:
         r = await self._client.post(f"/onboarding/{discord_id}/events", json={"event": event})
         r.raise_for_status()

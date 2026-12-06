@@ -19,12 +19,14 @@ use sha2::{Digest, Sha256};
 use std::{path::PathBuf, sync::Arc};
 
 pub struct IdentityWrites {
-    database: IdentityDatabase,
+    pub(crate) database: IdentityDatabase,
     browser: BrowserIdentity,
     /// Transition only: the static internal bearer, honoured while configured.
     internal: crate::workload::Secret,
     keys: Value,
-    public_url: String,
+    pub(crate) public_url: String,
+    /// The onboarding page's origin (`LINK_ONBOARDING_URL`); unset, the page is off.
+    pub(crate) onboarding_url: Option<String>,
     nonce_ttl: u64,
     binding_ttl: u64,
     nonce_limit: u64,
@@ -53,7 +55,7 @@ struct Nonce {
 pub(crate) fn hash(value: &str) -> String {
     format!("{:x}", Sha256::digest(value.as_bytes()))
 }
-fn random() -> Result<String> {
+pub(crate) fn random() -> Result<String> {
     let mut bytes = [0u8; 32];
     SystemRandom::new()
         .fill(&mut bytes)
@@ -136,6 +138,22 @@ pub(crate) fn secured(mut response: Response) -> Response {
     }
     response
 }
+/// `value` as an origin: https, a host, and nothing after it but an optional slash.
+fn https_origin(value: &str) -> Result<String> {
+    let origin = value.trim().trim_end_matches('/').to_owned();
+    let url = reqwest::Url::parse(&origin).map_err(|_| Error::Unavailable)?;
+    if url.scheme() != "https"
+        || url.host_str().is_none()
+        || !url.username().is_empty()
+        || url.password().is_some()
+        || url.query().is_some()
+        || url.fragment().is_some()
+        || url.path() != "/"
+    {
+        return Err(Error::Unavailable);
+    }
+    Ok(origin)
+}
 impl IdentityWrites {
     pub fn from_environment() -> Result<Self> {
         let number = |key: &str, default: u64, maximum: u64| -> Result<u64> {
@@ -150,21 +168,12 @@ impl IdentityWrites {
             }
         };
         let internal = crate::workload::Secret::env("LINK_INTERNAL_TOKEN", 32)?;
-        let public_url = std::env::var("LINK_PUBLIC_URL")
-            .map_err(|_| Error::Unavailable)?
-            .trim_end_matches('/')
-            .to_owned();
-        let url = reqwest::Url::parse(&public_url).map_err(|_| Error::Unavailable)?;
-        if url.scheme() != "https"
-            || url.host_str().is_none()
-            || !url.username().is_empty()
-            || url.password().is_some()
-            || url.query().is_some()
-            || url.fragment().is_some()
-            || url.path() != "/"
-        {
-            return Err(Error::Unavailable);
-        }
+        let public_url =
+            https_origin(&std::env::var("LINK_PUBLIC_URL").map_err(|_| Error::Unavailable)?)?;
+        let onboarding_url = match std::env::var("LINK_ONBOARDING_URL") {
+            Ok(value) if !value.trim().is_empty() => Some(https_origin(&value)?),
+            _ => None,
+        };
         Ok(Self {
             database: IdentityDatabase::writer(
                 PathBuf::from(
@@ -176,6 +185,7 @@ impl IdentityWrites {
             internal,
             keys: crate::workload::verification_keys(None),
             public_url,
+            onboarding_url,
             nonce_ttl: number("LINK_NONCE_TTL_SECONDS", 3600, 86400)?,
             binding_ttl: number("LINK_BINDING_TTL_DAYS", 90, 365)? * 86400,
             nonce_limit: number("LINK_MAX_NONCES_PER_HOUR", 3, 100)?,
@@ -183,6 +193,20 @@ impl IdentityWrites {
                 std::env::var("AUTH_REVOCATIONS_FILE").map_err(|_| Error::Unavailable)?,
             ),
         })
+    }
+    /// The agent's service hop: a workload token for `identity`, or (transition only) the
+    /// static internal bearer while it is configured.
+    pub(crate) fn workload(&self, headers: &HeaderMap) -> bool {
+        crate::workload::authenticate(
+            headers,
+            "authorization",
+            true,
+            &self.keys,
+            "identity",
+            crate::workload::route_clients("identity"),
+            &[(&self.internal, crate::workload::Verifier::IdentityInternal)],
+        )
+        .is_ok()
     }
     pub fn matches(method: &Method, uri: &Uri) -> bool {
         (uri.path() == "/nonces" && method == Method::POST)
@@ -202,18 +226,7 @@ impl IdentityWrites {
         } else {
             None
         };
-        if !browser
-            && crate::workload::authenticate(
-                &headers,
-                "authorization",
-                true,
-                &self.keys,
-                "identity",
-                crate::workload::route_clients("identity"),
-                &[(&self.internal, crate::workload::Verifier::IdentityInternal)],
-            )
-            .is_err()
-        {
+        if !browser && !self.workload(&headers) {
             return secured(
                 (
                     StatusCode::UNAUTHORIZED,
@@ -284,6 +297,15 @@ impl IdentityWrites {
         {
             return Err(Error::Invalid);
         }
+        Ok(Json(self.mint_for(&request.discord_id, &request.discord_tag)?).into_response())
+    }
+    /// A single-use link for `discord_id`: `{"url", "expires_at"}`. `Conflict` for a banned
+    /// or pending account and past the hourly limit.
+    pub(crate) fn mint_for(&self, discord_id: &str, discord_tag: &str) -> Result<Value> {
+        let request = NonceRequest {
+            discord_id: discord_id.to_owned(),
+            discord_tag: discord_tag.to_owned(),
+        };
         let now = jsonwebtoken::get_current_timestamp();
         let mut db = self.database.lock()?;
         let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
@@ -334,9 +356,23 @@ impl IdentityWrites {
             &attempt,
         )?;
         tx.commit()?;
+        Ok(json!({"url":format!("{}/link?t={token}",self.public_url),"expires_at":expires}))
+    }
+    /// A link back to the onboarding page, for an account that was sent there; else empty.
+    fn back_to_page(&self, db: &Connection, discord: &str) -> Result<String> {
+        let Some(base) = &self.onboarding_url else {
+            return Ok(String::new());
+        };
         Ok(
-            Json(json!({"url":format!("{}/link?t={token}",self.public_url),"expires_at":expires}))
-                .into_response(),
+            if present(
+                db,
+                "SELECT 1 FROM invitation WHERE discord_id=? AND page_token_sha256 IS NOT NULL",
+                [discord],
+            )? {
+                format!("<p><a href=\"{}/\">Continue setup</a></p>", escape(base))
+            } else {
+                String::new()
+            },
         )
     }
     fn current(&self, db: &Connection, claims: &Value, discord: &str) -> Result<()> {
@@ -450,7 +486,10 @@ impl IdentityWrites {
             return if completed {
                 Ok(page(
                     "Already linked",
-                    "<p>This link has already completed successfully. You can close this page and return to Discord.</p>",
+                    &format!(
+                        "<p>This link has already completed successfully. You can close this page and return to Discord.</p>{}",
+                        self.back_to_page(&tx, &nonce.discord)?
+                    ),
                 ))
             } else {
                 Err(Error::Missing)
@@ -516,6 +555,7 @@ impl IdentityWrites {
         }
         let now = jsonwebtoken::get_current_timestamp();
         if tx.execute("UPDATE nonce SET consumed_at=? WHERE token_sha256=? AND consumed_at IS NULL AND expires_at>?",params![now,hash(&form.t),now])?!=1 {return Err(Error::Conflict)}
+        let back = self.back_to_page(&tx, &nonce.discord)?;
         tx.execute_batch("SAVEPOINT admission")?;
         let admission = self.admit(&tx, &nonce, &claims, now);
         match admission {
@@ -529,7 +569,7 @@ impl IdentityWrites {
                 Ok(page(
                     "Linked",
                     &format!(
-                        "<dl><dt>Google account</dt><dd>{}</dd><dt>Discord account</dt><dd>{}</dd></dl><p>Your account is linked. You can close this page and return to Discord.</p><p>If this is not your Discord account, run <strong>/logout</strong> there and tell the owner.</p>",
+                        "<dl><dt>Google account</dt><dd>{}</dd><dt>Discord account</dt><dd>{}</dd></dl><p>Your account is linked. You can close this page and return to Discord.</p>{back}<p>If this is not your Discord account, run <strong>/logout</strong> there and tell the owner.</p>",
                         escape(email),
                         escape(&nonce.tag)
                     ),

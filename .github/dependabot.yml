@@ -71,6 +71,7 @@ updates:
   - package-ecosystem: npm
     directories:
       - /settings-ui
+      - /onboarding-ui
       - /vscode-extension
     schedule:
       interval: weekly
