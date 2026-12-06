@@ -14,8 +14,8 @@ function html(load: Load, link: LinkStatus = IDLE): string {
   return renderToStaticMarkup(<Page view={viewModel(load, link, () => "1 January")} onLink={nothing} onRetry={nothing} />);
 }
 const ready = (over: Partial<Session> = {}): Load => ({ kind: "ready", session: { ...base, ...over } });
-/** Text as a reader sees it: tags dropped, entities decoded. */
-const text = (markup: string) => markup.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ");
+/** Text as a reader sees it: tags dropped, entities decoded (`&amp;` last, so nothing decodes twice). */
+const text = (markup: string) => markup.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ");
 
 describe("the rendered page", () => {
   it("loading", () => {
