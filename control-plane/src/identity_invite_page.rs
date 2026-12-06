@@ -211,55 +211,72 @@ impl IdentityWrites {
         )
     }
 
-    /// `GET /invite-page/enter?t=`: trade the link's secret for the cookie and go to the
-    /// page. A dead link goes there too, without a cookie, and the page's gate refuses it.
+    /// `GET /invite-page/enter?t=`.
     fn enter(&self, base: &str, uri: &Uri) -> Result<Response> {
         let form: Enter =
             serde_urlencoded::from_str(uri.query().unwrap_or("")).map_err(|_| Error::Invalid)?;
-        let now = jsonwebtoken::get_current_timestamp();
-        let found = invited(&*self.database.lock()?, &form.t, now)?;
-        let cookie = match &found {
-            Some(invited) => set_cookie(&form.t, invited.expires.saturating_sub(now)),
-            None => set_cookie("", 0),
-        };
-        let mut response =
-            (StatusCode::SEE_OTHER, [("location", format!("{base}/"))]).into_response();
-        response.headers_mut().insert(
-            "set-cookie",
-            HeaderValue::from_str(&cookie).map_err(|_| Error::Invalid)?,
-        );
-        Ok(response)
-    }
-
-    fn holder(&self, headers: &HeaderMap) -> Result<Invited> {
-        let token = cookie(headers).ok_or(Error::Denied)?;
-        invited(
+        entered(
             &*self.database.lock()?,
-            token,
+            base,
+            &form.t,
             jsonwebtoken::get_current_timestamp(),
-        )?
-        .ok_or(Error::Denied)
+        )
     }
 
     /// `GET /invite-page/session`: the page's state, and nginx's gate for the page itself.
     fn page_session(&self, headers: &HeaderMap) -> Result<Response> {
-        let invited = self.holder(headers)?;
+        let invited = holder(
+            &*self.database.lock()?,
+            headers,
+            jsonwebtoken::get_current_timestamp(),
+        )?;
         Ok(Json(session(&invited, self.google_data_url().as_deref())).into_response())
     }
 
     /// `POST /invite-page/link`: the single-use Google link for the invited account.
     fn page_link_ceremony(&self, base: &str, headers: &HeaderMap) -> Result<Response> {
-        let header = |name: &str| headers.get(name).and_then(|value| value.to_str().ok());
-        if header("x-requested-with") != Some(REQUESTED_WITH) || header("origin") != Some(base) {
-            return Err(Error::Invalid);
-        }
-        let invited = self.holder(headers)?;
+        from_the_page(base, headers)?;
+        let invited = holder(
+            &*self.database.lock()?,
+            headers,
+            jsonwebtoken::get_current_timestamp(),
+        )?;
         if invited.linked {
             return Err(Error::Missing);
         }
         let tag = invited.tag.as_deref().unwrap_or("Discord account");
         Ok(Json(self.mint_for(&invited.discord, tag)?).into_response())
     }
+}
+
+/// Trade a link's secret for the cookie and go to the page. A dead link goes there too,
+/// with the cookie removed, and the page's gate refuses it.
+fn entered(db: &Connection, base: &str, token: &str, now: u64) -> Result<Response> {
+    let cookie = match invited(db, token, now)? {
+        Some(invited) => set_cookie(token, invited.expires.saturating_sub(now)),
+        None => set_cookie("", 0),
+    };
+    let mut response = (StatusCode::SEE_OTHER, [("location", format!("{base}/"))]).into_response();
+    response.headers_mut().insert(
+        "set-cookie",
+        HeaderValue::from_str(&cookie).map_err(|_| Error::Invalid)?,
+    );
+    Ok(response)
+}
+
+/// The invitation a request's cookie opens; `Denied` without a live one.
+fn holder(db: &Connection, headers: &HeaderMap, now: u64) -> Result<Invited> {
+    invited(db, cookie(headers).ok_or(Error::Denied)?, now)?.ok_or(Error::Denied)
+}
+
+/// A write must come from the page's own script: the header a form cannot set, and the
+/// page's origin.
+fn from_the_page(base: &str, headers: &HeaderMap) -> Result<()> {
+    let header = |name: &str| headers.get(name).and_then(|value| value.to_str().ok());
+    if header("x-requested-with") != Some(REQUESTED_WITH) || header("origin") != Some(base) {
+        return Err(Error::Invalid);
+    }
+    Ok(())
 }
 
 #[cfg(test)]
@@ -385,6 +402,69 @@ mod tests {
         // A cookie whose name merely starts the same is not it.
         headers.insert("cookie", "__Host-titus_invite2=nope".parse().unwrap());
         assert_eq!(cookie(&headers), None);
+    }
+
+    #[test]
+    fn opening_a_link_sets_the_cookie_the_session_then_accepts() {
+        let db = database();
+        invite(&db, 1000, None);
+        let (token, _) = issue(&db, DISCORD, "Sam", 200).unwrap();
+        let base = "https://onboarding.example.com";
+
+        let response = entered(&db, base, &token, 400).unwrap();
+        assert_eq!(response.status(), StatusCode::SEE_OTHER);
+        // The redirect target carries no secret.
+        assert_eq!(response.headers()["location"], format!("{base}/"));
+        let set = response.headers()["set-cookie"].to_str().unwrap();
+        // The cookie lasts as long as the invitation does.
+        assert!(set.contains("Max-Age=600;"), "{set}");
+        // What a browser sends back: the name=value pair.
+        let mut headers = HeaderMap::new();
+        headers.insert("cookie", set.split(';').next().unwrap().parse().unwrap());
+        assert_eq!(holder(&db, &headers, 401).unwrap().discord, DISCORD);
+        // The same cookie stops working when the invitation is revoked.
+        db.execute("UPDATE invitation SET revoked_at=402", [])
+            .unwrap();
+        assert!(matches!(holder(&db, &headers, 403), Err(Error::Denied)));
+        assert!(matches!(
+            holder(&db, &HeaderMap::new(), 403),
+            Err(Error::Denied)
+        ));
+
+        // A dead link still redirects, and removes any cookie.
+        let response = entered(&db, base, &token, 404).unwrap();
+        assert_eq!(response.status(), StatusCode::SEE_OTHER);
+        assert_eq!(
+            response.headers()["set-cookie"],
+            "__Host-titus_invite=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax"
+        );
+    }
+
+    #[test]
+    fn a_link_request_must_come_from_the_page() {
+        let base = "https://onboarding.example.com";
+        let request = |pairs: &[(&'static str, &'static str)]| {
+            let mut headers = HeaderMap::new();
+            for (name, value) in pairs {
+                headers.insert(*name, value.parse().unwrap());
+            }
+            from_the_page(base, &headers)
+        };
+        assert!(request(&[("x-requested-with", "titus-onboarding"), ("origin", base)]).is_ok());
+        for refused in [
+            &[("origin", base)][..],
+            &[("x-requested-with", "titus-onboarding")][..],
+            &[
+                ("x-requested-with", "titus-onboarding"),
+                ("origin", "https://evil.example.com"),
+            ][..],
+            &[("x-requested-with", "XMLHttpRequest"), ("origin", base)][..],
+        ] {
+            assert!(
+                matches!(request(refused), Err(Error::Invalid)),
+                "{refused:?}"
+            );
+        }
     }
 
     #[test]

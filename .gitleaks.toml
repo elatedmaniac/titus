@@ -21,6 +21,13 @@ regexes = [
 ]
 
 [[rules.allowlists]]
+description = "Debian package URLs (name@version) in the Trivy acceptance list"
+condition = "AND"
+paths = ['''^\.trivyignore\.yaml$''']
+regexTarget = "secret"
+regexes = ['''^deb/debian/[a-z0-9.+-]+@[0-9][0-9a-z.+~-]*$''']
+
+[[rules.allowlists]]
 description = "Known synthetic test identities, restricted to test directories"
 condition = "AND"
 paths = ['''(?:^|/)tests/''']
