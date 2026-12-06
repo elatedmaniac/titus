@@ -38,6 +38,8 @@ skillscan/benchmarks/downloaded
 *.npz
 
 .venv/
+# This repo has no Python package: uv writes an empty lock when run at the root.
+/uv.lock
 # Local source documents are excluded from version control.
 docs/*.pdf
 
