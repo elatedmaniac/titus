@@ -104,6 +104,7 @@ p=json.load(sys.stdin);h={'Authorization':'Bearer '+p['grant'],'X-Service-Token'
 with httpx.Client(base_url='https://127.0.0.1:8100',trust_env=False,timeout=155,verify=project_ca()) as c:
     h0=c.get('/healthz');assert h0.status_code==200,h0.status_code
     assert isinstance(h0.json().get('sessions'),int),'healthz must publish the live session count'
+    st=h0.json().get('selftest') or {};assert st.get('status')=='ok' and st.get('passed')==3 and st.get('failed')==0,'healthz must publish the boot self-test: %r'%st
     checks=[]
     for label,path,headers in [('missing','/sessions',{}),('wrong_service',base+'/admission',dict(h,**{'X-Service-Token':'invalid'})),('wrong_scope','/sessions/'+p['session']+'-other/admission',h),('list_scope','/sessions',h)]:
         r=c.get(path,headers=headers);assert r.status_code==403,(label,r.status_code);checks.append(label)

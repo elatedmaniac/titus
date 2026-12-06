@@ -60,10 +60,27 @@ fn field_id(value: &Value) -> Result<String> {
         .map(str::to_owned)
         .ok_or("invalid Docker identifier")
 }
+/// The Docker runtime every worker is created under (gVisor with enforced limits).
+pub const RUNTIME: &str = "runsc-bounded";
+/// Where the host's cgroup tree is mounted, read to verify a worker's limits.
+const CGROUP_ROOT: &str = "/host-cgroup";
+
+/// Why Docker (`GET /info`) cannot create a worker under `RUNTIME`, if it cannot.
+fn runtime_problem(info: &Value) -> Option<String> {
+    (!info["Runtimes"]
+        .as_object()
+        .is_some_and(|runtimes| runtimes.contains_key(RUNTIME)))
+    .then(|| format!("Docker has no runtime named {RUNTIME}"))
+}
+/// Why a worker's limits could not be verified under `root`, if they could not.
+fn cgroup_problem(root: &Path) -> Option<String> {
+    (!root.join("user.slice").is_dir())
+        .then(|| format!("the host cgroup tree is not mounted at {}", root.display()))
+}
 fn worker_spec(image: &str, volume: &str, instance: &str, body: &Create) -> Value {
     json!({"Image":image,"User":"10004:1000","Cmd":["uvicorn","worker.server:app","--host","127.0.0.1","--port","8101"],
         "Env":[format!("WORKER_OWNER={}",body.owner),format!("WORKER_SESSION={}",body.session),"HOME=/tmp","DS_EXEC_TIMEOUT=120","DS_MAX_SESSIONS=1","OMP_NUM_THREADS=1","OPENBLAS_NUM_THREADS=1","MKL_NUM_THREADS=1","POLARS_MAX_THREADS=1","PYTHONDONTWRITEBYTECODE=1"],
-        "Labels":{LABEL:instance},"HostConfig":{"Runtime":"runsc-bounded","NetworkMode":"none","ReadonlyRootfs":true,"CapDrop":["ALL"],"SecurityOpt":["no-new-privileges:true"],"Memory":2147483648u64,"MemorySwap":2147483648u64,"CpuPeriod":100000,"CpuQuota":100000,"PidsLimit":256,"Ulimits":[{"Name":"nproc","Soft":128,"Hard":128},{"Name":"nofile","Soft":1024,"Hard":1024}],"Tmpfs":{"/tmp":"rw,nosuid,nodev,size=256m,uid=10004,gid=1000,mode=700","/workspace":"rw,nosuid,nodev,size=1g,uid=10004,gid=1000,mode=700"},"Mounts":[{"Type":"volume","Source":volume,"Target":"/inputs","ReadOnly":true,"VolumeOptions":{"NoCopy":true,"Subpath":format!("discord/u/{}/{}",body.owner,body.session)}}],"LogConfig":{"Type":"local","Config":{"max-size":"1m","max-file":"2"}}}})
+        "Labels":{LABEL:instance},"HostConfig":{"Runtime":RUNTIME,"NetworkMode":"none","ReadonlyRootfs":true,"CapDrop":["ALL"],"SecurityOpt":["no-new-privileges:true"],"Memory":2147483648u64,"MemorySwap":2147483648u64,"CpuPeriod":100000,"CpuQuota":100000,"PidsLimit":256,"Ulimits":[{"Name":"nproc","Soft":128,"Hard":128},{"Name":"nofile","Soft":1024,"Hard":1024}],"Tmpfs":{"/tmp":"rw,nosuid,nodev,size=256m,uid=10004,gid=1000,mode=700","/workspace":"rw,nosuid,nodev,size=1g,uid=10004,gid=1000,mode=700"},"Mounts":[{"Type":"volume","Source":volume,"Target":"/inputs","ReadOnly":true,"VolumeOptions":{"NoCopy":true,"Subpath":format!("discord/u/{}/{}",body.owner,body.session)}}],"LogConfig":{"Type":"local","Config":{"max-size":"1m","max-file":"2"}}}})
 }
 fn verify_limits(root: &Path, cid: &str) -> Result<()> {
     if !docker_id(cid) {
@@ -338,7 +355,7 @@ impl Broker {
             *row.cid.lock().await = cid.clone();
             self.api(Method::POST, &format!("/containers/{cid}/start"), None)
                 .await?;
-            verify_limits(Path::new("/host-cgroup"), &cid)?;
+            verify_limits(Path::new(CGROUP_ROOT), &cid)?;
             for attempt in 0..30 {
                 if self.rpc(&cid, json!({"action":"health"})).await.is_ok() {
                     return Ok(json!({"id":key}));
@@ -379,7 +396,7 @@ impl Broker {
         *row.used.lock().await = Instant::now();
         let cid = row.cid.lock().await.clone();
         let result = async {
-            verify_limits(Path::new("/host-cgroup"), &cid)?;
+            verify_limits(Path::new(CGROUP_ROOT), &cid)?;
             self.rpc(&cid, json!({"action":body.action,"code":body.code}))
                 .await
         };
@@ -637,6 +654,23 @@ impl Service {
     /// The worker image is resolvable and the broker accepts work.
     pub async fn healthy(&self) -> bool {
         !self.broker.closing.load(Ordering::SeqCst) && self.broker.image().await.is_ok()
+    }
+    /// What creating a worker depends on, each with the reason it is missing (`None` when
+    /// present): the worker image, the bounded runtime, and the host cgroup tree.
+    pub async fn preflight(&self) -> [(&'static str, Option<String>); 3] {
+        let image = self.broker.image().await.err().map(str::to_owned);
+        let runtime = match self.broker.api(Method::GET, "/info", None).await {
+            Ok(info) => runtime_problem(&info),
+            Err(error) => Some(error.to_owned()),
+        };
+        [
+            ("the worker image resolves", image),
+            ("the bounded runtime is registered with Docker", runtime),
+            (
+                "the host cgroup tree is mounted",
+                cgroup_problem(Path::new(CGROUP_ROOT)),
+            ),
+        ]
     }
     /// Create a fixed worker for one session directory; returns the opaque worker key.
     pub async fn create(

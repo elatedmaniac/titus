@@ -49,10 +49,10 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | ds-kernel | 13 | 100 + 4 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 57 | 0 |
-| data-broker (control plane) | 47 | 281 | 17 |
+| data-broker (control plane) | 48 | 283 | 17 |
 | data-broker (control plane), live | 17 | 0 + 17 suites | 0 |
 | congress-sync | 8 | 39 | 5 |
-| sandbox-broker | 1 | 3 | 0 |
+| sandbox-broker | 1 | 4 | 0 |
 | nginx | 2 | 6 | 1 |
 | nginx ws-guard | 1 | 17 | 0 |
 | docker-read-api | 1 | 3 | 0 |
@@ -61,7 +61,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | broker-authn | 4 | 12 | 0 |
 | joern | 7 | 99 | 5 |
 | Semgrep project rules | 1 | 1 | 0 |
-| host (cross-service) | 11 | 93 + 4 suites | 1 |
+| host (cross-service) | 12 | 97 + 4 suites | 1 |
 | research-graph (host) | 1 | 13 | 0 |
 | host scripts | 2 | 7 | 0 |
 | docker-exporter | 1 | 10 | 0 |
@@ -368,8 +368,9 @@ Run: `cargo test` in the image build, network off.
 | `control-plane/src/reads.rs` | Unit / integration (Rust) | 1 | Read requests keep live authorization and durable audit without lifecycle job transitions. |
 | `control-plane/src/resource_auth.rs` | Unit / integration (Rust) | 1 | Resource delegations are checked against the existing live identity database. |
 | `control-plane/src/safe.rs` | Unit / integration (Rust) | 3 | Conversions and slices that cannot wrap or panic. Cargo.toml turns on the cast, slice and `expect` lints; an `as` between integer widths or a `text[a..b]` is refused, and these are what the code uses instead. |
+| `control-plane/src/selftest.rs` | Unit / integration (Rust) | 1 | The boot self-test report every listener publishes under `selftest` in `/healthz`, and the rule for whether a report lets the listener serve. |
 | `control-plane/src/session_files.rs` | Unit / integration (Rust) | 1 | Controller-owned workspace access anchored to directory descriptors. |
-| `control-plane/src/session_supervisor.rs` | Unit / integration (Rust) | 4 | Native DS supervisor; only isolated broker workers execute Python. Session membership, worker bindings and retained cell history live in the existing `sessions.sqlite3`. Workers are ephemeral: after a restart their Python memory is gone, so reconciled sessions report `kernel_reset` until their next … |
+| `control-plane/src/session_supervisor.rs` | Unit / integration (Rust) | 5 | Native DS supervisor; only isolated broker workers execute Python. Session membership, worker bindings and retained cell history live in the existing `sessions.sqlite3`. Workers are ephemeral: after a restart their Python memory is gone, so reconciled sessions report `kernel_reset` until their next … |
 | `control-plane/src/task_auth.rs` | Unit / integration (Rust) | 2 | Existing task-grant contract, with live roster and revocation projections. |
 | `control-plane/src/ticket/api.rs` | Unit / integration (Rust) | 2 | `/v1/tickets` routes on the catalog listener. See docs/work-items-api.md. |
 | `control-plane/src/ticket/pg.rs` | Unit / integration (Rust) | 4 | The PostgreSQL backend of the ticket store (`tickets-db`). The tables are in `pg_schema.sql`; docs/ticket-storage-roadmap.md says why the store is moving here. The chain means what it means in SQLite. The writer holds an advisory lock for the length of its transaction, reads the head, and computes e… |
@@ -438,7 +439,7 @@ Run: `cargo test`.
 
 | File | Type | Tests | Covers |
 |---|---|---|---|
-| `sandbox-broker/src/tests.rs` | Unit (Rust) | 3 |  |
+| `sandbox-broker/src/tests.rs` | Unit (Rust) | 4 |  |
 
 ### nginx
 
@@ -529,6 +530,7 @@ Run: `scripts/test.sh cross` (contracts, alerting, container policy, env loading
 | `tests/cross/offshore_download_test.py` | Cross-service | 5 | offshore-leaks/crossmatch.py downloads a file whose URL comes out of GLEIF's API response: only https on GLEIF's domain is fetched, a redirect elsewhere is refused before the body is kept, and a body over the limit is dropped. No network: `urlopen` is replaced. |
 | `tests/cross/rust_boundaries_test.py` | Cross-service | suite | Check broker and egress contracts using disposable containers and synthetic Docker inputs. |
 | `tests/cross/secret_patterns_test.py` | Cross-service | 2 | The secret scan finds each credential shape this project handles, wherever it appears. |
+| `tests/cross/status_line_test.py` | Cross-service | 4 | `scripts/test.sh status` prints one line per service from its /healthz answer (scripts/status-line.py): the boot verdict where the service reports one, and a plain statement where it reports none. |
 | `tests/cross/tls_test.py` | Cross-service | 55 | TLS between containers (docs/encryption.md), held as properties of the source. |
 | `tests/cross/wiki_test.py` | Cross-service | 9 | The wiki built from the tracked docs: one page per doc, and every link leaves the page whole. |
 

@@ -41,6 +41,8 @@ pub struct Supervisor {
     registry: IdentityDatabase,
     files: SessionFiles,
     backend: Backend,
+    /// The boot self-test report, published on `/healthz`.
+    health: Value,
     sessions: Mutex<HashMap<String, Arc<Session>>>,
     admission: Admission,
     publication: Mutex<()>,
@@ -296,7 +298,7 @@ fn queue_wait(configured: Option<&str>) -> Result<Duration> {
 }
 impl Supervisor {
     /// Open the supervisor over the sandbox broker this process already holds.
-    pub fn open_with(service: Option<sandbox_broker::Service>) -> Result<Arc<Self>> {
+    pub fn open_with(service: Option<sandbox_broker::Service>, health: Value) -> Result<Arc<Self>> {
         let state =
             PathBuf::from(std::env::var("DS_STATE_DIR").unwrap_or_else(|_| "/state".into()));
         let backend = Backend(service.ok_or(Error::Unavailable)?);
@@ -316,6 +318,7 @@ impl Supervisor {
                 std::env::var("DS_WORKSPACE_DIR").unwrap_or_else(|_| "/workspace".into()),
             ))?,
             backend,
+            health,
             sessions: Mutex::new(HashMap::new()),
             admission: Admission::new(),
             publication: Mutex::new(()),
@@ -1053,6 +1056,17 @@ async fn bounded_body(body: axum::body::Body, limit: usize) -> Result<axum::body
         .map_err(|_| Error::Invalid)?
         .map_err(|_| Error::Invalid)
 }
+/// `GET /healthz`: liveness, the live session count, and the boot self-test this process
+/// passed before it began serving (`boot_selftest`).
+fn health_body(sessions: usize, selftest: &Value) -> Value {
+    json!({"status":"ok","version":"native","sessions":sessions,"max_upload_bytes":MAX_UPLOAD_BYTES,"selftest":selftest,"selftest_live":Value::Null})
+}
+/// What launching a worker depends on, checked once at start. A process whose report is
+/// not `selftest::healthy` does not serve.
+pub async fn boot_selftest(service: &sandbox_broker::Service) -> Value {
+    let started = std::time::Instant::now();
+    crate::selftest::report("require", started, service.preflight().await)
+}
 async fn invoke(State(service): State<Arc<Supervisor>>, request: Request) -> Response {
     if request.uri().to_string().len() > 4096
         || request
@@ -1066,8 +1080,7 @@ async fn invoke(State(service): State<Arc<Supervisor>>, request: Request) -> Res
     }
     if request.uri().path() == "/healthz" && request.method() == Method::GET {
         let sessions = service.sessions.lock().await.len();
-        return Json(json!({"status":"ok","version":"native","sessions":sessions,"max_upload_bytes":MAX_UPLOAD_BYTES}))
-            .into_response();
+        return Json(health_body(sessions, &service.health)).into_response();
     }
     let Ok(permit) = service.budget.clone().try_acquire_owned() else {
         return busy();
@@ -1314,6 +1327,20 @@ mod tests {
             Err(Error::Busy)
         ));
         assert!(started.elapsed() < Duration::from_millis(100));
+    }
+    #[test]
+    fn healthz_publishes_the_boot_selftest() {
+        let report = crate::selftest::report(
+            "require",
+            Instant::now(),
+            [("the worker image resolves", None)],
+        );
+        let body = health_body(3, &report);
+        assert_eq!(body["status"], "ok");
+        assert_eq!(body["sessions"], 3);
+        assert_eq!(body["selftest"]["passed"], 1);
+        assert_eq!(body["selftest"]["mode"], "require");
+        assert!(body["selftest_live"].is_null());
     }
     #[test]
     fn queue_wait_is_bounded_like_the_legacy_setting() {
