@@ -11,7 +11,7 @@ http-body-util = "=0.1.5"
 percent-encoding = "=2.3.2"
 ring = "=0.17.14"
 serde_urlencoded = "=0.7.1"
-jsonwebtoken = { version = "=10.3.0", default-features = false, features = ["rust_crypto", "use_pem"] }
+jsonwebtoken = { version = "=12.0.0", default-features = false, features = ["rust_crypto", "use_pem"] }
 sandbox-broker = { path = "../sandbox-broker" }
 broker-authn = { path = "../broker-authn" }
 reqwest = { version = "=0.12.24", default-features = false, features = ["json", "rustls-tls", "blocking"] }
