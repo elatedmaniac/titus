@@ -5,7 +5,7 @@
 //! docs/ticket-storage-roadmap.md describes the move from the first backend to the second.
 use super::stats::Stats;
 use super::store::{
-    Actor, Draft, GENESIS, Item, Outcome, WorkError, WorkResult, event_hash, leak_kind,
+    Actor, Draft, GENESIS, Item, Outcome, Scope, WorkError, WorkResult, event_hash, leak_kind,
 };
 use serde_json::{Value, json};
 
@@ -39,6 +39,15 @@ pub trait Tx {
     }
 }
 
+/// A scope as the two values each backend's ownership filter takes: the owner's principal
+/// and address, or nulls for every ticket.
+pub(super) fn owner_of(scope: &Scope) -> (Option<&str>, Option<&str>) {
+    match scope {
+        Scope::All => (None, None),
+        Scope::Owner { principal, alias } => (Some(principal), Some(alias)),
+    }
+}
+
 pub trait Backend: Send {
     /// Run `change` in one transaction. A repeated idempotency key returns the stored
     /// outcome (with no events) without running it; the same key with another digest is
@@ -53,9 +62,15 @@ pub trait Backend: Send {
 
     fn load(&self, id: &str) -> WorkResult<Option<Item>>;
     fn thread_ticket(&self, thread: &str) -> WorkResult<Option<Item>>;
-    fn list(&self, status: &str, limit: usize, offset: usize) -> WorkResult<(usize, Vec<Value>)>;
+    fn list(
+        &self,
+        scope: &Scope,
+        status: &str,
+        limit: usize,
+        offset: usize,
+    ) -> WorkResult<(usize, Vec<Value>)>;
     fn events(&self, reference: &str, paging: Paging, limit: usize) -> WorkResult<Value>;
-    fn search(&self, query: &str, status: &str, limit: usize) -> WorkResult<Value>;
+    fn search(&self, scope: &Scope, query: &str, status: &str, limit: usize) -> WorkResult<Value>;
     fn feed(&self, after: i64, limit: usize) -> WorkResult<Value>;
     fn stats(&self, now: i64, stale_after: i64) -> WorkResult<Stats>;
     fn snapshot(&self) -> WorkResult<Vec<Item>>;

@@ -8228,8 +8228,30 @@ def rrf_merge(text_hits: list[dict], semantic_hits: list[dict], limit: int = 10)
     return out
 
 
+async def _readable_tickets(refs: set[str]) -> set[str]:
+    """Which of `refs` the ticket store lets this person read: their own, or any for an
+    admin. A ticket it does not answer for (another person's, or the store is down) is left
+    out."""
+
+    async def readable(ref: str) -> bool:
+        try:
+            return (await ticket_client.get(ref)).status_code == 200
+        except httpx.HTTPError:
+            return False
+
+    order = sorted(refs)
+    return {
+        ref
+        for ref, ok in zip(order, await asyncio.gather(*map(readable, order)), strict=True)
+        if ok
+    }
+
+
 async def _semantic_ticket_search(query: str, limit: int = 10) -> list[dict]:
-    """docling's embedding search over ticket events (the shared `work-items` index)."""
+    """docling's embedding search over ticket events (the shared `work-items` index).
+
+    That index holds every ticket's text and knows nothing of who asks, so its hits are
+    kept only for tickets the ticket store lets this person read."""
     with _in_corpus("shared"):
         r = await _docling.post(
             "/tickets/search",
@@ -8237,7 +8259,9 @@ async def _semantic_ticket_search(query: str, limit: int = 10) -> list[dict]:
             timeout=httpx.Timeout(60.0, connect=10.0, pool=10.0),
         )
     r.raise_for_status()
-    return r.json().get("hits") or []
+    hits = r.json().get("hits") or []
+    readable = await _readable_tickets({h["ref"] for h in hits if h.get("ref")})
+    return [h for h in hits if h.get("ref") in readable]
 
 
 async def _text_ticket_search(query: str, limit: int = 10) -> list[dict]:
@@ -10185,7 +10209,7 @@ _TICKET = [
         "ticket_recall",
         "Read ticket history instead of guessing. With no arguments: this "
         "conversation's ticket, its latest handoff and its log, newest first. With "
-        "ref: another ticket. With query: search every ticket's text, e.g. for an "
+        "ref: another of your tickets. With query: search your tickets' text, e.g. for an "
         "earlier decision. Use it when resuming work or when context seems missing.",
         {
             "ref": _TICKET_REF_SCHEMA,

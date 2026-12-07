@@ -226,6 +226,21 @@ impl WorkApi {
         }
     }
 
+    /// The caller of a route that names a ticket, once that ticket is one they may see:
+    /// their own, or any for an admin. Another person's ticket answers as a missing one.
+    async fn caller_of(
+        &self,
+        headers: &HeaderMap,
+        operation: &str,
+        reference: &str,
+    ) -> Result<Caller, Failure> {
+        let caller = self.caller(headers, operation).await?;
+        let (scope, reference) = (scope(&caller), reference.to_owned());
+        self.with_store(move |s| s.item_for(&scope, &reference).map(|_| ()))
+            .await?;
+        Ok(caller)
+    }
+
     async fn caller(&self, headers: &HeaderMap, operation: &str) -> Result<Caller, Failure> {
         let caller = self
             .auth
@@ -294,6 +309,11 @@ impl WorkApi {
             .route("/v1/tickets/audit/verify", get(verify))
             .with_state(self)
     }
+}
+
+/// Whose tickets this caller reads: their own, or every ticket for an admin.
+fn scope(caller: &Caller) -> super::store::Scope {
+    super::store::Scope::of(&actor(caller))
 }
 
 fn actor(caller: &Caller) -> Actor {
@@ -408,7 +428,7 @@ async fn list(
     query: std::result::Result<Query<ListQuery>, axum::extract::rejection::QueryRejection>,
 ) -> Reply {
     let _timer = crate::metrics::measure(crate::metrics::Stage::TicketList);
-    api.caller(&headers, READ).await?;
+    let scope = scope(&api.caller(&headers, READ).await?);
     let Query(q) = query
         .map_err(|e| Failure::Work(WorkError::Invalid(format!("query: {}", e.body_text()))))?;
     if !(1..=200).contains(&q.limit) || q.offset > 100_000 || q.thread.chars().count() > 128 {
@@ -418,7 +438,9 @@ async fn list(
     }
     if !q.thread.is_empty() {
         let thread = q.thread.clone();
-        let found = api.with_store(move |s| s.for_thread(&thread)).await?;
+        let found = api
+            .with_store(move |s| s.for_thread_in(&scope, &thread))
+            .await?;
         let items: Vec<Value> = found.into_iter().collect();
         let mut response = Json(&items).into_response();
         response
@@ -429,7 +451,7 @@ async fn list(
     let status = q.status.unwrap_or_else(|| "open".into());
     let (limit, offset) = (q.limit, q.offset);
     let (total, items) = api
-        .with_store(move |s| s.list(&status, limit, offset))
+        .with_store(move |s| s.list_in(&scope, &status, limit, offset))
         .await?;
     let mut response = Json(items).into_response();
     response
@@ -444,7 +466,7 @@ async fn read(
     Path(reference): Path<String>,
 ) -> Reply {
     let _timer = crate::metrics::measure(crate::metrics::Stage::TicketRead);
-    api.caller(&headers, READ).await?;
+    api.caller_of(&headers, READ, &reference).await?;
     let item = api.with_store(move |s| s.get(&reference)).await?;
     Ok(Json(item).into_response())
 }
@@ -469,7 +491,7 @@ async fn events(
     query: std::result::Result<Query<EventsQuery>, axum::extract::rejection::QueryRejection>,
 ) -> Reply {
     let _timer = crate::metrics::measure(crate::metrics::Stage::TicketEvents);
-    api.caller(&headers, READ).await?;
+    api.caller_of(&headers, READ, &reference).await?;
     let Query(q) = query
         .map_err(|e| Failure::Work(WorkError::Invalid(format!("query: {}", e.body_text()))))?;
     if !(1..=500).contains(&q.limit) || q.after < 0 || q.before.is_some_and(|b| b < 1) {
@@ -513,14 +535,14 @@ async fn search(
     query: std::result::Result<Query<SearchQuery>, axum::extract::rejection::QueryRejection>,
 ) -> Reply {
     let _timer = crate::metrics::measure(crate::metrics::Stage::TicketSearch);
-    api.caller(&headers, READ).await?;
+    let scope = scope(&api.caller(&headers, READ).await?);
     let Query(q) = query
         .map_err(|e| Failure::Work(WorkError::Invalid(format!("query: {}", e.body_text()))))?;
     if !(1..=25).contains(&q.limit) {
         return Err(Failure::Work(WorkError::Invalid("limit: 1-25".into())));
     }
     let hits = api
-        .with_store(move |s| s.search(&q.q, &q.status, q.limit))
+        .with_store(move |s| s.search_in(&scope, &q.q, &q.status, q.limit))
         .await?;
     Ok(Json(hits).into_response())
 }
@@ -539,7 +561,7 @@ async fn goal_read(
     headers: HeaderMap,
     Path(reference): Path<String>,
 ) -> Reply {
-    let caller = api.caller(&headers, READ).await?;
+    let caller = api.caller_of(&headers, READ, &reference).await?;
     if !api.goals_enabled {
         return Err(Failure::Work(WorkError::Unavailable));
     }
@@ -556,7 +578,7 @@ async fn goal_command(
     Path(reference): Path<String>,
     payload: std::result::Result<Json<Value>, JsonRejection>,
 ) -> Reply {
-    let caller = api.caller(&headers, WRITE).await?;
+    let caller = api.caller_of(&headers, WRITE, &reference).await?;
     if !api.goals_enabled {
         return Err(Failure::Work(WorkError::Unavailable));
     }
@@ -581,7 +603,7 @@ async fn log(
     Path(reference): Path<String>,
     payload: std::result::Result<Json<Value>, JsonRejection>,
 ) -> Reply {
-    let caller = api.caller(&headers, WRITE).await?;
+    let caller = api.caller_of(&headers, WRITE, &reference).await?;
     let key = key(&headers)?;
     let (request, raw): (LogBody, Value) = body(payload)?;
     let digest = digest("POST", &format!("/v1/tickets/{reference}/log"), &raw);
@@ -608,7 +630,7 @@ async fn update(
     Path(reference): Path<String>,
     payload: std::result::Result<Json<Value>, JsonRejection>,
 ) -> Reply {
-    let caller = api.caller(&headers, WRITE).await?;
+    let caller = api.caller_of(&headers, WRITE, &reference).await?;
     let key = key(&headers)?;
     let (request, raw): (PatchRequest, Value) = body(payload)?;
     let digest = digest("PATCH", &format!("/v1/tickets/{reference}"), &raw);
@@ -631,7 +653,7 @@ async fn attach(
     Path(reference): Path<String>,
     payload: std::result::Result<Json<Value>, JsonRejection>,
 ) -> Reply {
-    let caller = api.caller(&headers, WRITE).await?;
+    let caller = api.caller_of(&headers, WRITE, &reference).await?;
     let key = key(&headers)?;
     let (request, raw): (AttachBody, Value) = body(payload)?;
     let digest = digest("POST", &format!("/v1/tickets/{reference}/attach"), &raw);
@@ -653,7 +675,7 @@ async fn note(
     Path(reference): Path<String>,
     payload: std::result::Result<Json<Value>, JsonRejection>,
 ) -> Reply {
-    let caller = api.caller(&headers, WRITE).await?;
+    let caller = api.caller_of(&headers, WRITE, &reference).await?;
     let key = key(&headers)?;
     let (request, raw): (NoteBody, Value) = body(payload)?;
     let digest = digest("POST", &format!("/v1/tickets/{reference}/notes"), &raw);
@@ -671,7 +693,7 @@ async fn record(
     Path(reference): Path<String>,
     payload: std::result::Result<Json<Value>, JsonRejection>,
 ) -> Reply {
-    let caller = api.caller(&headers, WRITE).await?;
+    let caller = api.caller_of(&headers, WRITE, &reference).await?;
     let key = key(&headers)?;
     let (mut fields, raw): (Value, Value) = body(payload)?;
     let digest = digest("POST", &format!("/v1/tickets/{reference}/record"), &raw);
@@ -695,7 +717,7 @@ async fn turn_store(
     Path((reference, rid)): Path<(String, String)>,
     payload: std::result::Result<Json<Value>, JsonRejection>,
 ) -> Reply {
-    let caller = api.caller(&headers, WRITE).await?;
+    let caller = api.caller_of(&headers, WRITE, &reference).await?;
     let (_, raw): (Value, Value) = body(payload)?;
     let id = api
         .with_store(move |s| s.item(&reference).map(|item| item.id))
@@ -720,21 +742,17 @@ async fn turn_read(
     headers: HeaderMap,
     Path((reference, rid)): Path<(String, String)>,
 ) -> Reply {
-    let caller = api.caller(&headers, READ).await?;
-    let item = api.with_store(move |s| s.item(&reference)).await?;
-    let id = item.id.clone();
+    // `caller_of` admits the ticket's owner or an admin, who read every turn stored on it.
+    api.caller_of(&headers, READ, &reference).await?;
+    let id = api
+        .with_store(move |s| s.item(&reference).map(|item| item.id))
+        .await?;
     let wanted = rid.clone();
     let found = api
         .with_turn_store(move |t| t.get(&id, &wanted))
         .await?
         .ok_or_else(|| Failure::Work(WorkError::NotFound(format!("no stored turn {rid:?}"))))?;
-    let (principal, turn) = found;
-    let owner = !caller.principal.is_empty() && caller.principal == item.owner_principal;
-    if caller.tier != "admin" && !owner && caller.principal != principal {
-        return Err(Failure::Work(WorkError::Forbidden(
-            "a stored turn is read by whoever asked, the ticket's owner or an admin".into(),
-        )));
-    }
+    let (_, turn) = found;
     Ok(Json(turn).into_response())
 }
 
@@ -751,7 +769,7 @@ async fn turn_list(
     Path(reference): Path<String>,
     Query(query): Query<TurnListQuery>,
 ) -> Reply {
-    api.caller(&headers, READ).await?;
+    api.caller_of(&headers, READ, &reference).await?;
     let id = api
         .with_store(move |s| s.item(&reference).map(|item| item.id))
         .await?;
@@ -767,7 +785,7 @@ async fn checkpoint(
     Path(reference): Path<String>,
     payload: std::result::Result<Json<Value>, JsonRejection>,
 ) -> Reply {
-    let caller = api.caller(&headers, WRITE).await?;
+    let caller = api.caller_of(&headers, WRITE, &reference).await?;
     let key = key(&headers)?;
     let (request, raw): (CheckpointRequest, Value) = body(payload)?;
     let digest = digest("PUT", &format!("/v1/tickets/{reference}/checkpoint"), &raw);
@@ -784,7 +802,7 @@ async fn propose(
     Path(reference): Path<String>,
     payload: std::result::Result<Json<Value>, JsonRejection>,
 ) -> Reply {
-    let caller = api.caller(&headers, WRITE).await?;
+    let caller = api.caller_of(&headers, WRITE, &reference).await?;
     let key = key(&headers)?;
     let (request, raw): (ProposalRequest, Value) = body(payload)?;
     let digest = digest(
@@ -805,7 +823,7 @@ async fn close(
     Path(reference): Path<String>,
     payload: std::result::Result<Json<Value>, JsonRejection>,
 ) -> Reply {
-    let caller = api.caller(&headers, CLOSE).await?;
+    let caller = api.caller_of(&headers, CLOSE, &reference).await?;
     // An approved agent close names its ticket; compare canonical numbers so WI-/TKT-
     // spellings of one ticket agree.
     if let Some(approval) = &caller.approval {
@@ -841,7 +859,7 @@ async fn reopen(
     Path(reference): Path<String>,
     payload: std::result::Result<Json<Value>, JsonRejection>,
 ) -> Reply {
-    let caller = api.caller(&headers, CLOSE).await?;
+    let caller = api.caller_of(&headers, CLOSE, &reference).await?;
     if caller.approval.is_some() {
         crate::metrics::approval(crate::approvals::Event::Refused);
         return Err(Failure::Auth(crate::Error::Denied));

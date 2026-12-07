@@ -1300,8 +1300,27 @@ impl<B: Backend> WorkStore<B> {
         self.existing(&known_ref(reference)?)
     }
 
+    /// The ticket `reference` names, when `scope` covers it. One it does not cover answers
+    /// exactly as a missing one does, so a reference tells a stranger nothing.
+    pub fn item_for(&self, scope: &Scope, reference: &str) -> WorkResult<Item> {
+        let id = known_ref(reference)?;
+        self.backend
+            .load(&id)?
+            .filter(|item| scope.admits(item))
+            .ok_or_else(|| WorkError::NotFound(format!("no such item {id:?}")))
+    }
+
     pub fn for_thread(&self, thread: &str) -> WorkResult<Option<Value>> {
-        Ok(self.backend.thread_ticket(thread)?.map(|i| i.to_json()))
+        self.for_thread_in(&Scope::All, thread)
+    }
+
+    /// The thread's ticket, when `scope` covers it.
+    pub fn for_thread_in(&self, scope: &Scope, thread: &str) -> WorkResult<Option<Value>> {
+        Ok(self
+            .backend
+            .thread_ticket(thread)?
+            .filter(|item| scope.admits(item))
+            .map(|i| i.to_json()))
     }
 
     /// The persisted wakeup is the outbox; delivery acknowledgement is separate from run acknowledgement.
@@ -1320,7 +1339,17 @@ impl<B: Backend> WorkStore<B> {
         limit: usize,
         offset: usize,
     ) -> WorkResult<(usize, Vec<Value>)> {
-        self.backend.list(status, limit, offset)
+        self.list_in(&Scope::All, status, limit, offset)
+    }
+
+    pub fn list_in(
+        &self,
+        scope: &Scope,
+        status: &str,
+        limit: usize,
+        offset: usize,
+    ) -> WorkResult<(usize, Vec<Value>)> {
+        self.backend.list(scope, status, limit, offset)
     }
 
     pub fn events(&self, reference: &str, after: i64, limit: usize) -> WorkResult<Value> {
@@ -1337,7 +1366,17 @@ impl<B: Backend> WorkStore<B> {
     /// Ranked full-text search over ticket summaries, done-when, log entries and
     /// handoffs. One hit per ticket (its best-ranked event), best first.
     pub fn search(&self, query: &str, status: &str, limit: usize) -> WorkResult<Value> {
-        self.backend.search(query, status, limit)
+        self.search_in(&Scope::All, query, status, limit)
+    }
+
+    pub fn search_in(
+        &self,
+        scope: &Scope,
+        query: &str,
+        status: &str,
+        limit: usize,
+    ) -> WorkResult<Value> {
+        self.backend.search(scope, query, status, limit)
     }
 
     /// The newest event's sequence number and hash (`0` and the genesis hash when empty).
@@ -1457,6 +1496,44 @@ impl StoreView<'_> {
             task_id: actor.task_id.clone(),
             payload,
             imported: false,
+        }
+    }
+}
+
+/// Whose tickets a read returns, and whose a request may name.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Scope {
+    /// An admin: every ticket.
+    All,
+    /// The tickets this person owns: by principal, or by address for a ticket opened
+    /// before principals were recorded. An empty value owns nothing.
+    Owner { principal: String, alias: String },
+}
+
+impl Scope {
+    pub fn of(actor: &Actor) -> Self {
+        if actor.admin {
+            Self::All
+        } else {
+            Self::Owner {
+                principal: actor.principal.clone(),
+                alias: actor.alias.trim().to_lowercase(),
+            }
+        }
+    }
+
+    /// The rule the backends' `list` and `search` apply in SQL; `tests/tickets_scope.rs`
+    /// holds the two to the same answer.
+    pub fn admits(&self, item: &Item) -> bool {
+        match self {
+            Self::All => true,
+            Self::Owner { principal, alias } => {
+                if item.owner_principal.is_empty() {
+                    !alias.is_empty() && item.requester.trim().to_lowercase() == *alias
+                } else {
+                    item.owner_principal == *principal
+                }
+            }
         }
     }
 }

@@ -999,7 +999,7 @@ PATHS: dict[str, Any] = {
     ),
     "/api/tickets/{ref}/turns": _get("A ticket's stored turns, without bodies", "format"),
     "/api/tickets/{ref}/turns/{rid}": _get(
-        "One stored turn: for whoever asked, the owner or an admin", "format"
+        "One stored turn: for the ticket's owner or an admin", "format"
     ),
     "/api/inbox": _get(
         "Questions, approvals, goal plans, close proposals and blockers waiting on the caller",

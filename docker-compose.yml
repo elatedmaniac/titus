@@ -518,6 +518,8 @@ services:
       LINK_PUBLIC_URL: https://${LINK_HOST:?set LINK_HOST in .env}
       # The onboarding page's origin; invitations link to it (docs/access-and-onboarding.md).
       LINK_ONBOARDING_URL: https://${ONBOARDING_HOST:?set ONBOARDING_HOST in .env}
+      # The tickets page the onboarding page links to once an account is linked.
+      LINK_TICKETS_URL: https://${AGENT_HOST:?set AGENT_HOST in .env}/tickets/
       # Setup links are single-use, bound to one Discord id and still gated by the
       # invitation and Access; a day lets invitees finish on their own time.
       LINK_NONCE_TTL_SECONDS: "86400"

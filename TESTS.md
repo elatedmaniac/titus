@@ -49,7 +49,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | ds-kernel | 13 | 100 + 4 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 57 | 0 |
-| data-broker (control plane) | 51 | 296 | 17 |
+| data-broker (control plane) | 52 | 297 | 17 |
 | data-broker (control plane), live | 17 | 0 + 17 suites | 0 |
 | congress-sync | 8 | 39 | 5 |
 | sandbox-broker | 1 | 4 | 0 |
@@ -355,6 +355,7 @@ Run: `cargo test` in the image build, network off.
 | `control-plane/src/identity_api.rs` | Unit / integration (Rust) | 2 (1 ignored) | Native identity mutations and signing over the established authority tables. |
 | `control-plane/src/identity_cli.rs` | Unit / integration (Rust) | 4 | Operator subcommands that replaced the Python one-shots run inside the image: token minting, key generation, inference issuer/workload keys, privacy maintenance, the identity migration journal and offline storage preparation. Every command reads the same environment and stdin contract as its predece… |
 | `control-plane/src/identity_credentials.rs` | Unit / integration (Rust) | 10 (1 ignored) | Bring-your-own API keys: a person's third-party credentials, sealed per principal in the identity store and put into the bot's outgoing requests here. No route returns a stored key. The bot describes the request it wants sent, with a placeholder where the key belongs, to `/internal/credentials/send`… |
+| `control-plane/src/identity_dashboard.rs` | Unit / integration (Rust) | 1 | Browser console grants retain their dedicated Access audience and Cedar decision. |
 | `control-plane/src/identity_google.rs` | Unit / integration (Rust) | 1 | Access-bound Google consent, encrypted refresh storage and browser task grants. |
 | `control-plane/src/identity_inference.rs` | Unit / integration (Rust) | 1 | Workload OAuth and automatic issuer rotation on the existing private stores. |
 | `control-plane/src/identity_invite_page.rs` | Unit / integration (Rust) | 8 | The onboarding page's server side (docs/access-and-onboarding.md, "Onboarding page"). An invitation names a Discord account. The bot asks for a page link for it (`POST /invite-pages`), which carries a single secret; only its hash is stored, on the invitation row, so the link dies with the invitation… |

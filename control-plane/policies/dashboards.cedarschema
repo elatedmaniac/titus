@@ -1,5 +1,5 @@
-// Console admission is owned by discord-link. This schema does not reproduce
-// the tool tier ladder: console owners must have the exact live admin tier.
+// Console admission is owned by discord-link. `tier` is the person's live roster tier,
+// empty for someone not on the roster; dashboards.cedar says which tiers open what.
 namespace DashboardAccess {
     entity User = { "tier": String };
     entity Dashboard = { "owner": User };
