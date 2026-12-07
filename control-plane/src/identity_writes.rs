@@ -118,15 +118,21 @@ pub(crate) fn escape(value: &str) -> String {
         .replace('"', "&quot;")
         .replace('\'', "&#39;")
 }
+/// The referrer policy of every page and response here; see `secured`.
+const REFERRER_POLICY: &str = "same-origin";
 pub(crate) fn page(heading: &str, body: &str) -> Response {
-    Html(format!("<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"referrer\" content=\"no-referrer\"><title>{}</title><style>body{{font:16px/1.6 system-ui;margin:3rem auto;padding:1rem;max-width:32rem}}button{{padding:.8rem;font:inherit}}dt{{font-weight:bold}}dd{{overflow-wrap:anywhere}}</style><main><h1>{}</h1>{body}</main></html>",escape(heading),escape(heading))).into_response()
+    Html(format!("<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"referrer\" content=\"same-origin\"><title>{}</title><style>body{{font:16px/1.6 system-ui;margin:3rem auto;padding:1rem;max-width:32rem}}button{{padding:.8rem;font:inherit}}dt{{font-weight:bold}}dd{{overflow-wrap:anywhere}}</style><main><h1>{}</h1>{body}</main></html>",escape(heading),escape(heading))).into_response()
 }
 pub(crate) fn secured(mut response: Response) -> Response {
     for (k, v) in [
         ("cache-control", "no-store"),
         ("x-frame-options", "DENY"),
         ("x-content-type-options", "nosniff"),
-        ("referrer-policy", "no-referrer"),
+        // Not `no-referrer`: under it a browser sends `Origin: null` on the confirmation
+        // form's POST, which the origin check in `link` refuses. `same-origin` keeps the
+        // real origin on that POST and still sends no referrer (the link's address
+        // carries its token) to any other site.
+        ("referrer-policy", REFERRER_POLICY),
         (
             "content-security-policy",
             "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
@@ -698,6 +704,19 @@ fn constant_equal(a: &[u8], b: &[u8]) -> bool {
 mod tests {
     use super::*;
     use axum::body::to_bytes;
+
+    /// The confirmation form posts to its own origin, and `link` refuses a POST whose
+    /// `Origin` is not that origin. A page served under `no-referrer` makes the browser
+    /// send `Origin: null` on that POST, so neither the header nor the page may ask for it.
+    #[tokio::test]
+    async fn pages_keep_the_origin_on_their_own_form_posts() {
+        let response = secured(page("Link your Discord account", "<form></form>"));
+        assert_eq!(response.headers()["referrer-policy"], "same-origin");
+        let body = to_bytes(response.into_body(), 65536).await.unwrap();
+        let html = String::from_utf8(body.to_vec()).unwrap();
+        assert!(html.contains("<meta name=\"referrer\" content=\"same-origin\">"));
+        assert!(!html.contains("no-referrer"));
+    }
 
     #[tokio::test]
     #[ignore = "requires a private actual-table backup at /probe and existing identity configuration"]
