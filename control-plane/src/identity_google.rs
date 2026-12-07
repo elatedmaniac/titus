@@ -38,11 +38,24 @@ struct Cache {
     retry: Instant,
 }
 /// The Google OAuth client this deployment was given; absent, Google consent is off.
-pub(crate) fn client_file() -> PathBuf {
+fn client_file() -> PathBuf {
     PathBuf::from(
         std::env::var("LINK_BROKER_GOOGLE_CLIENT_FILE")
             .unwrap_or_else(|_| "/run/google-oauth/client.json".into()),
     )
+}
+/// The graph resource Google consent grants access for; empty when this deployment has none.
+fn graph_resource() -> String {
+    std::env::var("LINK_BROKER_GRAPH_RESOURCE").unwrap_or_default()
+}
+/// Whether Google consent can be offered: there is a resource to consent for and a client to
+/// consent with. `bound` refuses every consent route without the resource, so anything that
+/// links to those routes asks here first.
+fn offers(resource: &str, client: &std::path::Path) -> bool {
+    !resource.is_empty() && client.is_file()
+}
+pub(crate) fn offered() -> bool {
+    offers(&graph_resource(), &client_file())
 }
 pub(crate) struct Google {
     browser: BrowserIdentity,
@@ -316,10 +329,7 @@ impl Google {
         Ok(claims)
     }
     async fn bound(&self, api: &IdentityApi, headers: &HeaderMap) -> Result<Bound> {
-        if std::env::var("LINK_BROKER_GRAPH_RESOURCE")
-            .unwrap_or_default()
-            .is_empty()
-        {
+        if graph_resource().is_empty() {
             return Err(Error::Unavailable);
         }
         let claims = self.browser.verify(headers).await?;
@@ -792,5 +802,23 @@ impl Google {
             }
         };
         secured(response)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::offers;
+
+    #[test]
+    fn consent_is_offered_only_with_both_a_resource_and_a_client() {
+        // Any file that exists stands in for the client: its content is `config`'s concern.
+        let client = std::env::current_exe().unwrap();
+        assert!(
+            !offers("resource", &client.join("absent")),
+            "no client file"
+        );
+        assert!(offers("resource", &client));
+        // The state that put a button on the onboarding page which the route then refused.
+        assert!(!offers("", &client), "a client but nothing to consent for");
     }
 }

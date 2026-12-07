@@ -138,9 +138,7 @@ fn refusal(status: StatusCode, detail: &str) -> Response {
 impl IdentityWrites {
     /// Where the "connect Google data" consent starts, when that feature is configured.
     fn google_data_url(&self) -> Option<String> {
-        crate::identity_google::client_file()
-            .is_file()
-            .then(|| format!("{}/broker-google", self.public_url))
+        crate::identity_google::offered().then(|| format!("{}/broker-google", self.public_url))
     }
 
     pub async fn invite_page(

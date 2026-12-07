@@ -71,8 +71,11 @@ Access cannot be what admits them. What does is the invitation:
   an invited address links on sign-in, any other first link and every re-link asks for
   confirmation. The page's **Sign in with Google** button requests the same single-use link
   `/login` used to hand out in Discord (same hourly limit), and navigates to it.
-- Once linked, the page offers **Connect Google data** when the deployment has a Google OAuth
-  client; that consent runs on the link host, behind Access.
+- Once linked, the page offers **Connect Google data** when the deployment has both a graph
+  resource to consent for (`LINK_BROKER_GRAPH_RESOURCE`) and a Google OAuth client; the
+  consent routes refuse without the resource, and the page asks the same check
+  (`offered` in `control-plane/src/identity_google.rs`). That consent runs on the link host,
+  behind Access.
 
 Someone with no live invitation (a re-link after `/logout`, or a deployment with
 `LINK_ONBOARDING_URL` unset) gets the single-use link directly from `/login` and the
