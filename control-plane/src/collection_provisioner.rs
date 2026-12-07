@@ -271,7 +271,8 @@ impl Collections {
         encode(
             &Header::new(Algorithm::HS256),
             &claims,
-            &EncodingKey::from_secret(self.key.as_bytes()),
+            // An empty key is refused here rather than signing with it.
+            &EncodingKey::from_secret(self.key.as_bytes()).map_err(fail)?,
         )
         .map_err(fail)
     }
