@@ -43,14 +43,17 @@ struct Enter {
 }
 
 /// A live invitation, found by its page secret.
-#[derive(Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub(crate) struct Invited {
     pub(crate) discord: String,
     pub(crate) tier: String,
     pub(crate) email: Option<String>,
     pub(crate) tag: Option<String>,
     pub(crate) expires: u64,
+    /// The invitation was used to link an account.
     pub(crate) linked: bool,
+    /// That link still stands (it ends with `/logout`, the unlink page or an admin).
+    pub(crate) bound: bool,
 }
 
 pub fn matches(method: &Method, uri: &Uri) -> bool {
@@ -88,7 +91,7 @@ pub(crate) fn invited(db: &Connection, token: &str, now: u64) -> Result<Option<I
     }
     Ok(db
         .query_row(
-            "SELECT discord_id,tier,email,page_tag,expires_at,consumed_at FROM invitation WHERE page_token_sha256=? AND revoked_at IS NULL AND expires_at>?",
+            "SELECT discord_id,tier,email,page_tag,expires_at,consumed_at,EXISTS(SELECT 1 FROM binding b WHERE b.discord_id=invitation.discord_id) FROM invitation WHERE page_token_sha256=? AND revoked_at IS NULL AND expires_at>?",
             params![hash(token), now],
             |r| {
                 Ok(Invited {
@@ -98,21 +101,50 @@ pub(crate) fn invited(db: &Connection, token: &str, now: u64) -> Result<Option<I
                     tag: r.get(3)?,
                     expires: r.get(4)?,
                     linked: r.get::<_, Option<u64>>(5)?.is_some(),
+                    bound: r.get(6)?,
                 })
             },
         )
         .optional()?)
 }
 
-/// What the page shows for an invitation.
-pub(crate) fn session(invited: &Invited, google_data_url: Option<&str>) -> Value {
+/// Where a linked person goes next, each absent when this deployment has no such place.
+#[derive(Default)]
+pub(crate) struct Places<'a> {
+    pub(crate) google_data: Option<&'a str>,
+    pub(crate) unlink: Option<&'a str>,
+    pub(crate) tickets: Option<&'a str>,
+}
+
+/// What the page shows for an invitation. `unlinked` is a used invitation whose link has
+/// since been removed. The places are sent only while the account is linked: they all sit
+/// behind Cloudflare Access, which admits a linked person and nobody else from this page.
+pub(crate) fn session(invited: &Invited, places: &Places) -> Value {
+    let state = match (invited.linked, invited.bound) {
+        (false, _) => "invited",
+        (true, true) => "linked",
+        (true, false) => "unlinked",
+    };
+    let is_linked = state == "linked";
+    let linked = |place: Option<&str>| if is_linked { json!(place) } else { Value::Null };
     json!({
-        "state": if invited.linked {"linked"} else {"invited"},
+        "state": state,
         "tier": invited.tier,
         "discord_tag": invited.tag,
         "email": invited.email,
         "expires_at": invited.expires,
-        "google_data_url": google_data_url,
+        "google_data_url": linked(places.google_data),
+        "unlink_url": linked(places.unlink),
+        "tickets_url": linked(places.tickets),
+    })
+}
+
+/// The tickets page's address (`LINK_TICKETS_URL`), when it is an https one.
+fn tickets_url() -> Option<String> {
+    std::env::var("LINK_TICKETS_URL").ok().filter(|value| {
+        value
+            .parse::<Uri>()
+            .is_ok_and(|uri| uri.scheme_str() == Some("https"))
     })
 }
 
@@ -228,7 +260,14 @@ impl IdentityWrites {
             headers,
             jsonwebtoken::get_current_timestamp(),
         )?;
-        Ok(Json(session(&invited, self.google_data_url().as_deref())).into_response())
+        let (google_data, tickets) = (self.google_data_url(), tickets_url());
+        let unlink = format!("{}{}", self.public_url, crate::identity_unlink::PATH);
+        let places = Places {
+            google_data: google_data.as_deref(),
+            unlink: Some(&unlink),
+            tickets: tickets.as_deref(),
+        };
+        Ok(Json(session(&invited, &places)).into_response())
     }
 
     /// `POST /invite-page/link`: the single-use Google link for the invited account.
@@ -325,6 +364,7 @@ mod tests {
                 tag: Some("Sam (@sam)".into()),
                 expires: 1000,
                 linked: false,
+                bound: false,
             }
         );
         for wrong in ["", "short", &"x".repeat(43), &"y".repeat(200)] {
@@ -356,7 +396,17 @@ mod tests {
             .unwrap();
         let found = invited(&db, &token, 400).unwrap().unwrap();
         assert!(found.linked);
-        assert_eq!(session(&found, None)["state"], "linked");
+        // Used, and the link it made is gone (or was never recorded here): not "linked".
+        assert!(!found.bound);
+        assert_eq!(session(&found, &Places::default())["state"], "unlinked");
+        db.execute(
+            "INSERT INTO binding(discord_id,google_email,linked_at,reattest_by) VALUES (?,'sam@example.com',300,900)",
+            [DISCORD],
+        )
+        .unwrap();
+        let found = invited(&db, &token, 400).unwrap().unwrap();
+        assert!(found.bound);
+        assert_eq!(session(&found, &Places::default())["state"], "linked");
         assert!(matches!(
             issue(&db, DISCORD, "Sam", 400),
             Err(Error::Missing)
@@ -372,13 +422,41 @@ mod tests {
             tag: Some("Sam".into()),
             expires: 1000,
             linked: false,
+            bound: false,
+        };
+        let places = Places {
+            google_data: Some("https://link.example.com/broker-google"),
+            unlink: Some("https://link.example.com/unlink"),
+            tickets: Some("https://agent.example.com/tickets/"),
+        };
+        // Before linking, and after the link is removed, no place behind Access is offered.
+        let none = json!({"tier":"operator","discord_tag":"Sam","email":null,"expires_at":1000,"google_data_url":null,"unlink_url":null,"tickets_url":null});
+        for (linked, bound, state) in [(false, false, "invited"), (true, false, "unlinked")] {
+            let mut expected = none.clone();
+            expected["state"] = state.into();
+            let invited = Invited {
+                linked,
+                bound,
+                ..invited.clone()
+            };
+            assert_eq!(session(&invited, &places), expected);
+        }
+        let linked = Invited {
+            linked: true,
+            bound: true,
+            ..invited.clone()
         };
         assert_eq!(
-            session(&invited, Some("https://link.example.com/broker-google")),
-            json!({"state":"invited","tier":"operator","discord_tag":"Sam","email":null,"expires_at":1000,"google_data_url":"https://link.example.com/broker-google"})
+            session(&linked, &places),
+            json!({"state":"linked","tier":"operator","discord_tag":"Sam","email":null,"expires_at":1000,"google_data_url":"https://link.example.com/broker-google","unlink_url":"https://link.example.com/unlink","tickets_url":"https://agent.example.com/tickets/"})
+        );
+        // A deployment without a place sends none, linked or not.
+        assert_eq!(
+            session(&linked, &Places::default())["tickets_url"],
+            Value::Null
         );
         // The Discord id is not sent to the browser.
-        assert!(!session(&invited, None).to_string().contains(DISCORD));
+        assert!(!session(&invited, &places).to_string().contains(DISCORD));
     }
 
     #[test]

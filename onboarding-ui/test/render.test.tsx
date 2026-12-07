@@ -7,7 +7,7 @@ import { IDLE, viewModel, type LinkStatus, type Load } from "../src/view";
 
 const base: Session = {
   state: "invited", tier: "operator", discord_tag: "Sam (@sam)", email: "sam@example.com",
-  expires_at: 1_800_000_000, google_data_url: "https://data.example.com/consent?a=1&b=2",
+  expires_at: 1_800_000_000, google_data_url: "https://data.example.com/consent?a=1&b=2", unlink_url: null, tickets_url: null,
 };
 const nothing = () => {};
 function html(load: Load, link: LinkStatus = IDLE): string {
@@ -66,6 +66,27 @@ describe("the rendered page", () => {
       expect(out).not.toContain("<a ");
       expect(out.match(/<li class="step/g)).toHaveLength(2);
     }
+  });
+
+  it("linked with both places: an unlink link in step 1 and a tickets link in the last step", () => {
+    const out = html(ready({ state: "linked", google_data_url: null, unlink_url: "https://link.example.com/unlink", tickets_url: "https://agent.example.com/tickets/" }));
+    const links = out.match(/<a [^>]*>[^<]*<\/a>/g) ?? [];
+    expect(links).toHaveLength(2);
+    expect(links[0]).toContain('href="https://link.example.com/unlink"');
+    expect(links[0]).toContain(copy.connect.unlink.button);
+    expect(links[1]).toContain('href="https://agent.example.com/tickets/"');
+    expect(links[1]).toContain(copy.discord.tickets.button);
+    // The tickets link sits in the Discord step, after the unlink link.
+    expect(out.indexOf(copy.discord.title)).toBeLessThan(out.indexOf(links[1]!));
+    expect(out).not.toContain("<button");
+  });
+
+  it("unlinked: no link and no button, and /login as code", () => {
+    const out = html(ready({ state: "unlinked", google_data_url: null, unlink_url: "https://link.example.com/unlink", tickets_url: "https://agent.example.com/tickets/" }));
+    expect(out).not.toContain("<a ");
+    expect(out).not.toContain("<button");
+    expect(out).toContain("<code>/login</code>");
+    expect(text(out)).toContain(copy.lead.unlinked);
   });
 
   it("no email: the confirm sentence instead of an address", () => {

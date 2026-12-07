@@ -40,7 +40,7 @@ function Setup({ view, onLink }: { view: SetupView; onLink: () => void }) {
       <ol className="steps">
         <Step title={connect.title} done={connect.done}>
           {connect.doneText !== null && <p className="ok state">{connect.doneText}</p>}
-          {connect.account !== null && <p>{connect.account}</p>}
+          {connect.account !== null && <p><Rich text={connect.account} /></p>}
           {connect.button !== null && (
             <button type="button" className="action primary" disabled={connect.button.disabled} onClick={onLink}>
               {connect.button.label}
@@ -57,6 +57,12 @@ function Setup({ view, onLink }: { view: SetupView; onLink: () => void }) {
             </>
           )}
           {connect.shares !== null && <p className="muted">{connect.shares}</p>}
+          {connect.unlink !== null && (
+            <>
+              <a className="action secondary" href={connect.unlink.href} rel="noreferrer">{connect.unlink.label}</a>
+              <p className="muted hint">{connect.unlink.note}</p>
+            </>
+          )}
         </Step>
 
         {data !== null && (
@@ -71,6 +77,12 @@ function Setup({ view, onLink }: { view: SetupView; onLink: () => void }) {
 
         <Step title={discord.title} muted={!view.complete}>
           <p>{discord.text}</p>
+          {discord.tickets !== null && (
+            <>
+              <p>{discord.tickets.note}</p>
+              <a className="action secondary" href={discord.tickets.href} rel="noreferrer">{discord.tickets.label}</a>
+            </>
+          )}
         </Step>
       </ol>
 

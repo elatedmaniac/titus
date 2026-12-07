@@ -387,6 +387,8 @@ pub const ROUTES: &[Route] = &[
         Auth::BrowserSession,
     ),
     Route::new("identity", "POST", "/broker-grants", Auth::BrowserSession),
+    Route::new("identity", "GET", "/unlink", Auth::BrowserSession),
+    Route::new("identity", "POST", "/unlink", Auth::BrowserSession),
     Route::new("identity", "GET", "/broker-google", Auth::BrowserSession),
     Route::new(
         "identity",
@@ -516,6 +518,7 @@ pub const ENVIRONMENT: &[&str] = &[
     "LINK_PUBLIC_URL",
     "LINK_ROSTER_PATH",
     "LINK_SELFTEST",
+    "LINK_TICKETS_URL",
     "LINK_TOKEN_SIGNING_KEY",
     "LINK_TOKEN_SIGNING_KEYS",
     "LINK_TOKEN_TTL_SECONDS",
@@ -592,6 +595,7 @@ mod tests {
             "identity_google.rs",
             "identity_credentials.rs",
             "identity_invite_page.rs",
+            "identity_unlink.rs",
         ] {
             let src = source(file);
             for c in literal.captures_iter(&src) {

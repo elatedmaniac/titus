@@ -1188,6 +1188,7 @@ pub mod metrics;
 mod browser_identity;
 mod identity_invite_page;
 mod identity_projection;
+mod identity_unlink;
 pub mod identity_writes;
 
 pub mod selftest;

@@ -9,6 +9,7 @@ export const copy = {
   lead: {
     invited: "Connect your Google account to start using Titus in Discord.",
     linked: "Setup is complete. Your Google account is connected.",
+    unlinked: "This Discord account is no longer linked to a Google account.",
   },
 
   who: {
@@ -34,6 +35,11 @@ export const copy = {
       "If the second-factor setup leaves you on a Cloudflare page, come back to this page and press the button again.",
     ],
     shares: "Google shares your name, email address and profile picture.",
+    unlinked: "The link was removed, and this invitation has already been used. To link again, run `/login` in the Discord server.",
+    unlink: {
+      button: "Unlink this account",
+      note: "Signs this Google account out of Titus and stops Titus answering your Discord account. You confirm on the next screen.",
+    },
   },
 
   data: {
@@ -47,6 +53,11 @@ export const copy = {
     title: "Go back to Discord",
     invited: "Once your Google account is connected, return to the Discord server and mention Titus with a question.",
     linked: "Return to the Discord server and mention Titus with a question.",
+    unlinked: "Titus answers again once your account is linked.",
+    tickets: {
+      button: "Open your tickets",
+      note: "Your work with Titus is also on the web: tickets, their files and results.",
+    },
   },
 
   expiry: {

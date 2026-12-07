@@ -170,7 +170,7 @@ pub(crate) fn revoke(db: &Connection, alias: &str, cutoff: u64, jobs: bool) -> R
     }
     Ok(())
 }
-fn unlink(db: &Connection, id: &str) -> Result<Value> {
+pub(crate) fn unlink(db: &Connection, id: &str) -> Result<Value> {
     let alias: Option<String> = db
         .query_row(
             "SELECT google_email FROM binding WHERE discord_id=?",

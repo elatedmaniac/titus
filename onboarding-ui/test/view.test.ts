@@ -5,7 +5,7 @@ import { IDLE, nextLoad, viewModel, type Load, type SetupView, type View } from 
 
 const invited: Session = {
   state: "invited", tier: "reader", discord_tag: "Sam (@sam)", email: "sam@example.com",
-  expires_at: 1_800_000_000, google_data_url: "https://data.example.com/consent",
+  expires_at: 1_800_000_000, google_data_url: "https://data.example.com/consent", unlink_url: null, tickets_url: null,
 };
 const ready = (over: Partial<Session> = {}): Load => ({ kind: "ready", session: { ...invited, ...over } });
 const when = (s: number) => `T${s}`;
@@ -69,6 +69,30 @@ describe("the view model", () => {
   it("google_data_url null hides step 2 in both states", () => {
     expect(setup(viewModel(ready({ google_data_url: null }), IDLE, when)).data).toBeNull();
     expect(setup(viewModel(ready({ state: "linked", google_data_url: null }), IDLE, when)).data).toBeNull();
+  });
+
+  it("the unlink and tickets links are offered only while linked, and only when sent", () => {
+    const places = { unlink_url: "https://link.example.com/unlink", tickets_url: "https://agent.example.com/tickets/" };
+    for (const state of ["invited", "unlinked"] as const) {
+      const v = setup(viewModel(ready({ state, ...places }), IDLE, when));
+      expect(v.connect.unlink).toBeNull();
+      expect(v.discord.tickets).toBeNull();
+    }
+    const linked = setup(viewModel(ready({ state: "linked", ...places }), IDLE, when));
+    expect(linked.connect.unlink).toEqual({ label: copy.connect.unlink.button, href: places.unlink_url, note: copy.connect.unlink.note });
+    expect(linked.discord.tickets).toEqual({ label: copy.discord.tickets.button, href: places.tickets_url, note: copy.discord.tickets.note });
+    const bare = setup(viewModel(ready({ state: "linked" }), IDLE, when));
+    expect(bare.connect.unlink).toBeNull();
+    expect(bare.discord.tickets).toBeNull();
+  });
+
+  it("unlinked: no sign-in button, and where to link again", () => {
+    const v = setup(viewModel(ready({ state: "unlinked" }), { kind: "failed", failure: "busy" }, when));
+    expect(v.complete).toBe(false);
+    expect(v.lead).toBe(copy.lead.unlinked);
+    expect(v.connect).toMatchObject({ done: false, button: null, account: copy.connect.unlinked, notes: [], shares: null, status: null, statusIsError: false });
+    expect(v.discord.text).toBe(copy.discord.unlinked);
+    expect(v.expiry).toBe(copy.expiry.linked("T1800000000"));
   });
 
   it("an ended invitation is its own view, whichever call reported it", () => {
