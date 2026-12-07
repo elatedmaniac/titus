@@ -118,6 +118,13 @@ pub(crate) fn escape(value: &str) -> String {
         .replace('"', "&quot;")
         .replace('\'', "&#39;")
 }
+/// An address as page text. Cloudflare's email obfuscation rewrites any address in a proxied
+/// page into a script-decoded placeholder, and these pages allow no script, so the person
+/// would read "[email protected]" where the page is telling them which account is signed
+/// in. The comments switch that rewriting off for the span.
+pub(crate) fn address(email: &str) -> String {
+    format!("<!--email_off-->{}<!--/email_off-->", escape(email))
+}
 /// The referrer policy of every page and response here; see `secured`.
 const REFERRER_POLICY: &str = "same-origin";
 pub(crate) fn page(heading: &str, body: &str) -> Response {
@@ -550,8 +557,8 @@ impl IdentityWrites {
             return Ok(page(
                 "Link your Discord account",
                 &format!(
-                    "<dl><dt>Signed in as</dt><dd>{}</dd><dt>Discord account</dt><dd>{}</dd><dt>Discord ID</dt><dd>{}</dd></dl><p>Check the Discord account above. If you did not just run /login or Get started from that account, close this page.</p><form method=\"post\" action=\"/link\"><input type=\"hidden\" name=\"t\" value=\"{}\"><input type=\"hidden\" name=\"csrf\" value=\"{}\"><button type=\"submit\">Confirm link</button></form>",
-                    escape(email),
+                    "<dl><dt>Signed in as</dt><dd>{}</dd><dt>Discord account</dt><dd>{}</dd><dt>Discord ID</dt><dd>{}</dd></dl><p>Check the Discord account above. If you did not just start this from that account (its setup page, /login or Get started), close this page.</p><form method=\"post\" action=\"/link\"><input type=\"hidden\" name=\"t\" value=\"{}\"><input type=\"hidden\" name=\"csrf\" value=\"{}\"><button type=\"submit\">Confirm link</button></form>",
+                    address(email),
                     escape(&nonce.tag),
                     escape(&nonce.discord),
                     escape(&form.t),
@@ -576,7 +583,7 @@ impl IdentityWrites {
                     "Linked",
                     &format!(
                         "<dl><dt>Google account</dt><dd>{}</dd><dt>Discord account</dt><dd>{}</dd></dl><p>Your account is linked. You can close this page and return to Discord.</p>{back}<p>If this is not your Discord account, run <strong>/logout</strong> there and tell the owner.</p>",
-                        escape(email),
+                        address(email),
                         escape(&nonce.tag)
                     ),
                 ))
@@ -716,6 +723,16 @@ mod tests {
         let html = String::from_utf8(body.to_vec()).unwrap();
         assert!(html.contains("<meta name=\"referrer\" content=\"same-origin\">"));
         assert!(!html.contains("no-referrer"));
+    }
+
+    #[test]
+    fn an_address_on_a_page_is_escaped_and_kept_readable_through_the_proxy() {
+        assert_eq!(
+            address("sam+<b>@example.com"),
+            "<!--email_off-->sam+&lt;b&gt;@example.com<!--/email_off-->"
+        );
+        // An address cannot close the span early and leave markup after it.
+        assert!(!address("a--><script>@example.com").contains("<script>"));
     }
 
     #[tokio::test]
