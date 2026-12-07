@@ -751,7 +751,7 @@ services:
     # (CONTROL_TICKET_STORE) and nothing serves from it yet; an empty password stops the first
     # start (the image and initdb both refuse it).
     profiles: [discord]
-    image: postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f
+    image: postgres:19-bookworm@sha256:f8b826440669ad283328d2ac8326682539eddd91867904ad5abf4ec19269d241
     container_name: tickets-db
     hostname: tickets-db
     networks:
@@ -799,7 +799,7 @@ services:
   tickets-backup:
     # Nightly pg_dump of tickets-db, newest seven kept, turn bodies left out (tickets/backup.sh).
     profiles: [discord]
-    image: postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f
+    image: postgres:19-bookworm@sha256:f8b826440669ad283328d2ac8326682539eddd91867904ad5abf4ec19269d241
     container_name: tickets-backup
     entrypoint: ["/bin/bash", "/backup.sh"]
     networks:
@@ -829,7 +829,7 @@ services:
     # committees, caucuses and votes. Written only by congress-sync; the bot reads it as
     # congress_reader (read-only, 5 s statements). Same pin as the managed Postgres images.
     profiles: [discord]
-    image: postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f
+    image: postgres:19-bookworm@sha256:f8b826440669ad283328d2ac8326682539eddd91867904ad5abf4ec19269d241
     container_name: congress-db
     hostname: congress-db
     networks:
@@ -934,7 +934,7 @@ services:
   congress-backup:
     # Nightly pg_dump of congress-db, newest seven kept (congress/backup.sh).
     profiles: [discord]
-    image: postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f
+    image: postgres:19-bookworm@sha256:f8b826440669ad283328d2ac8326682539eddd91867904ad5abf4ec19269d241
     container_name: congress-backup
     entrypoint: ["/bin/bash", "/backup.sh"]
     networks:
@@ -1344,7 +1344,7 @@ services:
       start_period: 20s
 
   alertmanager:
-    image: prom/alertmanager:v0.35.0@sha256:e638797febd034838eca8b98cdbd46f951e9bf7f178777aa8669167406a9946c
+    image: prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
     container_name: alertmanager
     # Refuse to start without a delivery target: silent alerting is what this service prevents.
     entrypoint:
@@ -1392,7 +1392,7 @@ services:
 
   grafana:
     # Pin Grafana to a compatible release.
-    image: grafana/grafana:13.3.1@sha256:0615ec4fbd4072004b7d86b46ded63013a74b7d6eb1119273dd89e8fa25c13cf
+    image: grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101
     container_name: grafana
     environment:
       # Accept proxy identity only from nginx.
@@ -1574,7 +1574,7 @@ services:
       start_period: 10s
 
   cloudflared:
-    image: cloudflare/cloudflared:2026.11.1@sha256:e613aadbc2d9511785d2e67a86b0c8ac18dd63a3f9af0d06faf04cbfdcb35f2d
+    image: cloudflare/cloudflared:2026.11.2@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6
     container_name: cloudflared
     command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
     # Remove all Linux capabilities.
