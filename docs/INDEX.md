@@ -44,7 +44,6 @@ Set a doc's kind with `<!-- kind: runbook -->` near its top.
 | [Owned PostgreSQL databases](postgres-resources.md) `docs/postgres-resources.md` | The control plane provisions one PostgreSQL 18 container and one volume per `database` resource. |
 | [Datastore tool catalog and approvals](tool-catalog.md) `docs/tool-catalog.md` | The control plane's identity service (port 8110, formerly discord-link) owns two things for the agent's datastore tools, the 19 RAG, graph and ticket tools: |
 | [Malware hash gate (VirusTotal)](virustotal-scanning.md) `docs/virustotal-scanning.md` | Every file that enters the RAG corpus (multipart upload, URL ingest, feeds, rag-mcp, reingest, and Discord attachments) is checked by **SHA-256 lookup against VirusTotal v3 before it is parsed**. |
-| [Work items: control-plane API contract (phase 2)](work-items-api.md) `docs/work-items-api.md` | This is the contract between the control-plane work store (Rust) and its callers (the Discord bot tools and `/ticket` commands). |
 | [Workload credentials](workload-credentials.md) `docs/workload-credentials.md` | Static shared secrets between internal services are replaced by short-lived, audience-bound workload tokens issued by the control plane. |
 | [Keys API (`/api/keys`)](../vscode-extension/docs/keys-api.md) `vscode-extension/docs/keys-api.md` | The contract between the extension's *Set an API key…* / *Remove an API key…* commands (`src/api.ts`, `src/types.ts`) and the bot's `app/keys_api.py` (docs/byok.md). |
 | [Rules workbench API (`/api/rules/*`)](../vscode-extension/docs/rules-api.md) `vscode-extension/docs/rules-api.md` | The contract between the VS Code Rules panel (`src/api.ts`, `src/types.ts`) and the bot's `app/rules_api.py`. |
@@ -85,3 +84,9 @@ Set a doc's kind with `<!-- kind: runbook -->` near its top.
 | [Data broker deployment](legacy-data-broker/legacy-google-fixture.md) `docs/legacy-data-broker/legacy-google-fixture.md` | Historical record only. |
 | [Test suite review — 2026-11-03](test-review-2026-11-03.md) `docs/test-review-2026-11-03.md` | A rigorous review of every test indexed in `TESTS.md` (plus the ones that were not) for applicability (does the subject still exist / run), efficacy (would it fail on a regression), consolidation, and what belongs in th… |
 | [Tiered tool surface: plan and evaluation](tool-routing-plan.md) `docs/tool-routing-plan.md` | Built: the tiered surface is `discord-bot/app/tool_provider.py` (the `flat\|tiered` gate in [SYSTEM.md](SYSTEM.md)). |
+
+## Superseded
+
+| doc | about |
+|---|---|
+| [Work items: control-plane API contract (phase 2)](work-items-api.md) `docs/work-items-api.md` | This is the contract between the control-plane work store (Rust) and its callers (the Discord bot tools and `/ticket` commands). |

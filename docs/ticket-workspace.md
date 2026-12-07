@@ -134,7 +134,8 @@ cannot drift apart.
 sign-in and CSRF rules.
 
 - **Inbox.** What needs the signed-in person, oldest first.
-- **List.** All tickets, past ones included, with search and filters.
+- **List.** The signed-in person's tickets (every ticket for an admin), past ones included,
+  with search and filters.
 - **Ticket page.** Exit criteria and status; a milestone rail; the timeline; files with
   analysis state; open questions as forms matching their answer type; feedback controls on
   turns, claims and milestones.

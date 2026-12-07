@@ -1040,7 +1040,9 @@ async fn loopback_auth_revocation_ownership_and_feature_gate() {
         axum::serve(listener, app).await.unwrap();
     });
     let client = reqwest::Client::new();
-    for (who, status) in [("", 403), ("other", 403), ("reader", 403), ("owner", 200)] {
+    // Another person's ticket answers as a missing one (the ownership scope), before the
+    // goal rules are reached.
+    for (who, status) in [("", 403), ("other", 404), ("reader", 403), ("owner", 200)] {
         let response = client
             .post(&url)
             .header("x-test-caller", who)

@@ -123,6 +123,13 @@ async fn dispatch(identity: Arc<Identity>, request: Request) -> Response {
             .invite_page(parts.headers, parts.uri, body.to_vec(), permit)
             .await;
     }
+    if crate::identity_unlink::matches(&parts.method, &parts.uri) {
+        return identity
+            .writes
+            .clone()
+            .unlink_page(parts.method, parts.headers, body.to_vec(), permit)
+            .await;
+    }
     if crate::identity_writes::IdentityWrites::matches(&parts.method, &parts.uri) {
         return identity
             .writes

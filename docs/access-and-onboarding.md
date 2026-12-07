@@ -76,6 +76,16 @@ Access cannot be what admits them. What does is the invitation:
   consent routes refuse without the resource, and the page asks the same check
   (`offered` in `control-plane/src/identity_google.rs`). That consent runs on the link host,
   behind Access.
+- While the account is linked the page also shows two links, both to places behind Access:
+  **Unlink this account** (step 1) and **Open your tickets** (the Discord step, when
+  `LINK_TICKETS_URL` names the tickets page). The session reply carries their addresses
+  only in the linked state. Compose derives `LINK_TICKETS_URL` from `AGENT_HOST`. The agent
+  host admits anyone on the roster (`control-plane/policies/dashboards.cedar`), and the
+  tickets page shows each person their own tickets ([work-items-api.md](work-items-api.md)).
+- Unlinking is not something the page can do, for the reason above. The link goes to
+  `/unlink` on the link host, where the signed-in Google account sees both accounts and
+  confirms. That removes that account's own link exactly as `/logout` does. The invitation
+  stays used, so the page then reports the account as unlinked and points to `/login`.
 
 Someone with no live invitation (a re-link after `/logout`, or a deployment with
 `LINK_ONBOARDING_URL` unset) gets the single-use link directly from `/login` and the

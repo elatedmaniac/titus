@@ -33,7 +33,7 @@ use titus_control_plane::ticket::{
     sqlite::Sqlite,
     store::{
         Actor, CheckpointRequest, CloseRequest, OpenRequest, Outcome, PatchRequest,
-        ProposalRequest, WorkError, WorkResult, WorkStore, unix_from_iso,
+        ProposalRequest, Scope, WorkError, WorkResult, WorkStore, unix_from_iso,
     },
 };
 use uuid::Uuid;
@@ -506,6 +506,85 @@ fn script<B: Backend>(store: &mut WorkStore<B>) -> Vec<(String, Value)> {
         "wakeups after a rebuild",
         json!(store.due_goal_wakeups(due).unwrap())
     );
+
+    // Ownership scope. A ticket from before principals were recorded is owned by address.
+    let early = Actor {
+        principal: String::new(),
+        ..who("  Early@Example.com ", false)
+    };
+    let legacy = must!(
+        "open a ticket with no principal",
+        store.open_item(
+            &early,
+            &open("Notes from before principals were recorded", "thread-early"),
+            None,
+            "d"
+        )
+    )["body"]["id"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    let nobody = Actor {
+        principal: String::new(),
+        alias: String::new(),
+        ..who("", false)
+    };
+    for (label, scope) in [
+        ("everyone's", Scope::All),
+        ("an admin", Scope::of(&admin)),
+        ("owner", Scope::of(&owner)),
+        ("other", Scope::of(&other)),
+        ("early", Scope::of(&early)),
+        ("a stranger", Scope::of(&who("stranger@example.com", false))),
+        ("nobody", Scope::of(&nobody)),
+    ] {
+        // What the rule says, newest first: each backend's SQL filter must agree with it.
+        let mut owned = store.snapshot().unwrap();
+        owned.retain(|item| scope.admits(item));
+        owned.sort_by_key(|item| std::cmp::Reverse(item.num));
+        let owned: Vec<String> = owned.into_iter().map(|item| item.id).collect();
+        let (total, listed) = store.list_in(&scope, "all", 50, 0).unwrap();
+        let listed: Vec<&str> = listed.iter().map(|t| t["id"].as_str().unwrap()).collect();
+        assert_eq!(listed, owned, "list as {label}");
+        assert_eq!(total, owned.len(), "total as {label}");
+        // The count and the page are scoped alike when the page is short.
+        assert_eq!(store.list_in(&scope, "all", 1, 0).unwrap().0, owned.len());
+        step!(format!("list as {label}"), json!(listed));
+        let hits = store.search_in(&scope, "uplink", "all", 10).unwrap();
+        let hits: Vec<&str> = hits["hits"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|h| h["ref"].as_str().unwrap())
+            .collect();
+        assert!(
+            hits.iter().all(|h| owned.iter().any(|o| o == h)),
+            "search as {label}: {hits:?}"
+        );
+        step!(format!("search as {label}"), json!(hits));
+        for (thread, id) in [("thread-a", &a), ("thread-early", &legacy)] {
+            let seen = owned.contains(id);
+            assert_eq!(
+                store.for_thread_in(&scope, thread).unwrap().is_some(),
+                seen,
+                "{thread} as {label}"
+            );
+            match store.item_for(&scope, id) {
+                Ok(item) => assert!(seen && item.id == *id, "{id} as {label}"),
+                // Exactly what a missing ticket answers.
+                Err(e) => assert!(
+                    !seen
+                        && format!("{e:?}")
+                            == format!(
+                                "{:?}",
+                                store.item_for(&Scope::All, "TKT-9999").unwrap_err()
+                            )
+                            .replace("TKT-9999", id),
+                    "{id} as {label}: {e:?}"
+                ),
+            }
+        }
+    }
     out
 }
 
@@ -565,6 +644,16 @@ fn sqlite_answers_the_script_the_same_way_every_time() {
     assert_eq!(unread.as_array().unwrap().len(), 1, "{unread}");
     assert_eq!(found(&first, "uplink transceiver", "all"), ["TKT-0001"]);
     assert_eq!(found(&first, "combining", "open"), ["TKT-0002"]);
+    // Each person's list is their own tickets; an admin's is all of them.
+    assert_eq!(answer("list as owner"), &json!(["TKT-0001"]));
+    assert_eq!(answer("list as other"), &json!(["TKT-0002"]));
+    assert_eq!(answer("list as a stranger"), &json!([]));
+    assert_eq!(answer("list as nobody"), &json!([]));
+    assert_eq!(answer("list as early").as_array().unwrap().len(), 1);
+    assert_eq!(answer("list as an admin"), answer("list as everyone's"));
+    assert_eq!(answer("search as owner"), &json!(["TKT-0001"]));
+    assert_eq!(answer("search as other"), &json!([]));
+    assert_eq!(answer("search as an admin"), &json!(["TKT-0001"]));
 }
 
 // ── PostgreSQL ────────────────────────────────────────────────────────────────
@@ -838,8 +927,9 @@ fn postgres_answers_every_step_as_sqlite_does() {
     // The script ended with a rebuild: the projections it left are the rebuilt ones.
     let events = pg.head().unwrap().0;
     assert_eq!(count(&mut db, "SELECT count(*) FROM work_events"), events);
-    assert_eq!(count(&mut db, "SELECT count(*) FROM work_items"), 2);
-    assert_eq!(count(&mut db, "SELECT count(*) FROM ticket_threads"), 3);
+    // Two tickets from the script and the one its ownership steps open, each with a thread.
+    assert_eq!(count(&mut db, "SELECT count(*) FROM work_items"), 3);
+    assert_eq!(count(&mut db, "SELECT count(*) FROM ticket_threads"), 4);
     assert!(count(&mut db, "SELECT count(*) FROM ticket_search") > 10);
     assert_eq!(
         count(

@@ -221,6 +221,10 @@ impl IdentityWrites {
         )
         .is_ok()
     }
+    /// The Cloudflare Access identity of a browser request.
+    pub(crate) async fn verified(&self, headers: &HeaderMap) -> Result<Value> {
+        self.browser.verify(headers).await
+    }
     pub fn matches(method: &Method, uri: &Uri) -> bool {
         (uri.path() == "/nonces" && method == Method::POST)
             || (uri.path() == "/link" && [Method::GET, Method::POST].contains(method))
@@ -372,7 +376,7 @@ impl IdentityWrites {
         Ok(json!({"url":format!("{}/link?t={token}",self.public_url),"expires_at":expires}))
     }
     /// A link back to the onboarding page, for an account that was sent there; else empty.
-    fn back_to_page(&self, db: &Connection, discord: &str) -> Result<String> {
+    pub(crate) fn back_to_page(&self, db: &Connection, discord: &str) -> Result<String> {
         let Some(base) = &self.onboarding_url else {
             return Ok(String::new());
         };
@@ -421,7 +425,7 @@ impl IdentityWrites {
         }
         Ok(())
     }
-    fn csrf(&self, token: &str, email: &str) -> String {
+    pub(crate) fn csrf(&self, token: &str, email: &str) -> String {
         let tag = hmac::sign(
             &hmac::Key::new(hmac::HMAC_SHA256, crate::workload::csrf_key().as_bytes()),
             format!("{}|{email}", hash(token)).as_bytes(),
@@ -702,7 +706,7 @@ impl IdentityWrites {
         Ok(onboarded)
     }
 }
-fn constant_equal(a: &[u8], b: &[u8]) -> bool {
+pub(crate) fn constant_equal(a: &[u8], b: &[u8]) -> bool {
     let key = hmac::Key::new(hmac::HMAC_SHA256, b"identity-comparison");
     hmac::verify(&key, a, hmac::sign(&key, b).as_ref()).is_ok()
 }

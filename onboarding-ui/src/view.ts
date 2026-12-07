@@ -28,16 +28,18 @@ export interface SetupView {
     done: boolean;
     doneText: string | null;
     button: { label: string; disabled: boolean } | null;
-    /** Which Google account to use; null once connected. */
+    /** Which Google account to use, or what to do after an unlink; null once connected. */
     account: string | null;
     notes: string[];
     shares: string | null;
     status: string | null;
     statusIsError: boolean;
+    /** Offered only while linked. */
+    unlink: { label: string; href: string; note: string } | null;
   };
   /** null when the Google data feature is off. */
   data: { title: string; label: string; href: string; enabled: boolean; note: string; hint: string | null } | null;
-  discord: { title: string; text: string };
+  discord: { title: string; text: string; tickets: { label: string; href: string; note: string } | null };
   expiry: string;
 }
 
@@ -70,6 +72,9 @@ export function viewModel(load: Load, link: LinkStatus, formatTime: (unixSeconds
 
   const s = load.session;
   const linked = s.state === "linked";
+  const unlinked = s.state === "unlinked";
+  // The invitation is used either way: only an unused one can start the Google sign-in.
+  const used = linked || unlinked;
   const when = formatTime(s.expires_at);
 
   const who: SetupView["who"] = [];
@@ -78,7 +83,7 @@ export function viewModel(load: Load, link: LinkStatus, formatTime: (unixSeconds
   if (s.email !== null) who.push({ label: copy.who.google, value: s.email });
 
   let status: string | null = null;
-  if (!linked) {
+  if (!used) {
     if (link.kind === "pending") status = copy.connect.pending;
     else if (link.kind === "redirecting") status = copy.connect.redirecting;
     else if (link.kind === "failed") status = message(link.failure);
@@ -87,18 +92,19 @@ export function viewModel(load: Load, link: LinkStatus, formatTime: (unixSeconds
   return {
     kind: "setup",
     complete: linked,
-    lead: linked ? copy.lead.linked : copy.lead.invited,
+    lead: linked ? copy.lead.linked : unlinked ? copy.lead.unlinked : copy.lead.invited,
     who,
     connect: {
       title: copy.connect.title,
       done: linked,
       doneText: linked ? copy.connect.done : null,
-      button: linked ? null : { label: copy.connect.button, disabled: link.kind === "pending" || link.kind === "redirecting" },
-      account: linked ? null : s.email !== null ? copy.connect.accountNamed(s.email) : copy.connect.accountAny,
-      notes: linked ? [] : copy.connect.notes,
-      shares: linked ? null : copy.connect.shares,
+      button: used ? null : { label: copy.connect.button, disabled: link.kind === "pending" || link.kind === "redirecting" },
+      account: linked ? null : unlinked ? copy.connect.unlinked : s.email !== null ? copy.connect.accountNamed(s.email) : copy.connect.accountAny,
+      notes: used ? [] : copy.connect.notes,
+      shares: used ? null : copy.connect.shares,
       status,
-      statusIsError: !linked && link.kind === "failed",
+      statusIsError: !used && link.kind === "failed",
+      unlink: linked && s.unlink_url !== null ? { label: copy.connect.unlink.button, href: s.unlink_url, note: copy.connect.unlink.note } : null,
     },
     data: s.google_data_url === null ? null : {
       title: copy.data.title,
@@ -108,7 +114,11 @@ export function viewModel(load: Load, link: LinkStatus, formatTime: (unixSeconds
       note: copy.data.note,
       hint: linked ? null : copy.data.locked,
     },
-    discord: { title: copy.discord.title, text: linked ? copy.discord.linked : copy.discord.invited },
-    expiry: linked ? copy.expiry.linked(when) : copy.expiry.invited(when),
+    discord: {
+      title: copy.discord.title,
+      text: linked ? copy.discord.linked : unlinked ? copy.discord.unlinked : copy.discord.invited,
+      tickets: linked && s.tickets_url !== null ? { label: copy.discord.tickets.button, href: s.tickets_url, note: copy.discord.tickets.note } : null,
+    },
+    expiry: used ? copy.expiry.linked(when) : copy.expiry.invited(when),
   };
 }

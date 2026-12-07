@@ -7,8 +7,20 @@ markdown ticket vault. The response shapes deliberately match docling's current
 
 ## Decisions it encodes
 
-- **Public items.** Any linked reader, operator or admin may read every item.
-  Operators and admins may write (open, note, checkpoint, propose close).
+- **A ticket is its owner's.** A person reads and writes the tickets they opened; an admin
+  reads and writes every ticket. To anyone else a ticket answers exactly as one that does
+  not exist (404) on every route that names it, and their list, search and thread lookup
+  leave it out. The rule is `Scope` in `control-plane/src/ticket/store.rs`, applied by
+  `caller_of` in `ticket/api.rs` and in each backend's `list` and `search`. Opening a ticket
+  takes an operator or an admin, so a reader owns none.
+
+  In Discord the agent reads tickets as whoever is speaking. Someone who posts in another
+  person's ticket thread therefore has no ticket there: the agent answers as ordinary
+  conversation and records nothing on that ticket. A question addressed to another person
+  (`to`) cannot be answered by them either.
+
+  > **Superseded:** Public items. Any linked reader, operator or admin may read every
+  > item. Operators and admins may write (open, note, checkpoint, propose close).
 - **Closing and reopening** are allowed for the item's owner (`requester`, the principal
   who opened it) or any admin, enforced by the server on every call.
 - **Audit.** An append-only, hash-chained event log is the source of truth. Current
@@ -221,8 +233,10 @@ removed. The vault's 11 files (`WI-0001` to `WI-0011`) are in the log as 46 even
   `{"events":[Event & {"ref","summary","status"}], "next": seq|null, "head": seq}` in
   ascending order.
 - **Workload-only and read-only.** It accepts a workload token with audience
-  `control-plane` from `sub=docling-ingest` and no task grant. Tickets are public, and the
-  feed exposes nothing that `ticket.read` doesn't. Any other caller is refused.
+  `control-plane` from `sub=docling-ingest` and no task grant. Any other caller is refused.
+  The feed carries every ticket's events, so the index built from it holds every ticket's
+  text: the bot keeps a semantic hit only when the ticket store lets the person asking read
+  that ticket (`_semantic_ticket_search` in `discord-bot/app/tools.py`).
 
 ### Semantic index (docling)
 - **A background indexer tails the feed** with docling's own workload token. It embeds the
@@ -299,7 +313,7 @@ pack.
 |---|---|---|
 | `turn` | `rid`, `surface` (discord, api, mcp, goal), `stop`, `tokens_in`, `tokens_out`, `tools[{name, outcome, ms}]`, `claims{name: count}`, `variants{name: label}`, `digest`, `milestone` | Holds no text a person typed. `digest` is the stored turn's sha256 |
 | `question` | `text`, `answer_type` (choice, yes_no, number, text, file), `options`, `to[]`, `milestone`, `blocks`, `default`, `rid` | Gets the next id `q1`, `q2`, …. A choice has 2 to 8 options. At most 16 open. Not on a closed ticket |
-| `answer` | `question`, `value`, `note` | The value must fit the question's type. Answered by someone in `to`, the ticket's owner or an admin. Closes the question |
+| `answer` | `question`, `value`, `note` | The value must fit the question's type. Answered by the ticket's owner or an admin (someone in `to` who is neither cannot see the ticket). Closes the question |
 | `file` | `sha256`, `name`, `size`, `declared`, `state` (registered, triaged, failed, expired; analyzing and analyzed only in events written before `analysis` existed), `analysis` (analyzing, analyzed, failed, replaced), `expires`, `parent` | One entry per sha256; later events update it, and an event without `state` leaves the file's state as it was. `name` and `size` are required the first time. At most 16 GiB and 200 files |
 | `approval` | `approval`, `tool`, `decision` (approved, declined, expired), `by`, `reason`, `rid` | History only |
 | `feedback` | `target{rid, claim, milestone, seq}`, `category` (wrong_fact, missing, wrong_approach, unclear, good), `text` | Gets the next id `f1`, …. A target is required; `claim` needs `rid`. Text is required except for `good`. At most 100 unread |
@@ -328,7 +342,7 @@ A turn's inputs and answer hold people's words, so they live outside the hash ch
 | route | operation | does |
 |---|---|---|
 | `PUT /v1/tickets/{ref}/turns/{rid}` | `ticket.write` | Store one turn as a JSON object of at most 2 MiB. Replies `{rid, digest, size, created}`. The same body again is a no-op; a different body under a stored rid is 409 |
-| `GET /v1/tickets/{ref}/turns/{rid}` | `ticket.read` | The stored turn. Only whoever asked, the ticket's owner or an admin; others get 403 |
+| `GET /v1/tickets/{ref}/turns/{rid}` | `ticket.read` | The stored turn, for the ticket's owner or an admin |
 | `GET /v1/tickets/{ref}/turns` | `ticket.read` | The ticket's stored turns, newest first, without bodies |
 
 `control-plane ticket-turns count | erase <principal> | prune <iso-timestamp>` maintains it.

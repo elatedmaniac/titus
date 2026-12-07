@@ -47,6 +47,37 @@ impl Dashboards {
         }
         Ok(Self { verifiers, policy })
     }
+    /// The policy's answer: may `email`, at roster tier `tier` (empty when not on the
+    /// roster), open dashboard `name` on a deployment owned by `owner`?
+    fn opens(&self, name: &str, email: &str, tier: &str, owner: &str) -> Result<bool> {
+        let entities = Entities::from_json_value(
+            json!([
+                {"uid": {"type": "DashboardAccess::User", "id": email}, "attrs": {"tier": tier}, "parents": []},
+                {"uid": {"type": "DashboardAccess::Dashboard", "id": name},
+                 "attrs": {"owner": {"__entity": {"type": "DashboardAccess::User", "id": owner}}}, "parents": []}
+            ]),
+            None,
+        )
+        .map_err(|_| Error::Unavailable)?;
+        let request = Request::new(
+            format!("DashboardAccess::User::{}", json!(email))
+                .parse()
+                .map_err(|_| Error::Invalid)?,
+            "DashboardAccess::Action::\"open\""
+                .parse()
+                .map_err(|_| Error::Invalid)?,
+            format!("DashboardAccess::Dashboard::{}", json!(name))
+                .parse()
+                .map_err(|_| Error::Invalid)?,
+            Context::empty(),
+            None,
+        )
+        .map_err(|_| Error::Invalid)?;
+        Ok(Authorizer::new()
+            .is_authorized(&request, &self.policy, &entities)
+            .decision()
+            == Decision::Allow)
+    }
     pub(crate) async fn authorize(
         &self,
         api: &IdentityApi,
@@ -79,26 +110,7 @@ impl Dashboards {
                 |r| r.get(0),
             )
             .optional()?;
-        let entities=Entities::from_json_value(json!([{"uid":{"type":"DashboardAccess::User","id":email},"attrs":{"tier":tier.unwrap_or_default()},"parents":[]},{"uid":{"type":"DashboardAccess::Dashboard","id":name},"attrs":{"owner":{"__entity":{"type":"DashboardAccess::User","id":api.owner}}},"parents":[]}]),None).map_err(|_|Error::Unavailable)?;
-        let request = Request::new(
-            format!("DashboardAccess::User::{}", json!(email))
-                .parse()
-                .map_err(|_| Error::Invalid)?,
-            "DashboardAccess::Action::\"open\""
-                .parse()
-                .map_err(|_| Error::Invalid)?,
-            format!("DashboardAccess::Dashboard::{}", json!(name))
-                .parse()
-                .map_err(|_| Error::Invalid)?,
-            Context::empty(),
-            None,
-        )
-        .map_err(|_| Error::Invalid)?;
-        if Authorizer::new()
-            .is_authorized(&request, &self.policy, &entities)
-            .decision()
-            != Decision::Allow
-        {
+        if !self.opens(name, email, &tier.unwrap_or_default(), &api.owner)? {
             return Err(Error::Denied);
         }
         let expires = claims["exp"].as_u64().ok_or(Error::Denied)?;
@@ -128,5 +140,41 @@ impl Dashboards {
         }
         tx.commit()?;
         Ok(response)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Dashboards;
+
+    #[test]
+    fn the_agent_host_opens_to_the_roster_and_the_consoles_to_the_owner_alone() {
+        let dashboards = Dashboards::open().unwrap();
+        let owner = "owner@example.com";
+        let opens = |name: &str, email: &str, tier: &str| {
+            dashboards.opens(name, email, tier, owner).unwrap()
+        };
+        for tier in ["reader", "operator", "admin"] {
+            assert!(opens("agent", "sam@example.com", tier), "{tier}");
+        }
+        // Signed in through Access but not on the roster, or at a tier that is not one.
+        for tier in ["", "owner", "Admin"] {
+            assert!(!opens("agent", "sam@example.com", tier), "{tier:?}");
+        }
+        for console in ["qdrant", "neo4j", "dev"] {
+            assert!(opens(console, owner, "admin"), "{console}");
+            assert!(
+                !opens(console, owner, "operator"),
+                "{console}: owner below admin"
+            );
+            assert!(
+                !opens(console, "sam@example.com", "admin"),
+                "{console}: another admin"
+            );
+        }
+        assert!(
+            !opens("grafana", owner, "admin"),
+            "a dashboard the policy does not name"
+        );
     }
 }

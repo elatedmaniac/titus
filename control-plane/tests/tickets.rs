@@ -597,39 +597,79 @@ async fn routes_authorize_by_operation_tier_and_ownership() {
         "TKT-0001 [open]"
     );
 
-    // Public: another operator and a reader both read and may log on it.
-    assert_eq!(
-        app.call("GET", "/v1/tickets/tkt-0001", "reader", None)
-            .await
-            .0,
-        StatusCode::OK
-    );
+    // A ticket is its owner's and an admin's. To anyone else it answers exactly as a
+    // ticket that does not exist, on every route that names it, read or write.
+    let (_, missing, _) = app
+        .call("GET", "/v1/tickets/TKT-9999", "operator", None)
+        .await;
+    let as_missing = |body: &Value| body.to_string().replace("TKT-0001", "TKT-9999");
+    for who in ["reader", "other"] {
+        for path in ["", "/events", "/turns", "/turns/r1"] {
+            let (status, body, _) = app
+                .call("GET", &format!("/v1/tickets/tkt-0001{path}"), who, None)
+                .await;
+            assert_eq!(status, StatusCode::NOT_FOUND, "{who} GET {path}");
+            assert_eq!(as_missing(&body), missing.to_string(), "{who} GET {path}");
+        }
+    }
+    for (path, body) in [
+        ("notes", json!({"text": "seen it"})),
+        ("close", json!({})),
+        ("reopen", json!({"reason": "mine now"})),
+        ("attach", json!({"thread": "another-thread"})),
+    ] {
+        let (status, reply, _) = app
+            .call(
+                "POST",
+                &format!("/v1/tickets/TKT-0001/{path}"),
+                "other",
+                Some(body),
+            )
+            .await;
+        assert_eq!(status, StatusCode::NOT_FOUND, "other POST {path}");
+        assert_eq!(as_missing(&reply), missing.to_string(), "other POST {path}");
+    }
+    // Their lists, searches and thread lookups do not hold it either.
+    for who in ["reader", "other"] {
+        for query in ["status=all", "thread=t1"] {
+            let (status, items, _) = app
+                .call("GET", &format!("/v1/tickets?{query}"), who, None)
+                .await;
+            assert_eq!(
+                (status, items),
+                (StatusCode::OK, json!([])),
+                "{who} {query}"
+            );
+        }
+        let (_, hits, _) = app
+            .call("GET", "/v1/tickets/search?q=route", who, None)
+            .await;
+        assert_eq!(hits["hits"], json!([]), "{who} search");
+    }
+    let (_, hits, _) = app
+        .call("GET", "/v1/tickets/search?q=route", "operator", None)
+        .await;
+    assert_eq!(hits["hits"][0]["ref"], "TKT-0001");
+    // The owner and an admin read it, and the owner writes on it.
+    for who in ["operator", "admin"] {
+        assert_eq!(
+            app.call("GET", "/v1/tickets/tkt-0001", who, None).await.0,
+            StatusCode::OK
+        );
+        let (_, items, _) = app.call("GET", "/v1/tickets?thread=t1", who, None).await;
+        assert_eq!(items[0]["id"], "TKT-0001", "{who}");
+    }
     let (status, _, _) = app
         .call(
             "POST",
             "/v1/tickets/TKT-0001/notes",
-            "other",
+            "operator",
             Some(json!({"text": "seen it"})),
         )
         .await;
     assert_eq!(status, StatusCode::OK);
 
-    // Closing: not another operator, yes the owner; an admin closes anyone's.
-    let (status, body, _) = app
-        .call(
-            "POST",
-            "/v1/tickets/TKT-0001/close",
-            "other",
-            Some(json!({})),
-        )
-        .await;
-    assert_eq!(status, StatusCode::FORBIDDEN);
-    assert!(
-        body["detail"]
-            .as_str()
-            .unwrap()
-            .contains("owner (owner@example.com) or an admin")
-    );
+    // Closing: the owner; an admin closes anyone's.
     let (status, _, _) = app
         .call(
             "POST",
@@ -687,12 +727,12 @@ async fn routes_authorize_by_operation_tier_and_ownership() {
         StatusCode::NOT_FOUND
     );
     let (status, item, _) = app
-        .call("GET", "/v1/tickets/TKT-0001", "reader", None)
+        .call("GET", "/v1/tickets/TKT-0001", "operator", None)
         .await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(item["id"], "TKT-0001");
     assert_eq!(
-        app.call("GET", "/v1/tickets/TKT-0001/events", "reader", None)
+        app.call("GET", "/v1/tickets/TKT-0001/events", "operator", None)
             .await
             .0,
         StatusCode::OK
@@ -804,7 +844,7 @@ async fn idempotency_keys_replay_and_refuse_reuse() {
         .await;
     assert_eq!(status, StatusCode::CONFLICT);
     let (_, events, _) = app
-        .call("GET", "/v1/tickets/TKT-0001/events", "reader", None)
+        .call("GET", "/v1/tickets/TKT-0001/events", "operator", None)
         .await;
     assert_eq!(
         events["events"].as_array().unwrap().len(),
@@ -833,13 +873,13 @@ async fn listing_paging_and_events() {
     )
     .await;
     let (_, items, headers) = app
-        .call("GET", "/v1/tickets?status=open&limit=2", "reader", None)
+        .call("GET", "/v1/tickets?status=open&limit=2", "operator", None)
         .await;
     assert_eq!(headers["x-total-count"], "3");
     assert_eq!(items.as_array().unwrap().len(), 2);
     assert_eq!(items[0]["id"], "TKT-0003", "newest first");
     let (_, items, _) = app
-        .call("GET", "/v1/tickets?status=proposed", "reader", None)
+        .call("GET", "/v1/tickets?status=proposed", "operator", None)
         .await;
     assert_eq!(items.as_array().unwrap().len(), 1);
     assert!(
@@ -849,15 +889,15 @@ async fn listing_paging_and_events() {
             .contains("Outcome: looks done")
     );
     let (_, items, _) = app
-        .call("GET", "/v1/tickets?thread=t1", "reader", None)
+        .call("GET", "/v1/tickets?thread=t1", "operator", None)
         .await;
     assert_eq!(items[0]["id"], "TKT-0002");
     let (_, none, _) = app
-        .call("GET", "/v1/tickets?thread=missing", "reader", None)
+        .call("GET", "/v1/tickets?thread=missing", "operator", None)
         .await;
     assert_eq!(none, json!([]));
     assert_eq!(
-        app.call("GET", "/v1/tickets?limit=0", "reader", None)
+        app.call("GET", "/v1/tickets?limit=0", "operator", None)
             .await
             .0,
         StatusCode::UNPROCESSABLE_ENTITY
@@ -873,7 +913,12 @@ async fn listing_paging_and_events() {
         .await;
     }
     let (_, page, _) = app
-        .call("GET", "/v1/tickets/TKT-0001/events?limit=2", "reader", None)
+        .call(
+            "GET",
+            "/v1/tickets/TKT-0001/events?limit=2",
+            "operator",
+            None,
+        )
         .await;
     let events = page["events"].as_array().unwrap();
     assert_eq!(events.len(), 2);
@@ -885,7 +930,7 @@ async fn listing_paging_and_events() {
         .call(
             "GET",
             &format!("/v1/tickets/TKT-0001/events?after={next}&limit=10"),
-            "reader",
+            "operator",
             None,
         )
         .await;

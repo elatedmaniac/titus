@@ -14,13 +14,13 @@
 //! and against the host name dialled (`tls`); there is no plaintext path. The server side is
 //! postgres/tls-start.sh, and docs/encryption.md describes both.
 use super::backend::{
-    Backend, ChainCheck, Change, Paging, StoredEvent, Tx, events_page, feed_page,
+    Backend, ChainCheck, Change, Paging, StoredEvent, Tx, events_page, feed_page, owner_of,
 };
 use super::stats::Stats;
 use super::store::{
-    Actor, Draft, GENESIS, Item, Outcome, WorkError, WorkResult, apply, conflict, decode_item,
-    encode_item, event_hash, known_ref, search_hit, search_request, searchable, text_of,
-    unix_from_iso,
+    Actor, Draft, GENESIS, Item, Outcome, Scope, WorkError, WorkResult, apply, conflict,
+    decode_item, encode_item, event_hash, known_ref, search_hit, search_request, searchable,
+    text_of, unix_from_iso,
 };
 use postgres::{Client, GenericClient, Row, Transaction, config::SslMode};
 use serde_json::{Value, json};
@@ -693,6 +693,10 @@ impl Tx for PgTx<'_, '_> {
     }
 }
 
+/// `Scope::admits` over `work_items w`: $1 is the owner's principal and $2 their address,
+/// both null for every ticket.
+const OWNED: &str = "($1::text IS NULL OR CASE WHEN w.owner_principal='' THEN $2::text<>'' AND lower(btrim(COALESCE(w.state->>'requester','')))=$2::text ELSE w.owner_principal=$1::text END)";
+
 impl Backend for Pg {
     fn write(
         &mut self,
@@ -739,25 +743,19 @@ impl Backend for Pg {
     }
 
     /// Newest first. `open` is anything not done; `proposed` is open with a proposal.
-    fn list(&self, status: &str, limit: usize, offset: usize) -> WorkResult<(usize, Vec<Value>)> {
+    fn list(
+        &self,
+        scope: &Scope,
+        status: &str,
+        limit: usize,
+        offset: usize,
+    ) -> WorkResult<(usize, Vec<Value>)> {
         let _doing = doing("list");
-        let (count, page) = match status {
-            "open" => (
-                "SELECT COUNT(*) FROM work_items WHERE status<>'done'",
-                "SELECT state_text FROM work_items WHERE status<>'done'
-                 ORDER BY num DESC LIMIT $1 OFFSET $2",
-            ),
-            "proposed" => (
-                "SELECT COUNT(*) FROM work_items
-                 WHERE status<>'done' AND state->>'close_proposed_at'<>''",
-                "SELECT state_text FROM work_items
-                 WHERE status<>'done' AND state->>'close_proposed_at'<>''
-                 ORDER BY num DESC LIMIT $1 OFFSET $2",
-            ),
-            "all" => (
-                "SELECT COUNT(*) FROM work_items",
-                "SELECT state_text FROM work_items ORDER BY num DESC LIMIT $1 OFFSET $2",
-            ),
+        let (principal, alias) = owner_of(scope);
+        let filter = match status {
+            "open" => "status<>'done'",
+            "proposed" => "status<>'done' AND state->>'close_proposed_at'<>''",
+            "all" => "TRUE",
             _ => {
                 return Err(WorkError::Invalid(
                     "status must be open, proposed or all".into(),
@@ -765,10 +763,23 @@ impl Backend for Pg {
             }
         };
         let mut db = self.db.borrow_mut();
-        let total: i64 = db.query_one(count, &[])?.try_get(0)?;
+        let total: i64 = db
+            .query_one(
+                &format!("SELECT COUNT(*) FROM work_items w WHERE {filter} AND {OWNED}"),
+                &[&principal, &alias],
+            )?
+            .try_get(0)?;
         let rows = db.query(
-            page,
-            &[&crate::safe::i64_of(limit), &crate::safe::i64_of(offset)],
+            &format!(
+                "SELECT state_text FROM work_items w WHERE {filter} AND {OWNED}
+                 ORDER BY num DESC LIMIT $3 OFFSET $4"
+            ),
+            &[
+                &principal,
+                &alias,
+                &crate::safe::i64_of(limit),
+                &crate::safe::i64_of(offset),
+            ],
         )?;
         let items = rows
             .iter()
@@ -813,8 +824,9 @@ impl Backend for Pg {
     /// Ranked full-text search, one hit per ticket: a ticket's score is its best-matching
     /// event, raised a little for each further event that matches, and the hit shown is
     /// that best event.
-    fn search(&self, query: &str, status: &str, limit: usize) -> WorkResult<Value> {
+    fn search(&self, scope: &Scope, query: &str, status: &str, limit: usize) -> WorkResult<Value> {
         let _doing = doing("search");
+        let (principal, alias) = owner_of(scope);
         let (terms, open_only) = search_request(query, status)?;
         // Terms are letters and digits only, so quoting each is all the tsquery syntax needs.
         let any_term = terms
@@ -823,7 +835,8 @@ impl Backend for Pg {
             .collect::<Vec<_>>()
             .join(" | ");
         let rows = self.db.borrow_mut().query(
-            "WITH q AS (SELECT to_tsquery('english', $1) AS query),
+            &format!(
+                "WITH q AS (SELECT to_tsquery('english', $3) AS query),
              m AS (SELECT s.item, s.seq, s.kind, s.at, s.body,
                           ts_rank_cd(s.tsv, q.query) AS score
                    FROM ticket_search s, q WHERE s.tsv @@ q.query),
@@ -836,9 +849,16 @@ impl Backend for Pg {
                                 'MaxWords=40, MinWords=15, StartSel=\"\", StopSel=\"\"'),
                     w.state_text
              FROM best b JOIN ranked r USING (item) JOIN work_items w ON w.id=b.item, q
-             WHERE NOT $2 OR w.status<>'done'
-             ORDER BY r.score DESC, b.seq DESC LIMIT $3",
-            &[&any_term, &open_only, &crate::safe::i64_of(limit)],
+             WHERE (NOT $4 OR w.status<>'done') AND {OWNED}
+             ORDER BY r.score DESC, b.seq DESC LIMIT $5"
+            ),
+            &[
+                &principal,
+                &alias,
+                &any_term,
+                &open_only,
+                &crate::safe::i64_of(limit),
+            ],
         )?;
         let hits = rows
             .iter()

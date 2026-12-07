@@ -300,6 +300,6 @@ async def store_turn(ref: str, rid: str, body: dict[str, Any]) -> httpx.Response
 
 
 async def turn(ref: str, rid: str) -> httpx.Response:
-    """A stored turn, for whoever asked, the ticket's owner or an admin."""
+    """A stored turn, for the ticket's owner or an admin."""
     _require_control_plane("The turn store")
     return await request("GET", f"/work/{ref}/turns/{rid}")

@@ -2,7 +2,8 @@
 // already checked; the page itself never sees or stores a token.
 
 export interface Session {
-  state: "invited" | "linked";
+  /** unlinked: the invitation was used and the link it made has since been removed. */
+  state: "invited" | "linked" | "unlinked";
   /** "reader" | "operator" | "admin" today; an unknown tier is shown as sent. */
   tier: string;
   discord_tag: string | null;
@@ -10,6 +11,9 @@ export interface Session {
   /** Unix seconds. */
   expires_at: number;
   google_data_url: string | null;
+  /** Where a linked person removes the link, and the tickets page: sent only while linked. */
+  unlink_url: string | null;
+  tickets_url: string | null;
 }
 export interface LinkReply { url: string; expires_at: number }
 
@@ -71,18 +75,20 @@ export async function getSession(): Promise<Session> {
   const state = d["state"];
   const tier = d["tier"];
   const expires = d["expires_at"];
-  if ((state !== "invited" && state !== "linked") || typeof tier !== "string" || typeof expires !== "number" || !Number.isFinite(expires)) {
+  if ((state !== "invited" && state !== "linked" && state !== "unlinked") || typeof tier !== "string" || typeof expires !== "number" || !Number.isFinite(expires)) {
     throw new ApiError("unavailable", 200, "the reply was not a session");
   }
-  const dataUrl = d["google_data_url"];
+  // Rendered as links, so only ever https addresses.
+  const link = (name: string): string | null => { const v = d[name]; return isHttps(v) ? v : null; };
   return {
     state,
     tier,
     discord_tag: text(d["discord_tag"]),
     email: text(d["email"]),
     expires_at: expires,
-    // Rendered as a link, so only ever an https address.
-    google_data_url: isHttps(dataUrl) ? dataUrl : null,
+    google_data_url: link("google_data_url"),
+    unlink_url: link("unlink_url"),
+    tickets_url: link("tickets_url"),
   };
 }
 

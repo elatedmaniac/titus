@@ -818,7 +818,7 @@ async fn record_route_writes_for_operators_only() {
     assert_eq!(status, StatusCode::NOT_FOUND);
     // The ticket read carries the record.
     let (_, item) = app
-        .call("GET", &format!("/v1/tickets/{id}"), "reader", None)
+        .call("GET", &format!("/v1/tickets/{id}"), "operator", None)
         .await;
     assert_eq!(item["record"]["last_turn"]["rid"], "7c1e9a02");
 }
@@ -831,22 +831,26 @@ async fn turn_routes_store_and_guard_the_body() {
     let body = json!({"system": "You are Titus.", "answer": "It beacons over HTTP."});
     let (status, _) = app.call("PUT", &path, "reader", Some(body.clone())).await;
     assert_eq!(status, StatusCode::FORBIDDEN);
-    let (status, stored) = app.call("PUT", &path, "other", Some(body.clone())).await;
+    // Another operator cannot store a turn on a ticket that is not theirs.
+    let (status, _) = app.call("PUT", &path, "other", Some(body.clone())).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    let (status, stored) = app.call("PUT", &path, "admin", Some(body.clone())).await;
     assert_eq!(status, StatusCode::CREATED);
-    let (status, again) = app.call("PUT", &path, "other", Some(body.clone())).await;
+    let (status, again) = app.call("PUT", &path, "admin", Some(body.clone())).await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(again["digest"], stored["digest"]);
     let (status, _) = app
-        .call("PUT", &path, "other", Some(json!({"system": "changed"})))
+        .call("PUT", &path, "admin", Some(json!({"system": "changed"})))
         .await;
     assert_eq!(status, StatusCode::CONFLICT);
 
-    // Whoever asked, the ticket's owner and an admin read it; another reader does not.
+    // The ticket's owner and an admin read it, whoever asked; to anyone else the ticket
+    // is not there.
     for (caller, expected) in [
-        ("other", StatusCode::OK),
         ("operator", StatusCode::OK),
         ("admin", StatusCode::OK),
-        ("reader", StatusCode::FORBIDDEN),
+        ("other", StatusCode::NOT_FOUND),
+        ("reader", StatusCode::NOT_FOUND),
     ] {
         let (status, turn) = app.call("GET", &path, caller, None).await;
         assert_eq!(status, expected, "{caller}");
@@ -855,7 +859,7 @@ async fn turn_routes_store_and_guard_the_body() {
         }
     }
     let (status, listed) = app
-        .call("GET", &format!("/v1/tickets/{id}/turns"), "reader", None)
+        .call("GET", &format!("/v1/tickets/{id}/turns"), "operator", None)
         .await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(listed["turns"][0]["digest"], stored["digest"]);

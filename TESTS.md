@@ -49,7 +49,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | ds-kernel | 13 | 100 + 4 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 57 | 0 |
-| data-broker (control plane) | 50 | 294 | 17 |
+| data-broker (control plane) | 52 | 297 | 17 |
 | data-broker (control plane), live | 17 | 0 + 17 suites | 0 |
 | congress-sync | 8 | 39 | 5 |
 | sandbox-broker | 1 | 4 | 0 |
@@ -67,7 +67,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | docker-exporter | 1 | 10 | 0 |
 | VS Code extension (host Node) | 10 | 86 | 0 |
 | Settings page (host Node) | 4 | 31 | 0 |
-| Onboarding page (host Node) | 3 | 36 | 0 |
+| Onboarding page (host Node) | 3 | 39 | 0 |
 | prometheus | 1 | 0 + 1 suites | 0 |
 
 ## Index
@@ -355,6 +355,7 @@ Run: `cargo test` in the image build, network off.
 | `control-plane/src/identity_api.rs` | Unit / integration (Rust) | 2 (1 ignored) | Native identity mutations and signing over the established authority tables. |
 | `control-plane/src/identity_cli.rs` | Unit / integration (Rust) | 4 | Operator subcommands that replaced the Python one-shots run inside the image: token minting, key generation, inference issuer/workload keys, privacy maintenance, the identity migration journal and offline storage preparation. Every command reads the same environment and stdin contract as its predece… |
 | `control-plane/src/identity_credentials.rs` | Unit / integration (Rust) | 10 (1 ignored) | Bring-your-own API keys: a person's third-party credentials, sealed per principal in the identity store and put into the bot's outgoing requests here. No route returns a stored key. The bot describes the request it wants sent, with a placeholder where the key belongs, to `/internal/credentials/send`… |
+| `control-plane/src/identity_dashboard.rs` | Unit / integration (Rust) | 1 | Browser console grants retain their dedicated Access audience and Cedar decision. |
 | `control-plane/src/identity_google.rs` | Unit / integration (Rust) | 1 | Access-bound Google consent, encrypted refresh storage and browser task grants. |
 | `control-plane/src/identity_inference.rs` | Unit / integration (Rust) | 1 | Workload OAuth and automatic issuer rotation on the existing private stores. |
 | `control-plane/src/identity_invite_page.rs` | Unit / integration (Rust) | 8 | The onboarding page's server side (docs/access-and-onboarding.md, "Onboarding page"). An invitation names a Discord account. The bot asks for a page link for it (`POST /invite-pages`), which carries a single secret; only its hash is stored, on the invitation row, so the link dies with the invitation… |
@@ -363,6 +364,7 @@ Run: `cargo test` in the image build, network off.
 | `control-plane/src/identity_signing.rs` | Unit / integration (Rust) | 2 | Existing Ed25519 wire contracts, without exporting private key material. The issuer may hold several seeds at once: the first configured key signs, every configured key is published for verification. Rotation adds the next key behind the current one, waits for every consumer to trust the published s… |
 | `control-plane/src/identity_startup.rs` | Unit / integration (Rust) | 4 | Identity database bootstrap: the schema every handler relies on, the one-time roster seed, and the compatibility migrations the retired Python service ran at every start. Idempotent on an initialized database. |
 | `control-plane/src/identity_tasks.rs` | Unit / integration (Rust) | 4 | Task delegation keeps manifests and signed scope in one transaction. |
+| `control-plane/src/identity_unlink.rs` | Unit / integration (Rust) | 2 | `/unlink` on the link host: a signed-in person removes their own account link. The onboarding page links here but cannot do this itself: its cookie proves possession of an invitation link and nothing more. Here Cloudflare Access has verified the Google account, and that account's own binding is the … |
 | `control-plane/src/identity_workload.rs` | Unit / integration (Rust) | 8 | Workload credential issuer (docs/workload-credentials.md). Enrolled clients authenticate with a private-key JWT assertion signed by a key they registered, and receive a 300 s audience-bound token signed by the task signer. The client registry is the existing inference store (`inference/clients.sqlit… |
 | `control-plane/src/identity_writes.rs` | Unit / integration (Rust) | 3 (1 ignored) | Native nonce issuance and Access-confirmed identity binding over existing tables. |
 | `control-plane/src/imports.rs` | Unit / integration (Rust) | 7 | Approved dataset imports: immutable plans, digest-bound approval and checkpointed, resumable execution through the installed resource adapters. Sources are staged artifacts inside a DS session workspace that the acting principal is a member of; host paths are never accepted. A plan is canonical JSON… |
@@ -597,9 +599,9 @@ Run: `npm test` (vitest) in onboarding-ui: what the page shows for each invitati
 
 | File | Type | Tests | Covers |
 |---|---|---|---|
-| `onboarding-ui/test/api.test.ts` | Unit (TypeScript) | 13 |  |
+| `onboarding-ui/test/api.test.ts` | Unit (TypeScript) | 14 |  |
 | `onboarding-ui/test/no-inline.test.ts` | Unit (TypeScript) | 6 | The page is served under `script-src 'self'; style-src 'self'` and must never hold a token. |
-| `onboarding-ui/test/view.test.ts` | Unit (TypeScript) | 17 |  |
+| `onboarding-ui/test/view.test.ts` | Unit (TypeScript) | 19 |  |
 
 ### prometheus
 

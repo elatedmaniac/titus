@@ -6,12 +6,12 @@
 //! `verify_chain`. `work_items` is a projection maintained in the same transaction as
 //! each event and can be regenerated with `rebuild_projection`.
 use super::backend::{
-    Backend, ChainCheck, Change, Paging, StoredEvent, Tx, events_page, feed_page,
+    Backend, ChainCheck, Change, Paging, StoredEvent, Tx, events_page, feed_page, owner_of,
 };
 use super::store::{
-    Actor, Draft, GENESIS, Item, Outcome, WorkError, WorkResult, apply, conflict, decode_item,
-    encode_item, event_hash, fts_query, known_ref, search_hit, search_request, searchable, text_of,
-    unix_from_iso,
+    Actor, Draft, GENESIS, Item, Outcome, Scope, WorkError, WorkResult, apply, conflict,
+    decode_item, encode_item, event_hash, fts_query, known_ref, search_hit, search_request,
+    searchable, text_of, unix_from_iso,
 };
 use rusqlite::{Connection, OptionalExtension, Row, Transaction, TransactionBehavior, params};
 use serde_json::{Value, json};
@@ -476,6 +476,10 @@ impl Tx for SqliteTx<'_> {
     }
 }
 
+/// `Scope::admits` over `work_items w`: ?1 is the owner's principal and ?2 their address,
+/// both null for every ticket.
+const OWNED: &str = "(?1 IS NULL OR CASE WHEN COALESCE(json_extract(w.state,'$.owner_principal'),'')='' THEN ?2<>'' AND lower(trim(COALESCE(json_extract(w.state,'$.requester'),'')))=?2 ELSE json_extract(w.state,'$.owner_principal')=?1 END)";
+
 impl Backend for Sqlite {
     fn write(
         &mut self,
@@ -546,7 +550,14 @@ impl Backend for Sqlite {
     }
 
     /// Newest first. `open` is anything not done; `proposed` is open with a proposal.
-    fn list(&self, status: &str, limit: usize, offset: usize) -> WorkResult<(usize, Vec<Value>)> {
+    fn list(
+        &self,
+        scope: &Scope,
+        status: &str,
+        limit: usize,
+        offset: usize,
+    ) -> WorkResult<(usize, Vec<Value>)> {
+        let (principal, alias) = owner_of(scope);
         let filter = match status {
             "open" => "status!='done'",
             "proposed" => "status!='done' AND close_proposed_at!=''",
@@ -558,16 +569,21 @@ impl Backend for Sqlite {
             }
         };
         let total: usize = self.db.query_row(
-            &format!("SELECT COUNT(*) FROM work_items WHERE {filter}"),
-            [],
+            &format!("SELECT COUNT(*) FROM work_items w WHERE {filter} AND {OWNED}"),
+            params![principal, alias],
             |r| r.get(0),
         )?;
         let mut stmt = self.db.prepare(&format!(
-            "SELECT state FROM work_items WHERE {filter} ORDER BY num DESC LIMIT ? OFFSET ?"
+            "SELECT state FROM work_items w WHERE {filter} AND {OWNED} ORDER BY num DESC LIMIT ?3 OFFSET ?4"
         ))?;
         let rows = stmt
             .query_map(
-                params![crate::safe::i64_of(limit), crate::safe::i64_of(offset)],
+                params![
+                    principal,
+                    alias,
+                    crate::safe::i64_of(limit),
+                    crate::safe::i64_of(offset)
+                ],
                 |r| r.get::<_, String>(0),
             )?
             .collect::<Result<Vec<_>, _>>()?;
@@ -580,8 +596,9 @@ impl Backend for Sqlite {
 
     /// Ranked full-text search over ticket summaries, done-when, log entries and
     /// handoffs. One hit per ticket (its best-ranked event), best first.
-    fn search(&self, query: &str, status: &str, limit: usize) -> WorkResult<Value> {
+    fn search(&self, scope: &Scope, query: &str, status: &str, limit: usize) -> WorkResult<Value> {
         let (_, open_only) = search_request(query, status)?;
+        let (principal, alias) = owner_of(scope);
         let Some(fts) = fts_query(query) else {
             return Ok(json!({"hits": []}));
         };
@@ -595,21 +612,24 @@ impl Backend for Sqlite {
                     snippet(ticket_fts, 4, '', '', '…', 40),
                     w.state
              FROM ticket_fts f JOIN work_items w ON w.id=f.item
-             WHERE ticket_fts MATCH ? {filter}
+             WHERE ticket_fts MATCH ?3 {filter} AND {OWNED}
              ORDER BY bm25(ticket_fts), f.seq DESC
-             LIMIT ?"
+             LIMIT ?4"
         ))?;
         let rows = stmt
-            .query_map(params![fts, crate::safe::i64_of(limit * 8)], |r| {
-                Ok((
-                    r.get::<_, String>(0)?,
-                    r.get::<_, i64>(1)?,
-                    r.get::<_, String>(2)?,
-                    r.get::<_, String>(3)?,
-                    r.get::<_, String>(4)?,
-                    r.get::<_, String>(5)?,
-                ))
-            })?
+            .query_map(
+                params![principal, alias, fts, crate::safe::i64_of(limit * 8)],
+                |r| {
+                    Ok((
+                        r.get::<_, String>(0)?,
+                        r.get::<_, i64>(1)?,
+                        r.get::<_, String>(2)?,
+                        r.get::<_, String>(3)?,
+                        r.get::<_, String>(4)?,
+                        r.get::<_, String>(5)?,
+                    ))
+                },
+            )?
             .collect::<Result<Vec<_>, _>>()?;
         let mut seen = std::collections::HashSet::new();
         let mut hits = Vec::new();

@@ -150,7 +150,23 @@ async def hybrid():
 
     def handler(request):
         seen.append((request.method, request.url.path, request.read()))
-        return httpx.Response(200, json={"hits": [hit("TKT-0008", "s")]})
+        return httpx.Response(
+            200,
+            json={"hits": [hit("TKT-0008", "s"), hit("TKT-0031", "theirs"), hit("TKT-0032", "x")]},
+        )
+
+    # The ticket store answers for this person's own ticket, not for another person's
+    # (404, as for a missing one), and one read fails outright.
+    asked = []
+
+    async def store_get(ref):
+        asked.append(ref)
+        if ref == "TKT-0032":
+            raise httpx.ConnectError("down")
+        return httpx.Response(200 if ref == "TKT-0008" else 404, json={})
+
+    real_get = tools.ticket_client.get
+    tools.ticket_client.get = store_get
 
     client = httpx.AsyncClient(base_url="http://docling", transport=httpx.MockTransport(handler))
     real = tools._docling
@@ -159,6 +175,7 @@ async def hybrid():
         hits = await tools._semantic_ticket_search("batching", 7)
     finally:
         tools._docling = real
+        tools.ticket_client.get = real_get
         await client.aclose()
     check("8. POST /tickets/search on docling", seen[0][:2], ("POST", "/tickets/search"))
     check(
@@ -166,6 +183,16 @@ async def hybrid():
         all(part in seen[0][2] for part in (b'"batching"', b'"limit":7', b'"status":"all"')),
     )
     check("8c. its hits are returned", hits[0]["ref"], "TKT-0008")
+    check(
+        "8d. each hit's ticket is checked with the ticket store",
+        sorted(asked),
+        ["TKT-0008", "TKT-0031", "TKT-0032"],
+    )
+    check(
+        "8e. hits on tickets this person cannot read are dropped",
+        [h["ref"] for h in hits],
+        ["TKT-0008"],
+    )
 
 
 async def commands():

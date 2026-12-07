@@ -3,7 +3,7 @@ import { ApiError, failureOf, getSession, requestLink } from "../src/api";
 
 const session = {
   state: "invited", tier: "operator", discord_tag: "Sam (@sam)", email: null,
-  expires_at: 1_800_000_000, google_data_url: null,
+  expires_at: 1_800_000_000, google_data_url: null, unlink_url: null, tickets_url: null,
 };
 
 function reply(status: number, body: unknown): Response {
@@ -72,6 +72,13 @@ describe("GET /api/onboarding/session", () => {
     stub(reply(200, { ...session, google_data_url: "https://data.example.com/c" }), reply(200, { ...session, google_data_url: "javascript:alert(1)" }));
     expect((await getSession()).google_data_url).toBe("https://data.example.com/c");
     expect((await getSession()).google_data_url).toBeNull();
+  });
+  it("accepts the unlinked state and keeps only https unlink and tickets addresses", async () => {
+    stub(reply(200, { ...session, state: "unlinked", unlink_url: "https://link.example.com/unlink", tickets_url: "http://agent.example.com/tickets/" }));
+    const s = await getSession();
+    expect(s.state).toBe("unlinked");
+    expect(s.unlink_url).toBe("https://link.example.com/unlink");
+    expect(s.tickets_url).toBeNull();
   });
   it("carries the status and the server's detail on the error", async () => {
     stub(reply(401, { detail: "invitation revoked" }));

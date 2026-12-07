@@ -14636,18 +14636,22 @@
     const state = d["state"];
     const tier = d["tier"];
     const expires = d["expires_at"];
-    if (state !== "invited" && state !== "linked" || typeof tier !== "string" || typeof expires !== "number" || !Number.isFinite(expires)) {
+    if (state !== "invited" && state !== "linked" && state !== "unlinked" || typeof tier !== "string" || typeof expires !== "number" || !Number.isFinite(expires)) {
       throw new ApiError("unavailable", 200, "the reply was not a session");
     }
-    const dataUrl = d["google_data_url"];
+    const link = (name) => {
+      const v = d[name];
+      return isHttps(v) ? v : null;
+    };
     return {
       state,
       tier,
       discord_tag: text(d["discord_tag"]),
       email: text(d["email"]),
       expires_at: expires,
-      // Rendered as a link, so only ever an https address.
-      google_data_url: isHttps(dataUrl) ? dataUrl : null
+      google_data_url: link("google_data_url"),
+      unlink_url: link("unlink_url"),
+      tickets_url: link("tickets_url")
     };
   }
   async function requestLink() {
@@ -14665,7 +14669,8 @@
     retry: "Try again",
     lead: {
       invited: "Connect your Google account to start using Titus in Discord.",
-      linked: "Setup is complete. Your Google account is connected."
+      linked: "Setup is complete. Your Google account is connected.",
+      unlinked: "This Discord account is no longer linked to a Google account."
     },
     who: {
       heading: "Your invitation",
@@ -14688,7 +14693,12 @@
         "An authenticator app also works. If the app is on this same phone, copy the manual setup key into it instead of scanning the QR code.",
         "If the second-factor setup leaves you on a Cloudflare page, come back to this page and press the button again."
       ],
-      shares: "Google shares your name, email address and profile picture."
+      shares: "Google shares your name, email address and profile picture.",
+      unlinked: "The link was removed, and this invitation has already been used. To link again, run `/login` in the Discord server.",
+      unlink: {
+        button: "Unlink this account",
+        note: "Signs this Google account out of Titus and stops Titus answering your Discord account. You confirm on the next screen."
+      }
     },
     data: {
       title: "Connect Google data (optional)",
@@ -14699,7 +14709,12 @@
     discord: {
       title: "Go back to Discord",
       invited: "Once your Google account is connected, return to the Discord server and mention Titus with a question.",
-      linked: "Return to the Discord server and mention Titus with a question."
+      linked: "Return to the Discord server and mention Titus with a question.",
+      unlinked: "Titus answers again once your account is linked.",
+      tickets: {
+        button: "Open your tickets",
+        note: "Your work with Titus is also on the web: tickets, their files and results."
+      }
     },
     expiry: {
       invited: (when) => `This invitation expires ${when}. Ask the admin who invited you for a new one after that.`,
@@ -14742,21 +14757,31 @@
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ol", { className: "steps", children: [
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Step, { title: connect.title, done: connect.done, children: [
           connect.doneText !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "ok state", children: connect.doneText }),
-          connect.account !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: connect.account }),
+          connect.account !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rich, { text: connect.account }) }),
           connect.button !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "action primary", disabled: connect.button.disabled, onClick: onLink, children: connect.button.label }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: connect.statusIsError ? "status bad" : "status muted", role: "status", "aria-live": "polite", children: connect.status }),
           connect.notes.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "label", children: copy.connect.notesHeading }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { className: "notes", children: connect.notes.map((note) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: note }, note)) })
           ] }),
-          connect.shares !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "muted", children: connect.shares })
+          connect.shares !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "muted", children: connect.shares }),
+          connect.unlink !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "action secondary", href: connect.unlink.href, rel: "noreferrer", children: connect.unlink.label }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "muted hint", children: connect.unlink.note })
+          ] })
         ] }),
         data !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Step, { title: data.title, muted: !data.enabled, children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: data.note }),
           data.enabled ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "action secondary", href: data.href, rel: "noreferrer", children: data.label }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "action secondary", disabled: true, children: data.label }),
           data.hint !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "muted hint", children: data.hint })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Step, { title: discord.title, muted: !view.complete, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: discord.text }) })
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Step, { title: discord.title, muted: !view.complete, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: discord.text }),
+          discord.tickets !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: discord.tickets.note }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "action secondary", href: discord.tickets.href, rel: "noreferrer", children: discord.tickets.label })
+          ] })
+        ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "muted expiry", children: view.expiry })
     ] });
@@ -14797,13 +14822,15 @@
     if (load.kind === "failed") return { kind: "unreachable", message: message(load.failure) };
     const s = load.session;
     const linked = s.state === "linked";
+    const unlinked = s.state === "unlinked";
+    const used = linked || unlinked;
     const when = formatTime(s.expires_at);
     const who = [];
     if (s.discord_tag !== null) who.push({ label: copy.who.discord, value: s.discord_tag });
     who.push({ label: copy.who.tier, value: copy.tiers[s.tier] ?? s.tier });
     if (s.email !== null) who.push({ label: copy.who.google, value: s.email });
     let status = null;
-    if (!linked) {
+    if (!used) {
       if (link.kind === "pending") status = copy.connect.pending;
       else if (link.kind === "redirecting") status = copy.connect.redirecting;
       else if (link.kind === "failed") status = message(link.failure);
@@ -14811,18 +14838,19 @@
     return {
       kind: "setup",
       complete: linked,
-      lead: linked ? copy.lead.linked : copy.lead.invited,
+      lead: linked ? copy.lead.linked : unlinked ? copy.lead.unlinked : copy.lead.invited,
       who,
       connect: {
         title: copy.connect.title,
         done: linked,
         doneText: linked ? copy.connect.done : null,
-        button: linked ? null : { label: copy.connect.button, disabled: link.kind === "pending" || link.kind === "redirecting" },
-        account: linked ? null : s.email !== null ? copy.connect.accountNamed(s.email) : copy.connect.accountAny,
-        notes: linked ? [] : copy.connect.notes,
-        shares: linked ? null : copy.connect.shares,
+        button: used ? null : { label: copy.connect.button, disabled: link.kind === "pending" || link.kind === "redirecting" },
+        account: linked ? null : unlinked ? copy.connect.unlinked : s.email !== null ? copy.connect.accountNamed(s.email) : copy.connect.accountAny,
+        notes: used ? [] : copy.connect.notes,
+        shares: used ? null : copy.connect.shares,
         status,
-        statusIsError: !linked && link.kind === "failed"
+        statusIsError: !used && link.kind === "failed",
+        unlink: linked && s.unlink_url !== null ? { label: copy.connect.unlink.button, href: s.unlink_url, note: copy.connect.unlink.note } : null
       },
       data: s.google_data_url === null ? null : {
         title: copy.data.title,
@@ -14832,8 +14860,12 @@
         note: copy.data.note,
         hint: linked ? null : copy.data.locked
       },
-      discord: { title: copy.discord.title, text: linked ? copy.discord.linked : copy.discord.invited },
-      expiry: linked ? copy.expiry.linked(when) : copy.expiry.invited(when)
+      discord: {
+        title: copy.discord.title,
+        text: linked ? copy.discord.linked : unlinked ? copy.discord.unlinked : copy.discord.invited,
+        tickets: linked && s.tickets_url !== null ? { label: copy.discord.tickets.button, href: s.tickets_url, note: copy.discord.tickets.note } : null
+      },
+      expiry: used ? copy.expiry.linked(when) : copy.expiry.invited(when)
     };
   }
 

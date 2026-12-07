@@ -1144,7 +1144,7 @@ async fn new_routes_authorize_validate_and_replay() {
     assert_eq!(status, StatusCode::OK);
     assert_eq!(attached["threads"], json!(["rt", "bridge-1"]));
     let (status, found) = app
-        .call("GET", "/v1/tickets?thread=bridge-1", "reader", None, None)
+        .call("GET", "/v1/tickets?thread=bridge-1", "operator", None, None)
         .await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(found[0]["id"], "TKT-0001");
@@ -1168,18 +1168,21 @@ async fn new_routes_authorize_validate_and_replay() {
     assert_eq!(status, StatusCode::CONFLICT);
     assert_eq!(conflict["existing"], "TKT-0001");
 
-    // search: readers may; empty is 422; the static path is not a ticket ref
-    let (status, hits) = app
-        .call(
-            "GET",
-            "/v1/tickets/search?q=route%20decision",
-            "reader",
-            None,
-            None,
-        )
-        .await;
-    assert_eq!(status, StatusCode::OK, "{hits}");
-    assert_eq!(hits["hits"][0]["ref"], "TKT-0001");
+    // search: over the caller's own tickets (a reader owns none); empty is 422; the static
+    // path is not a ticket ref
+    for (who, found) in [("operator", json!("TKT-0001")), ("reader", Value::Null)] {
+        let (status, hits) = app
+            .call(
+                "GET",
+                "/v1/tickets/search?q=route%20decision",
+                who,
+                None,
+                None,
+            )
+            .await;
+        assert_eq!(status, StatusCode::OK, "{hits}");
+        assert_eq!(hits["hits"][0]["ref"], found, "{who}");
+    }
     assert_eq!(
         app.call("GET", "/v1/tickets/search?q=", "reader", None, None)
             .await
@@ -1210,7 +1213,7 @@ async fn new_routes_authorize_validate_and_replay() {
         .call(
             "GET",
             "/v1/tickets/TKT-0001/events?before=1000&limit=2",
-            "reader",
+            "operator",
             None,
             None,
         )
@@ -1227,7 +1230,7 @@ async fn new_routes_authorize_validate_and_replay() {
         app.call(
             "GET",
             "/v1/tickets/TKT-0001/events?before=5&after=1",
-            "reader",
+            "operator",
             None,
             None
         )
@@ -1238,7 +1241,7 @@ async fn new_routes_authorize_validate_and_replay() {
 
     // the full ticket carries the phase 3 fields
     let (_, item) = app
-        .call("GET", "/v1/tickets/TKT-0001", "reader", None, None)
+        .call("GET", "/v1/tickets/TKT-0001", "operator", None, None)
         .await;
     for field in ["ref_prefix", "threads", "blockers", "context", "digest"] {
         assert!(!item[field].is_null(), "{field}");
