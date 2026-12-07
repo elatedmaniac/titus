@@ -49,7 +49,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | ds-kernel | 13 | 100 + 4 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
 | shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 57 | 0 |
-| data-broker (control plane) | 49 | 292 | 17 |
+| data-broker (control plane) | 49 | 293 | 17 |
 | data-broker (control plane), live | 17 | 0 + 17 suites | 0 |
 | congress-sync | 8 | 39 | 5 |
 | sandbox-broker | 1 | 4 | 0 |
@@ -363,7 +363,7 @@ Run: `cargo test` in the image build, network off.
 | `control-plane/src/identity_startup.rs` | Unit / integration (Rust) | 4 | Identity database bootstrap: the schema every handler relies on, the one-time roster seed, and the compatibility migrations the retired Python service ran at every start. Idempotent on an initialized database. |
 | `control-plane/src/identity_tasks.rs` | Unit / integration (Rust) | 4 | Task delegation keeps manifests and signed scope in one transaction. |
 | `control-plane/src/identity_workload.rs` | Unit / integration (Rust) | 8 | Workload credential issuer (docs/workload-credentials.md). Enrolled clients authenticate with a private-key JWT assertion signed by a key they registered, and receive a 300 s audience-bound token signed by the task signer. The client registry is the existing inference store (`inference/clients.sqlit… |
-| `control-plane/src/identity_writes.rs` | Unit / integration (Rust) | 2 (1 ignored) | Native nonce issuance and Access-confirmed identity binding over existing tables. |
+| `control-plane/src/identity_writes.rs` | Unit / integration (Rust) | 3 (1 ignored) | Native nonce issuance and Access-confirmed identity binding over existing tables. |
 | `control-plane/src/imports.rs` | Unit / integration (Rust) | 7 | Approved dataset imports: immutable plans, digest-bound approval and checkpointed, resumable execution through the installed resource adapters. Sources are staged artifacts inside a DS session workspace that the acting principal is a member of; host paths are never accepted. A plan is canonical JSON… |
 | `control-plane/src/notify.rs` | Unit / integration (Rust) | 1 | Durable completion delivery. Receiver acceptance transfers retry ownership to its inbox. |
 | `control-plane/src/postgres_provisioner.rs` | Unit / integration (Rust) | 5 | Owned PostgreSQL databases: one fixed container and volume per catalog resource. Role privileges inside each database are the authorization boundary for SQL. The textual gate in this module only rejects statement shapes that the bounded commands never need; it is not a substitute for those privilege… |
