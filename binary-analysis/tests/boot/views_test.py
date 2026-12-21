@@ -76,6 +76,13 @@ check("rows are cut to the limit", len(got["rows"]), 3)
 check("the cut is counted, rows", cut.rows, 7)
 check("the cut is counted, characters", cut.chars, 30)
 check("an empty result has no body", views.body({"structuredContent": {}}), None)
+# REA 7: an omitted `detail` over the delivery budget returns {summary, delivery} instead of
+# the evidence envelope; the view shows the summary rather than nothing.
+check(
+    "a retained summary is the body when the full result was withheld",
+    views.body({"structuredContent": {"summary": {"imports": 412}, "delivery": {"next": "x"}}}),
+    {"imports": 412},
+)
 
 # ── notable strings ───────────────────────────────────────────────────────────
 rows = [

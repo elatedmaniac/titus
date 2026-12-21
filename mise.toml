@@ -8,7 +8,7 @@
 
 [tools]
 go = "1.27"                     # discord-bot/Dockerfile (reasoner stage); `go vet`
-node = "26.13.1"                # discord-bot/Dockerfile; settings-ui, onboarding-ui, vscode-extension
+node = "26.15.1"                # binary-analysis/Dockerfile; settings-ui, onboarding-ui, vscode-extension
 rust = { version = "1.100", components = "clippy,rustfmt" }  # every Rust image stage
 python = "3.12"                 # the floor for host scripts (pyproject.toml: ruff target-version)
 uv = "0.9"                      # uvx runs the pinned ruff, mypy and semgrep
