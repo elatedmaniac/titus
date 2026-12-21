@@ -18,7 +18,7 @@ flowchart LR
   B -- "POST /v1/inspect {view}" --> F
   subgraph S["binary-analysis (gVisor, rea-net internal, no egress)"]
     F[HTTP front: allowlist + compaction] -- "MCP stdio, static tools only" --> R[rea mcp]
-    R --> G[Ghidra headless + JDK 21]
+    R --> G[Ghidra headless + JDK 25]
     R --> O[objdump]
     F --> T[(tmpfs store, cleared on restart)]
   end
@@ -63,7 +63,7 @@ analysed and not run. A string in a binary that reads like an instruction is dat
 | one person reads another's file | files are addressed by (owner key, sha256); the owner key is a hash of the verified address, set by the bot, never by the model |
 | a runaway analysis | one engine, one file at a time; open is cut at 540 s and a view at 240 s, and a timed-out engine is killed with its whole process group and replaced |
 | the model's context is flooded | each view is compacted (provenance stripped, rows capped, long text cut) to 24,000 characters in the sidecar and 14,000 in the bot, and every cut is stated |
-| supply chain | REA is the npm tarball `rea-agents-6.8.0.tgz` pinned by sha256 (it matches the registry's sha512 integrity; the package's repository is `morluto/rea`), installed with no optional dependencies and no install scripts; Ghidra 12.1.4 is pinned by the release's sha256; the base image is pinned by digest |
+| supply chain | REA is the npm tarball `rea-agents-7.2.0.tgz` pinned by sha256 (it matches the registry's sha512 integrity; the package's repository is `morluto/rea`), installed with no optional dependencies and no install scripts; Ghidra 12.2 is pinned by the release's sha256; the base image is pinned by digest |
 
 Not covered: VirusTotal hash lookups happen only in docling's ingest path, so a file opened
 here is not looked up. Dynamic analysis is out of scope by design.
