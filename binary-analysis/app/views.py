@@ -50,9 +50,10 @@ _NOISE = frozenset(
 
 
 def body(result: dict):
-    """What a REA tool observed: the normalized result of its evidence envelope."""
+    """What a REA tool observed: the normalized result of its evidence envelope, or, when REA
+    withheld an over-budget result because `detail` was omitted, its retained summary."""
     sc = result.get("structuredContent") or {}
-    for key in ("normalized_result", "result", "raw_result"):
+    for key in ("normalized_result", "result", "raw_result", "summary"):
         if sc.get(key) is not None:
             return sc[key]
     return None
