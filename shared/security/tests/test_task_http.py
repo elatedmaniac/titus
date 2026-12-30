@@ -107,6 +107,7 @@ class ActorSets(unittest.TestCase):
                 "nbf": now,
                 "exp": now + 300,
                 "jti": "b" * 32,
+                "gen": 1,
             },
         )
 
@@ -183,6 +184,21 @@ class ActorSets(unittest.TestCase):
         for observed in ({"doc_id": "d-92"}, {"url": "https://example.org"}, {}):
             with self.subTest(observed=observed), self.assertRaises(ValueError):
                 task_http.require_bound(request.state.task_approval, observed)
+        # Empty bind is malformed; partial observed cannot skip a pinned field.
+        with self.assertRaises(ValueError):
+            task_http.require_bound(
+                {"id": "APR-00000000000b", "tool": "rag_delete", "bind": {}},
+                {"doc_id": "d-91"},
+            )
+        with self.assertRaises(ValueError):
+            task_http.require_bound(
+                {
+                    "id": "APR-00000000000c",
+                    "tool": "rag_delete",
+                    "bind": {"doc_id": "d-91", "scope": "private"},
+                },
+                {"doc_id": "d-91"},
+            )
         # Ordinary grants carry no approval and are not constrained by this check.
         plain = SimpleNamespace(
             headers={

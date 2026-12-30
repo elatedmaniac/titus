@@ -40,9 +40,8 @@ pub struct Authorization {
     /// `{id, tool, bind}` when a human approved this exact call (persisted manifest).
     pub approval: Option<Value>,
 }
-/// An approval must name this effect's tool, and its pinned fields must match
-/// what this request would do: every observed field it names agrees, and it
-/// names at least one of them.
+/// An approval must name this effect's tool, and every field it pins must be
+/// present and agree with what this request would do.
 pub fn bound(
     approval: Option<&Value>,
     tool: &str,
@@ -56,19 +55,19 @@ pub fn bound(
         return Err(Error::Denied);
     }
     let bind = approval["bind"].as_object().ok_or(Error::Denied)?;
-    let mut named = false;
-    for (field, value) in observed {
-        if let Some(pinned) = bind.get(*field) {
-            named = true;
-            if pinned != value {
-                crate::metrics::approval(crate::approvals::Event::Refused);
-                return Err(Error::Denied);
-            }
-        }
-    }
-    if !named {
+    if bind.is_empty() {
         crate::metrics::approval(crate::approvals::Event::Refused);
         return Err(Error::Denied);
+    }
+    for (field, pinned) in bind {
+        let Some((_, value)) = observed.iter().find(|(name, _)| *name == field.as_str()) else {
+            crate::metrics::approval(crate::approvals::Event::Refused);
+            return Err(Error::Denied);
+        };
+        if value != pinned {
+            crate::metrics::approval(crate::approvals::Event::Refused);
+            return Err(Error::Denied);
+        }
     }
     Ok(())
 }

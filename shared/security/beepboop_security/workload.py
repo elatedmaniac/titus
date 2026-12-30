@@ -14,15 +14,16 @@ import hashlib
 import hmac
 import json
 import logging
+import os
 import threading
 import time
 import uuid
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 
 import httpx
 import jwt
 
-from . import project_tls
+from . import project_tls, revocations
 from .delegation import trusted_key
 from .keyring import KeyRing
 
@@ -328,6 +329,7 @@ def verify_workload(
     audience: str,
     allowed_subs: Iterable[str],
     now: float | None = None,
+    check_revocations: Callable[[str, int], None] | None = None,
 ) -> str:
     """The verified client name, or raise. Strict profile; the sender chooses nothing."""
     if not isinstance(token, str) or len(token) > 4096 or token.count(".") != 2:
@@ -336,7 +338,7 @@ def verify_workload(
     if set(header) != {"alg", "typ", "kid"}:
         raise jwt.InvalidTokenError("Unexpected token header")
     key = trusted_key(token, jwks, token_type=WORKLOAD_TYPE)
-    options = {"require": ["iss", "sub", "aud", "iat", "nbf", "exp", "jti"]}
+    options = {"require": ["iss", "sub", "aud", "iat", "nbf", "exp", "jti", "gen"]}
     if now is not None:
         # Deterministic verification for tests: PyJWT reads the wall clock itself.
         options.update(verify_exp=False, verify_nbf=False, verify_iat=False)
@@ -362,9 +364,17 @@ def verify_workload(
     jti = claims["jti"]
     if not isinstance(jti, str) or not 16 <= len(jti) <= 64:
         raise jwt.InvalidTokenError("Invalid token identifier")
+    generation = claims["gen"]
+    if type(generation) is not int or generation < 1:
+        raise jwt.InvalidTokenError("Invalid workload generation")
     sub = claims["sub"]
     if sub not in set(allowed_subs):
         raise jwt.InvalidTokenError("Client not allowed at this verifier")
+    if check_revocations is not None:
+        try:
+            check_revocations(sub, generation)
+        except ValueError as exc:
+            raise jwt.InvalidTokenError("Workload revoked") from exc
     return sub
 
 
@@ -389,9 +399,18 @@ def authenticate_service(
     if not presented:
         raise ValueError("Service authentication failed")
     if presented.count(".") == 2 and jwks:
+        checker = (
+            revocations.require_workload_current
+            if os.environ.get("AUTH_REVOCATIONS_FILE", "").strip()
+            else None
+        )
         try:
             return verify_workload(
-                presented, jwks=jwks, audience=audience, allowed_subs=allowed_subs
+                presented,
+                jwks=jwks,
+                audience=audience,
+                allowed_subs=allowed_subs,
+                check_revocations=checker,
             )
         except jwt.PyJWTError:
             raise ValueError("Service authentication failed") from None

@@ -194,9 +194,16 @@ pub fn authenticate(
         raw
     };
     if broker_authn::workload::looks_like_token(supplied) {
-        return broker_authn::workload::verify(supplied, keys, audience, allowed)
-            .map(Caller::Workload)
-            .map_err(|_| Error::Denied);
+        let revocations = std::env::var_os("AUTH_REVOCATIONS_FILE").map(std::path::PathBuf::from);
+        return broker_authn::workload::verify_current(
+            supplied,
+            keys,
+            audience,
+            allowed,
+            revocations.as_deref(),
+        )
+        .map(Caller::Workload)
+        .map_err(|_| Error::Denied);
     }
     for (secret, verifier) in statics {
         if let Some(expected) = secret.value()

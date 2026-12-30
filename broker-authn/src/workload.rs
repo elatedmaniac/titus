@@ -42,18 +42,13 @@ pub fn looks_like_token(value: &str) -> bool {
     value.len() > 64 && value.split('.').count() == 3 && value.starts_with("eyJ")
 }
 
-/// Verify a workload token for `audience` and return its subject.
-///
-/// Checks the header type and algorithm, the signature against every key in `keys`
-/// (selected by `kid`, so a retiring signer key still verifies during its overlap),
-/// issuer, audience, `exp`/`nbf` without leeway, a lifetime of at most 300 s, a
-/// non-empty `jti`, and that the subject is one of `allowed`.
-pub fn verify(
+/// Verify a workload token for `audience` and return its `(subject, generation)`.
+pub fn verify_with_generation(
     token: &str,
     keys: &Value,
     audience: &str,
     allowed: &[&str],
-) -> Result<String, Failure> {
+) -> Result<(String, u64), Failure> {
     let denied = Failure(401, "invalid_workload_credential");
     if token.len() > 4096 {
         return Err(denied);
@@ -66,12 +61,15 @@ pub fn verify(
     let exp = claims["exp"]
         .as_u64()
         .ok_or(Failure(401, "invalid_workload_credential"))?;
+    let generation = claims["gen"]
+        .as_u64()
+        .filter(|g| *g >= 1)
+        .ok_or(Failure(401, "invalid_workload_credential"))?;
     if exp <= iat
         || exp - iat > LIFETIME
         || claims["jti"]
             .as_str()
             .is_none_or(|j| !(16..=64).contains(&j.len()))
-        || claims["gen"].as_u64().is_none()
     {
         return Err(Failure(401, "invalid_workload_credential"));
     }
@@ -79,7 +77,83 @@ pub fn verify(
     if !allowed.contains(&sub) || !CLIENTS.contains(&sub) {
         return Err(Failure(403, "workload_not_allowed"));
     }
-    Ok(sub.to_owned())
+    Ok((sub.to_owned(), generation))
+}
+
+/// Verify a workload token for `audience` and return its subject.
+///
+/// Checks the header type and algorithm, the signature against every key in `keys`
+/// (selected by `kid`, so a retiring signer key still verifies during its overlap),
+/// issuer, audience, `exp`/`nbf` without leeway, a lifetime of at most 300 s, a
+/// non-empty `jti`, a positive `gen`, and that the subject is one of `allowed`.
+pub fn verify(
+    token: &str,
+    keys: &Value,
+    audience: &str,
+    allowed: &[&str],
+) -> Result<String, Failure> {
+    verify_with_generation(token, keys, audience, allowed).map(|(sub, _)| sub)
+}
+
+/// Check `client` at `generation` against the projected workload state in `revocations_path`.
+/// Missing `"workloads"` keeps minimal legacy projections compatible; malformed state fails closed.
+pub fn require_current(
+    revocations_path: &std::path::Path,
+    client: &str,
+    generation: u64,
+) -> Result<(), Failure> {
+    let unavailable = Failure(503, "revocations_unavailable");
+    if generation < 1 {
+        return Err(Failure(401, "workload_revoked"));
+    }
+    let bytes = std::fs::read(revocations_path).map_err(|_| unavailable)?;
+    let data = crate::strict::parse(&bytes).map_err(|_| Failure(503, "revocations_unavailable"))?;
+    if data["version"] != 1 {
+        return Err(Failure(503, "revocations_unavailable"));
+    }
+    let Some(workloads) = data.get("workloads") else {
+        return Ok(());
+    };
+    let map = workloads
+        .as_object()
+        .ok_or(Failure(503, "revocations_unavailable"))?;
+    for entry in map.values() {
+        let obj = entry
+            .as_object()
+            .ok_or(Failure(503, "revocations_unavailable"))?;
+        if obj.get("enabled").and_then(Value::as_bool).is_none()
+            || obj
+                .get("generation")
+                .and_then(Value::as_u64)
+                .is_none_or(|g| g < 1)
+        {
+            return Err(Failure(503, "revocations_unavailable"));
+        }
+    }
+    if let Some(entry) = map.get(client) {
+        let enabled = entry["enabled"].as_bool().unwrap_or(false);
+        let projected_gen = entry["generation"].as_u64().unwrap_or(u64::MAX);
+        if !enabled || generation < projected_gen {
+            return Err(Failure(401, "workload_revoked"));
+        }
+    }
+    Ok(())
+}
+
+/// Verify a workload token and, when a revocation projection path is supplied,
+/// enforce that the workload is still enabled at or below the token's generation.
+pub fn verify_current(
+    token: &str,
+    keys: &Value,
+    audience: &str,
+    allowed: &[&str],
+    revocations: Option<&std::path::Path>,
+) -> Result<String, Failure> {
+    let (sub, generation) = verify_with_generation(token, keys, audience, allowed)?;
+    if let Some(path) = revocations {
+        require_current(path, &sub, generation)?;
+    }
+    Ok(sub)
 }
 
 /// Constant-length comparison of a presented static secret.
@@ -158,5 +232,51 @@ mod tests {
         assert!(keys_from(r#"{"keys":[]}"#).is_some());
         assert!(keys_from("").is_none());
         assert!(keys_from("not-a-key").is_none());
+    }
+
+    #[test]
+    fn workload_generation_and_enablement_are_enforced() {
+        let path = std::env::temp_dir().join(format!(
+            "workload-revocations-{}.json",
+            uuid::Uuid::new_v4()
+        ));
+        // Projection without "workloads" remains accepted for backward compatibility.
+        std::fs::write(&path, r#"{"version":1,"cutoffs":{}}"#).unwrap();
+        assert!(require_current(&path, "discord-bot", 1).is_ok());
+        // Generation 0 is never valid.
+        assert!(require_current(&path, "discord-bot", 0).is_err());
+
+        // Enabled workload accepts gen >= projected, rejects stale gen.
+        std::fs::write(
+            &path,
+            r#"{"version":1,"cutoffs":{},"workloads":{"discord-bot":{"enabled":true,"generation":2}}}"#,
+        )
+        .unwrap();
+        assert!(require_current(&path, "discord-bot", 1).is_err());
+        assert!(require_current(&path, "discord-bot", 2).is_ok());
+        assert!(require_current(&path, "discord-bot", 3).is_ok());
+        // Unknown workload is unaffected unless listed.
+        assert!(require_current(&path, "docling-ingest", 1).is_ok());
+
+        // Disabled workload rejects any generation.
+        std::fs::write(
+            &path,
+            r#"{"version":1,"cutoffs":{},"workloads":{"discord-bot":{"enabled":false,"generation":2}}}"#,
+        )
+        .unwrap();
+        assert!(require_current(&path, "discord-bot", 2).is_err());
+        assert!(require_current(&path, "discord-bot", 99).is_err());
+
+        // Malformed workloads section or version fails closed (503).
+        for bad in [
+            r#"{"version":1,"cutoffs":{},"workloads":[]}"#,
+            r#"{"version":1,"cutoffs":{},"workloads":{"discord-bot":{"enabled":"yes","generation":1}}}"#,
+            r#"{"version":1,"cutoffs":{},"workloads":{"discord-bot":{"enabled":true,"generation":0}}}"#,
+            r#"{"version":2,"cutoffs":{},"workloads":{}}"#,
+        ] {
+            std::fs::write(&path, bad).unwrap();
+            assert_eq!(require_current(&path, "discord-bot", 1).unwrap_err().0, 503);
+        }
+        let _ = std::fs::remove_file(&path);
     }
 }

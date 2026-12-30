@@ -41,6 +41,36 @@ fn map(db: &Connection, sql: &str) -> Result<std::collections::BTreeMap<String, 
         .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<std::result::Result<_, _>>()?)
 }
+pub(crate) fn workload_states_from(
+    path: &Path,
+) -> Result<std::collections::BTreeMap<String, serde_json::Value>> {
+    if !path.exists() {
+        return Ok(std::collections::BTreeMap::new());
+    }
+    let db = IdentityDatabase::open(path.to_path_buf())?;
+    let conn = db.lock()?;
+    let mut out = std::collections::BTreeMap::new();
+    let mut stmt = conn.prepare("SELECT client,enabled,generation FROM clients ORDER BY client")?;
+    let rows = stmt.query_map([], |r| {
+        Ok((
+            r.get::<_, String>(0)?,
+            r.get::<_, i64>(1)? == 1,
+            r.get::<_, u64>(2)?,
+        ))
+    })?;
+    for row in rows {
+        let (client, enabled, generation) = row?;
+        out.insert(
+            client,
+            json!({"enabled": enabled, "generation": generation}),
+        );
+    }
+    Ok(out)
+}
+fn workload_states() -> Result<std::collections::BTreeMap<String, serde_json::Value>> {
+    let data_dir = crate::identity_startup::data_dir();
+    workload_states_from(&data_dir.join("inference/clients.sqlite3"))
+}
 pub(crate) fn publish(database: &IdentityDatabase) -> Result<()> {
     let revocations =
         PathBuf::from(std::env::var("AUTH_REVOCATIONS_FILE").map_err(|_| Error::Unavailable)?);
@@ -122,8 +152,11 @@ pub(crate) fn publish(database: &IdentityDatabase) -> Result<()> {
                 }
             ));
         }
-        let bytes = serde_json::to_vec(&json!({"version":1,"cutoffs":cutoffs,"job_cutoffs":jobs}))
-            .map_err(|_| Error::Unavailable)?;
+        let workloads = workload_states()?;
+        let bytes = serde_json::to_vec(
+            &json!({"version":1,"cutoffs":cutoffs,"job_cutoffs":jobs,"workloads":workloads}),
+        )
+        .map_err(|_| Error::Unavailable)?;
         replace(&roster, text.as_bytes())?;
         replace(&roster.with_file_name("channels"), channels.as_bytes())?;
         replace(&revocations, &bytes)?;
@@ -141,4 +174,36 @@ pub(crate) fn publish(database: &IdentityDatabase) -> Result<()> {
         let _ = file.write_all(b"{}").and_then(|_| file.sync_all());
     }
     result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn workload_states_reads_enabled_and_disabled_clients() {
+        let dir = std::env::temp_dir().join(format!("proj-clients-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("clients.sqlite3");
+        // Absent registry yields an empty map.
+        assert!(workload_states_from(&path).unwrap().is_empty());
+        let db = Connection::open(&path).unwrap();
+        db.execute_batch(crate::identity_workload::SCHEMA).unwrap();
+        db.execute_batch(
+            "INSERT INTO clients VALUES ('discord-bot',1,2);
+             INSERT INTO clients VALUES ('rag-mcp',0,3);",
+        )
+        .unwrap();
+        drop(db);
+        let states = workload_states_from(&path).unwrap();
+        assert_eq!(
+            states.get("discord-bot"),
+            Some(&json!({"enabled": true, "generation": 2}))
+        );
+        assert_eq!(
+            states.get("rag-mcp"),
+            Some(&json!({"enabled": false, "generation": 3}))
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }

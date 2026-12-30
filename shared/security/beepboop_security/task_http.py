@@ -113,16 +113,15 @@ def require_bound(approval, observed):
 
     `approval` is the verified grant's claim (request.state.task_approval, or
     current_approval where the route runs outside the verifying request). Every
-    observed field it pins must agree, and it must pin at least one; no approval
-    passes (the route's ordinary checks still apply).
+    field it pins must be present in `observed` and agree; no approval passes
+    (the route's ordinary checks still apply).
     """
     if approval is None:
         return
     bind = approval.get("bind")
-    if not isinstance(bind, dict):
+    if not isinstance(bind, dict) or not bind:
         raise ValueError("Malformed approval")
-    named = [field for field in observed if field in bind]
-    if not named or any(bind[field] != observed[field] for field in named):
+    if any(field not in observed or bind[field] != observed[field] for field in bind):
         raise ValueError("Request differs from the approved call")
 
 

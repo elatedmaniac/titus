@@ -8,13 +8,13 @@ Facts only: what the code and compose file mount. Rationale lives in the other d
 
 | service | image | profiles | networks | volumes | published | depends on |
 |---|---|---|---|---|---|---|
-| alertmanager | prom/alertmanager:v0.35.0@sha256:e638797febd034838eca8b98cdbd46f951e9bf7f178777aa8669167406a9946c | default | alert-egress, alert-net | alertmanager-data:/alertmanager | - | - |
+| alertmanager | prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36 | default | alert-egress, alert-net | alertmanager-data:/alertmanager | - | - |
 | alloy | strands-agents-alloy | default | monitor-api, strands-network | alloy-data:/alloy-data | - | loki |
 | binary-analysis | (build) | discord | rea-net | analysis-results:/results, analysis-work:/work, file-vault:/vault:ro | - | - |
 | browser-egress | strands-browser-egress | default | browser-egress-net, browser-net | - | - | - |
-| cloudflared | cloudflare/cloudflared:2026.11.1@sha256:e613aadbc2d9511785d2e67a86b0c8ac18dd63a3f9af0d06faf04cbfdcb35f2d | default | dev-access | - | - | - |
-| congress-backup | postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f | discord | congress-net | ca-pub:/certs:ro, congress-db-backup:/var/lib/postgresql | - | congress-db |
-| congress-db | postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f | discord | congress-net | congress-db-data:/var/lib/postgresql, tls-congress-db:/tls:ro | - | tls-issuer |
+| cloudflared | cloudflare/cloudflared:2026.11.2@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6 | default | dev-access | - | - | - |
+| congress-backup | postgres:19-bookworm@sha256:f8b826440669ad283328d2ac8326682539eddd91867904ad5abf4ec19269d241 | discord | congress-net | ca-pub:/certs:ro, congress-db-backup:/var/lib/postgresql | - | congress-db |
+| congress-db | postgres:19-bookworm@sha256:f8b826440669ad283328d2ac8326682539eddd91867904ad5abf4ec19269d241 | discord | congress-net | congress-db-data:/var/lib/postgresql, tls-congress-db:/tls:ro | - | tls-issuer |
 | congress-graph | neo4j:5.26.33-community@sha256:51d0314ef86074f519003da8dd4daaa9fff72b8479672b742d7cab7f3064e3ed | discord | congress-net | ca-pub:/certs:ro, congress-graph-data:/data, tls-congress-graph:/tls:ro | - | tls-issuer |
 | congress-sync | strands-agents-congress-sync | discord | congress-net, strands-network | ca-pub:/certs:ro | - | congress-db |
 | data-broker | strands-data-broker | default | llm-net, managed-graph-net, rag-net, strands-network, tickets-net | agent-workspace:/workspace, ca-pub:/certs:ro, link-data:/data/link, rag-tenants:/data/docling, roster:/roster, session-state:/state, tls-data-broker:/tls:ro | - | qdrant, tls-issuer |
@@ -25,7 +25,7 @@ Facts only: what the code and compose file mount. Rationale lives in the other d
 | docling-test | strands-agents-docling-ingest:${INGEST_TEST_DEVICE:-cpu} | test | rag-net | ca-pub:/certs:ro, docling-test-data:/tmp/docling-test | - | qdrant |
 | ds-kernel | strands-agents-ds-kernel | build |  | - | - | - |
 | file-vault | (build) | discord | vault-net | file-vault:/vault | - | - |
-| grafana | grafana/grafana:13.3.1@sha256:0615ec4fbd4072004b7d86b46ded63013a74b7d6eb1119273dd89e8fa25c13cf | default | alert-net, rag-net, strands-network | ca-pub:/certs:ro, grafana-data:/var/lib/grafana | - | - |
+| grafana | grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101 | default | alert-net, rag-net, strands-network | ca-pub:/certs:ro, grafana-data:/var/lib/grafana | - | - |
 | guardrails | (build) | discord | guard-net | - | - | - |
 | llama-cpp | (build) | default | llm-net | ca-pub:/certs:ro, tls-llama-cpp:/tls:ro | - | tls-issuer |
 | loki | strands-agents-loki | default | strands-network | loki-data:/loki | - | - |
@@ -37,8 +37,8 @@ Facts only: what the code and compose file mount. Rationale lives in the other d
 | rag-mcp | (build) | default | rag-net | ca-pub:/certs:ro, rag-mcp-identity:/data/rag-mcp | 8091->8091 | docling-ingest |
 | sanctions-index | docker.elastic.co/elasticsearch/elasticsearch:9.5.7@sha256:8aa3b18f6a26880f4c2fa1ffb37a48213e201b0b6a1a47412c66b1f5d533de91 | discord | sanctions-net | sanctions-index-data:/usr/share/elasticsearch/data | - | - |
 | sanctions-yente | ghcr.io/opensanctions/yente:5.5.1@sha256:2ff812c94ba848b11fe44cfb43d5f60f641c1e5aff3e4660f820cc4b53a92116 | discord | sanctions-api-net, sanctions-net, strands-network | - | - | sanctions-index |
-| tickets-backup | postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f | discord | tickets-net | ca-pub:/certs:ro, tickets-db-backup:/var/lib/postgresql | - | tickets-db |
-| tickets-db | postgres:18-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f | discord | tickets-net | tickets-db-data:/var/lib/postgresql, tls-tickets-db:/tls:ro | - | tls-issuer |
+| tickets-backup | postgres:19-bookworm@sha256:f8b826440669ad283328d2ac8326682539eddd91867904ad5abf4ec19269d241 | discord | tickets-net | ca-pub:/certs:ro, tickets-db-backup:/var/lib/postgresql | - | tickets-db |
+| tickets-db | postgres:19-bookworm@sha256:f8b826440669ad283328d2ac8326682539eddd91867904ad5abf4ec19269d241 | discord | tickets-net | tickets-db-data:/var/lib/postgresql, tls-tickets-db:/tls:ro | - | tls-issuer |
 | tls-issuer | (build) | default |  | ca-pub:/pub, qdrant-tls:/ca, tls-congress-db:/leaf/congress-db, tls-congress-graph:/leaf/congress-graph, tls-data-broker:/leaf/data-broker, tls-llama-cpp:/leaf/llama-cpp, tls-offshore-graph:/leaf/offshore-graph, tls-qdrant:/leaf/qdrant, tls-tickets-db:/leaf/tickets-db | - | - |
 
 | network | internal |
@@ -487,7 +487,7 @@ Compose defaults; current values: `scripts/describe.py --live`.
 
 | gate | default |
 |---|---|
-| CONTROL_APPROVALS | monitor |
+| CONTROL_APPROVALS | enforce |
 | CONTROL_DISPATCH_WORKERS | 8 |
 | CONTROL_GOALS_ENABLED | true |
 | CONTROL_IDENTITY | true |

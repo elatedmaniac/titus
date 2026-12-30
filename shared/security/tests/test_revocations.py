@@ -65,6 +65,50 @@ class ProjectionConfiguration(unittest.TestCase):
                 revocations.require_current("user@example.com", now)
             revocations.require_current("user@example.com", now + 1)
 
+    def test_workload_generation_and_enablement(self):
+        self.write({"version": 1, "cutoffs": {}})
+        with self.env(str(self.path)):
+            revocations.require_workload_current("discord-bot", 1)
+            with self.assertRaises(ValueError):
+                revocations.require_workload_current("discord-bot", 0)
+        self.write(
+            {
+                "version": 1,
+                "cutoffs": {},
+                "workloads": {"discord-bot": {"enabled": True, "generation": 2}},
+            }
+        )
+        with self.env(str(self.path)):
+            with self.assertRaises(ValueError):
+                revocations.require_workload_current("discord-bot", 1)
+            revocations.require_workload_current("discord-bot", 2)
+            revocations.require_workload_current("docling-ingest", 1)
+        self.write(
+            {
+                "version": 1,
+                "cutoffs": {},
+                "workloads": {"discord-bot": {"enabled": False, "generation": 2}},
+            }
+        )
+        with self.env(str(self.path)), self.assertRaises(ValueError):
+            revocations.require_workload_current("discord-bot", 2)
+        for bad in (
+            {"version": 1, "cutoffs": {}, "workloads": []},
+            {
+                "version": 1,
+                "cutoffs": {},
+                "workloads": {"discord-bot": {"enabled": "yes", "generation": 1}},
+            },
+            {
+                "version": 1,
+                "cutoffs": {},
+                "workloads": {"discord-bot": {"enabled": True, "generation": 0}},
+            },
+        ):
+            self.write(bad)
+            with self.subTest(bad=bad), self.env(str(self.path)), self.assertRaises(ValueError):
+                revocations.require_workload_current("discord-bot", 1)
+
 
 if __name__ == "__main__":
     unittest.main()

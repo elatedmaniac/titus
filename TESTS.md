@@ -48,8 +48,8 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | docling-ingest, qdrant | 2 | 0 + 2 suites | 0 |
 | ds-kernel | 13 | 100 + 4 suites | 0 |
 | rag-mcp | 4 | 0 + 4 suites | 0 |
-| shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 57 | 0 |
-| data-broker (control plane) | 52 | 297 | 17 |
+| shared library (discord-bot, docling, rag-mcp, ds-kernel) | 9 | 59 | 0 |
+| data-broker (control plane) | 53 | 303 | 17 |
 | data-broker (control plane), live | 17 | 0 + 17 suites | 0 |
 | congress-sync | 8 | 39 | 5 |
 | sandbox-broker | 1 | 4 | 0 |
@@ -58,7 +58,7 @@ Evals live in `discord-bot/evals/` and are not indexed file by file here.
 | docker-read-api | 1 | 3 | 0 |
 | browser-egress | 1 | 8 | 0 |
 | llama-cpp launcher | 1 | 6 | 0 |
-| broker-authn | 4 | 12 | 0 |
+| broker-authn | 4 | 13 | 0 |
 | joern | 7 | 99 | 5 |
 | Semgrep project rules | 1 | 1 | 0 |
 | host (cross-service) | 13 | 103 + 4 suites | 1 |
@@ -334,11 +334,11 @@ Run: copied into each image as /app/security_contract_tests.
 | `shared/security/tests/test_delegation.py` | Unit | 5 |  |
 | `shared/security/tests/test_principals.py` | Unit | 6 | The shared roster parser (beepboop_security.principals), against a hand-written expectation. |
 | `shared/security/tests/test_project_tls.py` | Unit | 9 | `project_tls.context` against real TLS servers on loopback, with certificates made here. |
-| `shared/security/tests/test_revocations.py` | Unit | 5 |  |
+| `shared/security/tests/test_revocations.py` | Unit | 6 |  |
 | `shared/security/tests/test_rotation.py` | Unit | 1 |  |
 | `shared/security/tests/test_task_http.py` | Unit | 9 |  |
 | `shared/security/tests/test_tokens.py` | Unit | 5 | The shared identity-token verifier (beepboop_security.tokens): what it accepts and refuses. |
-| `shared/security/tests/test_workload.py` | Unit | 13 |  |
+| `shared/security/tests/test_workload.py` | Unit | 14 |  |
 
 ### data-broker (control plane)
 
@@ -352,7 +352,7 @@ Run: `cargo test` in the image build, network off.
 | `control-plane/src/describe.rs` | Unit / integration (Rust) | 2 | What this control plane mounts, for `control-plane --print-routes` and docs/SYSTEM.md. The tables below are checked against the router and match-arm sources by the tests at the bottom: add a route without listing it here (or the reverse) and `cargo test` fails, so the generated system description ca… |
 | `control-plane/src/graph_provisioner.rs` | Unit / integration (Rust) | 2 | Native lifecycle handlers over the existing provisioner graphs table. |
 | `control-plane/src/identity_access_sync.rs` | Unit / integration (Rust) | 6 | Keeps the Cloudflare Access group "Titus invited" equal to the roster. Access is the door to the agent host; the allow policy on that application includes this group and excludes the offboarded group. The roster (`auth_principals`) is the invitation list, so the group is derived from it here and nev… |
-| `control-plane/src/identity_api.rs` | Unit / integration (Rust) | 2 (1 ignored) | Native identity mutations and signing over the established authority tables. |
+| `control-plane/src/identity_api.rs` | Unit / integration (Rust) | 4 (1 ignored) | Native identity mutations and signing over the established authority tables. |
 | `control-plane/src/identity_cli.rs` | Unit / integration (Rust) | 4 | Operator subcommands that replaced the Python one-shots run inside the image: token minting, key generation, inference issuer/workload keys, privacy maintenance, the identity migration journal and offline storage preparation. Every command reads the same environment and stdin contract as its predece… |
 | `control-plane/src/identity_credentials.rs` | Unit / integration (Rust) | 10 (1 ignored) | Bring-your-own API keys: a person's third-party credentials, sealed per principal in the identity store and put into the bot's outgoing requests here. No route returns a stored key. The bot describes the request it wants sent, with a placeholder where the key belongs, to `/internal/credentials/send`… |
 | `control-plane/src/identity_dashboard.rs` | Unit / integration (Rust) | 1 | Browser console grants retain their dedicated Access audience and Cedar decision. |
@@ -360,12 +360,13 @@ Run: `cargo test` in the image build, network off.
 | `control-plane/src/identity_inference.rs` | Unit / integration (Rust) | 1 | Workload OAuth and automatic issuer rotation on the existing private stores. |
 | `control-plane/src/identity_invite_page.rs` | Unit / integration (Rust) | 8 | The onboarding page's server side (docs/access-and-onboarding.md, "Onboarding page"). An invitation names a Discord account. The bot asks for a page link for it (`POST /invite-pages`), which carries a single secret; only its hash is stored, on the invitation row, so the link dies with the invitation… |
 | `control-plane/src/identity_ops.rs` | Unit / integration (Rust) | 4 | The last identity routes that still ran in Python: health, retired graph admission, audit and onboarding reads, the bot's role projection, and the private broker authority document. Plus the native startup self-test. |
+| `control-plane/src/identity_projection.rs` | Unit / integration (Rust) | 1 | Serialize derived identity snapshots with the remaining Python publisher. |
 | `control-plane/src/identity_reads.rs` | Unit / integration (Rust) | 1 (1 ignored) | Native read-only compatibility endpoints over the authoritative identity tables. |
 | `control-plane/src/identity_signing.rs` | Unit / integration (Rust) | 2 | Existing Ed25519 wire contracts, without exporting private key material. The issuer may hold several seeds at once: the first configured key signs, every configured key is published for verification. Rotation adds the next key behind the current one, waits for every consumer to trust the published s… |
 | `control-plane/src/identity_startup.rs` | Unit / integration (Rust) | 4 | Identity database bootstrap: the schema every handler relies on, the one-time roster seed, and the compatibility migrations the retired Python service ran at every start. Idempotent on an initialized database. |
-| `control-plane/src/identity_tasks.rs` | Unit / integration (Rust) | 4 | Task delegation keeps manifests and signed scope in one transaction. |
+| `control-plane/src/identity_tasks.rs` | Unit / integration (Rust) | 5 | Task delegation keeps manifests and signed scope in one transaction. |
 | `control-plane/src/identity_unlink.rs` | Unit / integration (Rust) | 2 | `/unlink` on the link host: a signed-in person removes their own account link. The onboarding page links here but cannot do this itself: its cookie proves possession of an invitation link and nothing more. Here Cloudflare Access has verified the Google account, and that account's own binding is the … |
-| `control-plane/src/identity_workload.rs` | Unit / integration (Rust) | 8 | Workload credential issuer (docs/workload-credentials.md). Enrolled clients authenticate with a private-key JWT assertion signed by a key they registered, and receive a 300 s audience-bound token signed by the task signer. The client registry is the existing inference store (`inference/clients.sqlit… |
+| `control-plane/src/identity_workload.rs` | Unit / integration (Rust) | 9 | Workload credential issuer (docs/workload-credentials.md). Enrolled clients authenticate with a private-key JWT assertion signed by a key they registered, and receive a 300 s audience-bound token signed by the task signer. The client registry is the existing inference store (`inference/clients.sqlit… |
 | `control-plane/src/identity_writes.rs` | Unit / integration (Rust) | 3 (1 ignored) | Native nonce issuance and Access-confirmed identity binding over existing tables. |
 | `control-plane/src/imports.rs` | Unit / integration (Rust) | 7 | Approved dataset imports: immutable plans, digest-bound approval and checkpointed, resumable execution through the installed resource adapters. Sources are staged artifacts inside a DS session workspace that the acting principal is a member of; host paths are never accepted. A plan is canonical JSON… |
 | `control-plane/src/notify.rs` | Unit / integration (Rust) | 1 | Durable completion delivery. Receiver acceptance transfers retry ownership to its inbox. |
@@ -382,7 +383,7 @@ Run: `cargo test` in the image build, network off.
 | `control-plane/src/ticket/shadow.rs` | Unit / integration (Rust) | 2 | The shadow follower (`CONTROL_TICKET_STORE=shadow`): while SQLite is the ticket store, keep `tickets-db` at the same head (docs/ticket-storage-roadmap.md, phase 4). It copies with the importer's step (`pg_import::copy_new`): each new event is appended through the PostgreSQL backend, which applies it… |
 | `control-plane/src/ticket/text.rs` | Unit / integration (Rust) | 10 | Work-item text, ported exactly from docling's `app/tickets.py`. The event log is authoritative, but each item's projection keeps the same markdown body docling wrote, and every read (current checkpoint, digest, notes, proposal) is derived from that body by the same rules. Lengths are counted in char… |
 | `control-plane/src/tls.rs` | Unit / integration (Rust) | 7 | TLS for this binary's listeners (docs/encryption.md): the certificate the project's issuer wrote for the service, TLS 1.3 and nothing older, and no plaintext beside it. |
-| `control-plane/src/tool_catalog.rs` | Unit / integration (Rust) | 7 | Datastore tool catalog: one manifest and one Cedar policy, filtered per caller. discord-link decides WHO may see a tool (live tier, private research, corpus curator). The caller still intersects the list with what it is wired to reach; deployment wiring never lives here. |
+| `control-plane/src/tool_catalog.rs` | Unit / integration (Rust) | 8 | Datastore tool catalog: one manifest and one Cedar policy, filtered per caller. discord-link decides WHO may see a tool (live tier, private research, corpus curator). The caller still intersects the list with what it is wired to reach; deployment wiring never lives here. |
 | `control-plane/src/upload_scan.rs` | Unit / integration (Rust) | 13 | What a session upload contains, decided before the sandbox can read it. The Brotli decoder bundled in the kernel image's `pyarrow` and `duckdb` wheels has an out-of-bounds write (CVE-2026-111497) and no fixed wheel exists. A Parquet file names each column's codec in its footer, which is not compress… |
 | `control-plane/tests/api.rs` | Unit / integration (Rust) | 6 |  |
 | `control-plane/tests/foundation.rs` | Unit / integration (Rust) | 8 | Milestone-1 closure: observable cancellation, tier-bounded grants, tombstones, protected resources and legacy collection adoption. |
@@ -496,7 +497,7 @@ Run: `cargo test` in the control plane's image build (`control-plane/Dockerfile`
 | `broker-authn/src/adapters.rs` | Unit (Rust) | 1 |  |
 | `broker-authn/src/inference.rs` | Unit (Rust) | 1 | Fixed-destination streaming inference with online identity authorization. |
 | `broker-authn/src/tls.rs` | Unit (Rust) | 7 | Clients for the project's own TLS servers (docs/encryption.md). |
-| `broker-authn/src/workload.rs` | Unit (Rust) | 3 | Short-lived workload credentials (docs/workload-credentials.md). A workload token is an audience-bound EdDSA JWT minted by the control plane's identity issuer for one enrolled client. It replaces the static shared secrets services used to present in `X-Service-Token` or `Authorization: Bearer`. Duri… |
+| `broker-authn/src/workload.rs` | Unit (Rust) | 4 | Short-lived workload credentials (docs/workload-credentials.md). A workload token is an audience-bound EdDSA JWT minted by the control plane's identity issuer for one enrolled client. It replaces the static shared secrets services used to present in `X-Service-Token` or `Authorization: Bearer`. Duri… |
 
 ### joern
 

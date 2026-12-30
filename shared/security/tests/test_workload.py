@@ -1,9 +1,11 @@
 import asyncio
 import json
+import os
 import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from urllib.parse import parse_qs
 
 import httpx
@@ -30,6 +32,7 @@ def mint(key, kid, *, now=None, **overrides):
         "nbf": now,
         "exp": now + 300,
         "jti": "a" * 32,
+        "gen": 1,
     }
     headers = {"kid": kid, "typ": workload.WORKLOAD_TYPE}
     headers.update(overrides.pop("_headers", {}))
@@ -77,6 +80,10 @@ class Verifier(unittest.TestCase):
             "missing jti": mint(self.key, self.jwk["kid"], jti=None),
             "short jti": mint(self.key, self.jwk["kid"], jti="x"),
             "missing nbf": mint(self.key, self.jwk["kid"], nbf=None),
+            "missing gen": mint(self.key, self.jwk["kid"], gen=None),
+            "zero gen": mint(self.key, self.jwk["kid"], gen=0),
+            "string gen": mint(self.key, self.jwk["kid"], gen="1"),
+            "bool gen": mint(self.key, self.jwk["kid"], gen=True),
         }
         for name, token in cases.items():
             with self.subTest(name), self.assertRaises(jwt.PyJWTError):
@@ -122,6 +129,44 @@ class DualAccept(unittest.TestCase):
             self.check(mint(self.key, self.jwk["kid"], aud="other"))
         with self.assertRaises(ValueError):
             self.check("")
+
+    def test_authenticate_service_enforces_workload_revocation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "revocations.json"
+            token = mint(self.key, self.jwk["kid"], gen=1)
+            with patch.dict(os.environ, {"AUTH_REVOCATIONS_FILE": str(path)}):
+                path.write_text(
+                    json.dumps(
+                        {
+                            "version": 1,
+                            "cutoffs": {},
+                            "workloads": {"discord-bot": {"enabled": True, "generation": 1}},
+                        }
+                    )
+                )
+                self.assertEqual(self.check(token), "discord-bot")
+                path.write_text(
+                    json.dumps(
+                        {
+                            "version": 1,
+                            "cutoffs": {},
+                            "workloads": {"discord-bot": {"enabled": True, "generation": 2}},
+                        }
+                    )
+                )
+                with self.assertRaises(ValueError):
+                    self.check(token)
+                path.write_text(
+                    json.dumps(
+                        {
+                            "version": 1,
+                            "cutoffs": {},
+                            "workloads": {"discord-bot": {"enabled": False, "generation": 1}},
+                        }
+                    )
+                )
+                with self.assertRaises(ValueError):
+                    self.check(token)
 
 
 class Issuer:

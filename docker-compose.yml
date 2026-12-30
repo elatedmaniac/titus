@@ -451,7 +451,7 @@ services:
       CONTROL_TICKET_STORE: shadow
       TICKETS_APP_PASSWORD: ${TICKETS_APP_PASSWORD:-}
       CONTROL_TOOL_CATALOG: "true"
-      CONTROL_APPROVALS: monitor  # off | monitor | enforce (docs/tool-catalog.md)
+      CONTROL_APPROVALS: enforce  # off | monitor | enforce (docs/tool-catalog.md)
       # Tell the bot when an operation finishes (app/operation_watch.py); unset = no notifications.
       CONTROL_OPERATION_NOTIFY_URL: ${CONTROL_OPERATION_NOTIFY_URL:-http://172.20.0.21:9102/operations/completed}
       CONTROL_OPERATION_NOTIFY_TOKEN: ${OPERATION_NOTIFY_TOKEN:-}
