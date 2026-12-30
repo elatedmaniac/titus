@@ -623,6 +623,21 @@ mod tests {
         assert!(bound(None, write, &observed("anything")).is_ok());
         // An approval naming none of the route's fields belongs to another effect.
         assert!(bound(Some(&approval), write, &[("name", json!("g1"))]).is_err());
+        // Partial observed fields cannot skip verifying a pinned field.
+        assert!(
+            bound(
+                Some(&approval),
+                write,
+                &[
+                    ("resource_id", json!("g1")),
+                    ("cypher", json!("CREATE (n)"))
+                ]
+            )
+            .is_err()
+        );
+        // Empty bind is malformed and refused.
+        let empty = json!({"id": "APR-00000000000c", "tool": "graph_write", "bind": {}});
+        assert!(bound(Some(&empty), write, &observed("CREATE (n)")).is_err());
         // Nor can an approval be spent on another tool that shares a field:
         // a write approval does not recover the graph, and a recover approval
         // does not license an arbitrary write on it.

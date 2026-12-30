@@ -795,4 +795,76 @@ mod tests {
             "expired binding"
         );
     }
+
+    #[test]
+    fn minted_workload_token_stops_verifying_after_disable_or_generation_bump() {
+        let f = fixture();
+        let key = client_key(4);
+        enroll(&f, "discord-bot", &key);
+        let signer = issuer();
+        let issued = token(
+            &f.clients,
+            &signer,
+            &form(
+                "discord-bot",
+                &assertion(&key, "discord-bot", TOKEN_AUDIENCE),
+                "ds-kernel",
+            ),
+        )
+        .unwrap();
+        let access = issued["access_token"].as_str().unwrap();
+        let rev_path = f.root.join("revocations.json");
+
+        // Fresh token passes with current projection (enabled=true, generation=1).
+        std::fs::write(
+            &rev_path,
+            r#"{"version":1,"cutoffs":{},"workloads":{"discord-bot":{"enabled":true,"generation":1}}}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            broker_authn::workload::verify_current(
+                access,
+                &signer.jwks(),
+                "ds-kernel",
+                &["discord-bot"],
+                Some(&rev_path),
+            )
+            .unwrap(),
+            "discord-bot"
+        );
+
+        // Generation bump invalidates the already-issued gen=1 token.
+        std::fs::write(
+            &rev_path,
+            r#"{"version":1,"cutoffs":{},"workloads":{"discord-bot":{"enabled":true,"generation":2}}}"#,
+        )
+        .unwrap();
+        assert!(
+            broker_authn::workload::verify_current(
+                access,
+                &signer.jwks(),
+                "ds-kernel",
+                &["discord-bot"],
+                Some(&rev_path),
+            )
+            .is_err()
+        );
+
+        // Disabling the workload also invalidates the token.
+        std::fs::write(
+            &rev_path,
+            r#"{"version":1,"cutoffs":{},"workloads":{"discord-bot":{"enabled":false,"generation":1}}}"#,
+        )
+        .unwrap();
+        assert!(
+            broker_authn::workload::verify_current(
+                access,
+                &signer.jwks(),
+                "ds-kernel",
+                &["discord-bot"],
+                Some(&rev_path),
+            )
+            .is_err()
+        );
+    }
 }

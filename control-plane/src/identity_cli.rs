@@ -249,6 +249,19 @@ fn client_store() -> std::result::Result<Connection, Failure> {
     )
 }
 
+fn publish_if_configured() -> Outcome {
+    if std::env::var_os("AUTH_REVOCATIONS_FILE").is_some() {
+        let bindings = data_dir().join("bindings.sqlite");
+        if bindings.is_file() {
+            let db = IdentityDatabase::open(bindings)
+                .map_err(|_| refused("cannot open identity database"))?;
+            crate::identity_projection::publish(&db)
+                .map_err(|_| refused("cannot publish revocation projection"))?;
+        }
+    }
+    Ok(())
+}
+
 /// `identity-keys {enroll|reenroll|disable|status|revoke-key --kid K|recover-issuer} [--client NAME] [--public-file F]`
 fn identity_keys(args: &[String]) -> Outcome {
     let action = args.first().map(String::as_str).unwrap_or("");
@@ -306,6 +319,7 @@ fn identity_keys(args: &[String]) -> Outcome {
                 )?;
             }
             tx.commit()?;
+            publish_if_configured()?;
             Ok(())
         }
         "disable" => {
@@ -316,6 +330,7 @@ fn identity_keys(args: &[String]) -> Outcome {
             {
                 return Err(refused("Unknown workload"));
             }
+            publish_if_configured()?;
             Ok(())
         }
         "revoke-key" => {

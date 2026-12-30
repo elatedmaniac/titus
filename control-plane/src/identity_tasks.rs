@@ -162,10 +162,79 @@ pub(crate) fn tool_violations(
         .collect();
     (outside, gated)
 }
+/// Enforce catalog tool scope and approval requirements for one task bundle.
+pub(crate) fn enforce_tool_scope(
+    db: &Connection,
+    catalog: Option<&crate::tool_catalog::ToolCatalog>,
+    mode: crate::approvals::Mode,
+    principal: &str,
+    tool: Option<&str>,
+    approval_id: Option<&str>,
+    selected: &BTreeSet<String>,
+) -> Result<Option<Value>> {
+    use crate::approvals::{Event, Mode};
+    let Some(name) = tool else {
+        if approval_id.is_some() {
+            return Err(Error::Invalid);
+        }
+        if mode != Mode::Off
+            && let Some(catalog) = catalog
+        {
+            let gated: BTreeSet<String> = selected
+                .intersection(&catalog.gated_ops())
+                .cloned()
+                .collect();
+            if !gated.is_empty() {
+                eprintln!("tool approval violation tool=<none> unapproved={gated:?} mode={mode:?}");
+                crate::metrics::approval(Event::Violation);
+                if mode == Mode::Enforce {
+                    crate::metrics::approval(Event::Refused);
+                    return Err(Error::Denied);
+                }
+            }
+        }
+        return Ok(None);
+    };
+    // With the catalog off a tool name is recorded but never interpreted.
+    let Some(catalog) = catalog else {
+        return if approval_id.is_some() {
+            Err(Error::Unavailable)
+        } else {
+            Ok(None)
+        };
+    };
+    let tool = catalog.tool(name).ok_or(Error::Invalid)?;
+    let (outside, gated) = tool_violations(tool, selected);
+    // A presented approval is always checked in full; it is never "monitored". It
+    // is consumed only by the gated operation, so the tool's other bundles (the
+    // read before a delete) leave it for the request it names.
+    let approval = match approval_id {
+        Some(id) if !gated.is_empty() => Some(crate::approvals::consume(db, principal, name, id)?),
+        _ => None,
+    };
+    let unapproved = approval.is_none() && !gated.is_empty();
+    let unapproved_ops = if unapproved {
+        gated.clone()
+    } else {
+        BTreeSet::new()
+    };
+    if mode != Mode::Off && (unapproved || !outside.is_empty()) {
+        eprintln!(
+            "tool approval violation tool={name} outside={outside:?} unapproved={:?} mode={mode:?}",
+            unapproved_ops
+        );
+        crate::metrics::approval(Event::Violation);
+        if mode == Mode::Enforce {
+            crate::metrics::approval(Event::Refused);
+            return Err(Error::Denied);
+        }
+    }
+    Ok(approval)
+}
 impl IdentityApi {
     /// The tool rule for one bundle: a bundle naming a catalog tool holds only that
     /// tool's operations, and its gated operations consume an approved record.
-    /// Bundles naming no tool (slash commands, the feed poller) are unchanged.
+    /// Omitting `tool` cannot bypass approval for any operation gated in the catalog.
     fn tool_scope(
         &self,
         db: &Connection,
@@ -173,51 +242,15 @@ impl IdentityApi {
         principal: &str,
         selected: &BTreeSet<String>,
     ) -> Result<Option<Value>> {
-        use crate::approvals::{Event, Mode};
-        let Some(name) = &req.tool else {
-            return if req.approval_id.is_some() {
-                Err(Error::Invalid)
-            } else {
-                Ok(None)
-            };
-        };
-        // With the catalog off a tool name is recorded but never interpreted.
-        let Some(catalog) = self.tools.as_ref() else {
-            return if req.approval_id.is_some() {
-                Err(Error::Unavailable)
-            } else {
-                Ok(None)
-            };
-        };
-        let tool = catalog.tool(name).ok_or(Error::Invalid)?;
-        let (outside, gated) = tool_violations(tool, selected);
-        // A presented approval is always checked in full; it is never "monitored". It
-        // is consumed only by the gated operation, so the tool's other bundles (the
-        // read before a delete) leave it for the request it names.
-        let approval = match &req.approval_id {
-            Some(id) if !gated.is_empty() => {
-                Some(crate::approvals::consume(db, principal, name, id)?)
-            }
-            _ => None,
-        };
-        let unapproved = approval.is_none() && !gated.is_empty();
-        let unapproved_ops = if unapproved {
-            gated.clone()
-        } else {
-            BTreeSet::new()
-        };
-        if self.approvals != Mode::Off && (unapproved || !outside.is_empty()) {
-            eprintln!(
-                "tool approval violation tool={name} outside={outside:?} unapproved={:?} mode={:?}",
-                unapproved_ops, self.approvals
-            );
-            crate::metrics::approval(Event::Violation);
-            if self.approvals == Mode::Enforce {
-                crate::metrics::approval(Event::Refused);
-                return Err(Error::Denied);
-            }
-        }
-        Ok(approval)
+        enforce_tool_scope(
+            db,
+            self.tools.as_ref(),
+            self.approvals,
+            principal,
+            req.tool.as_deref(),
+            req.approval_id.as_deref(),
+            selected,
+        )
     }
     pub(crate) fn acting_grant(
         &self,
@@ -846,5 +879,150 @@ mod acting_tests {
             .query_row("SELECT count(*) FROM task_authorization", [], |r| r.get(0))
             .unwrap();
         assert_eq!(left, 0);
+    }
+
+    #[test]
+    fn omitted_tool_cannot_bypass_gated_operations_when_enforced() {
+        use crate::approvals::Mode;
+        use crate::tool_catalog::ToolCatalog;
+        let db = database();
+        let catalog = ToolCatalog::open().unwrap();
+        let principal = "0ff0c972-bcca-470f-a26e-607ca24d1ac9";
+        let now = jsonwebtoken::get_current_timestamp();
+
+        // Ungated ops remain allowed without naming a tool.
+        for op in ["read", "ticket.read"] {
+            assert!(
+                enforce_tool_scope(
+                    &db,
+                    Some(&catalog),
+                    Mode::Enforce,
+                    principal,
+                    None,
+                    None,
+                    &set(&[op]),
+                )
+                .unwrap()
+                .is_none(),
+                "{op}"
+            );
+        }
+        // Gated ops are refused when tool is omitted under enforce.
+        for op in [
+            "delete",
+            "ingest",
+            "graph.mutate",
+            "resources.create",
+            "ticket.close",
+        ] {
+            assert!(
+                matches!(
+                    enforce_tool_scope(
+                        &db,
+                        Some(&catalog),
+                        Mode::Enforce,
+                        principal,
+                        None,
+                        None,
+                        &set(&[op]),
+                    ),
+                    Err(Error::Denied)
+                ),
+                "expected deny for omitted tool on {op}"
+            );
+        }
+        // Monitor mode logs but still allows omitted tool.
+        assert!(
+            enforce_tool_scope(
+                &db,
+                Some(&catalog),
+                Mode::Monitor,
+                principal,
+                None,
+                None,
+                &set(&["delete"]),
+            )
+            .unwrap()
+            .is_none()
+        );
+        // An approval_id without a tool name is always invalid.
+        assert!(matches!(
+            enforce_tool_scope(
+                &db,
+                Some(&catalog),
+                Mode::Enforce,
+                principal,
+                None,
+                Some("APR-00000000000a"),
+                &set(&["delete"]),
+            ),
+            Err(Error::Invalid)
+        ));
+        // Named tool without approval is refused for gated ops, and ops outside tool surface are refused.
+        assert!(matches!(
+            enforce_tool_scope(
+                &db,
+                Some(&catalog),
+                Mode::Enforce,
+                principal,
+                Some("rag_delete"),
+                None,
+                &set(&["delete"]),
+            ),
+            Err(Error::Denied)
+        ));
+        assert!(matches!(
+            enforce_tool_scope(
+                &db,
+                Some(&catalog),
+                Mode::Enforce,
+                principal,
+                Some("rag_search"),
+                None,
+                &set(&["delete"]),
+            ),
+            Err(Error::Denied)
+        ));
+        // Valid approved record is consumed once and replay is refused.
+        db.execute(
+            "INSERT INTO tool_approval(id,principal_id,discord_id,tool,args,bind,card,origin,state,created_at,expires_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            params![
+                "APR-00000000000a",
+                principal,
+                "123456789012345678",
+                "rag_delete",
+                "{}",
+                "{\"doc_id\": \"d-91\"}",
+                "{}",
+                "discord",
+                "approved",
+                now,
+                now + 60,
+            ],
+        )
+        .unwrap();
+        let consumed = enforce_tool_scope(
+            &db,
+            Some(&catalog),
+            Mode::Enforce,
+            principal,
+            Some("rag_delete"),
+            Some("APR-00000000000a"),
+            &set(&["delete"]),
+        )
+        .unwrap();
+        assert_eq!(consumed.unwrap()["bind"], json!({"doc_id": "d-91"}));
+        assert!(matches!(
+            enforce_tool_scope(
+                &db,
+                Some(&catalog),
+                Mode::Enforce,
+                principal,
+                Some("rag_delete"),
+                Some("APR-00000000000a"),
+                &set(&["delete"]),
+            ),
+            Err(Error::Denied)
+        ));
     }
 }

@@ -98,6 +98,7 @@ with (
                 "nbf": t,
                 "exp": t + 300,
                 "jti": "b" * 32,
+                "gen": 1,
                 **changes,
             }
             return jwt.encode(

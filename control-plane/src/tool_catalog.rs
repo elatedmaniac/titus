@@ -238,6 +238,21 @@ impl ToolCatalog {
         self.tools.iter().find(|t| t["name"] == name)
     }
 
+    /// Union of all gated operations declared across the catalog manifest.
+    pub(crate) fn gated_ops(&self) -> BTreeSet<String> {
+        let mut ops = BTreeSet::new();
+        for tool in &self.tools {
+            if let Some(items) = tool["gate"]["ops"].as_array() {
+                for item in items {
+                    if let Some(name) = item.as_str() {
+                        ops.insert(name.to_owned());
+                    }
+                }
+            }
+        }
+        ops
+    }
+
     /// May this caller be offered `name` at all (tier, private research)?
     pub(crate) fn offers(&self, caller: &Caller, name: &str) -> Result<bool> {
         match self.tool(name) {
@@ -525,5 +540,33 @@ mod tests {
         let mut extra = good.clone();
         extra["owner"] = json!("me");
         assert!(validate(&extra, &mut BTreeSet::new()).is_err());
+    }
+
+    #[test]
+    fn gated_ops_lists_every_manifest_gate_and_excludes_reads() {
+        let catalog = ToolCatalog::open().unwrap();
+        let gated = catalog.gated_ops();
+        for op in [
+            "ingest",
+            "delete",
+            "graph.mutate",
+            "resources.create",
+            "graph.create",
+            "resources.recover",
+            "graph.recover",
+            "ticket.close",
+        ] {
+            assert!(gated.contains(op), "missing gated op {op}");
+        }
+        for op in [
+            "read",
+            "ticket.read",
+            "ticket.write",
+            "graph.query",
+            "graph.schema",
+            "resources.list",
+        ] {
+            assert!(!gated.contains(op), "unexpected gated op {op}");
+        }
     }
 }

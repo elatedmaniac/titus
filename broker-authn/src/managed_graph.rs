@@ -170,8 +170,15 @@ async fn invoke(
             .keys
             .as_ref()
             .ok_or(Failure(503, "workload_keys_unavailable"))?;
-        workload::verify(&supplied, keys, "managed-graph", &CALLERS)
-            .map_err(|_| Failure(403, "actor_denied"))?;
+        let revocations = std::env::var_os("AUTH_REVOCATIONS_FILE").map(std::path::PathBuf::from);
+        workload::verify_current(
+            &supplied,
+            keys,
+            "managed-graph",
+            &CALLERS,
+            revocations.as_deref(),
+        )
+        .map_err(|_| Failure(403, "actor_denied"))?;
     } else {
         // Transition only: the static secret is honoured while it is still configured.
         let expected = optional_secret(&gateway.actor_token).ok_or(Failure(403, "actor_denied"))?;

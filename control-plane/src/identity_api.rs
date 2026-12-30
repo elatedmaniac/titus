@@ -13,7 +13,73 @@ use axum::{
 use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
 use serde::Deserialize;
 use serde_json::{Value, json};
-use std::{path::PathBuf, sync::Arc};
+use std::{collections::BTreeSet, path::PathBuf, sync::Arc};
+
+const LEGACY_TOKEN_AUDIENCES: [&str; 2] = ["docling-ingest", "ds-kernel"];
+const ADMIN_LINK_AUDIENCE: &str = "discord-link";
+const ADMIN_TOKEN_MAX_TTL: u64 = 60;
+
+/// Validate `POST /tokens` audiences against the caller's live tier.
+/// Returns `Ok(true)` when minting a short-lived `discord-link` admin token.
+pub(crate) fn validate_token_audiences(audiences: &[String], tier: &str) -> Result<bool> {
+    if audiences.is_empty() || audiences.len() > 8 {
+        return Err(Error::Invalid);
+    }
+    let mut seen = BTreeSet::new();
+    for aud in audiences {
+        if aud.is_empty() || aud.len() > 128 || aud.chars().any(char::is_control) {
+            return Err(Error::Invalid);
+        }
+        if !seen.insert(aud.as_str()) {
+            return Err(Error::Invalid);
+        }
+    }
+    if seen.contains(ADMIN_LINK_AUDIENCE) {
+        if seen.len() != 1 {
+            return Err(Error::Invalid);
+        }
+        if tier != "admin" {
+            return Err(Error::Denied);
+        }
+        return Ok(true);
+    }
+    if seen.iter().any(|aud| !LEGACY_TOKEN_AUDIENCES.contains(aud)) {
+        return Err(Error::Denied);
+    }
+    Ok(false)
+}
+
+pub(crate) fn verify_admin_token(
+    db: &Connection,
+    revocations: &std::path::Path,
+    jwks: &Value,
+    token: &str,
+) -> Result<String> {
+    let claims = broker_authn::delegation::signed_for(
+        token,
+        jwks,
+        "strands+jwt",
+        "discord-link",
+        ADMIN_LINK_AUDIENCE,
+    )
+    .map_err(|_| Error::Denied)?;
+    let who = email(claims["sub"].as_str().ok_or(Error::Denied)?)?;
+    let issued = claims["issued_ns"].as_u64().ok_or(Error::Denied)?;
+    let iat = claims["iat"].as_u64().ok_or(Error::Denied)?;
+    let exp = claims["exp"].as_u64().ok_or(Error::Denied)?;
+    if iat != issued / 1_000_000_000
+        || exp <= iat
+        || exp - iat > ADMIN_TOKEN_MAX_TTL
+        || issued > now_ns()?
+        || tier(db, &who)?.as_deref() != Some("admin")
+        || banned(db, "email", &who)?
+    {
+        return Err(Error::Denied);
+    }
+    current(db, &[&who], issued)?;
+    crate::task_auth::require_current(revocations, &[&who], issued)?;
+    Ok(who)
+}
 
 pub struct IdentityApi {
     pub(crate) database: IdentityDatabase,
@@ -439,26 +505,7 @@ impl IdentityApi {
             .map_err(|_| Error::Denied)?
             .strip_prefix("Bearer ")
             .ok_or(Error::Denied)?;
-        let claims = broker_authn::delegation::signed_for(
-            token,
-            &self.signer.jwks(),
-            "strands+jwt",
-            "discord-link",
-            "discord-link",
-        )
-        .map_err(|_| Error::Denied)?;
-        let who = email(claims["sub"].as_str().ok_or(Error::Denied)?)?;
-        let issued = claims["issued_ns"].as_u64().ok_or(Error::Denied)?;
-        if claims["iat"].as_u64() != Some(issued / 1_000_000_000)
-            || issued > now_ns()?
-            || tier(db, &who)?.as_deref() != Some("admin")
-            || banned(db, "email", &who)?
-        {
-            return Err(Error::Denied);
-        }
-        current(db, &[&who], issued)?;
-        crate::task_auth::require_current(&self.revocations, &[&who], issued)?;
-        Ok(who)
+        verify_admin_token(db, &self.revocations, &self.signer.jwks(), token)
     }
     pub async fn respond(
         self: Arc<Self>,
@@ -644,16 +691,16 @@ impl IdentityApi {
                     || request.discord_id.len() > 32
                     || !request.discord_id.bytes().all(|c| c.is_ascii_digit())
                     || request.rid.len() > 32
-                    || request.audiences.is_empty()
-                    || request.audiences.len() > 8
-                    || request
-                        .audiences
-                        .iter()
-                        .any(|v| v.is_empty() || v.len() > 128 || v.chars().any(char::is_control))
                 {
                     return Err(Error::Invalid);
                 }
                 let person = live(&tx, &request.discord_id)?;
+                let is_admin_link = validate_token_audiences(&request.audiences, &person.tier)?;
+                let ttl = if is_admin_link {
+                    self.ttl.min(ADMIN_TOKEN_MAX_TTL)
+                } else {
+                    self.ttl
+                };
                 let ns = now_ns()?;
                 current(&tx, &[&person.alias, &person.principal], ns)?;
                 crate::task_auth::require_current(
@@ -663,7 +710,7 @@ impl IdentityApi {
                 )?;
                 let mut signed = serde_json::Map::new();
                 for audience in request.audiences {
-                    let mut claims = json!({"iss":"discord-link","sub":person.alias,"aud":audience,"iat":ns/1_000_000_000,"issued_ns":ns,"exp":ns/1_000_000_000+self.ttl,"jti":uuid::Uuid::new_v4().simple().to_string()});
+                    let mut claims = json!({"iss":"discord-link","sub":person.alias,"aud":audience,"iat":ns/1_000_000_000,"issued_ns":ns,"exp":ns/1_000_000_000+ttl,"jti":uuid::Uuid::new_v4().simple().to_string()});
                     if !request.rid.is_empty() {
                         claims["rid"] = request.rid.clone().into();
                     }
@@ -677,7 +724,7 @@ impl IdentityApi {
                     Some(&request.rid),
                     "",
                 )?;
-                json!({"tokens":signed,"expires_at":ns/1_000_000_000+self.ttl})
+                json!({"tokens":signed,"expires_at":ns/1_000_000_000+ttl})
             }
             ("POST", "/task-bundles") => self.bundle(&tx, bytes, None)?,
             ("POST", "/tools/catalog") => self.tool_catalog(&tx, bytes)?,
@@ -1149,10 +1196,18 @@ mod tests {
                 &serde_json::to_vec(&body).unwrap(),
             )
         };
-        let request = json!({"discord_id":id,"audiences":["discord-link","docling"],"rid":"native-copy-check"});
+        let request =
+            json!({"discord_id":id,"audiences":["discord-link"],"rid":"native-copy-check"});
         assert!(call(Method::POST, "/tokens", &HeaderMap::new(), request.clone()).is_err());
         let issued = call(Method::POST, "/tokens", &headers, request.clone()).unwrap();
         let token = issued["tokens"]["discord-link"].as_str().unwrap();
+        let _downstream = call(
+            Method::POST,
+            "/tokens",
+            &headers,
+            json!({"discord_id":id,"audiences":["docling-ingest"],"rid":"native-copy-check"}),
+        )
+        .unwrap();
         let claims = broker_authn::delegation::signed_for(
             token,
             &api.signer.jwks(),
@@ -1260,5 +1315,167 @@ mod tests {
             )
             .unwrap()
         );
+    }
+
+    #[test]
+    fn token_audiences_are_allowlisted_and_admin_link_is_isolated() {
+        let s = |vals: &[&str]| vals.iter().map(|v| (*v).to_owned()).collect::<Vec<_>>();
+        // Allowed legacy downstream audiences for any tier.
+        for tier in ["reader", "operator", "admin"] {
+            assert!(!validate_token_audiences(&s(&["docling-ingest"]), tier).unwrap());
+            assert!(!validate_token_audiences(&s(&["ds-kernel"]), tier).unwrap());
+            assert!(!validate_token_audiences(&s(&["docling-ingest", "ds-kernel"]), tier).unwrap());
+        }
+        // Admin-link token is only for admins and never bundled with other audiences.
+        assert!(validate_token_audiences(&s(&["discord-link"]), "admin").unwrap());
+        for tier in ["reader", "operator", ""] {
+            assert!(matches!(
+                validate_token_audiences(&s(&["discord-link"]), tier),
+                Err(Error::Denied)
+            ));
+        }
+        assert!(matches!(
+            validate_token_audiences(&s(&["discord-link", "docling-ingest"]), "admin"),
+            Err(Error::Invalid)
+        ));
+        // Empty and duplicate lists are invalid.
+        assert!(matches!(
+            validate_token_audiences(&s(&[]), "admin"),
+            Err(Error::Invalid)
+        ));
+        assert!(matches!(
+            validate_token_audiences(&s(&["docling-ingest", "docling-ingest"]), "admin"),
+            Err(Error::Invalid)
+        ));
+        // Arbitrary audiences are refused even for admins.
+        for aud in [
+            "control-plane",
+            "rag-provisioner",
+            "managed-graph",
+            "qdrant-dashboard",
+            "docling",
+            "anything",
+        ] {
+            assert!(
+                matches!(
+                    validate_token_audiences(&s(&[aud]), "admin"),
+                    Err(Error::Denied)
+                ),
+                "expected deny for {aud}"
+            );
+        }
+    }
+
+    #[test]
+    fn admin_token_requires_live_admin_and_short_ttl() {
+        let mut db = Connection::open_in_memory().unwrap();
+        crate::identity_startup::migrate(&mut db).unwrap();
+        db.execute_batch(
+            "INSERT INTO auth_principals VALUES ('admin@example.com','admin',1);
+             INSERT INTO auth_principals VALUES ('op@example.com','operator',1);",
+        )
+        .unwrap();
+        let rev_path =
+            std::env::temp_dir().join(format!("admin-rev-{}.json", uuid::Uuid::new_v4()));
+        std::fs::write(&rev_path, r#"{"version":1,"cutoffs":{}}"#).unwrap();
+        let signer = Signer::seed(&[5; 32], 16).unwrap();
+        let jwks = signer.jwks();
+        let ns = now_ns().unwrap();
+        let now = ns / 1_000_000_000;
+        let mint = |sub: &str, aud: &str, ttl: u64| {
+            signer
+                .sign(
+                    "strands+jwt",
+                    &json!({
+                        "iss": "discord-link",
+                        "sub": sub,
+                        "aud": aud,
+                        "iat": now,
+                        "issued_ns": ns,
+                        "exp": now + ttl,
+                        "jti": uuid::Uuid::new_v4().simple().to_string(),
+                    }),
+                )
+                .unwrap()
+        };
+
+        // Valid short-lived admin token succeeds.
+        assert_eq!(
+            verify_admin_token(
+                &db,
+                &rev_path,
+                &jwks,
+                &mint("admin@example.com", "discord-link", ADMIN_TOKEN_MAX_TTL)
+            )
+            .unwrap(),
+            "admin@example.com"
+        );
+        // Tokens longer than ADMIN_TOKEN_MAX_TTL are refused.
+        for ttl in [ADMIN_TOKEN_MAX_TTL + 1, 900] {
+            assert!(
+                matches!(
+                    verify_admin_token(
+                        &db,
+                        &rev_path,
+                        &jwks,
+                        &mint("admin@example.com", "discord-link", ttl)
+                    ),
+                    Err(Error::Denied)
+                ),
+                "expected deny for ttl={ttl}"
+            );
+        }
+        // Wrong audience and non-admin tier are refused.
+        assert!(matches!(
+            verify_admin_token(
+                &db,
+                &rev_path,
+                &jwks,
+                &mint("admin@example.com", "docling-ingest", 60)
+            ),
+            Err(Error::Denied)
+        ));
+        assert!(matches!(
+            verify_admin_token(
+                &db,
+                &rev_path,
+                &jwks,
+                &mint("op@example.com", "discord-link", 60)
+            ),
+            Err(Error::Denied)
+        ));
+        // Revoked admin is refused.
+        db.execute(
+            "INSERT INTO credential_revocation VALUES (?,?)",
+            params![hash("admin@example.com"), ns],
+        )
+        .unwrap();
+        assert!(matches!(
+            verify_admin_token(
+                &db,
+                &rev_path,
+                &jwks,
+                &mint("admin@example.com", "discord-link", 60)
+            ),
+            Err(Error::Denied)
+        ));
+        // Banned admin is refused even without credential_revocation.
+        db.execute("DELETE FROM credential_revocation", []).unwrap();
+        db.execute_batch(&format!(
+            "INSERT INTO account_ban VALUES ('123456789012345678',1,1,1);
+             INSERT INTO ban_key VALUES ('123456789012345678','email','{}');",
+            hash("admin@example.com")
+        ))
+        .unwrap();
+        assert!(matches!(
+            verify_admin_token(
+                &db,
+                &rev_path,
+                &jwks,
+                &mint("admin@example.com", "discord-link", 60)
+            ),
+            Err(Error::Denied)
+        ));
+        let _ = std::fs::remove_file(rev_path);
     }
 }
