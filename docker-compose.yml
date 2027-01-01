@@ -75,7 +75,7 @@ services:
 
   # Route disposable browser traffic through the validating proxy.
   playwright-mcp:
-    image: mcr.microsoft.com/playwright/mcp@sha256:2dfc17e08e8db54678ec965ce9ffb4100be0aa68135774d761bac9035ceb6668
+    image: mcr.microsoft.com/playwright/mcp@sha256:e2b408bd18452f9fcdbdda0d00c8377c430aaa6525cdc647e06557e4ec240fd3
     container_name: playwright-mcp
     command:
       - --isolated
@@ -610,7 +610,7 @@ services:
   # forbids commercial use. The bot's sanctions_screen tool reads it; see docs/sanctions-cache.md.
   sanctions-index:
     profiles: [discord]
-    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.7@sha256:8aa3b18f6a26880f4c2fa1ffb37a48213e201b0b6a1a47412c66b1f5d533de91
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.6.0@sha256:af6b869f3145a0f58406a780a6a212e50f54ab52f7eee94b402790d45858cb17
     container_name: sanctions-index
     hostname: sanctions-index
     user: "1000:1000"
@@ -649,7 +649,7 @@ services:
 
   sanctions-yente:
     profiles: [discord]
-    image: ghcr.io/opensanctions/yente:5.5.1@sha256:2ff812c94ba848b11fe44cfb43d5f60f641c1e5aff3e4660f820cc4b53a92116
+    image: ghcr.io/opensanctions/yente:5.6.0@sha256:d119df1d329d0b540417ada276b7fff8b5c28d9da941ccbb5498b42b12b35e8c
     container_name: sanctions-yente
     hostname: sanctions-yente
     user: "10000:10000"
@@ -688,7 +688,7 @@ services:
   offshore-graph:
     # ICIJ Offshore Leaks (public, ODbL) for the bot's read-only offshore_* tools.
     # Loaded by offshore-leaks/load.sh with neo4j-admin bulk import, then served read-only.
-    image: neo4j:5.26.33-community@sha256:51d0314ef86074f519003da8dd4daaa9fff72b8479672b742d7cab7f3064e3ed
+    image: neo4j:5.26.35-community@sha256:1d8d184679210c332c1ce719bc6b4d17dbed03ee80c419d0c10296fe6ecf3fd5
     container_name: offshore-graph
     hostname: offshore-graph
     user: "7474:7474"
@@ -751,7 +751,7 @@ services:
     # (CONTROL_TICKET_STORE) and nothing serves from it yet; an empty password stops the first
     # start (the image and initdb both refuse it).
     profiles: [discord]
-    image: postgres:19-bookworm@sha256:f8b826440669ad283328d2ac8326682539eddd91867904ad5abf4ec19269d241
+    image: postgres:19-bookworm@sha256:4883da92f5782327992f60b6ce96c4f20040c73bad8486cf8c40f9ed4c0b578b
     container_name: tickets-db
     hostname: tickets-db
     networks:
@@ -799,7 +799,7 @@ services:
   tickets-backup:
     # Nightly pg_dump of tickets-db, newest seven kept, turn bodies left out (tickets/backup.sh).
     profiles: [discord]
-    image: postgres:19-bookworm@sha256:f8b826440669ad283328d2ac8326682539eddd91867904ad5abf4ec19269d241
+    image: postgres:19-bookworm@sha256:4883da92f5782327992f60b6ce96c4f20040c73bad8486cf8c40f9ed4c0b578b
     container_name: tickets-backup
     entrypoint: ["/bin/bash", "/backup.sh"]
     networks:
@@ -829,7 +829,7 @@ services:
     # committees, caucuses and votes. Written only by congress-sync; the bot reads it as
     # congress_reader (read-only, 5 s statements). Same pin as the managed Postgres images.
     profiles: [discord]
-    image: postgres:19-bookworm@sha256:f8b826440669ad283328d2ac8326682539eddd91867904ad5abf4ec19269d241
+    image: postgres:19-bookworm@sha256:4883da92f5782327992f60b6ce96c4f20040c73bad8486cf8c40f9ed4c0b578b
     container_name: congress-db
     hostname: congress-db
     networks:
@@ -878,7 +878,7 @@ services:
     # congress-db by congress-sync as whole generations: readers see one complete generation.
     # Neo4j Community has one user; the bot opens READ sessions and runs fixed templates only.
     profiles: [discord]
-    image: neo4j:5.26.33-community@sha256:51d0314ef86074f519003da8dd4daaa9fff72b8479672b742d7cab7f3064e3ed
+    image: neo4j:5.26.35-community@sha256:1d8d184679210c332c1ce719bc6b4d17dbed03ee80c419d0c10296fe6ecf3fd5
     container_name: congress-graph
     hostname: congress-graph
     user: "7474:7474"
@@ -934,7 +934,7 @@ services:
   congress-backup:
     # Nightly pg_dump of congress-db, newest seven kept (congress/backup.sh).
     profiles: [discord]
-    image: postgres:19-bookworm@sha256:f8b826440669ad283328d2ac8326682539eddd91867904ad5abf4ec19269d241
+    image: postgres:19-bookworm@sha256:4883da92f5782327992f60b6ce96c4f20040c73bad8486cf8c40f9ed4c0b578b
     container_name: congress-backup
     entrypoint: ["/bin/bash", "/backup.sh"]
     networks:
@@ -1288,7 +1288,7 @@ services:
     depends_on:
       qdrant:
         condition: service_healthy
-    image: prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
+    image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
     container_name: prometheus
     # Write the inference scrape credential to tmpfs at startup.
     entrypoint:
@@ -1392,7 +1392,7 @@ services:
 
   grafana:
     # Pin Grafana to a compatible release.
-    image: grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101
+    image: grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
     container_name: grafana
     environment:
       # Accept proxy identity only from nginx.
@@ -1574,7 +1574,7 @@ services:
       start_period: 10s
 
   cloudflared:
-    image: cloudflare/cloudflared:2026.11.2@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6
+    image: cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
     container_name: cloudflared
     command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
     # Remove all Linux capabilities.
