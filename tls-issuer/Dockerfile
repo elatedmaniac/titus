@@ -1,6 +1,6 @@
 # The project's certificate issuer: a one-shot that holds the CA key and writes one server
 # certificate per line of leaves.conf (docs/encryption.md). It needs OpenSSL and a shell.
-FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 # Debian security updates the pinned base image has not picked up. A fixable HIGH or CRITICAL
 # finding stops a deploy (`scripts/test.sh scan`); drop a package once the base carries it.
 RUN apt-get update \

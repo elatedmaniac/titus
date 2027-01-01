@@ -1,4 +1,4 @@
-FROM rust:1.100-bookworm@sha256:ade39a710ef85f3506cffcfec3e8a24ba090badef1dff2fb798f71d878833fea AS check
+FROM rust:1.100-bookworm@sha256:ee8a3230f0354f37138a93947f3e75893448215e160623e125340aa2da114b1d AS check
 RUN rustup component add clippy rustfmt
 WORKDIR /build
 COPY sandbox-broker/Cargo.toml sandbox-broker/Cargo.lock ./sandbox-broker/
@@ -24,7 +24,7 @@ RUN --network=none cargo test --all-features --offline --locked \
 USER 10001:968
 
 # Runtime: no interpreter, only the system SQLite the binary links against.
-FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc AS runtime
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS runtime
 # Debian security updates the pinned base image has not picked up. A fixable HIGH or CRITICAL
 # finding stops a deploy (`scripts/test.sh scan`); drop a package once the base carries it.
 RUN apt-get update \

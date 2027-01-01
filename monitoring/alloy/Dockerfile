@@ -1,9 +1,9 @@
 # Prepare writable Alloy state for its non-root user.
-FROM busybox@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4 AS mkdir
+FROM busybox@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5 AS mkdir
 RUN mkdir -p /alloy-data
 
 # Pin the Alloy runtime image by digest.
-FROM grafana/alloy@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189
+FROM grafana/alloy@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74
 
 COPY --from=mkdir --chown=10005:10005 /alloy-data /alloy-data
 
