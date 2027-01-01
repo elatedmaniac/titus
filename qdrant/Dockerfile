@@ -1,5 +1,5 @@
 # Pin Qdrant by image digest.
-FROM qdrant/qdrant@sha256:d277592721d2e3b73f9b797b53cf05e6a5bb2134f6d13fdbda4ca51782afbcac
+FROM qdrant/qdrant@sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23
 # Debian security updates the pinned base image has not picked up. A fixable HIGH or CRITICAL
 # finding stops a deploy (`scripts/test.sh scan`); drop a package once the base carries it.
 RUN apt-get update \

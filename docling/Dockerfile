@@ -1,4 +1,4 @@
-FROM python:3.14.10-slim-bookworm@sha256:e60ad028afdcdd14772a3d46decf0eaf616720f9102aeb4397a2045ff6718c3d
+FROM python:3.14.11-slim-bookworm@sha256:4d84f2ac464feeb211ba2fdc3e8766446938404b01ab71b16171404119d20b85
 # Debian security updates the pinned base image has not picked up. A fixable HIGH or CRITICAL
 # finding stops a deploy (`scripts/test.sh scan`); drop a package once the base carries it.
 RUN apt-get update \
